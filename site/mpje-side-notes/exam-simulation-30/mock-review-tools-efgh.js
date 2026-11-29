@@ -13,7 +13,7 @@
   const byId = new Map(questions.map(q=>[q.id,q]));
   if (!manifest||byId.size!==480) return;
   const versions = window.MPJE_CH30_VERSION_HISTORY?.create(manifest,byId);
-  const canUse = session => versions ? versions.canUse(session) : session.bankSignature===manifest.bankSignature;
+  const canUse = session => session.orderSignature===manifest.orderSignature && (versions ? versions.canUse(session) : session.bankSignature===manifest.bankSignature);
   const $ = id => document.getElementById(id);
   const el = (tag, className, content) => {
     const x = document.createElement(tag);

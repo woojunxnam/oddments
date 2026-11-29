@@ -46,6 +46,7 @@
           manifest.sourceSignatures?.[f]!==sig) return 'Source '+f+' changed or is unavailable. Saved answers are preserved; a new version is required.';
     }
     if (fingerprint(JSON.stringify(questions)) !== manifest.bankSignature) return 'Mixed bank differs from its fixed manifest. Do not score a changed bank.';
+    if (fingerprint(JSON.stringify(manifest.forms)) !== manifest.orderSignature) return 'Mixed question order differs from its fixed manifest. Do not score a changed order.';
     const expected=[[7,10,7,6],[6,10,8,6],[7,10,7,6],[6,10,7,7]];
     const union=[];
     for (const [i,form] of FORMS.entries()) {
@@ -99,7 +100,7 @@
     const s = state.current[state.activeForm];
     return s && s.status === 'active' ? s : null;
   }
-  function stale(s) { return !!s && !(versions ? versions.canUse(s) : s.bankSignature === manifest.bankSignature); }
+  function stale(s) { return !!s && (s.orderSignature !== manifest.orderSignature || !(versions ? versions.canUse(s) : s.bankSignature === manifest.bankSignature)); }
   function formatSeconds(n) {
     n = Math.max(0, Math.ceil(n));
     return Math.floor(n / 3600) + ':' + String(Math.floor(n % 3600 / 60)).padStart(2, '0') +
@@ -132,7 +133,7 @@
     const exposure = priorMockExposure();
     const before = {};
     idsFor(form).forEach(id => { before[id] = exposure.seen.has(id); });
-    return {form, bankSignature: manifest.bankSignature, version: 1,
+    return {form, bankSignature: manifest.bankSignature, orderSignature: manifest.orderSignature, version: 1,
       attemptId: form + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
       status: 'active', startedAt: new Date().toISOString(), deadlineAt: Date.now() + 150 * 60 * 1000,
       index: 0, draft: {}, submitted: {}, confidence: {}, exposureAtStart: before, exposureRecordsIncomplete: exposure.incomplete, syncedIds: [],
@@ -174,8 +175,8 @@
     });
     return {correct, total: 120, submittedCount, skipped, unanswered: 120 - submittedCount,
       percentage: Math.round(100 * correct / 120), groups, seen, unseen, competencies, criticalFlags, unsure, sourceResults, assessmentType:'retention', independentReadinessEvidence:false,
-      readiness: {firstAttempt: !state.history.some(a => a.form === s.form && a.attemptId !== s.attemptId && Date.parse(a.startedAt) <= Date.parse(s.startedAt)) && !Object.values(s.exposureAtStart || {}).some(Boolean), overall: correct >= 100, areas: Object.values(groups).every(g => 4*g.correct >= 3*g.total), complete: s.finishReason === 'submitted' && submittedCount === 120, noSelectedCriticalFlags: criticalFlags.length === 0},
-      excludedQuestionIds: excludedIds(s), readinessEligibleTotal: 120 - excludedIds(s).length,
+      studyTargets: {firstRecordedMixAttempt: !state.history.some(a => a.form === s.form && a.attemptId !== s.attemptId && Date.parse(a.startedAt) <= Date.parse(s.startedAt)) && !Object.values(s.exposureAtStart || {}).some(Boolean), overall: correct >= 100, areas: Object.values(groups).every(g => 4*g.correct >= 3*g.total), complete: s.finishReason === 'submitted' && submittedCount === 120, noSelectedCriticalFlags: criticalFlags.length === 0},
+      excludedQuestionIds: excludedIds(s), readinessEligibleTotal: 0,
       wrongTopics: Object.entries(wrongTopics).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))};
   }
   function syncProgress(s) {
@@ -420,7 +421,7 @@
     const origins=el('div','mock-area-list');
     for (const f of SOURCE_FORMS) {const g=summary.sourceResults[f],row=el('div','mock-area-line'),bar=el('progress');bar.max=g.total;bar.value=g.correct;bar.setAttribute('aria-label','Source Form '+f);row.append(el('strong','','Form '+f),el('span','',g.correct+'/'+g.total),bar);origins.append(row);}
     $('mock-source-results').replaceChildren(origins);
-    const readiness = summary.readiness;
+    const readiness = summary.studyTargets;
     const readinessLines = [
       'Retention and consistency assessment using previously authored E–H questions; this is not independent readiness evidence.',
       (s.exposureRecordsIncomplete ? 'Some prior records could not be read; the recorded-exposure count may be incomplete.' : 'Exposure counts include recorded submitted answers in E–H and EFGH mixes at the time this attempt started.'),
@@ -548,10 +549,10 @@
     const session = visibleSession();
     if (!session || session.status !== 'completed' || stale(session)) return;
     const payload = {schema: 'MA_MPJE_CH30_MOCK120_RESULT', version: 1, exportedAt: new Date().toISOString(),
-      manifestVersion: manifest.version, bankSignature: session.bankSignature,
+      manifestVersion: manifest.version, bankSignature: session.bankSignature, orderSignature: session.orderSignature, sourceSignatures: manifest.sourceSignatures,
       revisionReview: versions?.describe(session) || {bankSignature: session.bankSignature, excludedQuestionIds: []},
       session: JSON.parse(JSON.stringify(session)), stats: statsFor(session),
-      note: 'Original nonadaptive practice, raw score only; not official NABP scoring.'};
+      note: 'Reused E–H retention practice; raw score only, never independent readiness or official NABP scoring.'};
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

@@ -1,0 +1,39 @@
+name: Chapter 30 EFGH mixed exam release QA
+on:
+  pull_request:
+    paths:
+      - 'site/mpje-side-notes/exam-simulation-30/**'
+      - 'scripts/verify_ch30_efgh_bank.js'
+      - 'scripts/verify_ch30_efgh_browser.py'
+      - '.github/workflows/ch30-efgh-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-efgh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source and fixed partition
+        run: |
+          for file in efgh-mix-manifest.js mock-120-efgh.js mock-review-tools-efgh.js; do
+            node --check "site/mpje-side-notes/exam-simulation-30/$file"
+          done
+          node scripts/verify_ch30_efgh_bank.js
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Test four EFGH mixes on mobile and desktop
+        run: |
+          python -m http.server 8177 --bind 127.0.0.1 --directory site > /tmp/ch30-efgh-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          python scripts/verify_ch30_efgh_browser.py --base-url http://127.0.0.1:8177/
