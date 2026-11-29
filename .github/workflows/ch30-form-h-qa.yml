@@ -1,0 +1,40 @@
+name: Chapter 30 Form H release QA
+on:
+  pull_request:
+    paths:
+      - 'site/mpje-side-notes/exam-simulation-30/**'
+      - 'drafts/mpje/form-h/**'
+      - 'scripts/verify_ch30_form_h_browser.py'
+      - 'scripts/verify_ch30_form_h_bank.js'
+      - '.github/workflows/ch30-form-h-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-form-h:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify frozen bank against corrected drafts
+        run: |
+          for file in mock-120-h.js mock-review-tools-h.js form-h-questions.js form-h-manifest.js; do
+            node --check "site/mpje-side-notes/exam-simulation-30/$file"
+          done
+          node scripts/verify_ch30_form_h_bank.js
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Test Form H on mobile and desktop
+        run: |
+          python -m http.server 8176 --bind 127.0.0.1 --directory site > /tmp/ch30-h-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          python scripts/verify_ch30_form_h_browser.py --base-url http://127.0.0.1:8176/

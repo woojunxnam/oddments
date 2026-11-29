@@ -1,0 +1,6 @@
+# Form H UI integration and Form F conflict repair — 2026-11-29
+Status: implementation candidate; do not merge until CI passes. Form F PR #297 is the explicit parent of this H candidate to keep the Chapter 30 navigation changes compatible. Do not merge H before F's release gate is satisfied. F merge commit preferred to preserve ancestry. Existing A–G question and history assets preserved; source bank H mapped from corrected draft at ef1164a9ed5a34c5a66ff075ad2d771bfc504543.
+- H: 120 fixed IDs, 72 SBA / 48 SATA, 22 competencies, 600 rationales, 61 selected critical-error flags. Immutable FNV-1a signature ab0f4256. Deterministic shuffled order. Separate H attempt/review storage; 150-minute unpausable exam with locked answers, draft/resume, exact-match scoring, confidence/competency/readiness feedback and post-exam source-linked review.
+- H browser QA derived from successful G regression, strengthened for wrong SBA, partial SATA, unanswered questions, focused review and A–G/mixed storage isolation. Static bank-to-draft parity check added.
+- Pages verification includes SHA-256 and public browser checks for F and H. No claims of completed CI or deployment at time of commit.
+- Legal review scope and limitations: docs/MPJE_FORM_H_FINAL_REVIEW_2026-11-28.md. No new legal content or keys changed; no independent expert certification or psychometric validation.
