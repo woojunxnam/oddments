@@ -88,7 +88,9 @@ def test_build_updates_main_navigation_without_changing_tracked_site(tmp_path):
     prior={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'site').rglob('*') if p.is_file()}
     out=tmp_path/'public'
     result=publisher.prepare(out)
-    main=(out/'index.html').read_text()
+    hub=(out/'index.html').read_text()
+    assert 'href="practice-expansion/"' in hub and 'href="legacy.html"' in hub
+    main=(out/'legacy.html').read_text()
     assert main.count('href="practice-expansion/"')==2
     assert f"{CONFIG['published_total']:,}문항 연습 시작" in main and '원고·검토 상태 보기' not in main
     assert result['published_question_count']==CONFIG['published_total']

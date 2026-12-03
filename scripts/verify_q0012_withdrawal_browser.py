@@ -42,7 +42,7 @@ def main():
                 **({'executable_path': executable} if executable else {}))
             page = browser.new_page()
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(base, wait_until='load')
+            page.goto(base + 'legacy.html', wait_until='load')
             page.wait_for_function('state.payload && state.guide')
             stored = page.evaluate('''async question => {
                 const record = MpjeSessions.buildCompletedSession({

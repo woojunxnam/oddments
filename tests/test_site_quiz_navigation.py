@@ -16,7 +16,7 @@ def test_quiz_modes_refresh_session_seed_and_keep_shuffle_stable_within_session(
 
 def test_previous_question_button_preserves_session_response_state(root: Path) -> None:
     app = (root / "site" / "app.js").read_text(encoding="utf-8")
-    html = (root / "site" / "index.html").read_text(encoding="utf-8")
+    html = (root / "site" / "legacy.html").read_text(encoding="utf-8")
 
     assert 'id="previous-question"' in html
     assert 'previousQuestion: document.querySelector("#previous-question")' in app
@@ -29,7 +29,7 @@ def test_previous_question_button_preserves_session_response_state(root: Path) -
 
 def test_quick20_history_and_local_export_controls_are_wired(root: Path) -> None:
     app = (root / "site" / "app.js").read_text(encoding="utf-8")
-    html = (root / "site" / "index.html").read_text(encoding="utf-8")
+    html = (root / "site" / "legacy.html").read_text(encoding="utf-8")
 
     assert 'data-mode="quick20"' in html
     assert 'id="exam-results"' in html

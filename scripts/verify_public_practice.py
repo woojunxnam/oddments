@@ -41,7 +41,8 @@ def main():
         ctx=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
         page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base,wait_until='load')
-        expect(page.locator('a[href="practice-expansion/"]')).to_have_count(2)
+        page.locator('[data-tab="archive"]').click()
+        expect(page.locator('a[href="practice-expansion/"]')).to_have_count(1)
         page.locator('a[href="practice-expansion/"]').first.click()
         expect(page.locator('#question')).to_be_visible()
         expect(page.locator('#ack')).to_have_count(0)
@@ -186,7 +187,7 @@ def main():
         expect(dp.locator('#question')).to_be_visible();dp.locator('#bookmark').click()
         expect(dp.locator('#storage-msg')).to_contain_text('차단');denied.close()
         ok('questions remain usable when browser storage is disabled')
-        page.locator('#return-main').click();expect(page.locator('#study-guide-button')).to_be_visible()
+        page.locator('#return-main').click();expect(page.locator('#home-heading')).to_be_visible()
         ok('return to original question bank')
         assert not errors,errors
         ok('no uncaught JavaScript errors')

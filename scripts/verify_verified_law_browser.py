@@ -82,7 +82,7 @@ def main():
             context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
             page = context.new_page()
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(base, wait_until='load')
+            page.goto(base + 'legacy.html', wait_until='load')
             page.wait_for_function('state.payload && state.guide && state.delivery.ready')
             stored = page.evaluate('''async question => {
                 const record = MpjeSessions.buildCompletedSession({
@@ -211,7 +211,7 @@ def main():
             assert page.evaluate('async () => await MpjeStorage.getSession("curated-held-history")') == held_history['record']
             passed('every current delivery hold refuses direct entry and grading while original payload and old held-item history remain intact')
 
-            page.goto(base, wait_until='load')
+            page.goto(base + 'legacy.html', wait_until='load')
             page.wait_for_function('state.payload && state.guide && state.delivery.ready')
             eligible = page.evaluate('filteredQuestions().map(question => question.question_id)')
             assert len(eligible) == len(payload['questions']) - len(held_ids)
@@ -231,7 +231,7 @@ def main():
                 route.fulfill(status=200, content_type='application/json', body=json.dumps(stale_overlay))
             context.route('**/verified-law/delivery-holds.json', stale_holds_response)
             for suffix in ['', '?' + urlencode({'question': first_id})]:
-                page.goto(base + suffix, wait_until='load')
+                page.goto(base + ('legacy.html' if not suffix else suffix), wait_until='load')
                 expect(page.locator('#curated-description')).to_contain_text('보류된 문항이 변경')
                 page.locator('[data-mode="study"]').click()
                 expect(page.locator('#question-panel')).to_be_hidden()
@@ -293,7 +293,7 @@ def main():
             passed('denied localStorage and IndexedDB retain in-session direct-ID learning with an explicit notice')
             denied.close()
 
-            page.goto(base, wait_until='load')
+            page.goto(base + 'legacy.html', wait_until='load')
             page.wait_for_function('state.payload && state.guide && state.delivery.ready')
             expect(page.locator('#curated-context')).to_be_hidden()
             assert page.evaluate('state.payload.questions.length') == len(payload['questions'])

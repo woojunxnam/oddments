@@ -33,7 +33,7 @@ def main():
         def route(path):page.evaluate('(p)=>location.hash=p',path);page.wait_for_timeout(80)
         if a.inline_preview:load_inline(page);route('study')
         else:
-            page.goto(base,wait_until='networkidle');page.locator('.exam-study-entry').first.click();expect(page.locator('#reader h1')).to_have_text('MPJE 법규 학습');ok('main-page priority entry opens exam-study rather than the return pathway')
+            page.goto(base,wait_until='networkidle');page.locator('[data-tab="learn"]').click();page.locator('a[href="notes/#study"]').click();expect(page.locator('#reader h1')).to_have_text('MPJE 법규 학습');ok('main-page priority entry opens exam-study rather than the return pathway')
         expect(page.locator('[data-study-module]')).to_have_count(16);ok('16 modules and exam-first home render')
         page.locator('#study-query').fill('partial');assert page.locator('[data-study-module]').count()<16
         page.locator('#study-query').fill('<img src=x onerror=alert(1)>');expect(page.locator('#study-modules img')).to_have_count(0)
@@ -93,7 +93,7 @@ def main():
         assert not bad,bad;ok('all 64 concepts render without narrow-screen overflow')
         if not a.inline_preview:
             for path in ['', 'notes/','notes/book.html','notes/study.html','practice-expansion/','practice-expansion/research.html']:
-                page.goto(base+path,wait_until='networkidle');expect(page.locator('#om-study')).to_have_attribute('href',base+'notes/#study')
+                page.goto(base+path,wait_until='networkidle');expect(page.locator('#om-study')).to_have_attribute('href',base+'#learn')
             page.goto(base+'notes/#study/lesson/LAW-025',wait_until='networkidle');page.locator('#om-tools-toggle').click();old=page.evaluate('location.hash');page.locator('#om-to-top').click();assert page.evaluate('location.hash')==old
             ok('six pages have exam-study dock access and back-to-top preserves the active lesson')
             nojs=browser.new_context(java_script_enabled=False,viewport={'width':320,'height':900});np=nojs.new_page();np.goto(base+'notes/study.html');expect(np.locator('article')).to_have_count(64);assert np.evaluate('document.documentElement.scrollWidth<=innerWidth');nojs.close();ok('static law-study edition is readable without JavaScript')

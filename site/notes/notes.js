@@ -209,7 +209,7 @@
   });
   let lastRoute='';
   function render(){const raw=location.hash.slice(1);const seg=raw.split('/');const route=seg[0]||'home';const id=seg[1];const target=seg[2];
-    if(route==='return'){location.replace('#refresh');return;}
+    if(route==='return'){location.replace(location.href.split('#')[0]+'#refresh');return;}
     window.MPJE_REFRESH_VIEW?.cleanup();
     if(observer){observer.disconnect();observer=null;}
     document.querySelectorAll('[data-chapter]').forEach(a=>{if(route==='chapter'&&a.dataset.chapter===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});

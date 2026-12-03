@@ -53,7 +53,7 @@ def check(site):
         assert f'id="{element}"' in legacy
     for path in ("notes/index.html","notes/notes.js","notes/refresh.js"):
         assert 'href="#return"' not in (site / path).read_text(encoding="utf-8"), path
-    assert "location.replace('#refresh')" in (site / "notes/notes.js").read_text(encoding="utf-8")
+    assert "location.replace(location.href.split('#')[0]+'#refresh')" in (site / "notes/notes.js").read_text(encoding="utf-8")
     print(f"Study hub: {len(parser.links)} link references, 33 topics, A–H form routes, preserved legacy controls.")
 
 if __name__ == "__main__":

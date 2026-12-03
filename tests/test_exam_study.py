@@ -121,7 +121,7 @@ def test_unified_hub_and_retired_return_route():
     index=(ROOT/'site/notes/index.html').read_text()
     assert 'href="#study"' in index and 'href="#return"' not in index
     assert "link('./#learn','노트','om-study')" in (ROOT/'site/assets/learning-tools.js').read_text()
-    assert "if(route==='return'){location.replace('#refresh');return;}" in (ROOT/'site/notes/notes.js').read_text()
+    assert "if(route==='return'){location.replace(location.href.split('#')[0]+'#refresh');return;}" in (ROOT/'site/notes/notes.js').read_text()
 
 
 def test_separate_progress_namespace_no_existing_bank_writes():
