@@ -1,6 +1,6 @@
 # Chapter 22 — Controlled Substance Inventory and Records
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A — author-revised study draft.** 2026-12-03. Independent audit findings addressed in [the disposition ledger](audit/PHASE1A_PREVIEW_ADJUDICATION.md). Not final approval; remaining HOLD topics excluded from the public Study Preview. Original audit and unresolved gates remain available.
 
 ## 1. Simple explanation
 
@@ -21,7 +21,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 ### Initial inventory and stock on hand — UMPJE-R-0029
 
-**Rule.** A registrant must inventory controlled substances on hand when first engaging in the regulated activity, even if the initial inventory is zero. Include controlled stock within possession or control, including returned stock. Dispenser records identify drug and finished form/strength, unit quantity or volume per container and container count; separately describe applicable damaged or other unusable stock, quantity, reason for retention and usability.
+**Rule.** A registrant required to keep records must inventory controlled substances on hand when first engaging in regulated activity, even when the initial quantity is zero. On hand means stock possessed or controlled, including customer returns, customer orders not yet invoiced, stock warehoused for the registrant and employee-held complimentary samples. Dispenser records identify drug, finished form/strength, units or volume per container and container count. For damaged, defective, impure or otherwise unusable substances record name, total quantity using appropriate metric or units, reason retained and whether capable of use in manufacture of finished controlled substances.
 
 **When it applies.** Registered dispenser; inventory at the registered location and activity as required.
 
@@ -45,7 +45,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 ### Newly scheduled substances — UMPJE-R-0031
 
-**Rule.** When a previously unscheduled substance becomes federally controlled, a registrant possessing it inventories it on the effective date of the scheduling rule, then includes it in subsequent inventories.
+**Rule.** When a previously unscheduled substance becomes federally controlled under the applicable scheduling rule, every registrant required to keep records who possesses it must inventory the stock on that rule's effective date and include it in subsequent inventories.
 
 **When it applies.** New federal scheduling of a substance previously not controlled; registrant possesses stock.
 
@@ -73,7 +73,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 **When it applies.** Pharmacy controlled-substance records.
 
-**Limits and exceptions.** Schedule II paper prescriptions are maintained at the registered location in a separate file. For the readily retrievable mixed-paper-file method, stamp a red C at least one inch high in the lower right corner at initial filing; file with Schedule I–II prescriptions or the consecutively numbered noncontrolled file. A qualifying computer system identifying prescriptions by number and retrieving original documents by prescriber, patient, drug and dispensing date waives the marking.
+**Limits and exceptions.** Schedule II paper prescriptions are kept in a separate file at the registered location. For the mixed-paper-file method, stamp a red C at least one inch high in the lower right corner on the face at initial filing; file with Schedule I–II records or the consecutively numbered noncontrolled file as specified. A qualifying computer system identifying by prescription number and retrieving the original documents by prescriber, patient, drug and dispensing date waives the red C. Record filing is distinct from physical drug storage and electronic prescription retention.
 
 **Why this matters.** Separate storage, separate paper files and retrievability are different record concepts.
 
@@ -85,7 +85,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 **When it applies.** DEA-registered pharmacy; Part 1304 records and inventories.
 
-**Limits and exceptions.** Specified financial and shipping records have a central-recordkeeping exception with notice and access conditions under 1304.04(a)(1); executed order forms are excluded from that exception. Other approved central-record locations and specific retention triggers require separate review.
+**Limits and exceptions.** Under 1304.04(a)(1), qualifying financial/shipping records may be stored centrally after notice in triplicate by registered/certified mail with return receipt, describing record type, exact location, registrant identifiers/type and manual or computer-readable form. Unless denied, central storage may begin 14 days after DEA receives notice. On written DEA request, deliver records to the registered site within two business days or allow central inspection if DEA chooses; provide required readable equipment/code key. Inventories and executed order forms stay at the registered site. In-house computer records do not require the central-recordkeeping notice. Special ADS, collector and other settings have separate conditions.
 
 **Why this matters.** Do not equate a two-year general minimum with the specific two-year retention triggers for transfers.
 

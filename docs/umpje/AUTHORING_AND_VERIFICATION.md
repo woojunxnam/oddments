@@ -58,3 +58,7 @@ A. Establish separate UMPJE rule/source schemas and fail-closed validator. Begin
 ## Batch-gate supplement (2026-12-03)
 
 [Verification Standard v1.1](VERIFICATION_STANDARD_V1_1.md) governs per-batch source, legal and educational review, evidence and release controls. It supplements, not replaces, this policy.
+
+## Study Preview exception (2026-12-03)
+
+[Verification Standard v1.2](VERIFICATION_STANDARD_V1_2.md) authorizes a separately labeled UMPJE read-only study preview after material known issues are corrected or isolated. It supersedes the no-preview provision for UMPJE only, not final question release gates or Massachusetts governance.

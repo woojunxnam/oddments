@@ -1,6 +1,6 @@
 # Chapter 09 — Prescription Validity
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A — author-revised study draft.** 2026-12-03. Independent audit findings addressed in [the disposition ledger](audit/PHASE1A_PREVIEW_ADJUDICATION.md). Not final approval; remaining HOLD topics excluded from the public Study Preview. Original audit and unresolved gates remain available.
 
 ## 1. Simple explanation
 
@@ -23,7 +23,7 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 **When it applies.** Controlled substance prescription; Issuing practitioner.
 
-**Limits and exceptions.** Exemptions include those referenced in 1301.22(c) and 1301.23; their complete conditions require separate review.
+**Limits and exceptions.** The specified exemptions are those under 1301.22(c) and 1301.23; see R-0013. A DEA number alone does not confer state prescribing authority.
 
 **Why this matters.** State prescribing authority and DEA authority are two different questions. A DEA number alone does not grant state prescribing authority.
 
@@ -35,7 +35,7 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 **When it applies.** Practitioner issuing and pharmacist filling a controlled prescription.
 
-**Limits and exceptions.** No automatic safe harbor arises merely because a prescription contains all required fields.
+**Limits and exceptions.** An order outside usual professional treatment or legitimate authorized research is not a prescription under the Act. Knowingly filling such an order, or issuing it, can subject the responsible person to applicable penalties. Complete formal fields do not establish validity.
 
 **Why this matters.** A complete prescription can still be invalid. Evaluate validity; do not knowingly fill an invalid order.
 
@@ -55,11 +55,11 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 ### Required controlled prescription information — UMPJE-R-0004
 
-**Rule.** A controlled prescription bears the issue date and signature on the day issued; full patient name and address; drug name, strength, dosage form, quantity and directions; and practitioner name, address and registration number.
+**Rule.** A controlled prescription must be dated and signed on the date issued, with the patient's full name and address; drug name, strength, dosage form, quantity and directions; and practitioner name, address and DEA registration number or applicable exempt identifier.
 
 **When it applies.** Ordinary controlled prescriptions.
 
-**Limits and exceptions.** Authorized oral orders omit the practitioner's signature from the pharmacist's initial written record. Special registration exemptions have separate identifier requirements. For gamma-hydroxybutyric acid, the practitioner must also document the patient's medical need on the prescription under 1306.05(c).
+**Limits and exceptions.** Authorized oral orders omit the practitioner's signature from the pharmacist's initial written record. Registration exemptions have separate identifier requirements. For gamma-hydroxybutyric acid, the practitioner must document the patient's medical need on the face of the prescription under 1306.05(c).
 
 **Why this matters.** Group the required fields into Patient, Drug, Prescriber, Date and Signature. Do not confuse a prescription with a dispensing label.
 
@@ -67,11 +67,11 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 ### Paper signature — UMPJE-R-0005
 
-**Rule.** When oral ordering is not permitted, the paper prescription must be signed manually by the practitioner, including a computer-generated prescription printed or faxed by the practitioner. An agent may prepare it for the practitioner's signature.
+**Rule.** Where oral ordering is not permitted, paper prescriptions must be written in ink or indelible pencil, typewritten, or computer-printed, and manually signed by the practitioner. A printed or faxed computer-generated paper prescription also requires a manual signature. An agent may prepare it for the practitioner's signature.
 
 **When it applies.** Paper controlled prescriptions.
 
-**Limits and exceptions.** Electronic prescriptions must comply with Part 1311. An agent can prepare a prescription but cannot sign in place of the practitioner. The practitioner remains responsible for conformity; a pharmacist filling a prescription not prepared in the required form also has corresponding liability.
+**Limits and exceptions.** Electronic prescriptions must comply with Part 1311. The agent cannot sign in place of the practitioner. The issuing practitioner is responsible for conformity, and a pharmacist (including a central-fill pharmacist) has corresponding liability for filling a prescription not prepared in the required form.
 
 **Why this matters.** A printout or fax is not automatically a compliant electronic prescription.
 
@@ -83,7 +83,7 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 **When it applies.** Filling a controlled substance prescription.
 
-**Limits and exceptions.** This does not establish which technical tasks may be delegated under particular state laws.
+**Limits and exceptions.** Under 1300.01(b), the federal term pharmacist includes a state-licensed pharmacist and another person authorized by that state to dispense controlled substances under a pharmacist licensed by the state. A qualifying supervised intern may meet that definition; actual state permission and required supervision control. Do not infer independent technician authority.
 
 **Why this matters.** Separate the authority to issue a prescription from the authority to fill it.
 
@@ -173,3 +173,7 @@ Even the objectives listed in section 2 are only partially covered until the rem
 ## 9. Official sources
 
 - [21 CFR Part 1306 — Prescriptions](https://www.ecfr.gov/current/title-21/chapter-II/part-1306) (displayed text as of 2026-12-01; checked 2026-12-03).
+
+## Supplemental authorities from audit corrections
+
+- UMPJE-R-0006: [1300.01(b) — pharmacist](https://www.ecfr.gov/current/title-21/chapter-II/part-1300/section-1300.01)

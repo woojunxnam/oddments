@@ -18,3 +18,7 @@ Run actual Python and JSON Schema validation, positive and negative cases, sourc
 
 ## 5. Freshness and release
 Recheck current text at authoring, independent review, and before release. Project default: monthly checks for time-sensitive topics (scheduling, telemedicine, OUD, DSCSA, privacy, USP, emergency authority and REMS); stable content at least every 90 days before relying on it as current. These are editorial safeguards, not legal deadlines. HOLD affected claims when source access or operative status is uncertain. Record draft, author source check, second-pass, independent audit, adjudication, released and hold counts separately. Complete batch review and isolate all open issues before drafting the next batch. Phase 8 is a final integration and freshness check, not the first legal audit. Independent legal and educational reviews, current-hash adjudication, actual automation evidence, accessible website and link checks are required before RELEASED.
+
+## Later owner decision
+
+[Version 1.2](VERIFICATION_STANDARD_V1_2.md) creates a separate provisional notes-only preview and risk-based per-batch audit; v1.1 remains the final question-bank standard except as expressly modified for preview.

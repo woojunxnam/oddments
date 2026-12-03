@@ -1,6 +1,6 @@
 # Chapter 11 — Controlled Substance Prescribing
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A — author-revised study draft.** 2026-12-03. Independent audit findings addressed in [the disposition ledger](audit/PHASE1A_PREVIEW_ADJUDICATION.md). Not final approval; remaining HOLD topics excluded from the public Study Preview. Original audit and unresolved gates remain available.
 
 ## 1. Simple explanation
 
@@ -45,11 +45,11 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Multiple Schedule II prescriptions — UMPJE-R-0009
 
-**Rule.** A practitioner may issue separate Schedule II prescriptions totaling up to a 90-day supply if each is legitimate, earliest-fill instructions are provided for each except the first if intended for immediate filling, the practitioner finds no undue diversion or abuse risk, state law permits it, and all other applicable requirements are met.
+**Rule.** A practitioner may issue separate Schedule II prescriptions totaling up to a 90-day supply if each serves a legitimate medical purpose in the usual course of professional practice; written earliest-fill instructions appear on each except the first if intended for immediate filling; the practitioner finds no undue diversion or abuse risk; state law permits it; and all other applicable requirements are met.
 
 **When it applies.** Multiple prescriptions issued for the same patient's treatment.
 
-**Limits and exceptions.** This is permission, not a mandate for a 90-day supply or a 90-day visit interval. A pharmacist may not fill before the specified earliest-fill date under 1306.14(e).
+**Limits and exceptions.** This is permission, not an encouragement or mandate for a 90-day supply or visit interval. Clinical judgment and established medical standards determine the visit interval. Do not fill before the specified earliest-fill date under 1306.14(e).
 
 **Why this matters.** Separate prescriptions are not refills. Issue dates remain the actual dates of issuance; earliest-fill instructions are separate.
 
@@ -73,7 +73,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 **When it applies.** Electronic prescribing and dispensing of controlled substances.
 
-**Limits and exceptions.** This provision does not answer every post-receipt prescription correction or annotation question. See hold H03.
+**Limits and exceptions.** A pharmacist annotating an electronic prescription must include all information Part 1306 requires in the electronic prescription record under 1306.08(c). This does not determine which post-receipt changes are permitted; correction and authentication scope remain separately held.
 
 **Why this matters.** EPCS is a regulated electronic process, not a scanned handwritten prescription or an emailed PDF.
 
@@ -93,11 +93,11 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Registration exemptions and prescription identifiers — UMPJE-R-0013
 
-**Rule.** A qualifying institutional practitioner exempt under 1301.22(c) uses the institution's registration number plus the assigned internal code instead of an individual DEA number. An official exempt under 1301.23(a) uses the relevant agency or branch and service identification number.
+**Rule.** A practitioner employed by a registered institution qualifies under 1301.22(c) only when acting in usual professional practice, authorized under jurisdictional law, verified by the institution as authorized, acting within employment, and specifically authorized by the institution with an individual internal code. Use the institution's DEA number followed by a hyphen and the assigned code; the institution maintains a current practitioner/code list available for verification. An official exempt under 1301.23(a) uses the relevant agency or branch and service identification number.
 
 **When it applies.** Practitioners who actually qualify for the specified exemptions.
 
-**Limits and exceptions.** Paper prescriptions also require the practitioner's name stamped, typed or handprinted and signed. The service identification number of a Public Health Service employee is the Social Security identification number under 1306.05(h). Exemption eligibility requires separate review.
+**Limits and exceptions.** The official exemption applies only to eligible officials acting within authorized official duties; it does not waive procurement/purchase registration or private-activity registration requirements. PHS employees use their Social Security identification number under 1306.05(h). Paper prescriptions also need the practitioner's stamped, typed or handprinted name and signature. See the exact current list in 1301.23(a).
 
 **Why this matters.** Do not assume that every hospital employee can use the hospital's registration.
 
@@ -129,7 +129,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Emergency oral Schedule II: follow-up and notification — UMPJE-R-0016
 
-**Rule.** Within seven days after oral authorization, the prescribing practitioner must cause the follow-up prescription for the emergency quantity to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within those seven days. The follow-up identifies the emergency authorization and oral order date. Attach the paper follow-up to the written oral record or annotate the electronic record with the original authorization and oral order date.
+**Rule.** Within seven days after oral authorization, the prescribing practitioner must cause the follow-up prescription for the emergency quantity to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within those seven days. The follow-up must meet 1306.05 and bear the exact notation “Authorization for Emergency Dispensing” on its face, with the oral order date. Attach paper follow-up to the written oral record, or annotate the electronic prescription record with the original authorization and oral order date.
 
 **When it applies.** Dispensing pursuant to emergency oral Schedule II authorization.
 
@@ -236,3 +236,7 @@ Even the objectives listed in section 2 are only partially covered until the rem
 
 - [21 CFR Part 1306 — Prescriptions](https://www.ecfr.gov/current/title-21/chapter-II/part-1306) (displayed text as of 2026-12-01; checked 2026-12-03).
 - [21 CFR Part 290 — Controlled Drugs](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-290) (displayed text as of 2026-11-30; checked 2026-12-03).
+
+## Supplemental authorities from audit corrections
+
+- UMPJE-R-0013: [1301.22(c)(1)–(6); 1301.23(a),(c)](https://www.ecfr.gov/current/title-21/chapter-II/part-1301)

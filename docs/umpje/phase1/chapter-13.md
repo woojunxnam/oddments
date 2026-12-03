@@ -1,6 +1,6 @@
 # Chapter 13 — Prescription Transfers and PDMP
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A — author-revised study draft.** 2026-12-03. Independent audit findings addressed in [the disposition ledger](audit/PHASE1A_PREVIEW_ADJUDICATION.md). Not final approval; remaining HOLD topics excluded from the public Study Preview. Original audit and unresolved gates remain available.
 
 ## 1. Simple explanation
 
@@ -17,11 +17,11 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 ### Initial dispensing transfer of an electronic controlled prescription — UMPJE-R-0025
 
-**Rule.** An electronic Schedule II–V prescription may be transferred once for initial filling at the patient's request between retail pharmacies, if allowable under applicable state and other law. The transfer remains electronic, without altering required data, directly between two licensed pharmacists; authorized refills transfer with the prescription.
+**Rule.** A previously unfilled electronic Schedule II–V controlled prescription may be transferred once at the patient's request between retail pharmacies for initial dispensing, if allowable under state and other applicable law. Send the prescription in electronic form without conversion or alteration of required content; a change to required content invalidates it. Communication is directly between two licensed pharmacists as federally defined in 1300.01(b). Authorized refills transfer with the prescription.
 
 **When it applies.** Unfilled EPCS; initial dispensing; retail pharmacies; patient request.
 
-**Limits and exceptions.** This is not the refill-transfer rule and does not authorize initial transfer of a paper prescription.
+**Limits and exceptions.** This is not a refill transfer or authority to transfer a paper prescription for initial dispensing. Under 1300.01(b), the federal term pharmacist includes a state-licensed pharmacist and another person authorized by that state to dispense controlled substances under a pharmacist licensed by the state. A qualifying supervised intern may meet that definition; actual state permission and required supervision control. Do not infer independent technician authority. DEA EPCS Q&A (October 6, 2023) expressly applies this definition to initial electronic transfer communication. DEA does not mandate a particular communication medium between the eligible personnel, but the prescription itself must remain electronic.
 
 **Why this matters.** Do not use the old blanket statement that Schedule II prescriptions can never transfer.
 
@@ -29,7 +29,7 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 ### Initial transfer records — UMPJE-R-0026
 
-**Rule.** The sending pharmacist adds the transfer notation, receiving pharmacy name/address/DEA number, receiving pharmacist identity, date and sending pharmacist identity. The receiving pharmacist adds the transfer notation and corresponding originating pharmacy and pharmacist details, date and receiving pharmacist identity. Both pharmacies retain the records for two years from transfer.
+**Rule.** The sender records transferred status, destination pharmacy name/address/DEA registration number, receiving pharmacist name, transfer date and sending pharmacist name. The receiver adds the word “transfer”, originating pharmacy name/address/DEA registration number, transferring pharmacist name, date and receiving pharmacist name. Both pharmacies retain the records for two years from transfer.
 
 **When it applies.** Electronic controlled prescription transferred for initial dispensing.
 
@@ -45,7 +45,7 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 **When it applies.** Existing Schedule III–V prescription transferred for refill dispensing.
 
-**Limits and exceptions.** A shared database does not create new refills. Schedule II is excluded from this refill-transfer rule.
+**Limits and exceptions.** A shared database does not create refills; a common record must meet the manual transfer information requirements in 1306.25(d). Schedule II is excluded. Under 1300.01(b), the federal term pharmacist includes a state-licensed pharmacist and another person authorized by that state to dispense controlled substances under a pharmacist licensed by the state. A qualifying supervised intern may meet that definition; actual state permission and required supervision control. Do not infer independent technician authority.
 
 **Why this matters.** Determine whether the prescription is unfilled or is being transferred for a refill.
 
@@ -53,11 +53,11 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 ### Refill transfer records and retention — UMPJE-R-0028
 
-**Rule.** The sending pharmacist voids the paper record or annotates the electronic record and records the receiving pharmacy and pharmacist, date and sender identity. The receiving record contains the required prescription, dispensing and remaining-refill history, transfer/original pharmacy identifiers and pharmacist information according to the paper or electronic pathway. Preserve both prescription records for two years from the last refill.
+**Rule.** For a paper refill transfer, the sending pharmacist writes “VOID” on the face and records the receiving pharmacy name/address/DEA number and receiving pharmacist on the reverse, plus date and sending pharmacist. For electronic prescriptions, add transferred status and corresponding details to the electronic record. The receiving paper/oral record is marked “transfer” and contains all 1306.05 fields, original issue date, original refill authorization, first dispensing date, valid remaining refills, prior refill dates/locations, transferring and original pharmacy names/addresses/DEA numbers/prescription numbers, and sending pharmacist. Electronic transfers include original EPCS data, first dispensing date, remaining refills, dates/locations of earlier refills, transferring pharmacy identifiers and prescription number for each dispensing, sender pharmacist, and original filling pharmacy identifiers if different. The receiver creates an electronic record with all transferred data and receiver name. Retain original and transferred prescriptions for two years from last refill.
 
 **When it applies.** Refill transfer under 1306.25, including shared-database transfers.
 
-**Limits and exceptions.** The paper and electronic subparagraphs require distinct fields; the exact checklist includes original issue and dispensing information as applicable, authorized and remaining refills, prior refill dates and locations, pharmacy name/address/DEA registration and prescription number, and pharmacist identities. For electronic transfer, include the original electronic prescription data and receiving pharmacist's name. Pharmacies accessing the same record must satisfy manual-mode information requirements. See 1306.25(b)–(d).
+**Limits and exceptions.** Pharmacies accessing the same electronic record must satisfy the information requirements of manual transfer. This is a refill transfer, not the separate two-year-from-transfer initial EPCS record rule.
 
 **Why this matters.** Initial EPCS transfer retention starts at transfer; refill transfer retention starts at the last refill.
 
@@ -159,3 +159,9 @@ Even the objectives listed in section 2 are only partially covered until the rem
 Amendment date for UMPJE-R-0025: 2023-08-28 ([Federal Register](https://www.federalregister.gov/d/2023-15847)); this date concerns the relevant regulatory amendment, not all older duties.
 
 Amendment date for UMPJE-R-0026: 2023-08-28 ([Federal Register](https://www.federalregister.gov/d/2023-15847)); this date concerns the relevant regulatory amendment, not all older duties.
+
+## Supplemental authorities from audit corrections
+
+- UMPJE-R-0025: [1300.01(b) — pharmacist](https://www.ecfr.gov/current/title-21/chapter-II/part-1300/section-1300.01)
+- UMPJE-R-0027: [1300.01(b) — pharmacist](https://www.ecfr.gov/current/title-21/chapter-II/part-1300/section-1300.01)
+- [DEA EPCS Q&A (October 6, 2023)](https://www.deadiversion.usdoj.gov/faq/epcs-faq.html) — nonbinding interpretation of transfer communication.

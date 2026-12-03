@@ -56,3 +56,7 @@ The draft validator checks structure and deliberately rejects release claims. It
 ## Phase 1B — first production batch (2026-12-03)
 
 [Phase 1B-B1 draft packet](phase1b/README.md). Separate namespace continuation; Phase 1A baseline and independent audit status unchanged. 32 new rule drafts, 21 new question drafts; no release.
+
+## Owner-approved Study Preview (2026-12-03)
+
+[Author disposition of independent audit](audit/PHASE1A_PREVIEW_ADJUDICATION.md) · [v1.2 preview policy](../VERIFICATION_STANDARD_V1_2.md). Known material findings corrected or isolated for narrow read-only notes. All original question and final release flags remain blocked. Preview route: `/umpje/`.

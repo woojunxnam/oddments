@@ -1,6 +1,6 @@
 # Chapter 24 — Theft, Loss and Drug Disposal
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A — author-revised study draft.** 2026-12-03. Independent audit findings addressed in [the disposition ledger](audit/PHASE1A_PREVIEW_ADJUDICATION.md). Not final approval; remaining HOLD topics excluded from the public Study Preview. Original audit and unresolved gates remain available.
 
 ## 1. Simple explanation
 
@@ -20,7 +20,7 @@ A missing quantity and a theft are not automatically the same thing. Identify th
 
 **When it applies.** DEA registrant subject to practitioner security controls.
 
-**Limits and exceptions.** There is no fixed universal numerical threshold for significance in this provision. A theft is reportable without first establishing significance.
+**Limits and exceptions.** The factors are nonexclusive; consider local diversion indicators if known and document the investigation. There is no universal numerical threshold. Theft is reportable without first establishing significance.
 
 **Why this matters.** An inventory discrepancy requires investigation; do not automatically classify every unexplained discrepancy as theft.
 
@@ -44,7 +44,7 @@ A missing quantity and a theft are not automatically the same thing. Identify th
 
 **When it applies.** Central-fill filled prescriptions transported by the contracted carrier.
 
-**Limits and exceptions.** Other shipment settings and distributor/carrier responsibilities need separate analysis.
+**Limits and exceptions.** Under 1301.74(e), select common or contract carriers providing adequate security against in-transit losses and employ applicable loss-prevention precautions. Assess 1301.76(b) separately if applicable. Do not infer that all wholesale shipment losses follow the central-fill rule or create a separate unsupported deadline.
 
 **Why this matters.** Identify which pharmacy contracted with the carrier; do not generalize this rule to every wholesale shipment.
 
@@ -145,3 +145,7 @@ Even the objectives listed in section 2 are only partially covered until the rem
 - [21 CFR Part 1301 — Registration of Manufacturers, Distributors, and Dispensers of Controlled Substances](https://www.ecfr.gov/current/title-21/chapter-II/part-1301) (displayed text as of 2026-12-01; checked 2026-12-03).
 
 Amendment date for UMPJE-R-0036: 2023-07-24 ([Federal Register](https://www.federalregister.gov/d/2023-13085)); this date concerns the relevant regulatory amendment, not all older duties.
+
+## Supplemental authorities from audit corrections
+
+- UMPJE-R-0037: [1301.74(e); 1301.76(d)](https://www.ecfr.gov/current/title-21/chapter-II/part-1301)

@@ -21,3 +21,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 1B — Batch 1 (2026-12-03)
 
 [Controlled-substance operations draft](phase1/phase1b/README.md) · [Change watch](phase1/phase1b/CHANGE_WATCH.md). 69 rule drafts, 39 SBA drafts, 63/300 learning units partially addressed across Phase 1A and 1B-B1; zero released. Separate audits pending.
+
+## Read-only UMPJE Study Preview (2026-12-03)
+
+[Verification Standard v1.2](VERIFICATION_STANDARD_V1_2.md) · [Phase 1A disposition](phase1/audit/PHASE1A_PREVIEW_ADJUDICATION.md). Provisional notes are curated separately in `site/umpje/`. Formal question release remains blocked. No changes to Massachusetts law or question records.
