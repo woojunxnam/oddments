@@ -4,13 +4,13 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 3A privacy packet](phase3/batch-a/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 3B packaging packet](phase3/batch-b/README.md)
 
-Current repository source snapshot: 174 rule drafts, 96 question drafts, 121/300 partially drafted learning units (40.3%), 167 preview rules across 17/29 numbered chapters, 30 MA-only comparisons; zero formally released UMPJE questions. These are source drafting counts, not completed legal verification or confirmation of live deployment. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 188 rule drafts, 104 question drafts, 129/300 partially drafted learning units (43.0%), 181 preview rules across 18/29 numbered chapters, 35 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
-The curriculum follows the NABP-aligned planning matrix, not the order in which production batches were written. A partial preview means some content is available, not that a chapter is complete. Planned entries deliberately have no public chapter link.
+The curriculum follows the NABP-aligned planning matrix, not the order in which production batches were written. A partial preview means some content is available, not that a chapter is complete. Planned entries deliberately have no public chapter link. The learner home page presents a single canonical contents list with independently collapsible Parts I–V; development history is collapsed, and duplicate highlights/recent additions are removed.
 
 | Chapter | Topic | Status |
 |---:|---|---|
@@ -29,7 +29,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 12 | [Filling, Refilling and Partial Filling](https://woojunxnam.github.io/oddments/umpje/chapter-12.html) | Partial preview |
 | 13 | [Prescription Transfers and PDMP](https://woojunxnam.github.io/oddments/umpje/chapter-13.html) | Partial preview |
 | 14 | [Labeling and Patient Information](https://woojunxnam.github.io/oddments/umpje/chapter-14.html) | Partial preview |
-| 15 | Packaging and Repackaging | Planned |
+| 15 | [Packaging and Repackaging](https://woojunxnam.github.io/oddments/umpje/chapter-15.html) | Partial preview in source |
 | 16 | Patient Counseling and DUR | Planned |
 | 17 | Drug Substitution | Planned |
 | 18 | Medication Administration and Immunization | Planned |
@@ -104,3 +104,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 3A — HIPAA and Patient Privacy (2026-12-03)
 
 [Batch overview](phase3/batch-a/README.md) · [Packet](phase3/batch-a/phase3a.json) · [QA](phase3/batch-a/QA.json). Adds 15 narrow federal rule drafts and 7 unreleased three-option questions; 9 newly touched units. The new Chapter 08 covers core privacy, pickup, access, breach and bounded Part 2 consent. No new MA comparisons; legal process, recent amendments and remaining rights held. Continue source-accessible Chapter 15 while resolving earlier holds. 174 rule drafts, 96 question drafts, 121/300 partially drafted learning units (40.3%), 167 preview rules across 17/29 numbered chapters, 30 MA-only comparisons; zero formally released UMPJE questions.
+
+## Phase 3B — Packaging and Repackaging (2026-12-03)
+
+[Batch overview](phase3/batch-b/README.md) · [Packet](phase3/batch-b/phase3b.json) · [QA](phase3/batch-b/QA.json). Adds 14 rule drafts, 8 unreleased questions, 8 partly addressed learning units and five MA-only annotations. Study Book home uses collapsible canonical Parts I–V, with no duplicate production highlight grids. Packaging covers PPPA, requests, selected exceptions, OTC tamper evidence, setting-specific FDA repackaging guidance and MA compliance packaging. Detailed current USP requirements stay held. 188 rule drafts, 104 question drafts, 129/300 partially drafted learning units (43.0%), 181 preview rules across 18/29 numbered chapters, 35 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 16.
