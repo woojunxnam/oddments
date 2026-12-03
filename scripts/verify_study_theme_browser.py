@@ -44,7 +44,58 @@ def verify(base, output):
             for w in widths:
                 page.set_viewport_size({"width": w, "height": 900})
                 page.evaluate("document.fonts.ready")
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (label, w)
+                fits_viewport = page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                if not fits_viewport:
+                    failure = {"surface": label, "width": w, "url": page.url}
+                    try:
+                        failure.update(page.evaluate("""() => {
+                          const viewport = innerWidth;
+                          const round = n => Math.round(n * 100) / 100;
+                          const describe = e => ({tag: e.tagName.toLowerCase(),
+                            id: e.id, class: e.getAttribute('class') || ''});
+                          const offenders = Array.from(document.querySelectorAll('body *'))
+                            .map(e => {
+                              const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+                              if (!r.width || !r.height || s.visibility === 'hidden' ||
+                                  (r.right <= viewport + 1 && r.left >= -1)) return null;
+                              let clippingAncestor = null;
+                              for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+                                if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(p).overflowX)) {
+                                  clippingAncestor = describe(p);
+                                  break;
+                                }
+                              }
+                              return {...describe(e),
+                                text: (e.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 100),
+                                rect: {left: round(r.left), right: round(r.right), top: round(r.top),
+                                  width: round(r.width), height: round(r.height)},
+                                parent: e.parentElement ? {...describe(e.parentElement),
+                                  width: round(e.parentElement.getBoundingClientRect().width)} : null,
+                                minWidth: s.minWidth, maxWidth: s.maxWidth,
+                                display: s.display, overflowX: s.overflowX, whiteSpace: s.whiteSpace,
+                                clippingAncestor,
+                                overflow: round(Math.max(r.right - viewport, -r.left, 0))};
+                            }).filter(Boolean)
+                            .sort((a, b) => Number(!!a.clippingAncestor) - Number(!!b.clippingAncestor) ||
+                              b.overflow - a.overflow);
+                          return {viewportWidth: viewport, documentWidth: document.documentElement.scrollWidth,
+                            offenderCount: offenders.length, offenders: offenders.slice(0, 10),
+                            stylesheets: Array.from(document.styleSheets, sheet => {
+                              try { return {href: sheet.href, rules: sheet.cssRules.length}; }
+                              catch { return {href: sheet.href, rules: null}; }
+                            })};
+                        }"""))
+                    except Exception as error:
+                        failure["diagnostic_error"] = str(error)
+                    screenshot = output / f"{label}-{w}-overflow.png"
+                    try:
+                        page.screenshot(path=str(screenshot))
+                        failure["screenshot"] = screenshot.name
+                    except Exception as error:
+                        failure["screenshot_error"] = str(error)
+                    (output / f"{label}-{w}-overflow.json").write_text(json.dumps(failure, indent=2) + "\n")
+                    print("OVERFLOW_DIAGNOSTICS " + json.dumps(failure), flush=True)
+                assert fits_viewport, (label, w)
                 if w in (390, 1440):
                     page.screenshot(path=str(output / f"{label}-{w}.png"))
                 reports.append({"surface": label, "width": w, "overflow": False})
