@@ -50,3 +50,19 @@ Chapter 16 now contains a concise Exam essentials table and a rewritten original
 ## Examiner-first refinement
 
 The [backward-design standard](EXAM_BACKWARD_DESIGN.md) supplements this chapter contract: start from original assessable decisions, derive exact authority and necessary knowledge, then check new variants against the notes and legal source. Use the [100-slot diagnostic assessment map](EXAM_ASSESSMENT_MAP.md) and [retrofit log](EXAM_RETROFIT_LOG.md); do not infer actual item frequencies or modify release gates.
+
+## Mastery standard — acceptance evidence, not a marketing claim (2026-12-03)
+
+The goal is a portable, beginner-friendly, exam-oriented curriculum usable by learners from different states, not a collection of state-specific number lists. The official NABP outline remains the blueprint; this is an independent study design. Do not call it complete, guaranteed-pass or a validated national curriculum on the strength of chapter counts. Use these acceptance gates rather than an invented percentage of quality.
+
+| Gate | Evidence needed before claiming completion |
+|---|---|
+| Legal | Every material proposition, condition and exception has operative primary authority and scope, with independent review and exact-version adjudication. Unresolved essential topics block completion, not unrelated preview work. |
+| Coverage | All 300 planned objectives reconciled to atomic rules, including the missing common-state, USP and operational requirements. Count complete objectives separately from touched ones. |
+| Transferable decisions | Every core family has a concise direct recall and a new-fact application or documented equivalent. A valid answer trace identifies the actor, trigger, scope, action, exception and controlling note/authority. No clueing or memorized scenario dependence. |
+| State portability | Teach federal anchors and evidence-supported common principles in the core. Named-state examples remain explicitly examples, with MA in its optional layer. An unspecified jurisdiction is not a reason to guess a state number. Before promotion to the common-state bank, meet existing denominator/evidence standards and review the exam fit of named-state drafts. |
+| Student use | A beginner can understand without prior pharmacy experience; exact memory requirements, concise comparison tables, glossary/preconditions, crosslinks and cumulative recall reinforce learning. Build all eight appendices from verified rules, not unverified holds. |
+| Assessment | Original three-option items with independent legal and realistic distractor review, balanced blueprint coverage, and nonoverlapping mock forms. Use actual note-only/closed-book learner trials if available; distinguish actual results from author traces. No pass-probability promise. |
+| Delivery and maintenance | Canonical reading order, accessible and mobile reading, verified links/build/live version, revision history and date-sensitive source rechecks. |
+
+At the Phase 4B checkpoint, the textbook is a partial source-checked preview, not a complete product: 23/29 numbered chapters, 177/300 objectives touched, 247 rule drafts, 146 formal question drafts and zero completed verified units or formally released questions. Named-state comparison is still too narrow for nationwide commonality. The first substantive gap-removal pass must finish missing chapters, then close unit-level gaps across all domains rather than counting more superficial cards. Use a separate learner-only mastery pass and focused independent batch review; do not spend every production batch rewriting the same methodology. The existing release and evidence standards remain unchanged.

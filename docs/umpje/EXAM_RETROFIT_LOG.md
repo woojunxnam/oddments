@@ -13,3 +13,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Batch 03 — Chapter 24 (2026-12-03)
 
 [Teaching revision and sources](exam-retrofit/batch-03/README.md) · [QA and traces](exam-retrofit/batch-03/QA.json). Seven decision-table rows and two new unscored cases; existing recall, legal articles and MA annotations preserved. Selected current federal provisions checked, independent review and deployment pending. Eight of 21 chapters now have exam essentials, not complete six-lens or legal approval. [All-chapter status](EXAM_REVIEW_STATUS.md) and [independent review queue](INDEPENDENT_REVIEW_QUEUE.md) added.
+
+## Batch 04 — Chapter 21 (2026-12-03)
+
+[Teaching revision](exam-retrofit/batch-04/README.md) · [QA](exam-retrofit/batch-04/QA.json). Five memory rows, two new unscored variants and crosslinks to Chapter 27's business transfer rules. Original articles and MA entries preserved. Selected federal sources rechecked; full independent audit pending. Eleven of 23 chapters have exam essentials. No new formal rules/questions or completed units from this retrofit.
