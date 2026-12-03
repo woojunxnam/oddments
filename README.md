@@ -10,11 +10,11 @@
 
 [Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)
 
-**2026-12-03 source snapshot (Phase 2E foundations):** 159 rule drafts; 89 unreleased question drafts; 112/300 partly drafted learning units (37.3%); 152 preview rule references in 16 chapters; 30 Massachusetts-only comparisons. These are source-development counts, not verified completion, deployed-site counts or exam readiness.
+**2026-12-03 source snapshot (Phase 3A privacy):** 174 rule drafts, 96 question drafts, 121/300 partially drafted learning units (40.3%), 167 preview rules across 17/29 numbered chapters, 30 MA-only comparisons; zero formally released UMPJE questions. These are source-development counts, not deployed-site confirmation or final verification.
 
 The reading order is Chapter 00 (orientation), Chapters 01–29, then eight memorization appendices. Production batches group related laws and may be written out of order. [Curriculum plan](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and [AGENTS.md](AGENTS.md) govern continuity. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md), [adapted public skills](docs/umpje/SKILL_RESEARCH_PHASE2D.md) and [verification policy](docs/umpje/VERIFICATION_STANDARD_V1_2.md) must be read for new UMPJE authoring. UMPJE remains distinct from the existing Massachusetts notes, banks, and release status.
 
-Latest batch: [Phase 2E foundations](docs/umpje/phase2/batch-e/README.md) — USP <795>, <797>, <800> scope, NIOSH and OSHA foundations, and Massachusetts specialty-license comparisons. Full operative USP text and detailed requirements remain on hold for source verification.
+Latest batch: [Phase 3A — HIPAA and Patient Privacy](docs/umpje/phase3/batch-a/README.md). Detailed Phase 2E/2F USP requirements remain held for full-text verification.
 
 **Separate MA online practice snapshot:** the current [publication manifest](site/practice-expansion/publication.json) records 2,349 online practice IDs and the [selection manifest](practice_expansion/2026-10-28-representative/selection.json) records 202 default representative selections. The October review figures below are historical, not the current public totals.
 
