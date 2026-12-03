@@ -1,6 +1,6 @@
 # Massachusetts comparison notes — state-specific only
 
-Checked 2026-12-03. 24 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
+Checked 2026-12-03. 28 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
 
 ## Prescription contents: additional Massachusetts requirements (UMPJE-MA-0001)
 
@@ -299,3 +299,39 @@ Under 247 CMR 9.18, a pharmacist or appropriately trained designee offers the ph
 Separate offering counseling from performing it. A required patient handout does not replace these state duties.
 
 Authority: [247 CMR 9.18(1)–(4), (10)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 208.24(e)](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-208/subpart-B/section-208.24).
+
+## Provisional MA outsourcing registration does not permit supply (UMPJE-MA-0026)
+
+Chapter 4 · linked rule UMPJE-R-0150. MA ONLY · provisional preview.
+
+**Federal baseline:** The federal 503B definition does not require pharmacy licensure, but FDA registration does not settle state facility authorization.
+
+**Massachusetts addition:** MA separately registers resident and nonresident outsourcing facilities. Under 247 CMR 21.03, a qualifying resident applicant awaiting the required FDA inspection may receive a provisional registration. It may compound sterile preparations, but may not distribute or dispense them within or outside Massachusetts until it has been inspected by FDA and received a Massachusetts outsourcing-facility registration. Nonresident outsourcing facilities are not eligible for this provisional registration.
+
+**Study reminder:** Provisional permission to compound is not permission to supply. Keep FDA registration, FDA inspection and MA registration separate.
+
+Sources: [M.G.L. c.112 §36E(b)–(c)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36E); [247 CMR 21.02(1), 21.03(1)–(3), 21.04](https://www.mass.gov/doc/247-cmr-21-registration-of-outsourcing-facilities/download); [21 USC 353b(d)(4)(B)](https://uscode.house.gov/us/usc/t21/s353b/). Checked 2026-12-03.
+
+## Federal annual registration and MA odd-year renewal are separate (UMPJE-MA-0027)
+
+Chapter 4 · linked rule UMPJE-R-0140. MA ONLY · provisional preview.
+
+**Federal baseline:** FDA outsourcing-facility re-registration occurs annually during October 1 through December 31; initial registration may occur at another time.
+
+**Massachusetts addition:** Under M.G.L. c.112 §36E(d) and 247 CMR 21.05, MA outsourcing-facility and nonresident outsourcing-facility registrations expire December 31 of each odd-numbered year following issuance. Renewal requires proof of valid, current FDA 503B registration, with the other state renewal submissions. Special provisional-registration expiration and renewal limits are governed separately by 247 CMR 21.03.
+
+**Study reminder:** FDA: annual. MA facility registration: the specified odd-year December 31 cycle. Neither is an individual pharmacist-license rule.
+
+Sources: [M.G.L. c.112 §36E(d)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36E); [247 CMR 21.05(1)–(3); 21.03(4),(6)](https://www.mass.gov/doc/247-cmr-21-registration-of-outsourcing-facilities/download); [21 USC 353b(b)(1)(A)](https://uscode.house.gov/us/usc/t21/s353b/). Checked 2026-12-03.
+
+## MA documents medical need; price alone is not a significant difference (UMPJE-MA-0028)
+
+Chapter 4 · linked rule UMPJE-R-0143. MA ONLY · provisional preview.
+
+**Federal baseline:** 503A limits regular or inordinate compounding of essentially copies of commercially available products; a prescriber-determined significant difference for an identified patient is outside that copy definition.
+
+**Massachusetts addition:** In the MA pharmacy-compounding definition, a patient-specific change from a comparable commercially available drug must meet the individual patient's unique medical need, produce a significant difference, and be justified by documented medical need determined by the prescribing practitioner. A price difference does not qualify. Board Policy 2023-07 II.C applies this medical-need distinction to nonsterile compounding. This annotation does not resolve product-specific shortage policies or the separate outsourcing-facility pathway.
+
+**Study reminder:** A documented need to remove a dye can support the patient-specific distinction. A request for a cheaper copy alone cannot.
+
+Sources: [M.G.L. c.112 §39D(a), definition of compounding, clause (1) and final paragraph of that definition](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D); [Board Policy 2023-07 II.C; revision 2025-02-06](https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download); [21 USC 353a(b)(1)(D),(b)(2)](https://uscode.house.gov/us/usc/t21/s353a/). Checked 2026-12-03.

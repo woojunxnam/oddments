@@ -36,10 +36,11 @@ def verify(base, output):
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
-        def visit(path, ready):
+        def visit(path, ready, require_shared_tools=True):
             page.goto(base + path, wait_until="domcontentloaded")
             expect(page.locator(ready).first).to_be_visible(timeout=20000)
-            expect(page.locator("#oddments-tools")).to_be_attached()
+            if require_shared_tools:
+                expect(page.locator("#oddments-tools")).to_be_attached()
         def capture(label, widths=(320, 390, 768, 1440)):
             for w in widths:
                 page.set_viewport_size({"width": w, "height": 900})
@@ -125,6 +126,56 @@ def verify(base, output):
         visit("mpje-side-notes/cii-core/", "main h1")
         blue(style(page, "header", "backgroundColor"))
         capture("english-guide")
+        # UMPJE has its own navigation and intentionally omits the shared MA tools.
+        for chapter in ("04", "14", "19"):
+            label = f"umpje-chapter-{chapter}"
+            visit(f"umpje/chapter-{chapter}.html", "body.reading-page main h1", require_shared_tools=False)
+            expect(page.locator("header nav")).to_be_visible()
+            for w in (320, 390):
+                page.set_viewport_size({"width": w, "height": 900})
+                page.evaluate("document.fonts.ready")
+                toggle = page.locator("#highlight-toggle")
+                mark = page.locator("main mark").first
+                expect(toggle).to_be_visible()
+                expect(toggle).to_have_attribute("aria-pressed", "true")
+                highlighted = style(page, "main mark", "backgroundColor")
+                assert highlighted not in ("transparent", "rgba(0, 0, 0, 0)"), (label, w, highlighted)
+                toggle.click()
+                expect(toggle).to_have_attribute("aria-pressed", "false")
+                expect(mark).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+                toggle.click()
+                expect(toggle).to_have_attribute("aria-pressed", "true")
+                expect(mark).to_have_css("background-color", highlighted)
+
+                source = page.locator("details.source-note").first
+                recall_details = page.locator(".recall").first.locator(":scope > details")
+                expect(recall_details.first).to_be_attached()
+                disclosures = [source, *recall_details.all()]
+                for disclosure in disclosures:
+                    expect(disclosure).not_to_have_attribute("open", "")
+                    disclosure.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    expect(disclosure).to_have_attribute("open", "")
+                    expect(disclosure.locator("p").first).to_be_visible()
+                # Expanded sources and answers must also fit the narrow viewport.
+                capture(label, widths=(w,))
+                tables = page.locator("main table").evaluate_all("""tables => tables.map(table => {
+                  const wrapper = table.closest('.table-scroll');
+                  if (!wrapper) return {contained: false, reason: 'missing scroll wrapper'};
+                  const r = wrapper.getBoundingClientRect();
+                  return {contained: r.left >= -1 && r.right <= innerWidth + 1,
+                    left: r.left, right: r.right, viewport: innerWidth,
+                    overflowX: getComputedStyle(wrapper).overflowX};
+                })""")
+                assert all(t["contained"] and t.get("overflowX") in ("auto", "scroll") for t in tables), (label, w, tables)
+                for disclosure in disclosures:
+                    disclosure.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    expect(disclosure).not_to_have_attribute("open", "")
+                reports[-1].update({"highlight_toggle": True, "keyboard_source_and_recall": True,
+                                   "keyboard_recall_disclosures": len(disclosures) - 1,
+                                   "contained_tables": len(tables)})
+                print("UMPJE_READING_QA " + json.dumps(reports[-1]), flush=True)
         visit("mpje-side-notes/drug-memorization/", "main h1")
         blue(style(page, "header", "backgroundColor"))
         capture("drug-lab")

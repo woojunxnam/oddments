@@ -4,9 +4,9 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 2C packet](phase2/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 2D packet](phase2/batch-d/README.md)
 
-The six draft packets contain 135 rule records and 75 question drafts covering 97/300 learning units in part. The read-only preview shows 128 rules across 12 chapters, plus 25 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are drafting coverage, not a completed legal audit; no UMPJE questions are released into the formal question bank.
+The seven draft packets contain 151 rule records and 83 question drafts covering 107/300 learning units in part. The read-only preview shows 144 rules across 13 chapters, plus 28 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are drafting coverage, not a completed legal audit; no UMPJE questions are released into the formal question bank.
 
 ## Phase 0 planning baseline
 
@@ -49,3 +49,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 2C — Patient information and more readable notes (2026-12-03)
 
 [Phase 2C packet](phase2/batch-c/README.md) · [Integration review](phase2/batch-c/REVIEW.md) · [Checks](phase2/batch-c/QA.json). Adds Medication Guides, PPI and REMS teaching, 12 rule records and six draft questions. All 12 chapters gain reading introductions, selective highlights, source disclosures and unscored recall checks. Chapter 19's four existing explanations receive a deeper prose rewrite; Chapter 14 gains the new lesson while retaining its seven existing labeling-rule paragraphs. Next: Phase 2D, 503A / 503B compounding, with continued revisions of dense existing passages.
+
+## Phase 2D — Federal compounding and targeted learning improvements (2026-12-03)
+
+[Phase 2D packet](phase2/batch-d/README.md) · [Additional public skills review](SKILL_RESEARCH_PHASE2D.md) · [Preview review](phase2/batch-d/REVIEW.md) · [Checks](phase2/batch-d/QA.json). Adds Chapter 04 with 16 federal rule records and eight separate three-option question drafts. The English lesson explains patient-specific supply versus office stock, conditional exemptions, ingredient and copy restrictions, labels, registration and reporting. It includes a one-fact case pair, three unscored recall checks with optional hints, and three separate Massachusetts annotations. CH04-U08 interstate/MOU policy remains on hold; detailed USP, BUD and quality topics follow in Phases 2E–2F. Existing Massachusetts teaching and question records retain their prior scope and release status.

@@ -18,6 +18,8 @@ The following public GitHub files were read as writing references. These recomme
 
 These are community writing workflows, not legal authorities or validated UMPJE teaching interventions. The humanizer reference does not establish authorship, detector performance, or guaranteed learning gains. [Roediger and Karpicke's retrieval-practice experiment](https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/) supports asking learners to recall material; it does not validate this site's wording, colors, or skills.
 
+The [Phase 2D skills review](SKILL_RESEARCH_PHASE2D.md) adds five targeted references: Scibly's learning objectives, assessment design and content editing; Anthropic's legal Socratic drill; and Microsoft's accessible-UI checklist. Their useful contributions are observable decisions, explanations for each wrong answer, examples that change one relevant fact, paragraph-level editing, and checks of actual reading controls. Follow the adaptations in that review. Do not import answer withholding, fixed option counts, a ban on testing legal numbers, or a mandatory new testing framework.
+
 ## Write the explanation a learner needs
 
 Open with a short explanation of the decision the chapter helps the reader make. Use a realistic pharmacy situation when it clarifies that decision. Introduce abbreviations and formal terms after their plain-English meaning, and identify who performs the action. Avoid assuming familiarity with pharmacy workflow.
@@ -27,6 +29,10 @@ Develop the explanation in connected paragraphs. Give each paragraph one purpose
 Use descriptive, topic-specific headings. The chapter may need a comparison table, a timeline, or an example, but every section does not need the same sequence of labeled boxes. Put closely related concepts beside each other so the learner can see which fact changes the answer. Add a brief explanation below a table when the relationship is not self-evident.
 
 Original hypothetical examples are welcome. Their facts and answers must follow verified rules. Do not invent personal study experiences, pharmacy employment, common-error statistics, or memories of actual exam questions. Use the user's documented confusion only when relevant; do not write it as the author's experience.
+
+Before drafting, identify what the learner should be able to do: distinguish the two pathways, identify the controlling condition, recall the applicable deadline, or explain a decision. Keep objectives brief and specific. They should guide the explanation rather than add instructional-design terminology to the page.
+
+When it clarifies a legal boundary, pair two short cases that differ in one relevant fact. Explain the first, ask whether the changed fact changes the result, then make the full reasoning available. Do not invent a legal exception to manufacture a more interesting case.
 
 ## Highlight complete decisions
 
@@ -43,6 +49,10 @@ Use a consistent blue treatment for key rules and a restrained contrasting treat
 Include one to three short, unscored recall checks per chapter when supported teaching content is available. Ask for a distinction, the next action, or the condition that changes an outcome. Keep the answer and a brief explanation in a closed reveal section until the reader chooses to open it.
 
 These are chapter study prompts. Do not import draft bank questions, assign formal bank IDs, score attempts, report readiness, or count them toward released practice or mock-exam totals. A recall prompt and its answer need the same source-supported scope as the surrounding explanation.
+
+An optional hint may precede the full answer in a separate native disclosure. The reader must be able to open the complete explanation immediately. Keep direct recall questions for legally meaningful numbers, definitions and deadlines; a long scenario is not automatically a better question.
+
+For formal question drafts, each wrong option should have a specific error and its own explanation. Check for a wrong actor, missed condition, incorrect timing, or an overextended exception. Keep alternatives comparable in precision and remove wording or length clues. Preserve the project's three-option SBA format. Do not call an error common on the exam without evidence.
 
 ## Preserve the law and the review trail
 
@@ -61,3 +71,5 @@ Use a readable text column, generous line spacing, clear paragraph breaks, and a
 The initial improvement covers presentation and learning structure across the 12 existing preview chapters. Chapter 19 receives a deeper rewrite of its four existing explanations. Chapter 14 gains new REMS and patient-information teaching alongside the structural improvements; its seven existing labeling-rule paragraphs remain unchanged. A shared layout change does not mean every chapter has been rewritten or independently re-audited.
 
 Continue substantive prose revisions chapter by chapter while adding new material under this guide. Track which chapters received only structural changes and which received a full explanatory rewrite. Report changed claims and unresolved issues accurately, run the relevant lightweight checks, and retain the existing formal release gates.
+
+Phase 2D adds Chapter 04 as a complete explanatory lesson on the federal 503A/503B pathways, with a comparison table, a one-fact case pair and three optional-hint recall checks. Its separately identified Massachusetts comparisons do not change the federal scope. The other chapters retain their prior editorial and review status.
