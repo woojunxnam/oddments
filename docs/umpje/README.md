@@ -17,3 +17,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 1A-QA (2026-12-03)
 
 [Verification Standard v1.1](VERIFICATION_STANDARD_V1_1.md) · [Second-pass QA and correction ledger](phase1/audit/PHASE1A_QA.md). Draft only; independent audit and release pending.
+
+## Phase 1B — Batch 1 (2026-12-03)
+
+[Controlled-substance operations draft](phase1/phase1b/README.md) · [Change watch](phase1/phase1b/CHANGE_WATCH.md). 69 rule drafts, 39 SBA drafts, 63/300 learning units partially addressed across Phase 1A and 1B-B1; zero released. Separate audits pending.

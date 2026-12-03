@@ -52,3 +52,7 @@ The draft validator checks structure and deliberately rejects release claims. It
 ## Phase 1A-QA (2026-12-03)
 
 [Second-pass review ledger](audit/PHASE1A_QA.md) · [Verification Standard v1.1](../VERIFICATION_STANDARD_V1_1.md). The 37 rule records and 18 draft question keys were re-examined, with revisions synchronized to the study guides. No independent review or release. The original author QA file remains historical evidence.
+
+## Phase 1B — first production batch (2026-12-03)
+
+[Phase 1B-B1 draft packet](phase1b/README.md). Separate namespace continuation; Phase 1A baseline and independent audit status unchanged. 32 new rule drafts, 21 new question drafts; no release.
