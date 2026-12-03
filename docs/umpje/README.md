@@ -8,6 +8,49 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 The seven draft packets contain 151 rule records and 83 question drafts covering 107/300 learning units in part. The read-only preview shows 144 rules across 13 chapters, plus 28 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are drafting coverage, not a completed legal audit; no UMPJE questions are released into the formal question bank.
 
+## Study book: canonical reading order
+
+The curriculum follows the NABP-aligned planning matrix, not the order in which production batches were written. A partial preview means some content is available, not that a chapter is complete. Planned entries deliberately have no public chapter link.
+
+| Chapter | Topic | Status |
+|---:|---|---|
+| 00 | Orientation and study guide | Planned |
+| 01 | Scope of Pharmacy Practice | Planned |
+| 02 | Pharmacy Personnel | Planned |
+| 03 | [FDA and Drug Regulation](https://woojunxnam.github.io/oddments/umpje/chapter-03.html) | Partial preview |
+| 04 | [Federal Compounding Law](https://woojunxnam.github.io/oddments/umpje/chapter-04.html) | Partial preview |
+| 05 | Nonsterile Compounding | Planned |
+| 06 | Sterile Compounding | Planned |
+| 07 | Hazardous Drugs and Safety | Planned |
+| 08 | HIPAA and Patient Privacy | Planned |
+| 09 | [Prescription Validity](https://woojunxnam.github.io/oddments/umpje/chapter-09.html) | Partial preview |
+| 10 | [Controlled Substance Classification](https://woojunxnam.github.io/oddments/umpje/chapter-10.html) | Partial preview |
+| 11 | [Controlled Substance Prescribing](https://woojunxnam.github.io/oddments/umpje/chapter-11.html) | Partial preview |
+| 12 | [Filling, Refilling and Partial Filling](https://woojunxnam.github.io/oddments/umpje/chapter-12.html) | Partial preview |
+| 13 | [Prescription Transfers and PDMP](https://woojunxnam.github.io/oddments/umpje/chapter-13.html) | Partial preview |
+| 14 | [Labeling and Patient Information](https://woojunxnam.github.io/oddments/umpje/chapter-14.html) | Partial preview |
+| 15 | Packaging and Repackaging | Planned |
+| 16 | Patient Counseling and DUR | Planned |
+| 17 | Drug Substitution | Planned |
+| 18 | Medication Administration and Immunization | Planned |
+| 19 | [Recalls, Returns and Reuse](https://woojunxnam.github.io/oddments/umpje/chapter-19.html) | Partial preview |
+| 20 | Regulatory Agencies and Enforcement | Planned |
+| 21 | [DEA Registration and Authorization](https://woojunxnam.github.io/oddments/umpje/chapter-21.html) | Partial preview |
+| 22 | [Controlled Substance Inventory and Records](https://woojunxnam.github.io/oddments/umpje/chapter-22.html) | Partial preview |
+| 23 | [DEA Ordering and Distribution](https://woojunxnam.github.io/oddments/umpje/chapter-23.html) | Partial preview |
+| 24 | [Theft, Loss and Drug Disposal](https://woojunxnam.github.io/oddments/umpje/chapter-24.html) | Partial preview |
+| 25 | Liability, Malpractice and Ethics | Planned |
+| 26 | Professional Licensure and Certification | Planned |
+| 27 | Pharmacy Licensure and Management | Planned |
+| 28 | Pharmacy Technology and Automation | Planned |
+| 29 | Storage, Handling and Security | Planned |
+
+**Memorization appendices (planned):** A01 Numbers and Deadlines; A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
+
+## Reusable authoring skills and workflow
+
+Start every UMPJE authoring session with [AGENTS.md](../../AGENTS.md), this progress record, the [curriculum matrix](LEGAL_COVERAGE_MATRIX.md), [note-writing standard](NOTE_STYLE_GUIDE.md), [additional skills research](SKILL_RESEARCH_PHASE2D.md), and the [legal preview policy](VERIFICATION_STANDARD_V1_2.md). Public skills are adapted into persistent local guidance, not automatically installed dependencies. Preserve plain English, realistic examples, meaningful highlights, separate MA comparisons, unscored recall and all-choice explanations. Do not weaken legal verification. Keep the formal question bank gated.
+
 ## Phase 0 planning baseline
 
 - [Legal Coverage Matrix](LEGAL_COVERAGE_MATRIX.md): 29 chapters, 31 terminal outline areas, 300 learning objectives and 8 memorization appendices.
@@ -16,7 +59,7 @@ The seven draft packets contain 151 rule records and 83 question drafts covering
 - [Authoring and Verification Standard](AUTHORING_AND_VERIFICATION.md): evidence, independent review, English-only delivery and release criteria.
 - [Validation script](validate_coverage.py): run `python docs/umpje/validate_coverage.py` from the repository root to verify the planning structure.
 
-This is an independent personal study project based on public legal authorities. It is not affiliated with NABP. Official [outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf) is linked rather than reproduced. Chapter 00 is orientation; Chapters 01–29 are the scored-domain curriculum. The site, study notes, released cards and question bank will be built only after the separate validation and legal evidence gates are ready. The existing Massachusetts MPJE website and banks are unchanged by this Phase 0 commit.
+This is an independent personal study project based on public legal authorities. It is not affiliated with NABP. Official [outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf) is linked rather than reproduced. Chapter 00 is orientation; Chapters 01–29 are the scored-domain curriculum. This was the initial planning baseline. The subsequent v1.2 policy permits a bounded, provisional read-only study preview while formal releases remain gated. The existing Massachusetts MPJE website and banks are unchanged by this Phase 0 commit.
 
 ## Phase 1A production (2026-12-03)
 

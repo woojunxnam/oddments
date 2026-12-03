@@ -6,6 +6,16 @@
 
 [Open the personal study hub](https://woojunxnam.github.io/oddments/). **Learn** is the shared English/Korean topic index; **Practice** links Forms A–H and supplemental practice; **Review** links existing memorization and review tools; **Archive** preserves earlier banks and original readers. The original root quiz workspace is at `site/legacy.html`. Old root `?set`, `?question` and `?seed` links redirect to it with parameters intact. Existing engines, IDs and browser storage remain separate. See [personal study preferences](docs/STUDY_EDITORIAL_GUIDE.md).
 
+## Uniform MPJE (UMPJE) — separate English study book
+
+[Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)
+
+**2026-12-03 snapshot:** 151 rule drafts; 83 unreleased question drafts; 107/300 partly drafted learning units (35.7%); 144 preview rule references in 13 chapters; 28 Massachusetts-only comparisons. These are partial-development counts, not verified completion or exam readiness.
+
+The reading order is Chapter 00 (orientation), Chapters 01–29, then eight memorization appendices. Production batches group related laws and may be written out of order. [Curriculum plan](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and [AGENTS.md](AGENTS.md) govern continuity. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md), [adapted public skills](docs/umpje/SKILL_RESEARCH_PHASE2D.md) and [verification policy](docs/umpje/VERIFICATION_STANDARD_V1_2.md) must be read for new UMPJE authoring. UMPJE remains distinct from the existing Massachusetts notes, banks, and release status.
+
+**Separate MA online practice snapshot:** the current [publication manifest](site/practice-expansion/publication.json) records 2,349 online practice IDs and the [selection manifest](practice_expansion/2026-10-28-representative/selection.json) records 202 default representative selections. The October review figures below are historical, not the current public totals.
+
 ## Content status
 
 아래 수치는 현재 canonical tree에서 직접 계산한 실측값입니다.
@@ -79,9 +89,9 @@ Release build는 기본적으로 실행일을 target exam date로 사용합니�
 
 누적 14개 절에서 제한된 claim 검토를 기록했고, 15개 절에 versioned edit가 있습니다. 확인한 claim/claim cluster는 52개(작성자 근거 확인 48, 미해결 4)이며 306개 절의 전체 법률 주장 전수 검토는 미완료입니다. 노트 원본과 편집 기록은 [`notes/`](notes/README.md), 생성 스크립트는 `scripts/build_ultimate_notes.py`입니다. 기존 question/rule/drug registry와 release gates는 변경하지 않습니다.
 
-## 온라인 연습문항 — 전체 2,346개, 기본 목록 438개
+## 온라인 연습문항 — 2026-10-30 역사적 검토 기록 (당시 2,346개, 기본 목록 438개)
 
-[웹 연습판](https://woojunxnam.github.io/oddments/practice-expansion/)의 현재 source 구성은 **원본 2,176 + MA-REV 96 + MA-RW 74 = 2,346문항**입니다. 기본 목록은 438개이며 개정 사례를 우선 연결합니다. [사례형 확장 묶음 1,152문항](https://woojunxnam.github.io/oddments/practice-expansion/?bank=plus) 또는 다른 묶음을 선택할 수 있습니다. 영어 문제와 선택지, 한국어 선택지별 해설, 통합노트 연결, 20문항 연습·120문항 시간 연습·완전 랜덤10·오답·북마크·기록 백업을 지원합니다. 시간 연습은 공식 adaptive scoring이나 합격 예측을 재현하지 않습니다.
+[웹 연습판](https://woojunxnam.github.io/oddments/practice-expansion/)의 당시 source 구성은 **원본 2,176 + MA-REV 96 + MA-RW 74 = 2,346문항**이었습니다. 당시 기본 목록은 438개이며 개정 사례를 우선 연결합니다. [사례형 확장 묶음 1,152문항](https://woojunxnam.github.io/oddments/practice-expansion/?bank=plus) 또는 다른 묶음을 선택할 수 있습니다. 영어 문제와 선택지, 한국어 선택지별 해설, 통합노트 연결, 20문항 연습·120문항 시간 연습·완전 랜덤10·오답·북마크·기록 백업을 지원합니다. 시간 연습은 공식 adaptive scoring이나 합격 예측을 재현하지 않습니다.
 
 ### 수치의 정의
 
