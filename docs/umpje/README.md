@@ -9,3 +9,7 @@ Baseline: 2026-12-03 | Language: English | Status: curriculum planning complete;
 - [Validation script](validate_coverage.py): run `python docs/umpje/validate_coverage.py` from the repository root to verify the planning structure.
 
 This is an independent personal study project based on public legal authorities. It is not affiliated with NABP. Official [outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf) is linked rather than reproduced. Chapter 00 is orientation; Chapters 01–29 are the scored-domain curriculum. The site, study notes, released cards and question bank will be built only after the separate validation and legal evidence gates are ready. The existing Massachusetts MPJE website and banks are unchanged by this Phase 0 commit.
+
+## Phase 1A production (2026-12-03)
+
+[Open the federal controlled-substance draft packet](phase1/README.md). 37 author source-checked federal rule records, 36 partially addressed learning units, and 18 original SBA drafts. Independent audit and public release are pending; the Phase 0 planning baseline remains unchanged.
