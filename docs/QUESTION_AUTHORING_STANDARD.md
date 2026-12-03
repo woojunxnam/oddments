@@ -52,7 +52,3 @@ Question family는 matrix에 먼저 계획할 수 있으며 `current_candidate_c
 ## Prohibited content
 
 Pre-MPJE content, recalled/leaked/NDA-protected items, exam dumps, screenshots/transcriptions, unlicensed commercial text, close paraphrases, embeddings와 그 derived questions는 canonical pipeline에 들어갈 수 없습니다.
-
-## Personal study preferences
-
-Consult [Personal study preferences](STUDY_EDITORIAL_GUIDE.md) for concise question writing and coverage planning. These preferences supplement, not replace, the existing source-use, legal review, schema, audit and release requirements.

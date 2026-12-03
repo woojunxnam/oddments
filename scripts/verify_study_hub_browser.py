@@ -35,7 +35,7 @@ def verify(base):
         assert {parse_qs(urlparse(h).query)["form"][0] for h in hrefs} == set("ABCDEFGH")
         for href in hrefs:
             assert context.request.get(urljoin(base, href)).ok, href
-        page.goto(base + "?view=legacy&seed=hub-check", wait_until="domcontentloaded")
+        page.goto(base + "?view=legacy&seed=hub-check", wait_until="commit")
         page.wait_for_url("**/legacy.html?seed=hub-check")
         expect(page.locator("#study-guide-button")).to_be_visible()
         page.goto(base + "notes/#return", wait_until="domcontentloaded")

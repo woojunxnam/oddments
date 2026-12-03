@@ -165,6 +165,10 @@ jobs:
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium
           python scripts/verify_draft_practice_browser.py --base-url "$PAGE_URL" --output test-results/draft33-public
+      - name: Verify the published study hub and preserved routes
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python scripts/verify_study_hub_browser.py --base-url "$PAGE_URL"
       - name: Exercise published Chapter 30 question review and random quiz
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
