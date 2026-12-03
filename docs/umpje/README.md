@@ -4,9 +4,9 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 2D packet](phase2/batch-d/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 2E foundations packet](phase2/batch-e/README.md)
 
-The seven draft packets contain 151 rule records and 83 question drafts covering 107/300 learning units in part. The read-only preview shows 144 rules across 13 chapters, plus 28 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are drafting coverage, not a completed legal audit; no UMPJE questions are released into the formal question bank.
+The eight draft packets contain 159 rule records and 89 question drafts covering 112/300 learning units in part (37.3%). The read-only preview source contains 152 rule references across 16 chapters, plus 30 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are source drafting coverage, not a completed legal audit or confirmation of live deployment; no UMPJE questions are released into the formal question bank.
 
 ## Study book: canonical reading order
 
@@ -19,9 +19,9 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 02 | Pharmacy Personnel | Planned |
 | 03 | [FDA and Drug Regulation](https://woojunxnam.github.io/oddments/umpje/chapter-03.html) | Partial preview |
 | 04 | [Federal Compounding Law](https://woojunxnam.github.io/oddments/umpje/chapter-04.html) | Partial preview |
-| 05 | Nonsterile Compounding | Planned |
-| 06 | Sterile Compounding | Planned |
-| 07 | Hazardous Drugs and Safety | Planned |
+| 05 | [Nonsterile Compounding](https://woojunxnam.github.io/oddments/umpje/chapter-05.html) | Partial preview in source |
+| 06 | [Sterile Compounding](https://woojunxnam.github.io/oddments/umpje/chapter-06.html) | Partial preview in source |
+| 07 | [Hazardous Drugs and Safety](https://woojunxnam.github.io/oddments/umpje/chapter-07.html) | Partial preview in source |
 | 08 | HIPAA and Patient Privacy | Planned |
 | 09 | [Prescription Validity](https://woojunxnam.github.io/oddments/umpje/chapter-09.html) | Partial preview |
 | 10 | [Controlled Substance Classification](https://woojunxnam.github.io/oddments/umpje/chapter-10.html) | Partial preview |
@@ -96,3 +96,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 2D — Federal compounding and targeted learning improvements (2026-12-03)
 
 [Phase 2D packet](phase2/batch-d/README.md) · [Additional public skills review](SKILL_RESEARCH_PHASE2D.md) · [Preview review](phase2/batch-d/REVIEW.md) · [Checks](phase2/batch-d/QA.json). Adds Chapter 04 with 16 federal rule records and eight separate three-option question drafts. The English lesson explains patient-specific supply versus office stock, conditional exemptions, ingredient and copy restrictions, labels, registration and reporting. It includes a one-fact case pair, three unscored recall checks with optional hints, and three separate Massachusetts annotations. CH04-U08 interstate/MOU policy remains on hold; detailed USP, BUD and quality topics follow in Phases 2E–2F. Existing Massachusetts teaching and question records retain their prior scope and release status.
+
+## Phase 2E — Compounding foundations and canonical study navigation (2026-12-03)
+
+[Phase 2E packet](phase2/batch-e/README.md) · [Checks](phase2/batch-e/QA.json). Adds eight rule drafts and six separate three-option question drafts, with five partly addressed learning units across Chapters 05–07 and two Massachusetts specialty-license comparisons. The lessons cover publicly accessible USP scope, NIOSH hazardous-drug list and OSHA hazard communication foundations. The complete operative USP chapters and detailed BUD, facility, competency and handling requirements remain held pending source verification. The study-preview index follows canonical chapter order, includes planned chapters, and connects the new lessons to adjacent available chapters. Formal question release remains blocked. Next: continue source-accessible objectives and resolve USP full-text access without treating informational FAQs as the operative standard.

@@ -10,9 +10,11 @@
 
 [Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)
 
-**2026-12-03 snapshot:** 151 rule drafts; 83 unreleased question drafts; 107/300 partly drafted learning units (35.7%); 144 preview rule references in 13 chapters; 28 Massachusetts-only comparisons. These are partial-development counts, not verified completion or exam readiness.
+**2026-12-03 source snapshot (Phase 2E foundations):** 159 rule drafts; 89 unreleased question drafts; 112/300 partly drafted learning units (37.3%); 152 preview rule references in 16 chapters; 30 Massachusetts-only comparisons. These are source-development counts, not verified completion, deployed-site counts or exam readiness.
 
 The reading order is Chapter 00 (orientation), Chapters 01–29, then eight memorization appendices. Production batches group related laws and may be written out of order. [Curriculum plan](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and [AGENTS.md](AGENTS.md) govern continuity. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md), [adapted public skills](docs/umpje/SKILL_RESEARCH_PHASE2D.md) and [verification policy](docs/umpje/VERIFICATION_STANDARD_V1_2.md) must be read for new UMPJE authoring. UMPJE remains distinct from the existing Massachusetts notes, banks, and release status.
+
+Latest batch: [Phase 2E foundations](docs/umpje/phase2/batch-e/README.md) — USP <795>, <797>, <800> scope, NIOSH and OSHA foundations, and Massachusetts specialty-license comparisons. Full operative USP text and detailed requirements remain on hold for source verification.
 
 **Separate MA online practice snapshot:** the current [publication manifest](site/practice-expansion/publication.json) records 2,349 online practice IDs and the [selection manifest](practice_expansion/2026-10-28-representative/selection.json) records 202 default representative selections. The October review figures below are historical, not the current public totals.
 
@@ -99,8 +101,8 @@ Release build는 기본적으로 실행일을 target exam date로 사용합니�
 |---|---|
 | 2,176 | 기존 1,024개 + 128개 판단 모델을 9개 조건으로 확장한 1,152개; 후속 MA-REV/MA-RW 제외 |
 | 2,328 | 과거 baseline `9f3fed1`의 2,176 + MA-REV 96 + 당시 MA-RW 56 |
-| 2,346 | 현재 공개 연습판 source 전체 ID 수; 기본 우선 목록 438개는 이 안의 부분집합 |
-| 480 | 현재 전체 연습판에서 고유한 family ID 수; 독립 법규 또는 독립 사례의 수가 아님 |
+| 2,346 | 당시 공개 연습판 source 전체 ID 수; 당시 기본 우선 목록 438개는 이 안의 부분집합 |
+| 480 | 당시 전체 연습판에서 고유한 family ID 수; 독립 법규 또는 독립 사례의 수가 아님 |
 | 33 / 306 | 통합노트의 주제 / 상세 절 수; 문항묶음이나 family 수와 다른 차원 |
 | 439 / 398 | 별도 canonical corpus의 전체 / `RELEASED`; 공개 연습문항 합계와 합산하지 않음 |
 | 226 | 과거 canonical corpus의 수치; 현재 canonical 수나 공개 연습문항 총수가 아님 |

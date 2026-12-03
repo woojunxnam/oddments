@@ -1,6 +1,6 @@
 # Massachusetts comparison notes — state-specific only
 
-Checked 2026-12-03. 28 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
+Checked 2026-12-03. 30 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
 
 ## Prescription contents: additional Massachusetts requirements (UMPJE-MA-0001)
 
@@ -335,3 +335,27 @@ Chapter 4 · linked rule UMPJE-R-0143. MA ONLY · provisional preview.
 **Study reminder:** A documented need to remove a dye can support the patient-specific distinction. A request for a cheaper copy alone cannot.
 
 Sources: [M.G.L. c.112 §39D(a), definition of compounding, clause (1) and final paragraph of that definition](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D); [Board Policy 2023-07 II.C; revision 2025-02-06](https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download); [21 USC 353a(b)(1)(D),(b)(2)](https://uscode.house.gov/us/usc/t21/s353a/). Checked 2026-12-03.
+
+## Massachusetts retail complex nonsterile compounding specialty license (UMPJE-MA-0029)
+
+Chapter 05 · linked rule UMPJE-R-0152. MA ONLY · provisional.
+
+**General standard:** USP <795> addresses nonsterile preparation quality; it does not itself confer a Massachusetts pharmacy license.
+
+**Massachusetts addition:** For an MA retail pharmacy engaged in complex nonsterile compounding, §39H requires a specialty license in addition to other permits or licenses. It is nontransferable, renewed annually, and renewal requires Board inspection and compliance at each compounding location. The statute separately requires current USP standards and supplementary Board requirements.
+
+**Study reminder:** This is an additional facility credential for complex nonsterile compounding, not an individual pharmacist credential or a license required for every routine nonsterile task.
+
+Sources: [M.G.L. c.112 §39H(a)(1)–(4)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39H). Checked 2026-12-03.
+
+## Massachusetts retail sterile compounding specialty license (UMPJE-MA-0030)
+
+Chapter 06 · linked rule UMPJE-R-0153. MA ONLY · provisional.
+
+**General standard:** USP <797> describes sterile preparation quality, not a state facility license.
+
+**Massachusetts addition:** Section 39G requires a separate retail sterile compounding pharmacy license in addition to existing permits or licenses. It is nontransferable, renewed annually, and renewal requires inspection and compliance at each compounding location. Current USP standards and supplementary Board requirements also apply.
+
+**Study reminder:** The extra license and annual renewal are Massachusetts facility requirements, not the category of a CSP.
+
+Sources: [M.G.L. c.112 §39G(a)(1)–(4)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39G). Checked 2026-12-03.
