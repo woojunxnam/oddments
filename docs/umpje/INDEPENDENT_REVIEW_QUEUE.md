@@ -1,0 +1,31 @@
+# Independent UMPJE review queue — December 3, 2026
+
+Use fresh independent sessions. Do not stop drafting supported material while focused audits proceed. Do not treat a same-author check as independence, modify main, promote release flags or reopen withheld rules. Review the exact pinned content; return findings for adjudication.
+
+## A — Priority now: Chapters 17 and 18
+
+Pinned revision: 800f2436a1c6e3911d311c7df2a989ec25f98c18
+
+- [Chapter 17 packet](https://github.com/woojunxnam/oddments/blob/800f2436a1c6e3911d311c7df2a989ec25f98c18/docs/umpje/phase3/batch-d/phase3d.json) — 12 rule drafts, 10 question drafts, 6 MA comparisons (the separate MA_CANDIDATES.json).
+- [Chapter 18 packet](https://github.com/woojunxnam/oddments/blob/800f2436a1c6e3911d311c7df2a989ec25f98c18/docs/umpje/phase3/batch-e/phase3e.json) — 11 rule drafts, 8 question drafts, 3 MA comparisons.
+- Read each directory's README, chapter markdown, DRAFT_QUESTIONS.md, EXAM_DESIGN.md, MA_CANDIDATES.json and QA.json. Compare both actual study pages under site/umpje/ at the same commit. Reopen current primary authority independently.
+
+Focus especially on (1) exact Orange Book AB rating groups, Purple Book reference/presentation, §262 interchangeability, Arizona substitution versus Massachusetts §§12D/12EE and 247 CMR 9.05; (2) operative PREP declaration/amendments, effective and expiry dates, age/product limits and distinct pharmacist/intern/technician qualifications, MA full vaccine policy 2023-02 and current non-vaccine circular DCP 26-03-124, VIS each-dose requirement/representative exception, record fields, VAERS event windows versus filing duties. Previous MA full-PDF access was incomplete; do not infer unavailable sections or treat a dated declaration as proof of unconditional current authority. If a product listing changes, distinguish historical example from current status.
+
+Check all 23 legal rule drafts, 18 question drafts, 9 MA comparisons, and six unscored page exercises. If time-limited, audit Chapter 18 alone first (11 rules, 8 questions, 3 comparisons, 3 exercises), clearly marking the rest unreviewed.
+
+## B — Controlled substance backbone and retrofits
+
+After A, use the current file revisions for Chapters 09–13, 21–24. Compare against prior Phase 1A independent findings and adjudication instead of silently assuming all corrections were certified. Check high-impact numerical limits, authority, inventory, reporting, partial fills, transfer, ordering and disposal. Review existing retrofit evidence from batches 01–03. Confirm all changed legal propositions and boundary examples with exact current sources.
+
+## C — USP and remaining holds
+
+Obtain authorized current official USP chapters and effective text (particularly sterile/nonsterile/hazardous compounding). Verify exact conditions, BUDs, competency and facilities; keep inaccessible text on hold. Review other documented time-sensitive holds. Neither a model act nor a single state's law supports a national claim.
+
+## Report requirements (all queues)
+
+1. Exact commit, date, inspected paths/file versions, scope counts actually reviewed and unreviewed.
+2. Per rule/comparison: ID, KEEP / REVISE / HOLD, controlling official URL, precise provision, current operative/effective date, decisive conditions and exceptions, finding, exact replacement wording if needed. Flag access failures and unresolved conflicting authority.
+3. Per question/exercise: ID (or page anchor), independently derived key, all-choice reasoning, unique defensible answer, scope, note/source trace, KEEP / REVISE / HOLD. Look for plausible competing answers and whether notes alone teach the decision; include an original one-fact variant where useful. Do not use actual recalled exam questions.
+4. Six-lens coverage: missing high-priority objectives/conditions, unnecessary detail, weak distractors, prerequisite explanation and memory cues. Separate objective completeness, educational defects and legal defects.
+5. Rank material findings and recommend bounded preview corrections/holds. No claim of formal release or real learner performance. Return report only; the author integrates after reviewing evidence. Do not waste effort on unrelated MA-bank or website styling changes.

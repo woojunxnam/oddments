@@ -132,3 +132,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 3E — Medication Administration and Immunization (2026-12-03)
 
 [Batch overview](phase3/batch-e/README.md) · [Canonical packet](phase3/batch-e/phase3e.json) · [Exam design](phase3/batch-e/EXAM_DESIGN.md) · [QA](phase3/batch-e/QA.json). 11 new bounded rules, 8 unreleased question drafts, 10 newly touched units, 3 separate MA-only comparisons. Includes selective memory table and three changed-fact exercises. Full state and later PREP/product-specific details held. 224 rule drafts, 130 question drafts, 157/300 partially drafted learning units (52.3%), 217 preview rules across 21/29 numbered chapters, 49 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 26 and state/common-state Operations foundations (production order only).
+
+## Chapter review and independent audit queue (2026-12-03)
+
+[Chapter-by-chapter review status](EXAM_REVIEW_STATUS.md) records the actual source-page inspection, remaining educational/coverage gaps and review boundaries. [Retrofit batch 03](exam-retrofit/batch-03/README.md) adds Chapter 24 comparisons and two unscored changed-fact exercises without changing canonical counts. Eight of 21 previews now contain consolidated exam essentials. [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) prioritizes Chapters 17–18 at a pinned commit, then the controlled-substance backbone and source-access holds. Next production Chapter 26; independent review remains pending for the new batches.

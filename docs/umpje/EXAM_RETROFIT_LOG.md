@@ -9,3 +9,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Batch 02 — Chapter 14 (2026-12-03)
 
 [Teaching revision and source notes](exam-retrofit/batch-02/README.md) · [QA](exam-retrofit/batch-02/QA.json). Six linked label and patient-information comparison rows plus a three-option institutional labeling exception exercise with all-choice reasoning and a changed-fact case. Prior warning recall remains in the new answer; the other two recall blocks and all legal articles remain unchanged. Selected federal provisions rechecked. No new canonical rules, formal questions or completed learning units. Five of the original nineteen chapters retrofitted; with new Chapter 17, six of twenty available chapters include exam essentials. Independent review and public deployment unconfirmed at authoring time.
+
+## Batch 03 — Chapter 24 (2026-12-03)
+
+[Teaching revision and sources](exam-retrofit/batch-03/README.md) · [QA and traces](exam-retrofit/batch-03/QA.json). Seven decision-table rows and two new unscored cases; existing recall, legal articles and MA annotations preserved. Selected current federal provisions checked, independent review and deployment pending. Eight of 21 chapters now have exam essentials, not complete six-lens or legal approval. [All-chapter status](EXAM_REVIEW_STATUS.md) and [independent review queue](INDEPENDENT_REVIEW_QUEUE.md) added.

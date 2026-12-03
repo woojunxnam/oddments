@@ -1,0 +1,35 @@
+# UMPJE chapter review status — 2026-12-03
+
+This ledger is a structural and instructional coverage review, not an independent legal certificate. All 20 existing chapter files were fetched at baseline commit 733df6289d14db265019195a1030fc9da10112d7. Source-note blocks and recall blocks were present in each. The new Chapter 18 packet was added at 800f2436a1c6e3911d311c7df2a989ec25f98c18; Chapter 24 receives a targeted retrofit in this batch. The table reflects those two changes. "Essentials" means an explicit exam-essentials summary is present; "variant" means an explicit changed-fact marker is present, not that all boundary concepts have been tested. Other cases may also teach contrasts. A presence check does not establish full six-lens review, legal accuracy, complete unit coverage or independent approval.
+
+| Chapter | Preview rule anchors | Unscored recall blocks | Essentials | Explicit variant | Remaining action |
+|---|---:|---:|---|---|---|
+| 03 | 22 | 1 | Pending | Pending | Consolidate approval/marketing, adulteration/misbranding decisions |
+| 04 | 16 | 3 | Pending | Yes | Add compact comparison and memory table; retain existing one-fact exercises |
+| 05 | 1 | 1 | Pending | Pending | Full current USP text needed; do not teach unverified BUDs |
+| 06 | 1 | 1 | Pending | Pending | Full current sterile USP text needed; hold exact BUD/facility/competency claims |
+| 07 | 6 | 1 | Pending | Pending | Expand supported hazardous handling decisions; USP holds remain |
+| 08 | 15 | 3 | Pending | Pending | Build permitted-disclosure and reporting comparison; verify time-sensitive privacy scope |
+| 09 | 6 | 1 | Pending | Pending | Compare prescription validity and authorized actors |
+| 10 | 13 | 1 | Pending | Pending | Consolidate schedules and classification exceptions |
+| 11 | 14 | 1 | Pending | Pending | Compare ordinary and emergency prescription pathways |
+| 12 | 8 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
+| 13 | 4 | 3 | Yes | Yes | Independent legal and item audit; expand PDMP scope only with evidence |
+| 14 | 19 | 3 | Yes | Yes | Independent legal and item audit; current product REMS/label holds |
+| 15 | 14 | 3 | Pending | Pending | Compare packaging/PPPA/repackaging conditions; USP holds |
+| 16 | 13 | 3 | Yes | Pending | Add explicit changed-fact case and separate counseling offer/performance |
+| 17 | 12 | 3 | Yes | Yes | Independent audit: Orange/Purple Book and named state comparison |
+| 18 | 11 | 3 | Yes | Yes | Independent audit: current PREP/MA authority, VIS, reporting |
+| 19 | 4 | 1 | Pending | Pending | Compare recalls, returns, reuse and responsible parties |
+| 21 | 6 | 1 | Pending | Pending | Compare registrant/activity/renewal/exemption requirements |
+| 22 | 7 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
+| 23 | 13 | 1 | Pending | Pending | Consolidate ordering/receipt/distribution form and clock decisions |
+| 24 | 12 | 3 | Yes | Yes | Independent audit of selected retrofit, pending detailed disposal units |
+
+## Progress and priorities
+
+21/29 numbered chapters have provisional material; 157/300 objectives partly drafted, 224 canonical rule drafts, 217 visible rule anchors, 130 formal question drafts, 49 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Eight chapters have essentials (12, 13, 14, 16, 17, 18, 22, 24). Thirteen lack consolidated essentials; Chapter 16 also needs an explicit changed-fact exercise. These counts do not imply the eight have passed all new review gates. Review and release flags unchanged. Prior narrow independent Phase 1A work and any documented later narrow dispositions do not certify the complete present book.
+
+Missing numbered chapters: 01, 02, 20, 25–29. Part II now has 11/11 partial previews, not complete content. Operations remains 0/41 touched units at this snapshot; start Chapter 26 next to reduce the imbalance, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 21, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
+
+[Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
