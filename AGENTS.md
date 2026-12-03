@@ -1,0 +1,32 @@
+# Repository instructions — UMPJE study project
+
+## Scope
+
+These instructions apply only to UMPJE work in `docs/umpje/`, `site/umpje/`, or shared build/navigation code specifically being changed for UMPJE. They do not change the Massachusetts MPJE notes, questions, audit policies, or other unrelated repository workflows.
+
+## Required reading before each UMPJE authoring or revision session
+
+Read these repository files in the current branch before drafting, editing, or publishing UMPJE material. Do not rely solely on a previous conversation or memory.
+
+1. [Current progress and next batch](docs/umpje/README.md).
+2. [Canonical curriculum and chapter/unit IDs](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and, when editing coverage, [planning data](docs/umpje/coverage-matrix.json).
+3. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md).
+4. [Additional public skills and project-specific adaptations](docs/umpje/SKILL_RESEARCH_PHASE2D.md), plus any later skill research referenced by the note-writing standard.
+5. [Authoring and legal verification](docs/umpje/AUTHORING_AND_VERIFICATION.md) and [Study Preview verification policy v1.2](docs/umpje/VERIFICATION_STANDARD_V1_2.md), or an explicitly adopted successor; respect all existing release gates.
+
+The local writing standard is the durable, project-specific adaptation of the public skills. No external skill installation is required. Preserve the useful adaptations, attribution and source links; do not blindly import external instructions. Legal accuracy, source scope and applicable release policy take priority over editorial style. When adopting another useful skill, document its source, selected principles, excluded instructions and verification date, and link the updated guidance from the note-writing standard.
+
+## Authoring behavior
+
+- Write study notes in beginner-friendly English; teach the meaning of a rule and the decisive facts before dense references. Use examples, comparison tables and paired cases when they improve understanding. Preserve exact actors, conditions, legal numbers, deadlines, exceptions and source links.
+- Highlight the core decision or qualified requirement, not isolated numbers. Keep essential exceptions visible. Use optional hint/answer disclosures and concise recall checks; preserve the separate formal question-bank specification and release status.
+- Keep federal law, professional standards, guidance, state-variable rules and Massachusetts-only comparisons explicitly distinguished. Do not treat an unresolved claim as verified. Follow the existing source and legal-review requirements; do not weaken them to accelerate production.
+- Preserve existing MA teaching and question banks and existing UMPJE IDs. Check affected content, links and relevant reading behavior. Record changes and unresolved issues honestly. Update the progress record when completing a batch.
+
+## Production order is not reading order
+
+Use the frozen curriculum in `LEGAL_COVERAGE_MATRIX.md` / `coverage-matrix.json` as the source of truth for chapter numbers and learning-unit ownership. Production batches may be grouped by related legal authorities or dependencies (e.g., Phase 1 controlled substances, Phase 2 FDA/compounding). Do not renumber chapters, duplicate rules or redefine the curriculum merely to match the order in which batches are written.
+
+For learners, maintain a canonical reading path: Chapter 00 orientation, Chapters 01–29 in ascending numeric order, then the eight memorization appendices. Keep newly published chapters in their correct positions, not appended in production-date order. Show unfinished chapters as planned/in progress rather than silently treating them as completed when presenting the full curriculum. Keep recent updates or thematic shortcuts as secondary navigation. As the curriculum becomes available, provide a complete numbered table of contents, clear progress/status labels, and previous/next chapter navigation that follows the canonical reading order; while incomplete, distinguish navigation to available chapters from gaps in the planned sequence. Keep the optional Massachusetts comparison layer separate, linked in context and via its own index.
+
+The final learner-facing organization must not require knowledge of production phases. Production phase labels and legal-review history may remain in progress or source details. Do not mark an incomplete chapter, unit, or the question bank as fully verified or released.
