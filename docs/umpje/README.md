@@ -25,3 +25,7 @@ This is an independent personal study project based on public legal authorities.
 ## Read-only UMPJE Study Preview (2026-12-03)
 
 [Verification Standard v1.2](VERIFICATION_STANDARD_V1_2.md) · [Phase 1A disposition](phase1/audit/PHASE1A_PREVIEW_ADJUDICATION.md). Provisional notes are curated separately in `site/umpje/`. Formal question release remains blocked. No changes to Massachusetts law or question records.
+
+## Phase 1B — Batch 2 (2026-12-03)
+
+[Batch 2 supplements](phase1/phase1b/batch2/README.md) · [Drug schedule table](phase1/phase1b/batch2/DRUG_SCHEDULE_TABLE.md). 90 draft rules, 51 draft questions, 71/300 partially drafted units; 83 rule cards in the provisional site plus 13 selected label examples. Formal release remains blocked.

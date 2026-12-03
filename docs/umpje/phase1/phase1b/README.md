@@ -24,3 +24,7 @@ This batch extends Phase 1A without editing it. Five chapter packets, 32 origina
 - UMPJE-1B-H06: Breakage discrepancies, collector/mail-back details, return-order and reverse distributor records, state and EPA waste obligations. Verify exact current records, security and mail-back conditions, 40 CFR 266 Subpart P, and state law; no operational assumption.
 
 Phase 1B remains incomplete. No full schedule drug table, final marijuana classification guide, Rx pseudoephedrine limit conclusion, full OUD or future telemedicine rules, or complete Part 1311 / EPA treatment is approved here. No MA materials or public site output changed. Separate independent legal and educational review, completeness, date evidence and actual Python/JSON Schema execution are pending.
+
+## Batch 2 update
+
+[Batch 2 notes and focused holds](batch2/README.md). 21 rules, 12 draft questions, 13 selected label examples. Prior holds narrowed where evidence supports the new material; unresolved details stay held. No independent approval or formal question release.
