@@ -4,9 +4,9 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3E immunization packet](phase3/batch-e/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4A professional licensure packet](phase4/batch-a/README.md)
 
-Current repository source snapshot: 224 rule drafts, 130 question drafts, 157/300 partially drafted learning units (52.3%), 217 preview rules across 21/29 numbered chapters, 49 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 236 rule drafts, 138 question drafts, 167/300 partially drafted learning units (55.7%), 229 preview rules across 22/29 numbered chapters, 55 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -40,7 +40,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 23 | [DEA Ordering and Distribution](https://woojunxnam.github.io/oddments/umpje/chapter-23.html) | Partial preview |
 | 24 | [Theft, Loss and Drug Disposal](https://woojunxnam.github.io/oddments/umpje/chapter-24.html) | Partial preview |
 | 25 | Liability, Malpractice and Ethics | Planned |
-| 26 | Professional Licensure and Certification | Planned |
+| 26 | [Professional Licensure and Certification](https://woojunxnam.github.io/oddments/umpje/chapter-26.html) | Partial preview in source |
 | 27 | Pharmacy Licensure and Management | Planned |
 | 28 | Pharmacy Technology and Automation | Planned |
 | 29 | Storage, Handling and Security | Planned |
@@ -140,3 +140,7 @@ This is an independent personal study project based on public legal authorities.
 ## Batch A independent review adjudication (2026-12-03)
 
 [Correction record](audit/batch-a-ch17-18/README.md). Received independent summary: 56 reviewed items, 48 KEEP and 8 REVISE. Eight reported changes and related explanatory clarifications applied against official sources, with 25 targeted checks passed. The full original report was not retrieved and amended wording still needs independent delta review. Existing canonical counts and release gates unchanged. Unverified application scopes retained; the §19F statutory amendment has now been identified. Proceed with Chapter 26 and parallel focused rechecks.
+
+## Phase 4A — Professional Licensure and Certification (2026-12-03)
+
+[Batch overview](phase4/batch-a/README.md) · [Packet](phase4/batch-a/phase4a.json) · [Exam design and traces](phase4/batch-a/EXAM_DESIGN.md) · [State variation](phase4/batch-a/STATE_VARIATION.md) · [QA](phase4/batch-a/QA.json). First Operations preview; 12 bounded records, 8 separate unreleased named-state/program drafts, 10 newly touched units and 6 MA comparisons. Author legal source and counterexample review, not an independent session. 236 rule drafts, 138 question drafts, 167/300 partially drafted learning units (55.7%), 229 preview rules across 22/29 numbered chapters, 55 MA-only comparisons; zero formally released UMPJE questions. Operations: 10/41 units touched in part; next Chapter 27.
