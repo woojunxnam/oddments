@@ -59,6 +59,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published UMPJE Study Preview pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: python
+        run: |
+          import time, urllib.request
+          from pathlib import Path
+          from hashlib import sha256
+          base = Path('/tmp/mpje-public-site/umpje')
+          files = sorted(p for p in base.iterdir() if p.suffix in ('.html', '.css')) if base.is_dir() else []
+          assert files, 'UMPJE preview missing from built site'
+          for attempt in range(12):
+              try:
+                  for p in files:
+                      url = PAGE_URL = __import__('os').environ['PAGE_URL'].rstrip('/') + '/umpje/' + p.name
+                      req = urllib.request.Request(url + '?umpje=' + __import__('os').environ['GITHUB_SHA'], headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          assert sha256(response.read()).digest() == sha256(p.read_bytes()).digest(), p.name
+                  print(f'UMPJE preview: {len(files)} public assets match deployed bytes.')
+                  break
+              except Exception:
+                  if attempt == 11: raise
+                  time.sleep(5)
       - name: Verify actual public practice payload and main-page entry
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}

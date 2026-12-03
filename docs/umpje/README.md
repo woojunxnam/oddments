@@ -29,3 +29,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 1B — Batch 2 (2026-12-03)
 
 [Batch 2 supplements](phase1/phase1b/batch2/README.md) · [Drug schedule table](phase1/phase1b/batch2/DRUG_SCHEDULE_TABLE.md). 90 draft rules, 51 draft questions, 71/300 partially drafted units; 83 rule cards in the provisional site plus 13 selected label examples. Formal release remains blocked.
+
+## Phase 2A — FDA law and labeling (2026-12-03)
+
+[Phase 2A packet](phase2/batch-a/README.md) · [Massachusetts comparisons](MA_COMPARISONS.md). 108 draft rules, 60 draft questions, 83/300 partial learning units, 101 provisional rule cards and 6 state-only notes. Formal question bank remains blocked. Next: DSCSA and recalls.
