@@ -4,9 +4,9 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3D substitution packet](phase3/batch-d/README.md)
 
-Current repository source snapshot: 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 213 rule drafts, 122 question drafts, 147/300 partially drafted learning units (49.0%), 206 preview rules across 20/29 numbered chapters, 46 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -31,7 +31,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 14 | [Labeling and Patient Information](https://woojunxnam.github.io/oddments/umpje/chapter-14.html) | Partial preview |
 | 15 | [Packaging and Repackaging](https://woojunxnam.github.io/oddments/umpje/chapter-15.html) | Partial preview in source |
 | 16 | [Patient Counseling and DUR](https://woojunxnam.github.io/oddments/umpje/chapter-16.html) | Partial preview in source |
-| 17 | Drug Substitution | Planned |
+| 17 | [Drug Substitution](https://woojunxnam.github.io/oddments/umpje/chapter-17.html) | Partial preview in source |
 | 18 | Medication Administration and Immunization | Planned |
 | 19 | [Recalls, Returns and Reuse](https://woojunxnam.github.io/oddments/umpje/chapter-19.html) | Partial preview |
 | 20 | Regulatory Agencies and Enforcement | Planned |
@@ -122,3 +122,7 @@ This is an independent personal study project based on public legal authorities.
 [Assessment map](EXAM_ASSESSMENT_MAP.md) records an editorial 100-slot diagnostic plan across all 29 chapters, matched to the official 30/30/20/20 domain weights, plus a structural review of the 19 current chapter pages and specific gaps. No live questions or frequency estimates; source leads are not verified answers. [Six-lens standard](EXAM_BACKWARD_DESIGN.md) and [retrofit log](EXAM_RETROFIT_LOG.md) are required for new and old chapters. Counts and release statuses are unchanged. Continue Chapter 17 and prioritize missing state/Operations objectives while retrofitting earlier notes in scoped batches.
 
 [Retrofit batch 01](exam-retrofit/batch-01/README.md): Chapters 12, 13 and 22 receive condensed comparison tables and six original unscored application exercises. Together with the Chapter 16 pilot, 4/19 existing chapters have exam essentials. Remaining chapters retain their existing notes and baseline review backlog. No increase to canonical rule, formal question, or completed-unit counts. See [retrofit log](EXAM_RETROFIT_LOG.md) for the scope and limitations.
+
+## Phase 3D — Drug Substitution (2026-12-03)
+
+[Batch overview](phase3/batch-d/README.md) · [Canonical packet](phase3/batch-d/phase3d.json) · [Exam design and traces](phase3/batch-d/EXAM_DESIGN.md) · [QA](phase3/batch-d/QA.json). Adds 12 rules, 10 unreleased questions, 9 newly touched units and 6 MA-only comparisons. First named Arizona state-variable examples; no majority or universal common-state claim. Six-lens design, exam essentials and three original unscored boundary cases. 213 rule drafts, 122 question drafts, 147/300 partially drafted learning units (49.0%), 206 preview rules across 20/29 numbered chapters, 46 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 18 and state/Operations foundations.

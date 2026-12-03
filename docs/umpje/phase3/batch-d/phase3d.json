@@ -1,0 +1,950 @@
+{
+  "schema_version": "1.0",
+  "batch": "UMPJE-PHASE3D-20261203",
+  "baseline_commit": "7536a86b5dac7cd83759f037596bf962b04308b5",
+  "checked_at": "2026-12-03",
+  "language": "en",
+  "status": "AUDIT_PENDING",
+  "release_eligible": false,
+  "sources": {
+    "DEF": {
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+      "kind": "FEDERAL_REGULATION",
+      "version": "eCFR Title 21 displayed through 2026-12-01",
+      "checked_at": "2026-12-03"
+    },
+    "OB": {
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+      "kind": "AGENCY_GUIDANCE",
+      "version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+      "checked_at": "2026-12-03"
+    },
+    "GENERIC": {
+      "url": "https://www.fda.gov/drugs/generic-drugs/generic-drugs-questions-answers",
+      "kind": "AGENCY_EXPLANATION",
+      "version": "FDA current generic Q&A",
+      "checked_at": "2026-12-03"
+    },
+    "BIO": {
+      "url": "https://uscode.house.gov/us/usc/t42/s262/",
+      "kind": "FEDERAL_STATUTE",
+      "version": "House Code through Public Law 119-149, 2026-11-23",
+      "checked_at": "2026-12-03"
+    },
+    "BIOS": {
+      "url": "https://www.fda.gov/drugs/biosimilars/review-and-approval",
+      "kind": "AGENCY_EXPLANATION",
+      "version": "FDA review and approval page, accessed 2026-12-03",
+      "checked_at": "2026-12-03"
+    },
+    "PB": {
+      "url": "https://purplebooksearch.fda.gov/",
+      "kind": "OFFICIAL_DATABASE",
+      "version": "Purple Book database last updated November 18, 2026",
+      "checked_at": "2026-12-03"
+    },
+    "PBFAQ": {
+      "url": "https://purplebooksearch.fda.gov/faqs",
+      "kind": "AGENCY_EXPLANATION",
+      "version": "Current Purple Book FAQ",
+      "checked_at": "2026-12-03"
+    },
+    "SEM": {
+      "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761201&event=productdetails",
+      "kind": "OFFICIAL_DATABASE",
+      "version": "BLA 761201, approval July 28, 2021; accessed 2026-12-03",
+      "checked_at": "2026-12-03"
+    },
+    "SEMOLD": {
+      "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=210605&event=productdetails",
+      "kind": "OFFICIAL_DATABASE",
+      "version": "BLA 210605, approval June 11, 2020; current listing marked discontinued",
+      "checked_at": "2026-12-03"
+    },
+    "AZ": {
+      "url": "https://www.azleg.gov/ars/32/01963-01.htm",
+      "kind": "STATE_STATUTE",
+      "version": "Arizona legislature current posted §32-1963.01",
+      "checked_at": "2026-12-03"
+    },
+    "AZREC": {
+      "url": "https://www.azleg.gov/ars/32/01964.htm",
+      "kind": "STATE_STATUTE",
+      "version": "Arizona legislature current posted §32-1964",
+      "checked_at": "2026-12-03"
+    },
+    "MA12D": {
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section12d",
+      "kind": "MASSACHUSETTS_STATUTE",
+      "version": "Current posted §12D",
+      "checked_at": "2026-12-03"
+    },
+    "MA12EE": {
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section12EE",
+      "kind": "MASSACHUSETTS_STATUTE",
+      "version": "Current posted §12EE",
+      "checked_at": "2026-12-03"
+    },
+    "MA720": {
+      "url": "https://www.mass.gov/doc/105-cmr-720-list-of-interchangeable-drug-products/download#page=5",
+      "kind": "MASSACHUSETTS_REGULATION",
+      "version": "Official posted 105 CMR 720; text checked; screenshot unavailable",
+      "checked_at": "2026-12-03"
+    },
+    "MA720INDEX": {
+      "url": "https://www.mass.gov/regulations/105-CMR-72000-list-of-interchangeable-drug-products",
+      "kind": "AGENCY_EXPLANATION",
+      "version": "Regulation listing dated July 9, 2004",
+      "checked_at": "2026-12-03"
+    },
+    "MA721": {
+      "url": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download#page=3",
+      "kind": "MASSACHUSETTS_REGULATION",
+      "version": "September 27, 2024 edition, printed p. 4135; screenshot checked",
+      "checked_at": "2026-12-03"
+    },
+    "MACMR9": {
+      "url": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download#page=5",
+      "kind": "MASSACHUSETTS_REGULATION",
+      "version": "December 6, 2024 edition pp. 52–53; p.52 screenshot checked, p.53 text checked, screenshot unavailable",
+      "checked_at": "2026-12-03"
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "UMPJE-R-0202",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U01"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal baseline",
+      "title": "Same ingredient does not always mean equivalent",
+      "statement": "Pharmaceutical equivalents match active ingredient (including salt or ester), amount, dosage form, route and applicable quality standards. Inactive ingredients need not match.",
+      "applicability": "For specified modified-release reservoirs or variable residual-volume presentations, the regulation instead compares delivered active amount over the same dosing period. Pharmaceutical alternatives share a therapeutic moiety but may differ in strength, form or salt/ester.",
+      "example": "Two 20-mg oral tablets with different permitted colorants can be pharmaceutical equivalents if the other criteria are met. A 20-mg tablet and a 40-mg tablet are not equivalents merely because the ingredient matches.",
+      "exceptions": "Equivalence is not established just by equal total milligrams or the same clinical indication.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "DEF",
+          "sections": [
+            "21 CFR 314.3(b), pharmaceutical equivalents and alternatives"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+          "source_version": "eCFR Title 21 displayed through 2026-12-01",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0203",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U01"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal baseline",
+      "title": "Bioequivalence concerns delivery, not tablet strength",
+      "statement": "Bioequivalence assesses whether comparable products deliver active ingredient or moiety at sufficiently similar rate and extent under comparable study conditions at the same molar dose.",
+      "applicability": "The definition includes limited intentional rate differences if the labeling reflects them, they are not essential for effective concentrations during chronic use and they are medically insignificant. Non-systemically absorbed products can use suitable alternative scientific measures.",
+      "example": "A student hears that products have similar exposure. That does not establish that tablets of different strengths are pharmaceutical equivalents.",
+      "exceptions": "Do not confuse a statistical bioequivalence assessment with permission to vary the labeled amount of active ingredient.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "DEF",
+          "sections": [
+            "21 CFR 314.3(b), bioavailability and bioequivalence"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+          "source_version": "eCFR Title 21 displayed through 2026-12-01",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "GENERIC",
+          "sections": [
+            "Bioequivalence Q&A"
+          ],
+          "url": "https://www.fda.gov/drugs/generic-drugs/generic-drugs-questions-answers",
+          "source_version": "FDA current generic Q&A",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0204",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U01"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal baseline",
+      "title": "Therapeutic equivalence builds on pharmaceutical equivalence",
+      "statement": "Therapeutic equivalents are approved pharmaceutical equivalents with established bioequivalence and an expectation of equivalent clinical effects and safety under labeled use.",
+      "applicability": "FDA's evaluation also considers appropriate labeling and manufacturing quality; similar therapeutic use alone is insufficient.",
+      "example": "Two approved medicines used for the same condition but with different active ingredients are not therapeutic equivalents in this technical sense.",
+      "exceptions": "A patient-specific excipient concern, device or storage difference may still matter. Technical equivalence does not itself authorize a legal substitution.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "DEF",
+          "sections": [
+            "21 CFR 314.3(b), therapeutic equivalents"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+          "source_version": "eCFR Title 21 displayed through 2026-12-01",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "OB",
+          "sections": [
+            "§1.2, therapeutic equivalence criteria"
+          ],
+          "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+          "source_version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0205",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U02"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "AGENCY_GUIDANCE",
+      "jurisdiction": "United States — FDA scientific and database information",
+      "title": "Read the first letter of the Orange Book code",
+      "statement": "An A code reflects a positive FDA therapeutic-equivalence evaluation within the relevant group; B means FDA does not consider the products therapeutically equivalent at that time. AB indicates adequate evidence resolving a bioequivalence concern.",
+      "applicability": "AA, AN, AO, AP and AT are other A-family codes. The precise product, strength, dosage form and route control the comparison.",
+      "example": "A B-rated product may be FDA approved. A B rating does not mean FDA withdrew its approval.",
+      "exceptions": "Do not treat every A-rated product as equivalent to every other A-rated product or a B code as a finding of illegality.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "OB",
+          "sections": [
+            "§1.7, A and B codes"
+          ],
+          "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+          "source_version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0206",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U02"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "AGENCY_GUIDANCE",
+      "jurisdiction": "United States — FDA scientific and database information",
+      "title": "AB1 and AB2 are different reference groups",
+      "statement": "For otherwise matching products in a numbered AB group, look for a shared complete code. AB1 and AB2 alone do not establish equivalence to each other; a product can carry several codes.",
+      "applicability": "Check the product's exact strength and heading, plus the current FDA listing. The number identifies a comparison group, not a ranking.",
+      "example": "A reference tablet is AB2. Candidate X is AB1; candidate Y carries AB1 and AB2. Y shares the relevant code, while X does not.",
+      "exceptions": "This is an illustrative listing, not a claim about a named current drug. State substitution rules and clinical suitability still apply.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "OB",
+          "sections": [
+            "§1.7, AB, AB1, AB2; §1.8, reference group chart"
+          ],
+          "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+          "source_version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0207",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U02",
+        "UMPJE-CH17-U05",
+        "UMPJE-CH17-U06"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "AGENCY_GUIDANCE",
+      "jurisdiction": "United States — FDA scientific and database information",
+      "title": "The Orange Book is not a state substitution permit",
+      "statement": "FDA's Orange Book contains approval information and therapeutic-equivalence evaluations. Those scientific evaluations do not themselves mandate which drug a pharmacy dispenses or substitutes.",
+      "applicability": "RLD identifies the listed product relied on for an ANDA; reference standard identifies the FDA-selected comparator for a required in vivo bioequivalence study. Neither designation alone is a substitution order.",
+      "example": "A pharmacist identifies an appropriate equivalence group, then checks the prescription restriction and governing state law before dispensing.",
+      "exceptions": "Distinguish eligibility evidence from mandatory versus permissive substitution, patient rights, and prescriber restrictions.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "OB",
+          "sections": [
+            "§§1.4–1.5, 1.7"
+          ],
+          "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+          "source_version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "DEF",
+          "sections": [
+            "21 CFR 314.3(b), reference listed drug and reference standard"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+          "source_version": "eCFR Title 21 displayed through 2026-12-01",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0208",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U03"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal baseline",
+      "title": "Biosimilar is a specific regulatory relationship",
+      "statement": "Under 42 USC 262(i), a biosimilar is highly similar to one licensed reference biologic, despite permitted minor clinically inactive differences, without clinically meaningful differences in safety, purity or potency.",
+      "applicability": "A reference product for the abbreviated §351(k) pathway is a single biologic licensed under §351(a). The determination is not a comparison of all products sharing a core name.",
+      "example": "A biologic licensed as biosimilar to a particular reference has established biosimilarity. The pharmacist must separately check whether interchangeability was determined.",
+      "exceptions": "Do not infer interchangeable status merely from biosimilarity or interpret a noninterchangeable biosimilar as unsafe.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "BIO",
+          "sections": [
+            "42 USC 262(i)(2)–(4), (k)(1)–(4)"
+          ],
+          "url": "https://uscode.house.gov/us/usc/t42/s262/",
+          "source_version": "House Code through Public Law 119-149, 2026-11-23",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "BIOS",
+          "sections": [
+            "Review and approval"
+          ],
+          "url": "https://www.fda.gov/drugs/biosimilars/review-and-approval",
+          "source_version": "FDA review and approval page, accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0209",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U03",
+        "UMPJE-CH17-U04"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal baseline",
+      "title": "Interchangeability addresses pharmacy-level substitution",
+      "statement": "A federal interchangeability determination under §262(k)(4) requires biosimilarity plus an expectation of the same clinical result in any given patient. For repeatedly administered products, alternating or switching must not add safety or reduced-efficacy risk relative to continued reference use.",
+      "applicability": "The federal definition permits substitution without the prescribing provider's intervention; the actual pharmacy-level action depends on state law. The legal standard is distinct from FDA's evolving study recommendations.",
+      "example": "A biosimilar has no interchangeable designation. Do not use biosimilarity alone as proof that it qualifies for the federal interchangeable route.",
+      "exceptions": "Interchangeable status is not a claim of superior efficacy or a mandate to substitute. No universal requirement for a particular switching-study design is asserted.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "BIO",
+          "sections": [
+            "42 USC 262(i)(3), (k)(4)"
+          ],
+          "url": "https://uscode.house.gov/us/usc/t42/s262/",
+          "source_version": "House Code through Public Law 119-149, 2026-11-23",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "BIOS",
+          "sections": [
+            "Interchangeable biosimilar additional requirements"
+          ],
+          "url": "https://www.fda.gov/drugs/biosimilars/review-and-approval",
+          "source_version": "FDA review and approval page, accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0210",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U04"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "AGENCY_GUIDANCE",
+      "jurisdiction": "United States — FDA scientific and database information",
+      "title": "Use the Purple Book for the exact biologic",
+      "statement": "The Purple Book identifies licensed biologics, license type, reference relationship, strength, route and presentation. Check the particular product, not the name alone.",
+      "applicability": "For a dated example, Semglee insulin glargine-yfgn, BLA 761201, product 001, is listed as a §351(k) interchangeable subcutaneous 100 units/mL multidose vial, with Lantus as its reference. The older Semglee BLA 210605 is a different §351(a) listing marked discontinued.",
+      "example": "A pharmacist searches for Semglee by brand and sees more than one license record. Select the current exact presentation and license type.",
+      "exceptions": "As of 2026-12-03. Do not convert an example of FDA status into a universal permission or extrapolate across concentrations and devices.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "PB",
+          "sections": [
+            "Purple Book search and product details"
+          ],
+          "url": "https://purplebooksearch.fda.gov/",
+          "source_version": "Purple Book database last updated November 18, 2026",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "PBFAQ",
+          "sections": [
+            "License type and product-level data"
+          ],
+          "url": "https://purplebooksearch.fda.gov/faqs",
+          "source_version": "Current Purple Book FAQ",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "SEM",
+          "sections": [
+            "BLA 761201 product 001"
+          ],
+          "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=761201&event=productdetails",
+          "source_version": "BLA 761201, approval July 28, 2021; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "SEMOLD",
+          "sections": [
+            "BLA 210605 product details"
+          ],
+          "url": "https://purplebooksearch.fda.gov/index.cfm?blaNo=210605&event=productdetails",
+          "source_version": "BLA 210605, approval June 11, 2020; current listing marked discontinued",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0211",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U05",
+        "UMPJE-CH17-U06"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "STATE_VARIABLE",
+      "jurisdiction": "Arizona — named state example; no nationwide inference",
+      "title": "State comparison: may and must are different legal verbs",
+      "statement": "Arizona §32-1963.01(A) permits generic substitution of a brand-name prescription when the practitioner has not validly prohibited it. Subsections (E), (I) and (L)(4) govern the prohibition, supplier safeguards and qualifying generic equivalent.",
+      "applicability": "Arizona recognizes a clear prescriber instruction on the prescription, including DAW for in-state prescriptions; check the separate out-of-state wording. Its generic-equivalent definition excludes FDA-listed unresolved bioequivalence problems.",
+      "example": "In Arizona a qualifying generic is available and no valid prohibition exists. The statute says may; Massachusetts has a separate mandatory framework shown in MA ONLY notes.",
+      "exceptions": "This is a named-state illustration of variation, not a nationwide state-law rule. Check patient notification/price and label requirements under (C)–(D), institutional exception (K), and all applicable rules.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "AZ",
+          "sections": [
+            "A.R.S. §32-1963.01(A), (C)–(E), (G), (I), (K), (L)(4)"
+          ],
+          "url": "https://www.azleg.gov/ars/32/01963-01.htm",
+          "source_version": "Arizona legislature current posted §32-1963.01",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0212",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U07",
+        "UMPJE-CH17-U09"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "STATE_VARIABLE",
+      "jurisdiction": "Arizona — named state example; no nationwide inference",
+      "title": "State comparison: biological substitution needs a separate record",
+      "statement": "Arizona §32-1963.01(B) conditions the biological substitution route on FDA interchangeability, no qualifying prescriber bar, applicable patient information, product identification and retention. The specific name and manufacturer are entered for prescriber-accessible communication within five business days after dispensing.",
+      "applicability": "If the electronic route is unavailable, notify by the specified alternative methods. Subsection (B)(4) provides communication exceptions where no interchangeable product is approved or an unchanged refill is supplied. Record retention follows §32-1964(A), at least seven years for prescription orders.",
+      "example": "A first qualifying Arizona substitution changes the product dispensed. The pharmacy records the actual product and manufacturer and meets the relevant communication rule.",
+      "exceptions": "Do not memorize five business days or seven years as a nationwide requirement. The MA statute uses a different notification and substitution-record framework. State definitions and patient/label rules must be checked.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "AZ",
+          "sections": [
+            "A.R.S. §32-1963.01(B)–(E), (I), (K), (L)(5)"
+          ],
+          "url": "https://www.azleg.gov/ars/32/01963-01.htm",
+          "source_version": "Arizona legislature current posted §32-1963.01",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "AZREC",
+          "sections": [
+            "A.R.S. §32-1964(A)"
+          ],
+          "url": "https://www.azleg.gov/ars/32/01964.htm",
+          "source_version": "Arizona legislature current posted §32-1964",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0213",
+      "version": 1,
+      "chapter": 17,
+      "unit_ids": [
+        "UMPJE-CH17-U08"
+      ],
+      "primary_outline_code": "2.B.9",
+      "category": "AGENCY_GUIDANCE",
+      "jurisdiction": "United States — FDA scientific and database information",
+      "title": "Therapeutic interchange is not generic substitution",
+      "statement": "The FDA therapeutic-equivalence framework does not compare different active therapeutic agents used to treat the same condition.",
+      "applicability": "A change to a different active ingredient cannot be justified merely by an Orange Book generic-equivalence code. Verify a valid prescriber authorization or other applicable legal authority for that change.",
+      "example": "An insurer prefers a different active ingredient in the same drug class. That preference is not an FDA equivalence determination for the prescribed product.",
+      "exceptions": "This does not assert that every therapeutic interchange requires a new prescription in every jurisdiction; specific protocols, agreements and state authorities need verification.",
+      "teaching_note": "Separate the product evidence, prescription restriction, legal authority and follow-up duties.",
+      "authority": [
+        {
+          "source_id": "OB",
+          "sections": [
+            "§1.2 and §1.5"
+          ],
+          "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+          "source_version": "FDA Orange Book Preface, 46th edition; accessed 2026-12-03",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "source_id": "DEF",
+          "sections": [
+            "21 CFR 314.3(b), therapeutic equivalents"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-A/section-314.3",
+          "source_version": "eCFR Title 21 displayed through 2026-12-01",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "UMPJE-Q-0113",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0202"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL_ONLY",
+      "stem": "Which difference alone is compatible with pharmaceutical equivalence, assuming all other applicable criteria match?",
+      "options": [
+        "Different active salt.",
+        "Different permitted inactive colorant.",
+        "Different strength of the active drug."
+      ],
+      "correct": "B",
+      "rationales": [
+        "Incorrect. A different salt is not the identical active ingredient required by the definition.",
+        "Correct. Inactive ingredients need not be identical.",
+        "Incorrect. Strength is part of the ordinary pharmaceutical-equivalence comparison."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Same ingredient does not always mean equivalent",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0114",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0203"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL_ONLY",
+      "stem": "Which concept assesses the rate and extent of availability at the site of action under comparable study conditions?",
+      "options": [
+        "Bioequivalence.",
+        "Therapeutic interchange.",
+        "Reference product exclusivity."
+      ],
+      "correct": "A",
+      "rationales": [
+        "Correct. This identifies the bioequivalence comparison.",
+        "Incorrect. Therapeutic interchange addresses a treatment-selection decision.",
+        "Incorrect. Exclusivity is a separate regulatory protection."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Bioequivalence concerns delivery, not tablet strength",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0115",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0204"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL_ONLY",
+      "stem": "Which evidence is needed in addition to pharmaceutical equivalence for the federal definition of therapeutic equivalence?",
+      "options": [
+        "The products share a manufacturer.",
+        "The products have identical inactive ingredients.",
+        "The approved products have demonstrated bioequivalence and expected matching clinical effect and safety under labeled use."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Incorrect. The manufacturer is not the decisive criterion.",
+        "Incorrect. Identical inactive ingredients are not generally required.",
+        "Correct. These are the additional regulatory elements."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Therapeutic equivalence builds on pharmaceutical equivalence",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0116",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0205"
+      ],
+      "type": "SBA",
+      "scope": "AGENCY_GUIDANCE_ONLY",
+      "stem": "Which conclusion is supported by a B code in the relevant Orange Book group?",
+      "options": [
+        "FDA does not currently consider the products therapeutically equivalent in that group.",
+        "The drug's FDA approval has been withdrawn.",
+        "The drug is prohibited from being prescribed."
+      ],
+      "correct": "A",
+      "rationales": [
+        "Correct. The B code concerns the evaluation of equivalence.",
+        "Incorrect. A B code is not an approval-withdrawal determination.",
+        "Incorrect. It does not create that prescribing prohibition."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Read the first letter of the Orange Book code",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0117",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0206"
+      ],
+      "type": "SBA",
+      "scope": "AGENCY_GUIDANCE_ONLY",
+      "stem": "A prescribed product has code AB1. The matching dosage form, route and strength of candidate X have AB2 only; candidate Y has AB1 and AB2. Which candidate shares the required code?",
+      "options": [
+        "X only.",
+        "Y only.",
+        "Both because they have A codes."
+      ],
+      "correct": "B",
+      "rationales": [
+        "Incorrect. X lacks AB1.",
+        "Correct. Y shares AB1.",
+        "Incorrect. The complete numbered code controls the comparison."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "AB1 and AB2 are different reference groups",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0118",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0207"
+      ],
+      "type": "SBA",
+      "scope": "AGENCY_GUIDANCE_ONLY",
+      "stem": "An appropriate Orange Book equivalence rating is confirmed. What else is needed to determine whether a pharmacist can substitute on a particular prescription?",
+      "options": [
+        "Only the drug's NDC.",
+        "Only the original manufacturer's consent.",
+        "Applicable state law, prescription restrictions and relevant conditions."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Incorrect. NDC alone is not legal permission.",
+        "Incorrect. Manufacturer consent does not resolve pharmacy practice law.",
+        "Correct. Product evidence and substitution authority are separate."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "The Orange Book is not a state substitution permit",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0119",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0208"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL_ONLY",
+      "stem": "Which federal relationship is established when FDA licenses a product as biosimilar under §351(k) but has not made an interchangeability determination?",
+      "options": [
+        "High similarity without clinically meaningful differences in safety, purity or potency relative to the reference.",
+        "An automatic interchangeable designation for all products with the same core name.",
+        "Therapeutic equivalence to every drug treating the same indication."
+      ],
+      "correct": "A",
+      "rationales": [
+        "Correct. This is the biosimilarity concept.",
+        "Incorrect. Interchangeability requires a separate determination.",
+        "Incorrect. The indication alone is not a product equivalence determination."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Biosimilar is a specific regulatory relationship",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0120",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0209"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL_ONLY",
+      "stem": "For a repeatedly administered biologic, what additional statutory question must the interchangeability determination address?",
+      "options": [
+        "Whether the biosimilar has a lower retail price.",
+        "Whether the product has identical inactive components.",
+        "Whether switching or alternating creates greater safety or reduced-efficacy risk than continued reference use."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Incorrect. Price is not the statutory interchangeability standard.",
+        "Incorrect. Minor clinically inactive differences are compatible with biosimilarity.",
+        "Correct. This is the repeatedly administered product criterion."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Interchangeability addresses pharmacy-level substitution",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0121",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0210"
+      ],
+      "type": "SBA",
+      "scope": "AGENCY_GUIDANCE_ONLY",
+      "stem": "Which FDA resource should a pharmacist use to verify an exact biologic's reference relationship and interchangeable license type?",
+      "options": [
+        "The Orange Book therapeutic-equivalence code list.",
+        "The Purple Book product record.",
+        "An NDC alone."
+      ],
+      "correct": "B",
+      "rationales": [
+        "Incorrect. Orange Book ratings are a separate drug-product framework.",
+        "Correct. The Purple Book provides biologic license and reference information.",
+        "Incorrect. NDC does not establish interchangeability."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Use the Purple Book for the exact biologic",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    },
+    {
+      "id": "UMPJE-Q-0122",
+      "chapter": 17,
+      "rule_ids": [
+        "UMPJE-R-0213"
+      ],
+      "type": "SBA",
+      "scope": "AGENCY_GUIDANCE_ONLY",
+      "stem": "An insurer requests a change to a different active drug in the same therapeutic class. What does an Orange Book equivalence rating establish for that proposed change?",
+      "options": [
+        "Automatic permission if the new drug is cheaper.",
+        "Permission if the two drugs treat the same disease.",
+        "No equivalence-based authority for that different-ingredient change; verify other applicable authorization."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Incorrect. Price does not supply a therapeutic-equivalence finding.",
+        "Incorrect. The technical concept does not encompass different active agents.",
+        "Correct. A separate legal basis must be established."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Therapeutic interchange is not generic substitution",
+      "target_misconception": "Confusing scientific product equivalence with legal substitution authority."
+    }
+  ],
+  "coverage": {
+    "batch_rules": 12,
+    "batch_questions": 10,
+    "units_touched": 9,
+    "new_units": 9,
+    "cumulative_partial_units": 147,
+    "total_units": 300,
+    "cumulative_rules": 213,
+    "cumulative_questions": 122,
+    "fully_verified_units": 0,
+    "released_questions": 0
+  },
+  "holds": [
+    {
+      "topic": "Broader common-state substitution/consent/notification survey: two selected jurisdictions show variation, not majority or nationwide law.",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "Specific current MA MLID drug entries, abuse-deterrent list designations, midstream interchange and separate MassHealth billing/DAW requirements need focused current verification.",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "Full state-specific therapeutic-interchange agreements, patient-choice requirements, and cross-state dispensing details are incomplete.",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "Do not convert evolving FDA bioequivalence/switching-study recommendations into fixed statutory requirements; no numeric bioequivalence study threshold taught here.",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "Prior USP, interstate/MOU and privacy holds remain.",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    }
+  ]
+}
