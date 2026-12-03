@@ -53,6 +53,6 @@ Question family는 matrix에 먼저 계획할 수 있으며 `current_candidate_c
 
 Pre-MPJE content, recalled/leaked/NDA-protected items, exam dumps, screenshots/transcriptions, unlicensed commercial text, close paraphrases, embeddings와 그 derived questions는 canonical pipeline에 들어갈 수 없습니다.
 
-## Post-exam editorial supplement (2026-12-03)
+## Personal study preferences
 
-Future study-question design must consult [post-exam feedback and unified study hub proposal](MPJE_POST_EXAM_FEEDBACK_AND_STUDY_HUB_2026-12-03.md), especially Sections 1–2. Concise, direct legal-knowledge questions and short applied cases should be prioritized in future practice pilots; precision and coverage are separate from reasoning-step complexity. The proposed item mix is an editorial experiment, not an official exam distribution or a replacement for existing frozen form specifications. All existing schema, source-use, legal verification, independent audit and release gates remain in force; do not alter historical items or admit recalled exam content.
+Consult [Personal study preferences](STUDY_EDITORIAL_GUIDE.md) for concise question writing and coverage planning. These preferences supplement, not replace, the existing source-use, legal review, schema, audit and release requirements.
