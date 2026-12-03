@@ -1,6 +1,6 @@
 # Chapter 09 — Prescription Validity
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -59,11 +59,11 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 **When it applies.** Ordinary controlled prescriptions.
 
-**Limits and exceptions.** Emergency oral and other authorized oral orders do not require the practitioner's signature in the pharmacist's initial written record. See Chapter 11; special registration exemptions also apply.
+**Limits and exceptions.** Authorized oral orders omit the practitioner's signature from the pharmacist's initial written record. Special registration exemptions have separate identifier requirements. For gamma-hydroxybutyric acid, the practitioner must also document the patient's medical need on the prescription under 1306.05(c).
 
 **Why this matters.** Group the required fields into Patient, Drug, Prescriber, Date and Signature. Do not confuse a prescription with a dispensing label.
 
-**Authority:** [21 CFR 1306.05(a)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306); text snapshot 2026-12-01.
+**Authority:** [21 CFR 1306.05(a),(c),(g)–(h)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306); text snapshot 2026-12-01.
 
 ### Paper signature — UMPJE-R-0005
 
@@ -71,7 +71,7 @@ Start with legal authority, not the drug name. A prescription is an order for a 
 
 **When it applies.** Paper controlled prescriptions.
 
-**Limits and exceptions.** Electronic prescriptions are governed by the requirements in Part 1311 rather than the handwritten-signature rule.
+**Limits and exceptions.** Electronic prescriptions must comply with Part 1311. An agent can prepare a prescription but cannot sign in place of the practitioner. The practitioner remains responsible for conformity; a pharmacist filling a prescription not prepared in the required form also has corresponding liability.
 
 **Why this matters.** A printout or fax is not automatically a compliant electronic prescription.
 
@@ -117,15 +117,15 @@ Each item is a three-option single-best-answer question, independently authored 
 
 Under federal law, which combination is required for an individual practitioner to issue a controlled substance prescription?
 
-A. State prescribing authority and a DEA registration or applicable exemption
-B. DEA registration alone, regardless of state prescribing authority
-C. State prescribing authority alone, even when DEA registration is required
+A. DEA registration plus institutional privileges, regardless of jurisdictional prescribing authority
+B. Jurisdictional prescribing authority plus DEA registration or an applicable exemption
+C. Jurisdictional prescribing authority alone when no registration exemption applies
 
-**Proposed answer: A.**
+**Proposed answer: B.**
 
-- A — Both jurisdictional authority and registration or exemption are required under 1306.03(a).
-- B — DEA registration does not replace state authority.
-- C — The federal registration or exemption condition still applies.
+- A — Registration and institutional privileges do not replace jurisdictional authority.
+- B — 1306.03(a) requires both jurisdictional authorization and registration or exemption.
+- C — Without an applicable exemption, federal registration is required.
 
 Rule references: UMPJE-R-0001.
 
@@ -133,31 +133,31 @@ Rule references: UMPJE-R-0001.
 
 A controlled prescription contains every required field, but the pharmacist knows it was issued outside the usual course of professional practice. What is the pharmacist's duty?
 
-A. Fill it because all required fields are present.
-B. Do not knowingly fill the invalid prescription.
-C. Fill it if the patient accepts responsibility.
+A. Dispense after documenting active DEA registration.
+B. Dispense if a second pharmacist verifies the required prescription fields.
+C. Do not knowingly dispense the invalid prescription.
 
-**Proposed answer: B.**
+**Proposed answer: C.**
 
-- A — Formal completeness does not establish a legitimate medical purpose.
-- B — 1306.04(a) imposes corresponding responsibility and prohibits knowingly filling an invalid order.
-- C — Patient acceptance does not eliminate the pharmacist's responsibility.
+- A — Registration alone does not establish legitimate medical purpose.
+- B — Verification of formal fields cannot cure a knowingly invalid order.
+- C — 1306.04(a) imposes corresponding responsibility and prohibits knowingly filling an invalid order.
 
 Rule references: UMPJE-R-0002.
 
 ### UMPJE-Q-0003
 
-Which item is part of the ordinary federal controlled prescription requirements?
+Which patient detail is required for an ordinary federal controlled prescription under 21 CFR 1306.05(a)?
 
-A. The pharmacy's business hours
-B. The patient's insurance group number
-C. The patient's full address
+A. The patient's date of birth
+B. The patient's full address
+C. The patient's insurance identification number
 
-**Proposed answer: C.**
+**Proposed answer: B.**
 
-- A — Business hours are not a field listed in 1306.05(a).
-- B — An insurance group number is not a field listed in 1306.05(a).
-- C — The patient's full name and address are required.
+- A — Date of birth is not among the ordinary federal fields; other law may require it.
+- B — The patient's full name and address are required.
+- C — Insurance identification is not an ordinary federal field.
 
 Rule references: UMPJE-R-0004.
 

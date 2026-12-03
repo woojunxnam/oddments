@@ -5,7 +5,7 @@
   "language": "en",
   "baseline_matrix_version": "1.0.0",
   "checked_at": "2026-12-03",
-  "source_snapshot_note": "Author reviewed the current eCFR displayed text. Operative-text as-of dates are not historical effective dates. Unknown historical effective dates remain null and release is blocked until required effective-date evidence and independent review are recorded.",
+  "source_snapshot_note": "Author reviewed the current eCFR displayed text. Operative-text as-of dates are not historical effective dates. Unknown historical effective dates remain null and release is blocked until required effective-date evidence and independent review are recorded. Second-pass source and editorial review on 2026-12-03; see audit/PHASE1A_QA.md. No independent approval.",
   "sources": {
     "RX": {
       "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
@@ -141,7 +141,7 @@
     },
     {
       "rule_id": "UMPJE-R-0004",
-      "version": 1,
+      "version": 2,
       "chapter": 9,
       "unit_ids": [
         "UMPJE-CH09-U04"
@@ -154,13 +154,13 @@
       "applicability": [
         "Ordinary controlled prescriptions"
       ],
-      "exceptions": "Emergency oral and other authorized oral orders do not require the practitioner's signature in the pharmacist's initial written record. See Chapter 11; special registration exemptions also apply.",
+      "exceptions": "Authorized oral orders omit the practitioner's signature from the pharmacist's initial written record. Special registration exemptions have separate identifier requirements. For gamma-hydroxybutyric acid, the practitioner must also document the patient's medical need on the prescription under 1306.05(c).",
       "teaching_note": "Group the required fields into Patient, Drug, Prescriber, Date and Signature. Do not confuse a prescription with a dispensing label.",
       "authority": [
         {
           "source_id": "RX",
           "sections": [
-            "1306.05(a)"
+            "1306.05(a),(c),(g)–(h)"
           ],
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
@@ -177,7 +177,7 @@
     },
     {
       "rule_id": "UMPJE-R-0005",
-      "version": 1,
+      "version": 2,
       "chapter": 9,
       "unit_ids": [
         "UMPJE-CH09-U04",
@@ -191,7 +191,7 @@
       "applicability": [
         "Paper controlled prescriptions"
       ],
-      "exceptions": "Electronic prescriptions are governed by the requirements in Part 1311 rather than the handwritten-signature rule.",
+      "exceptions": "Electronic prescriptions must comply with Part 1311. An agent can prepare a prescription but cannot sign in place of the practitioner. The practitioner remains responsible for conformity; a pharmacist filling a prescription not prepared in the required form also has corresponding liability.",
       "teaching_note": "A printout or fax is not automatically a compliant electronic prescription.",
       "authority": [
         {
@@ -251,7 +251,7 @@
     },
     {
       "rule_id": "UMPJE-R-0007",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U01"
@@ -260,7 +260,7 @@
       "title": "Ordinary Schedule II prescription formats",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A pharmacy generally dispenses a Schedule II prescription on a manually signed written prescription or a compliant electronic prescription. A routine fax of a paper prescription requires the original manually signed prescription before dispensing.",
+      "statement": "For a Schedule II substance that is a prescription drug, ordinary pharmacy dispensing requires a signed paper prescription or compliant electronic prescription. A routine fax of a paper prescription transmitted by the practitioner or agent requires presentation of the original manually signed prescription for pharmacist review before dispensing, and retention of that original.",
       "applicability": [
         "Ordinary outpatient Schedule II dispensing"
       ],
@@ -288,7 +288,7 @@
     },
     {
       "rule_id": "UMPJE-R-0008",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U01"
@@ -297,7 +297,7 @@
       "title": "Schedule III–V prescription formats",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A Schedule III, IV or V prescription may be signed paper, fax of signed paper, compliant electronic, or orally made by an individual practitioner and promptly reduced to writing by the pharmacist with the required information except the practitioner's signature.",
+      "statement": "For a Schedule III, IV or V substance that is a prescription drug, a pharmacist may dispense pursuant to a signed paper prescription, a fax of signed paper transmitted by the practitioner or agent, a compliant electronic prescription, or an oral prescription made by an individual practitioner and promptly reduced to writing by the pharmacist with all required fields except the practitioner's signature.",
       "applicability": [
         "Pharmacy dispensing of Schedule III–V prescription drugs"
       ],
@@ -324,7 +324,7 @@
     },
     {
       "rule_id": "UMPJE-R-0009",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U02"
@@ -337,13 +337,14 @@
       "applicability": [
         "Multiple prescriptions issued for the same patient's treatment"
       ],
-      "exceptions": "This is permission, not a mandate for a 90-day supply or a 90-day visit interval.",
+      "exceptions": "This is permission, not a mandate for a 90-day supply or a 90-day visit interval. A pharmacist may not fill before the specified earliest-fill date under 1306.14(e).",
       "teaching_note": "Separate prescriptions are not refills. Issue dates remain the actual dates of issuance; earliest-fill instructions are separate.",
       "authority": [
         {
           "source_id": "RX",
           "sections": [
-            "1306.12(b)(1)–(2)"
+            "1306.12(b)(1)–(2)",
+            "1306.14(e)"
           ],
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
@@ -368,7 +369,7 @@
     },
     {
       "rule_id": "UMPJE-R-0010",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U03"
@@ -377,11 +378,11 @@
       "title": "When a Schedule II fax serves as the original",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A qualifying fax may serve as the original for a Schedule II narcotic compounded for direct administration by the specified parenteral injection or infusion routes; a Schedule II drug prescribed for an LTCF resident; or a Schedule II narcotic prescribed for a patient in a qualifying hospice program.",
+      "statement": "A fax of a prescription complying with 1306.05 may serve as the original for a Schedule II narcotic compounded for direct administration by the specified infusion routes; a Schedule II drug for an LTCF resident; or a Schedule II narcotic for a patient in a qualifying hospice program.",
       "applicability": [
         "Fax transmitted by practitioner or agent; applicable prescription requirements met"
       ],
-      "exceptions": "For hospice, the program must be Medicare-certified or paid, or state-licensed, and the prescription must identify hospice status. The LTCF provision is not limited to narcotics. The compounded-product provision requires the specified direct-administration circumstances.",
+      "exceptions": "The compounded narcotic pathway specifies parenteral, intravenous, intramuscular, subcutaneous or intraspinal infusion, not all injections. Hospice must be Medicare-certified and/or paid or state-licensed, and the practitioner or agent must identify the hospice patient on the prescription. The LTCF provision is not limited to narcotics. Retain the fax as required under 1304.04(h).",
       "teaching_note": "Read the three pathways separately: compounding for direct parenteral administration, LTCF resident, and qualifying hospice narcotic.",
       "authority": [
         {
@@ -478,7 +479,7 @@
     },
     {
       "rule_id": "UMPJE-R-0013",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U06"
@@ -491,7 +492,7 @@
       "applicability": [
         "Practitioners who actually qualify for the specified exemptions"
       ],
-      "exceptions": "Paper prescriptions also require the practitioner's name to be printed, stamped or typed and the signature. The eligibility conditions for each exemption must be verified separately.",
+      "exceptions": "Paper prescriptions also require the practitioner's name stamped, typed or handprinted and signed. The service identification number of a Public Health Service employee is the Social Security identification number under 1306.05(h). Exemption eligibility requires separate review.",
       "teaching_note": "Do not assume that every hospital employee can use the hospital's registration.",
       "authority": [
         {
@@ -550,7 +551,7 @@
     },
     {
       "rule_id": "UMPJE-R-0015",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U12"
@@ -559,7 +560,7 @@
       "title": "Emergency oral Schedule II: pharmacist duties",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "The dispensing pharmacist limits the quantity to the emergency period, immediately records the oral prescription with the required fields except the practitioner's signature, and makes a reasonable effort to verify an unfamiliar prescriber's identity.",
+      "statement": "The dispensing pharmacist limits the quantity to the emergency treatment period, immediately records the oral prescription with the required fields except the practitioner's signature, and makes a reasonable effort to verify that an unfamiliar prescriber is a registered individual practitioner. Dispensing beyond the emergency period requires a signed paper or compliant electronic prescription.",
       "applicability": [
         "Oral authorization received from the prescribing individual practitioner in a genuine emergency"
       ],
@@ -586,7 +587,7 @@
     },
     {
       "rule_id": "UMPJE-R-0016",
-      "version": 1,
+      "version": 2,
       "chapter": 11,
       "unit_ids": [
         "UMPJE-CH11-U13"
@@ -595,11 +596,11 @@
       "title": "Emergency oral Schedule II: follow-up and notification",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "Within seven days after the oral authorization the prescriber must cause the follow-up prescription to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within that period. It identifies emergency dispensing authorization and the date of the oral order; retain the linked paper or electronic record as required. Notify the nearest DEA office if the prescriber fails to deliver the required follow-up.",
+      "statement": "Within seven days after oral authorization, the prescribing practitioner must cause the follow-up prescription for the emergency quantity to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within those seven days. The follow-up identifies the emergency authorization and oral order date. Attach the paper follow-up to the written oral record or annotate the electronic record with the original authorization and oral order date.",
       "applicability": [
         "Dispensing pursuant to emergency oral Schedule II authorization"
       ],
-      "exceptions": "The rule distinguishes the paper attachment and electronic annotation procedures. Additional applicable law may be more restrictive.",
+      "exceptions": "Notify the nearest DEA office if the required follow-up is not delivered. Failure to notify voids the authority to dispense under this emergency exception. Other applicable law may impose additional requirements.",
       "teaching_note": "Start the clock from authorization, not from the end of the emergency or the date the patient returns.",
       "authority": [
         {
@@ -666,7 +667,7 @@
     },
     {
       "rule_id": "UMPJE-R-0018",
-      "version": 1,
+      "version": 2,
       "chapter": 12,
       "unit_ids": [
         "UMPJE-CH12-U02"
@@ -675,7 +676,7 @@
       "title": "Schedule III–IV filling and refill limits",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A Schedule III or IV prescription may not be filled or refilled more than six months after its issue date and may not be refilled more than five times. Additional oral refill authorization from the prescribing practitioner must remain within the original limits.",
+      "statement": "A Schedule III or IV prescription may not be filled or refilled more than six months after issue and may not be refilled more than five times. For additional oral refill authorization from the original prescribing practitioner, each additional refill quantity must not exceed the quantity authorized for the initial filling. Record the authorization date, refill quantity, number of additional refills and identity of the pharmacist receiving authorization. A new prescription is required beyond the five-refill or six-month limit.",
       "applicability": [
         "Schedule III or IV controlled prescription; refills must be authorized"
       ],
@@ -760,7 +761,7 @@
     },
     {
       "rule_id": "UMPJE-R-0020",
-      "version": 1,
+      "version": 2,
       "chapter": 12,
       "unit_ids": [
         "UMPJE-CH12-U05"
@@ -769,11 +770,11 @@
       "title": "Schedule II requested partial fill",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A Schedule II prescription may be partially filled on a qualifying patient or prescriber request if state law permits, federal and state law are satisfied and the aggregate quantity does not exceed the amount prescribed. The ordinary remainder deadline is 30 days after the written prescription date.",
+      "statement": "A Schedule II prescription may be partially filled at the request of the patient, issuing practitioner, parent or legal guardian of a minor patient, or an adult patient's caregiver named in a medical power of attorney, if not prohibited by state law and if the prescription and dispensing comply with federal and state law. Total dispensed cannot exceed the prescribed amount. If supplied, the ordinary remainder must be filled within 30 days after the prescription was written.",
       "applicability": [
         "Patient, prescriber, parent/guardian of a minor, or adult caregiver named in medical power of attorney as specified; record the request and quantity"
       ],
-      "exceptions": "Emergency oral requested partial fills have a 72-hour issue-date clock. Required request documentation differs by requester. A patient request does not override a prescriber-imposed partial quantity restriction.",
+      "exceptions": "For emergency oral prescriptions under this pathway, the remainder deadline is 72 hours after issue. The patient or eligible representative cannot request a quantity exceeding a prescriber-specified partial amount. Patient or eligible representative requests may be made in person, in signed writing, or by telephone to the pharmacist. A later practitioner request requires consultation with a pharmacist.",
       "teaching_note": "This is not an automatic extension of a stock-shortage partial fill. Identify the statutory pathway first.",
       "authority": [
         {
@@ -784,7 +785,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-08-21"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -804,7 +805,7 @@
     },
     {
       "rule_id": "UMPJE-R-0021",
-      "version": 1,
+      "version": 2,
       "chapter": 12,
       "unit_ids": [
         "UMPJE-CH12-U05"
@@ -813,11 +814,11 @@
       "title": "Requested partial-fill documentation",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "Document a prescriber-requested partial fill and the amount supplied. For a qualifying prescriber request after issuance, record the prescriber's identity, the date and time of the discussion, pharmacist initials and the authorization. For a patient or authorized representative request, record who requested it, the request date and quantity dispensed. Keep the dispensing information for each partial fill.",
+      "statement": "For partial filling requested when the prescriber issues the prescription, the prescriber specifies each partial quantity and the pharmacist records the quantity dispensed. If authorized later after consultation, the pharmacist records the authorization, practitioner name, discussion date and time, and pharmacist initials. For a patient or eligible representative request, record requester capacity, request date and quantity dispensed. Keep each dispensing's date, dispenser name or initials and other applicable information under 1306.22(c).",
       "applicability": [
         "Requested-partial-fill pathway; required prescription and dispensing records maintained"
       ],
-      "exceptions": "For electronic prescriptions, preserve the required linked electronic records. See exact subparagraph for the required wording and fields.",
+      "exceptions": "For electronic prescriptions, link required dispensing information to the individual prescription record. Consult 1306.13(b)(5) for the prescribed notation and format.",
       "teaching_note": "A verbal request is not a reason to skip the documentation trail.",
       "authority": [
         {
@@ -828,7 +829,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-08-21"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -840,7 +841,7 @@
     },
     {
       "rule_id": "UMPJE-R-0022",
-      "version": 1,
+      "version": 2,
       "chapter": 12,
       "unit_ids": [
         "UMPJE-CH12-U06"
@@ -849,11 +850,11 @@
       "title": "LTCF or terminal-illness partial fill",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A Schedule II prescription for an LTCF patient or a patient with medically documented terminal illness may be partially filled in dosage units. Record the qualifying status and each partial fill's date, quantity supplied, remaining authorized quantity and pharmacist identity. Do not exceed the prescribed total.",
+      "statement": "A Schedule II prescription for an LTCF patient or a patient with medically documented terminal illness may be partially filled in individual dosage units. When terminal-illness status is uncertain, contact the prescriber before partially filling; prescriber and pharmacist share responsibility for confirming terminal illness. Record the qualifying status and each partial fill's date, amount, remaining authorized quantity and dispensing pharmacist identity. Do not exceed the prescribed total.",
       "applicability": [
         "LTCF or medically documented terminal illness; contact the prescriber if terminal-illness status is uncertain"
       ],
-      "exceptions": "The prescription is valid for no more than 60 days from issuance, unless medication is discontinued earlier.",
+      "exceptions": "Validity is limited to 60 days from issuance unless medication is discontinued sooner. Missing the mandatory terminally ill or LTCF patient notation violates the Act. Computerized systems must meet the output, update and retrieval conditions in 1306.13(d).",
       "teaching_note": "Sixty days is the special validity window, not a refill allowance.",
       "authority": [
         {
@@ -908,7 +909,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-08-21"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -997,7 +998,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-08-28"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -1017,7 +1018,7 @@
     },
     {
       "rule_id": "UMPJE-R-0026",
-      "version": 1,
+      "version": 2,
       "chapter": 13,
       "unit_ids": [
         "UMPJE-CH13-U04"
@@ -1030,7 +1031,7 @@
       "applicability": [
         "Electronic controlled prescription transferred for initial dispensing"
       ],
-      "exceptions": "Software may capture required data, but the pharmacists must ensure accuracy.",
+      "exceptions": "The receiving record must identify the transfer. Software may capture required fields, but the pharmacists must ensure the data are complete and accurate. Both pharmacies retain records for two years from the transfer date.",
       "teaching_note": "The retention trigger is transfer date, not the last refill.",
       "authority": [
         {
@@ -1041,7 +1042,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-08-28"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -1098,7 +1099,7 @@
     },
     {
       "rule_id": "UMPJE-R-0028",
-      "version": 1,
+      "version": 2,
       "chapter": 13,
       "unit_ids": [
         "UMPJE-CH13-U04"
@@ -1111,7 +1112,7 @@
       "applicability": [
         "Refill transfer under 1306.25, including shared-database transfers"
       ],
-      "exceptions": "The paper and electronic subparagraphs specify distinct required details; use the exact reference when auditing a form.",
+      "exceptions": "The paper and electronic subparagraphs require distinct fields; the exact checklist includes original issue and dispensing information as applicable, authorized and remaining refills, prior refill dates and locations, pharmacy name/address/DEA registration and prescription number, and pharmacist identities. For electronic transfer, include the original electronic prescription data and receiving pharmacist's name. Pharmacies accessing the same record must satisfy manual-mode information requirements. See 1306.25(b)–(d).",
       "teaching_note": "Initial EPCS transfer retention starts at transfer; refill transfer retention starts at the last refill.",
       "authority": [
         {
@@ -1142,7 +1143,7 @@
     },
     {
       "rule_id": "UMPJE-R-0029",
-      "version": 1,
+      "version": 2,
       "chapter": 22,
       "unit_ids": [
         "UMPJE-CH22-U01",
@@ -1156,7 +1157,7 @@
       "applicability": [
         "Registered dispenser; inventory at the registered location and activity as required"
       ],
-      "exceptions": "Separate-location/activity rules and specific exceptions apply. The inventory does not authorize retaining or redistributing patient-returned medication.",
+      "exceptions": "Keep an accurate written, typed or printed inventory at the registered location; promptly transcribe oral recordings. Separate inventories by registered location and independent registered activity are required subject to the specified exception. Stock under the registrant's control at an unregistered location belongs in the responsible registered location's inventory. Collection inventory under 1304.11(e)(7) is separate; the general inventory rule does not authorize opening sealed collection liners or redistributing patient-returned medication.",
       "teaching_note": "Inventory is an accountability record, not just a count of currently saleable bottles.",
       "authority": [
         {
@@ -1303,7 +1304,7 @@
     },
     {
       "rule_id": "UMPJE-R-0033",
-      "version": 1,
+      "version": 2,
       "chapter": 22,
       "unit_ids": [
         "UMPJE-CH22-U08"
@@ -1316,7 +1317,7 @@
       "applicability": [
         "Pharmacy controlled-substance records"
       ],
-      "exceptions": "The red C marking is at least one inch high in the lower right corner. A qualifying computer system identifying prescriptions by number and retrieving by prescriber, patient, drug and dispensing date waives that marking requirement.",
+      "exceptions": "Schedule II paper prescriptions are maintained at the registered location in a separate file. For the readily retrievable mixed-paper-file method, stamp a red C at least one inch high in the lower right corner at initial filing; file with Schedule I–II prescriptions or the consecutively numbered noncontrolled file. A qualifying computer system identifying prescriptions by number and retrieving original documents by prescriber, patient, drug and dispensing date waives the marking.",
       "teaching_note": "Separate storage, separate paper files and retrievability are different record concepts.",
       "authority": [
         {
@@ -1347,7 +1348,7 @@
     },
     {
       "rule_id": "UMPJE-R-0034",
-      "version": 1,
+      "version": 2,
       "chapter": 22,
       "unit_ids": [
         "UMPJE-CH22-U09",
@@ -1357,11 +1358,11 @@
       "title": "General retention and electronic accessibility",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "The general federal retention period for records required under Part 1304 is at least two years from the inventory or record date. Electronic controlled-prescription records must comply with Part 1311 and remain readily retrievable at the registered location; a remote computer may hold the records if accessibility requirements are satisfied.",
+      "statement": "Part 1304 generally requires records and inventories to be retained and available for DEA inspection and copying for at least two years from the inventory or record date. Electronic controlled prescriptions must be in a Part 1311-compliant application, readily retrievable at the registered location, capable of producing understandable printouts or transfers, and sortable by prescriber, patient, drug and fill date. Remote computer storage is permitted if those requirements are met.",
       "applicability": [
         "DEA-registered pharmacy; Part 1304 records and inventories"
       ],
-      "exceptions": "Specific records may have distinct requirements and retention triggers; exceptions and any stricter applicable rules require separate review.",
+      "exceptions": "Specified financial and shipping records have a central-recordkeeping exception with notice and access conditions under 1304.04(a)(1); executed order forms are excluded from that exception. Other approved central-record locations and specific retention triggers require separate review.",
       "teaching_note": "Do not equate a two-year general minimum with the specific two-year retention triggers for transfers.",
       "authority": [
         {
@@ -1392,7 +1393,7 @@
     },
     {
       "rule_id": "UMPJE-R-0035",
-      "version": 1,
+      "version": 2,
       "chapter": 24,
       "unit_ids": [
         "UMPJE-CH24-U01"
@@ -1401,7 +1402,7 @@
       "title": "Theft versus significant loss",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "A registrant reports any theft or a significant loss of controlled substances. In evaluating significance, consider quantity relative to business, the drug involved, patterns of loss, access by specific people or activities, diversion potential and local trends.",
+      "statement": "A registrant subject to 1301.76(b) reports theft or significant loss of controlled substances. Evaluate significance by considering the quantity relative to the business, the specific drug, particular people or activities with access, loss patterns and randomness, results of efforts to resolve the losses, likely diversion targets and local diversion indicators.",
       "applicability": [
         "DEA registrant subject to practitioner security controls"
       ],
@@ -1452,7 +1453,7 @@
           "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
           "checked_at": "2026-12-03",
           "operative_text_as_of": "2026-12-01",
-          "historical_effective_date": null
+          "historical_effective_date": "2023-07-24"
         }
       ],
       "permission": "PUBLIC_GOVERNMENT_LAW; independently paraphrased",
@@ -1478,7 +1479,7 @@
     },
     {
       "rule_id": "UMPJE-R-0037",
-      "version": 1,
+      "version": 2,
       "chapter": 24,
       "unit_ids": [
         "UMPJE-CH24-U03"
@@ -1487,7 +1488,7 @@
       "title": "Central-fill shipment loss responsibility",
       "category": "FEDERAL",
       "jurisdiction": "United States (federal baseline)",
-      "statement": "When a central fill pharmacy contracts with a carrier for transport to the retail pharmacy, the central fill pharmacy is responsible for reporting controlled-substance loss in transit. When the retail pharmacy contracts for retrieval from central fill, the retail pharmacy is responsible.",
+      "statement": "When a central fill pharmacy contracts with a private, common or contract carrier to transport filled prescriptions to a retail pharmacy, central fill reports discovered in-transit losses using DEA Form 106. When the retail pharmacy contracts with the carrier to retrieve filled prescriptions from central fill, retail reports the loss. Both must follow the applicable carrier selection requirements.",
       "applicability": [
         "Central-fill filled prescriptions transported by the contracted carrier"
       ],
@@ -1524,15 +1525,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Under federal law, which combination is required for an individual practitioner to issue a controlled substance prescription?",
       "options": [
-        "State prescribing authority and a DEA registration or applicable exemption",
-        "DEA registration alone, regardless of state prescribing authority",
-        "State prescribing authority alone, even when DEA registration is required"
+        "DEA registration plus institutional privileges, regardless of jurisdictional prescribing authority",
+        "Jurisdictional prescribing authority plus DEA registration or an applicable exemption",
+        "Jurisdictional prescribing authority alone when no registration exemption applies"
       ],
-      "correct": "A",
+      "correct": "B",
       "rationales": [
-        "Both jurisdictional authority and registration or exemption are required under 1306.03(a).",
-        "DEA registration does not replace state authority.",
-        "The federal registration or exemption condition still applies."
+        "Registration and institutional privileges do not replace jurisdictional authority.",
+        "1306.03(a) requires both jurisdictional authorization and registration or exemption.",
+        "Without an applicable exemption, federal registration is required."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1549,15 +1550,15 @@
       "kind": "SHORT_APPLICATION",
       "stem": "A controlled prescription contains every required field, but the pharmacist knows it was issued outside the usual course of professional practice. What is the pharmacist's duty?",
       "options": [
-        "Fill it because all required fields are present.",
-        "Do not knowingly fill the invalid prescription.",
-        "Fill it if the patient accepts responsibility."
+        "Dispense after documenting active DEA registration.",
+        "Dispense if a second pharmacist verifies the required prescription fields.",
+        "Do not knowingly dispense the invalid prescription."
       ],
-      "correct": "B",
+      "correct": "C",
       "rationales": [
-        "Formal completeness does not establish a legitimate medical purpose.",
-        "1306.04(a) imposes corresponding responsibility and prohibits knowingly filling an invalid order.",
-        "Patient acceptance does not eliminate the pharmacist's responsibility."
+        "Registration alone does not establish legitimate medical purpose.",
+        "Verification of formal fields cannot cure a knowingly invalid order.",
+        "1306.04(a) imposes corresponding responsibility and prohibits knowingly filling an invalid order."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1572,17 +1573,17 @@
       ],
       "type": "SBA",
       "kind": "DIRECT_KNOWLEDGE",
-      "stem": "Which item is part of the ordinary federal controlled prescription requirements?",
+      "stem": "Which patient detail is required for an ordinary federal controlled prescription under 21 CFR 1306.05(a)?",
       "options": [
-        "The pharmacy's business hours",
-        "The patient's insurance group number",
-        "The patient's full address"
+        "The patient's date of birth",
+        "The patient's full address",
+        "The patient's insurance identification number"
       ],
-      "correct": "C",
+      "correct": "B",
       "rationales": [
-        "Business hours are not a field listed in 1306.05(a).",
-        "An insurance group number is not a field listed in 1306.05(a).",
-        "The patient's full name and address are required."
+        "Date of birth is not among the ordinary federal fields; other law may require it.",
+        "The patient's full name and address are required.",
+        "Insurance identification is not an ordinary federal field."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1600,14 +1601,14 @@
       "stem": "Which is the federal aggregate supply limit under the qualifying multiple Schedule II prescription pathway?",
       "options": [
         "Up to 90 days",
-        "Up to 180 days",
-        "Up to one year"
+        "Up to 60 days",
+        "Up to 30 days"
       ],
       "correct": "A",
       "rationales": [
-        "1306.12(b) allows up to a 90-day total when all conditions are satisfied.",
-        "The provision does not establish a 180-day total.",
-        "The provision does not establish a one-year total."
+        "1306.12(b) permits a total of up to 90 days if all conditions are met.",
+        "Sixty days is not the federal aggregate cap under this pathway.",
+        "Thirty days is not the federal aggregate cap under this pathway."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1625,15 +1626,15 @@
       "kind": "SHORT_APPLICATION",
       "stem": "A retail pharmacy receives a routine fax of a signed paper Schedule II prescription for a community patient who does not qualify for a fax-as-original exception. What is required before ordinary dispensing?",
       "options": [
-        "A second copy of the same fax",
-        "The original manually signed prescription",
-        "A verbal confirmation from the patient"
+        "A second fax of the same signed paper prescription sent by the practitioner",
+        "Routine telephone confirmation of the fax without an emergency",
+        "The original manually signed prescription presented for review"
       ],
-      "correct": "B",
+      "correct": "C",
       "rationales": [
-        "A duplicate fax does not replace the original.",
-        "1306.11(a) requires the original before dispensing in this circumstance.",
-        "Patient confirmation cannot replace the original required prescription."
+        "A duplicate fax does not meet the original-paper requirement.",
+        "Ordinary oral confirmation is not the distinct emergency oral exception.",
+        "1306.11(a) requires the original before dispensing absent an exception."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1650,15 +1651,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Under the federal emergency oral Schedule II rule, when must the prescriber cause the follow-up prescription to be delivered, subject to the specific mailing provision?",
       "options": [
+        "Within seven days after oral authorization",
         "Within 72 hours of the first dispensing",
-        "Within 30 days of the oral authorization",
-        "Within seven days after oral authorization"
+        "Within 30 days of the oral authorization"
       ],
-      "correct": "C",
+      "correct": "A",
       "rationales": [
+        "1306.11(d)(4) sets seven days; a mailed paper prescription must be postmarked within that period.",
         "The 72-hour rule concerns certain partial-fill pathways, not this follow-up.",
-        "Thirty days is not the federal emergency oral follow-up interval.",
-        "1306.11(d)(4) sets seven days; a mailed paper prescription must be postmarked within that period."
+        "Thirty days is not the federal emergency oral follow-up interval."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1676,14 +1677,14 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "What is the maximum number of authorized refills under one Schedule IV prescription within the federal time limit?",
       "options": [
-        "Five",
         "Three",
+        "Five",
         "Six"
       ],
-      "correct": "A",
+      "correct": "B",
       "rationales": [
-        "1306.22(a) allows no more than five authorized refills within six months of issuance.",
         "Three is not the federal maximum under this provision.",
+        "1306.22(a) allows no more than five authorized refills within six months of issuance.",
         "The original fill is distinct; six refills exceed the maximum."
       ],
       "scope": "FEDERAL_ONLY",
@@ -1705,13 +1706,13 @@
       "options": [
         "When the prescription was issued",
         "When the first partial fill occurred",
-        "When the pharmacy receives replacement stock"
+        "When the prescriber was notified of the shortage"
       ],
       "correct": "B",
       "rationales": [
-        "The issue-date clock pertains to other partial-fill pathways.",
-        "1306.13(a) gives 72 hours from the first partial filling.",
-        "Arrival of stock does not reset the legal clock."
+        "The issue-date clock applies to a distinct requested partial-fill pathway.",
+        "1306.13(a) starts the shortage clock at the first partial filling.",
+        "Prescriber notification does not start the shortage clock."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1779,15 +1780,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Which event starts the two-year record-retention period for a qualifying initial-dispensing electronic controlled prescription transfer?",
       "options": [
-        "The last authorized refill",
-        "The date of the transfer",
-        "The patient's first visit to the receiving pharmacy"
+        "The date of issue of the original prescription",
+        "The date of first dispensing by the receiving pharmacy",
+        "The date of the transfer"
       ],
-      "correct": "B",
+      "correct": "C",
       "rationales": [
-        "The last refill is the distinct 1306.25 refill-transfer retention trigger.",
-        "1306.08(h) measures retention from transfer date.",
-        "A patient visit is not the legal trigger."
+        "Issue date is not this transfer-record trigger.",
+        "Dispensing date is not this transfer-retention trigger.",
+        "1306.08(h) measures retention from transfer date."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1804,15 +1805,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Two pharmacies share a qualifying real-time online database. Under federal law, what limits their Schedule III–V refill transfers when state law permits?",
       "options": [
-        "A universal two-transfer cap",
-        "No limit, even after authorized refills are exhausted",
-        "The remaining authorized and legally permitted refills"
+        "The remaining authorized and legally permitted refills",
+        "One transfer even when both pharmacies share a real-time database",
+        "An unlimited number of transfers regardless of remaining authorized refills"
       ],
-      "correct": "C",
+      "correct": "A",
       "rationales": [
-        "1306.25(a) has a shared-database exception to the ordinary one-time rule, not a two-transfer rule.",
-        "Sharing data does not create additional refills.",
-        "The exception allows transfer up to the authorized and legally permitted refills."
+        "The shared-database exception remains limited by law and prescriber authorization.",
+        "1306.25(a) provides an exception to the one-time limit for a qualifying real-time database.",
+        "Shared access does not create new refills."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1829,15 +1830,15 @@
       "kind": "SHORT_APPLICATION",
       "stem": "A new registrant begins dispensing operations with no controlled stock on hand. What is required for the initial inventory?",
       "options": [
-        "Record an initial inventory showing zero stock.",
-        "Wait until the first controlled drug is received.",
-        "Use the first purchase invoice instead of an initial inventory."
+        "Take the initial inventory when the first controlled stock arrives.",
+        "Take the initial inventory at the first dispensing of a controlled substance.",
+        "Record an initial inventory showing zero stock."
       ],
-      "correct": "A",
+      "correct": "C",
       "rationales": [
-        "1304.11(b) requires an initial inventory even when no controlled substances are on hand.",
-        "Zero stock does not postpone the initial inventory.",
-        "An invoice is not a substitute for the initial inventory."
+        "Zero stock does not defer the initial inventory until receipt.",
+        "Zero stock does not defer the initial inventory until the first dispensing.",
+        "1304.11(b) requires a record of the absence of stock at commencement."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1879,15 +1880,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "What is the general federal maximum interval between controlled-substance inventories?",
       "options": [
+        "Two years",
         "Six months",
-        "One year",
-        "Two years"
+        "One year"
       ],
-      "correct": "C",
+      "correct": "A",
       "rationales": [
+        "1304.11(c) requires an inventory at least every two years.",
         "Six months is not the general federal interval.",
-        "State law may be more frequent, but this is not the general federal interval.",
-        "1304.11(c) requires an inventory at least every two years."
+        "State law may be more frequent, but this is not the general federal interval."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1904,15 +1905,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "After discovering theft of a controlled substance, how soon must a registrant subject to 1301.76(b) provide the initial written DEA notice?",
       "options": [
+        "Within one calendar day in every case",
         "Within one business day",
-        "Within seven days",
         "Within 45 days"
       ],
-      "correct": "A",
+      "correct": "B",
       "rationales": [
-        "The initial written notice is due within one business day of discovery.",
-        "Seven days is not the theft-notice deadline.",
-        "Forty-five days applies to the separate completed electronic Form 106."
+        "The provision specifies a business-day deadline.",
+        "1301.76(b) sets one business day from discovery.",
+        "Forty-five days is the separate electronic Form 106 deadline."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1929,15 +1930,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Which is the federal deadline for the complete electronic DEA Form 106 after discovery of reportable theft or significant loss?",
       "options": [
-        "One business day",
         "45 days",
+        "30 days",
         "60 days"
       ],
-      "correct": "B",
+      "correct": "A",
       "rationales": [
-        "One business day applies to initial written notification.",
-        "1301.76(b) specifies 45 days after discovery for the complete and accurate electronic Form 106.",
-        "Sixty days is not the deadline under this provision."
+        "1301.76(b) specifies 45 days from discovery.",
+        "Thirty days is not the Form 106 deadline.",
+        "Sixty days exceeds the federal deadline."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",
@@ -1954,15 +1955,15 @@
       "kind": "DIRECT_KNOWLEDGE",
       "stem": "Which statement correctly distinguishes theft from significant loss under 1301.76(b)?",
       "options": [
-        "A theft is reportable only if at least 100 dosage units are missing.",
-        "Any inventory discrepancy automatically establishes theft.",
-        "A theft is reportable; a loss must be evaluated for significance."
+        "Theft and loss are reportable only if significant.",
+        "Theft and every loss are reportable regardless of significance.",
+        "Any theft is reportable; a loss must be evaluated for significance."
       ],
       "correct": "C",
       "rationales": [
-        "The regulation does not impose this numerical threshold on theft reporting.",
-        "A discrepancy may have another explanation and should be investigated.",
-        "The regulation requires notice of theft or significant loss and lists significance factors."
+        "The significance qualifier applies to loss, not theft.",
+        "The rule requires reporting significant loss, not every loss.",
+        "1301.76(b) distinguishes theft from significant loss."
       ],
       "scope": "FEDERAL_ONLY",
       "status": "AUDIT_PENDING",

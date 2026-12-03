@@ -1,6 +1,6 @@
 # Chapter 24 — Theft, Loss and Drug Disposal
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -16,7 +16,7 @@ A missing quantity and a theft are not automatically the same thing. Identify th
 
 ### Theft versus significant loss — UMPJE-R-0035
 
-**Rule.** A registrant reports any theft or a significant loss of controlled substances. In evaluating significance, consider quantity relative to business, the drug involved, patterns of loss, access by specific people or activities, diversion potential and local trends.
+**Rule.** A registrant subject to 1301.76(b) reports theft or significant loss of controlled substances. Evaluate significance by considering the quantity relative to the business, the specific drug, particular people or activities with access, loss patterns and randomness, results of efforts to resolve the losses, likely diversion targets and local diversion indicators.
 
 **When it applies.** DEA registrant subject to practitioner security controls.
 
@@ -40,7 +40,7 @@ A missing quantity and a theft are not automatically the same thing. Identify th
 
 ### Central-fill shipment loss responsibility — UMPJE-R-0037
 
-**Rule.** When a central fill pharmacy contracts with a carrier for transport to the retail pharmacy, the central fill pharmacy is responsible for reporting controlled-substance loss in transit. When the retail pharmacy contracts for retrieval from central fill, the retail pharmacy is responsible.
+**Rule.** When a central fill pharmacy contracts with a private, common or contract carrier to transport filled prescriptions to a retail pharmacy, central fill reports discovered in-transit losses using DEA Form 106. When the retail pharmacy contracts with the carrier to retrieve filled prescriptions from central fill, retail reports the loss. Both must follow the applicable carrier selection requirements.
 
 **When it applies.** Central-fill filled prescriptions transported by the contracted carrier.
 
@@ -82,15 +82,15 @@ Each item is a three-option single-best-answer question, independently authored 
 
 After discovering theft of a controlled substance, how soon must a registrant subject to 1301.76(b) provide the initial written DEA notice?
 
-A. Within one business day
-B. Within seven days
+A. Within one calendar day in every case
+B. Within one business day
 C. Within 45 days
 
-**Proposed answer: A.**
+**Proposed answer: B.**
 
-- A — The initial written notice is due within one business day of discovery.
-- B — Seven days is not the theft-notice deadline.
-- C — Forty-five days applies to the separate completed electronic Form 106.
+- A — The provision specifies a business-day deadline.
+- B — 1301.76(b) sets one business day from discovery.
+- C — Forty-five days is the separate electronic Form 106 deadline.
 
 Rule references: UMPJE-R-0036.
 
@@ -98,15 +98,15 @@ Rule references: UMPJE-R-0036.
 
 Which is the federal deadline for the complete electronic DEA Form 106 after discovery of reportable theft or significant loss?
 
-A. One business day
-B. 45 days
+A. 45 days
+B. 30 days
 C. 60 days
 
-**Proposed answer: B.**
+**Proposed answer: A.**
 
-- A — One business day applies to initial written notification.
-- B — 1301.76(b) specifies 45 days after discovery for the complete and accurate electronic Form 106.
-- C — Sixty days is not the deadline under this provision.
+- A — 1301.76(b) specifies 45 days from discovery.
+- B — Thirty days is not the Form 106 deadline.
+- C — Sixty days exceeds the federal deadline.
 
 Rule references: UMPJE-R-0036.
 
@@ -114,15 +114,15 @@ Rule references: UMPJE-R-0036.
 
 Which statement correctly distinguishes theft from significant loss under 1301.76(b)?
 
-A. A theft is reportable only if at least 100 dosage units are missing.
-B. Any inventory discrepancy automatically establishes theft.
-C. A theft is reportable; a loss must be evaluated for significance.
+A. Theft and loss are reportable only if significant.
+B. Theft and every loss are reportable regardless of significance.
+C. Any theft is reportable; a loss must be evaluated for significance.
 
 **Proposed answer: C.**
 
-- A — The regulation does not impose this numerical threshold on theft reporting.
-- B — A discrepancy may have another explanation and should be investigated.
-- C — The regulation requires notice of theft or significant loss and lists significance factors.
+- A — The significance qualifier applies to loss, not theft.
+- B — The rule requires reporting significant loss, not every loss.
+- C — 1301.76(b) distinguishes theft from significant loss.
 
 Rule references: UMPJE-R-0035.
 
@@ -143,3 +143,5 @@ Even the objectives listed in section 2 are only partially covered until the rem
 ## 9. Official sources
 
 - [21 CFR Part 1301 — Registration of Manufacturers, Distributors, and Dispensers of Controlled Substances](https://www.ecfr.gov/current/title-21/chapter-II/part-1301) (displayed text as of 2026-12-01; checked 2026-12-03).
+
+Amendment date for UMPJE-R-0036: 2023-07-24 ([Federal Register](https://www.federalregister.gov/d/2023-13085)); this date concerns the relevant regulatory amendment, not all older duties.

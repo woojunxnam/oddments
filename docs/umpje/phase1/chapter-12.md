@@ -1,6 +1,6 @@
 # Chapter 12 — Filling, Refilling and Partial Filling
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -32,7 +32,7 @@ A refill is not the same as a partial fill. Identify why the quantity is being d
 
 ### Schedule III–IV filling and refill limits — UMPJE-R-0018
 
-**Rule.** A Schedule III or IV prescription may not be filled or refilled more than six months after its issue date and may not be refilled more than five times. Additional oral refill authorization from the prescribing practitioner must remain within the original limits.
+**Rule.** A Schedule III or IV prescription may not be filled or refilled more than six months after issue and may not be refilled more than five times. For additional oral refill authorization from the original prescribing practitioner, each additional refill quantity must not exceed the quantity authorized for the initial filling. Record the authorization date, refill quantity, number of additional refills and identity of the pharmacist receiving authorization. A new prescription is required beyond the five-refill or six-month limit.
 
 **When it applies.** Schedule III or IV controlled prescription; refills must be authorized.
 
@@ -56,11 +56,11 @@ A refill is not the same as a partial fill. Identify why the quantity is being d
 
 ### Schedule II requested partial fill — UMPJE-R-0020
 
-**Rule.** A Schedule II prescription may be partially filled on a qualifying patient or prescriber request if state law permits, federal and state law are satisfied and the aggregate quantity does not exceed the amount prescribed. The ordinary remainder deadline is 30 days after the written prescription date.
+**Rule.** A Schedule II prescription may be partially filled at the request of the patient, issuing practitioner, parent or legal guardian of a minor patient, or an adult patient's caregiver named in a medical power of attorney, if not prohibited by state law and if the prescription and dispensing comply with federal and state law. Total dispensed cannot exceed the prescribed amount. If supplied, the ordinary remainder must be filled within 30 days after the prescription was written.
 
 **When it applies.** Patient, prescriber, parent/guardian of a minor, or adult caregiver named in medical power of attorney as specified; record the request and quantity.
 
-**Limits and exceptions.** Emergency oral requested partial fills have a 72-hour issue-date clock. Required request documentation differs by requester. A patient request does not override a prescriber-imposed partial quantity restriction.
+**Limits and exceptions.** For emergency oral prescriptions under this pathway, the remainder deadline is 72 hours after issue. The patient or eligible representative cannot request a quantity exceeding a prescriber-specified partial amount. Patient or eligible representative requests may be made in person, in signed writing, or by telephone to the pharmacist. A later practitioner request requires consultation with a pharmacist.
 
 **Why this matters.** This is not an automatic extension of a stock-shortage partial fill. Identify the statutory pathway first.
 
@@ -68,11 +68,11 @@ A refill is not the same as a partial fill. Identify why the quantity is being d
 
 ### Requested partial-fill documentation — UMPJE-R-0021
 
-**Rule.** Document a prescriber-requested partial fill and the amount supplied. For a qualifying prescriber request after issuance, record the prescriber's identity, the date and time of the discussion, pharmacist initials and the authorization. For a patient or authorized representative request, record who requested it, the request date and quantity dispensed. Keep the dispensing information for each partial fill.
+**Rule.** For partial filling requested when the prescriber issues the prescription, the prescriber specifies each partial quantity and the pharmacist records the quantity dispensed. If authorized later after consultation, the pharmacist records the authorization, practitioner name, discussion date and time, and pharmacist initials. For a patient or eligible representative request, record requester capacity, request date and quantity dispensed. Keep each dispensing's date, dispenser name or initials and other applicable information under 1306.22(c).
 
 **When it applies.** Requested-partial-fill pathway; required prescription and dispensing records maintained.
 
-**Limits and exceptions.** For electronic prescriptions, preserve the required linked electronic records. See exact subparagraph for the required wording and fields.
+**Limits and exceptions.** For electronic prescriptions, link required dispensing information to the individual prescription record. Consult 1306.13(b)(5) for the prescribed notation and format.
 
 **Why this matters.** A verbal request is not a reason to skip the documentation trail.
 
@@ -80,11 +80,11 @@ A refill is not the same as a partial fill. Identify why the quantity is being d
 
 ### LTCF or terminal-illness partial fill — UMPJE-R-0022
 
-**Rule.** A Schedule II prescription for an LTCF patient or a patient with medically documented terminal illness may be partially filled in dosage units. Record the qualifying status and each partial fill's date, quantity supplied, remaining authorized quantity and pharmacist identity. Do not exceed the prescribed total.
+**Rule.** A Schedule II prescription for an LTCF patient or a patient with medically documented terminal illness may be partially filled in individual dosage units. When terminal-illness status is uncertain, contact the prescriber before partially filling; prescriber and pharmacist share responsibility for confirming terminal illness. Record the qualifying status and each partial fill's date, amount, remaining authorized quantity and dispensing pharmacist identity. Do not exceed the prescribed total.
 
 **When it applies.** LTCF or medically documented terminal illness; contact the prescriber if terminal-illness status is uncertain.
 
-**Limits and exceptions.** The prescription is valid for no more than 60 days from issuance, unless medication is discontinued earlier.
+**Limits and exceptions.** Validity is limited to 60 days from issuance unless medication is discontinued sooner. Missing the mandatory terminally ill or LTCF patient notation violates the Act. Computerized systems must meet the output, update and retrieval conditions in 1306.13(d).
 
 **Why this matters.** Sixty days is the special validity window, not a refill allowance.
 
@@ -156,14 +156,14 @@ Each item is a three-option single-best-answer question, independently authored 
 
 What is the maximum number of authorized refills under one Schedule IV prescription within the federal time limit?
 
-A. Five
-B. Three
+A. Three
+B. Five
 C. Six
 
-**Proposed answer: A.**
+**Proposed answer: B.**
 
-- A — 1306.22(a) allows no more than five authorized refills within six months of issuance.
-- B — Three is not the federal maximum under this provision.
+- A — Three is not the federal maximum under this provision.
+- B — 1306.22(a) allows no more than five authorized refills within six months of issuance.
 - C — The original fill is distinct; six refills exceed the maximum.
 
 Rule references: UMPJE-R-0017, UMPJE-R-0018.
@@ -174,13 +174,13 @@ A pharmacy cannot supply the full amount of a routine Schedule II prescription a
 
 A. When the prescription was issued
 B. When the first partial fill occurred
-C. When the pharmacy receives replacement stock
+C. When the prescriber was notified of the shortage
 
 **Proposed answer: B.**
 
-- A — The issue-date clock pertains to other partial-fill pathways.
-- B — 1306.13(a) gives 72 hours from the first partial filling.
-- C — Arrival of stock does not reset the legal clock.
+- A — The issue-date clock applies to a distinct requested partial-fill pathway.
+- B — 1306.13(a) starts the shortage clock at the first partial filling.
+- C — Prescriber notification does not start the shortage clock.
 
 Rule references: UMPJE-R-0019, UMPJE-R-0020, UMPJE-R-0023.
 
@@ -212,3 +212,9 @@ Even the objectives listed in section 2 are only partially covered until the rem
 ## 9. Official sources
 
 - [21 CFR Part 1306 — Prescriptions](https://www.ecfr.gov/current/title-21/chapter-II/part-1306) (displayed text as of 2026-12-01; checked 2026-12-03).
+
+Amendment date for UMPJE-R-0020: 2023-08-21 ([Federal Register](https://www.federalregister.gov/d/2023-15508)); this date concerns the relevant regulatory amendment, not all older duties.
+
+Amendment date for UMPJE-R-0021: 2023-08-21 ([Federal Register](https://www.federalregister.gov/d/2023-15508)); this date concerns the relevant regulatory amendment, not all older duties.
+
+Amendment date for UMPJE-R-0023: 2023-08-21 ([Federal Register](https://www.federalregister.gov/d/2023-15508)); this date concerns the relevant regulatory amendment, not all older duties.

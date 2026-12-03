@@ -13,3 +13,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 1A production (2026-12-03)
 
 [Open the federal controlled-substance draft packet](phase1/README.md). 37 author source-checked federal rule records, 36 partially addressed learning units, and 18 original SBA drafts. Independent audit and public release are pending; the Phase 0 planning baseline remains unchanged.
+
+## Phase 1A-QA (2026-12-03)
+
+[Verification Standard v1.1](VERIFICATION_STANDARD_V1_1.md) · [Second-pass QA and correction ledger](phase1/audit/PHASE1A_QA.md). Draft only; independent audit and release pending.

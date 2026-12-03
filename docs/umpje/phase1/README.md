@@ -30,7 +30,7 @@ This first production batch covers federal prescription validity, controlled pre
 - 37 author source-checked rules; **0 independently audited, 0 released**.
 - 18 original draft questions; **0 released**.
 - 6 hold groups covering 32 identified units. A hold may coexist with partial federal coverage. The untouched unit list and the original matrix remain the authoritative backlog.
-- Source as-of dates describe the displayed operative text, not the historical effective dates. Historical effective dates have not been independently established and remain null. That and the required independent audit/adjudication prevent release.
+- Source as-of dates describe the displayed operative text, not the historical effective dates. Relevant 2023 amendment dates are documented for six records; remaining historical dates are unresolved. That and the required independent audit/adjudication prevent release.
 
 ## Hold register
 
@@ -48,3 +48,7 @@ Phase 1B: Chapters 10 (schedules, classification and nonprescription sales), 21 
 ## Validation and release boundary
 
 The draft validator checks structure and deliberately rejects release claims. It is not an independent legal audit or a full release system. The rule content is not a released canonical rule set; semantic hash generation and independent adjudication infrastructure are required before a released status is possible. Chapter files are review artifacts, not public site output. No actual examination questions or recalled materials are used.
+
+## Phase 1A-QA (2026-12-03)
+
+[Second-pass review ledger](audit/PHASE1A_QA.md) · [Verification Standard v1.1](../VERIFICATION_STANDARD_V1_1.md). The 37 rule records and 18 draft question keys were re-examined, with revisions synchronized to the study guides. No independent review or release. The original author QA file remains historical evidence.

@@ -1,6 +1,6 @@
 # Chapter 13 — Prescription Transfers and PDMP
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -33,7 +33,7 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 **When it applies.** Electronic controlled prescription transferred for initial dispensing.
 
-**Limits and exceptions.** Software may capture required data, but the pharmacists must ensure accuracy.
+**Limits and exceptions.** The receiving record must identify the transfer. Software may capture required fields, but the pharmacists must ensure the data are complete and accurate. Both pharmacies retain records for two years from the transfer date.
 
 **Why this matters.** The retention trigger is transfer date, not the last refill.
 
@@ -57,7 +57,7 @@ Separate an initial-dispensing transfer from a transfer for refills. Federal aut
 
 **When it applies.** Refill transfer under 1306.25, including shared-database transfers.
 
-**Limits and exceptions.** The paper and electronic subparagraphs specify distinct required details; use the exact reference when auditing a form.
+**Limits and exceptions.** The paper and electronic subparagraphs require distinct fields; the exact checklist includes original issue and dispensing information as applicable, authorized and remaining refills, prior refill dates and locations, pharmacy name/address/DEA registration and prescription number, and pharmacist identities. For electronic transfer, include the original electronic prescription data and receiving pharmacist's name. Pharmacies accessing the same record must satisfy manual-mode information requirements. See 1306.25(b)–(d).
 
 **Why this matters.** Initial EPCS transfer retention starts at transfer; refill transfer retention starts at the last refill.
 
@@ -113,15 +113,15 @@ Rule references: UMPJE-R-0025.
 
 Which event starts the two-year record-retention period for a qualifying initial-dispensing electronic controlled prescription transfer?
 
-A. The last authorized refill
-B. The date of the transfer
-C. The patient's first visit to the receiving pharmacy
+A. The date of issue of the original prescription
+B. The date of first dispensing by the receiving pharmacy
+C. The date of the transfer
 
-**Proposed answer: B.**
+**Proposed answer: C.**
 
-- A — The last refill is the distinct 1306.25 refill-transfer retention trigger.
-- B — 1306.08(h) measures retention from transfer date.
-- C — A patient visit is not the legal trigger.
+- A — Issue date is not this transfer-record trigger.
+- B — Dispensing date is not this transfer-retention trigger.
+- C — 1306.08(h) measures retention from transfer date.
 
 Rule references: UMPJE-R-0026, UMPJE-R-0028.
 
@@ -129,15 +129,15 @@ Rule references: UMPJE-R-0026, UMPJE-R-0028.
 
 Two pharmacies share a qualifying real-time online database. Under federal law, what limits their Schedule III–V refill transfers when state law permits?
 
-A. A universal two-transfer cap
-B. No limit, even after authorized refills are exhausted
-C. The remaining authorized and legally permitted refills
+A. The remaining authorized and legally permitted refills
+B. One transfer even when both pharmacies share a real-time database
+C. An unlimited number of transfers regardless of remaining authorized refills
 
-**Proposed answer: C.**
+**Proposed answer: A.**
 
-- A — 1306.25(a) has a shared-database exception to the ordinary one-time rule, not a two-transfer rule.
-- B — Sharing data does not create additional refills.
-- C — The exception allows transfer up to the authorized and legally permitted refills.
+- A — The shared-database exception remains limited by law and prescriber authorization.
+- B — 1306.25(a) provides an exception to the one-time limit for a qualifying real-time database.
+- C — Shared access does not create new refills.
 
 Rule references: UMPJE-R-0027.
 
@@ -155,3 +155,7 @@ Even the objectives listed in section 2 are only partially covered until the rem
 ## 9. Official sources
 
 - [21 CFR Part 1306 — Prescriptions](https://www.ecfr.gov/current/title-21/chapter-II/part-1306) (displayed text as of 2026-12-01; checked 2026-12-03).
+
+Amendment date for UMPJE-R-0025: 2023-08-28 ([Federal Register](https://www.federalregister.gov/d/2023-15847)); this date concerns the relevant regulatory amendment, not all older duties.
+
+Amendment date for UMPJE-R-0026: 2023-08-28 ([Federal Register](https://www.federalregister.gov/d/2023-15847)); this date concerns the relevant regulatory amendment, not all older duties.

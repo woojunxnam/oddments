@@ -1,6 +1,6 @@
 # Chapter 11 — Controlled Substance Prescribing
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -21,7 +21,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Ordinary Schedule II prescription formats — UMPJE-R-0007
 
-**Rule.** A pharmacy generally dispenses a Schedule II prescription on a manually signed written prescription or a compliant electronic prescription. A routine fax of a paper prescription requires the original manually signed prescription before dispensing.
+**Rule.** For a Schedule II substance that is a prescription drug, ordinary pharmacy dispensing requires a signed paper prescription or compliant electronic prescription. A routine fax of a paper prescription transmitted by the practitioner or agent requires presentation of the original manually signed prescription for pharmacist review before dispensing, and retention of that original.
 
 **When it applies.** Ordinary outpatient Schedule II dispensing.
 
@@ -33,7 +33,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Schedule III–V prescription formats — UMPJE-R-0008
 
-**Rule.** A Schedule III, IV or V prescription may be signed paper, fax of signed paper, compliant electronic, or orally made by an individual practitioner and promptly reduced to writing by the pharmacist with the required information except the practitioner's signature.
+**Rule.** For a Schedule III, IV or V substance that is a prescription drug, a pharmacist may dispense pursuant to a signed paper prescription, a fax of signed paper transmitted by the practitioner or agent, a compliant electronic prescription, or an oral prescription made by an individual practitioner and promptly reduced to writing by the pharmacist with all required fields except the practitioner's signature.
 
 **When it applies.** Pharmacy dispensing of Schedule III–V prescription drugs.
 
@@ -49,19 +49,19 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 **When it applies.** Multiple prescriptions issued for the same patient's treatment.
 
-**Limits and exceptions.** This is permission, not a mandate for a 90-day supply or a 90-day visit interval.
+**Limits and exceptions.** This is permission, not a mandate for a 90-day supply or a 90-day visit interval. A pharmacist may not fill before the specified earliest-fill date under 1306.14(e).
 
 **Why this matters.** Separate prescriptions are not refills. Issue dates remain the actual dates of issuance; earliest-fill instructions are separate.
 
-**Authority:** [21 CFR 1306.12(b)(1)–(2)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306); text snapshot 2026-12-01.
+**Authority:** [21 CFR 1306.12(b)(1)–(2), 1306.14(e)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306); text snapshot 2026-12-01.
 
 ### When a Schedule II fax serves as the original — UMPJE-R-0010
 
-**Rule.** A qualifying fax may serve as the original for a Schedule II narcotic compounded for direct administration by the specified parenteral injection or infusion routes; a Schedule II drug prescribed for an LTCF resident; or a Schedule II narcotic prescribed for a patient in a qualifying hospice program.
+**Rule.** A fax of a prescription complying with 1306.05 may serve as the original for a Schedule II narcotic compounded for direct administration by the specified infusion routes; a Schedule II drug for an LTCF resident; or a Schedule II narcotic for a patient in a qualifying hospice program.
 
 **When it applies.** Fax transmitted by practitioner or agent; applicable prescription requirements met.
 
-**Limits and exceptions.** For hospice, the program must be Medicare-certified or paid, or state-licensed, and the prescription must identify hospice status. The LTCF provision is not limited to narcotics. The compounded-product provision requires the specified direct-administration circumstances.
+**Limits and exceptions.** The compounded narcotic pathway specifies parenteral, intravenous, intramuscular, subcutaneous or intraspinal infusion, not all injections. Hospice must be Medicare-certified and/or paid or state-licensed, and the practitioner or agent must identify the hospice patient on the prescription. The LTCF provision is not limited to narcotics. Retain the fax as required under 1304.04(h).
 
 **Why this matters.** Read the three pathways separately: compounding for direct parenteral administration, LTCF resident, and qualifying hospice narcotic.
 
@@ -97,7 +97,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 **When it applies.** Practitioners who actually qualify for the specified exemptions.
 
-**Limits and exceptions.** Paper prescriptions also require the practitioner's name to be printed, stamped or typed and the signature. The eligibility conditions for each exemption must be verified separately.
+**Limits and exceptions.** Paper prescriptions also require the practitioner's name stamped, typed or handprinted and signed. The service identification number of a Public Health Service employee is the Social Security identification number under 1306.05(h). Exemption eligibility requires separate review.
 
 **Why this matters.** Do not assume that every hospital employee can use the hospital's registration.
 
@@ -117,7 +117,7 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Emergency oral Schedule II: pharmacist duties — UMPJE-R-0015
 
-**Rule.** The dispensing pharmacist limits the quantity to the emergency period, immediately records the oral prescription with the required fields except the practitioner's signature, and makes a reasonable effort to verify an unfamiliar prescriber's identity.
+**Rule.** The dispensing pharmacist limits the quantity to the emergency treatment period, immediately records the oral prescription with the required fields except the practitioner's signature, and makes a reasonable effort to verify that an unfamiliar prescriber is a registered individual practitioner. Dispensing beyond the emergency period requires a signed paper or compliant electronic prescription.
 
 **When it applies.** Oral authorization received from the prescribing individual practitioner in a genuine emergency.
 
@@ -129,11 +129,11 @@ The prescription format, the schedule, the clinical circumstances and the applic
 
 ### Emergency oral Schedule II: follow-up and notification — UMPJE-R-0016
 
-**Rule.** Within seven days after the oral authorization the prescriber must cause the follow-up prescription to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within that period. It identifies emergency dispensing authorization and the date of the oral order; retain the linked paper or electronic record as required. Notify the nearest DEA office if the prescriber fails to deliver the required follow-up.
+**Rule.** Within seven days after oral authorization, the prescribing practitioner must cause the follow-up prescription for the emergency quantity to be delivered to the dispensing pharmacist. A mailed paper prescription must be postmarked within those seven days. The follow-up identifies the emergency authorization and oral order date. Attach the paper follow-up to the written oral record or annotate the electronic record with the original authorization and oral order date.
 
 **When it applies.** Dispensing pursuant to emergency oral Schedule II authorization.
 
-**Limits and exceptions.** The rule distinguishes the paper attachment and electronic annotation procedures. Additional applicable law may be more restrictive.
+**Limits and exceptions.** Notify the nearest DEA office if the required follow-up is not delivered. Failure to notify voids the authority to dispense under this emergency exception. Other applicable law may impose additional requirements.
 
 **Why this matters.** Start the clock from authorization, not from the end of the emergency or the date the patient returns.
 
@@ -179,14 +179,14 @@ Each item is a three-option single-best-answer question, independently authored 
 Which is the federal aggregate supply limit under the qualifying multiple Schedule II prescription pathway?
 
 A. Up to 90 days
-B. Up to 180 days
-C. Up to one year
+B. Up to 60 days
+C. Up to 30 days
 
 **Proposed answer: A.**
 
-- A — 1306.12(b) allows up to a 90-day total when all conditions are satisfied.
-- B — The provision does not establish a 180-day total.
-- C — The provision does not establish a one-year total.
+- A — 1306.12(b) permits a total of up to 90 days if all conditions are met.
+- B — Sixty days is not the federal aggregate cap under this pathway.
+- C — Thirty days is not the federal aggregate cap under this pathway.
 
 Rule references: UMPJE-R-0009.
 
@@ -194,15 +194,15 @@ Rule references: UMPJE-R-0009.
 
 A retail pharmacy receives a routine fax of a signed paper Schedule II prescription for a community patient who does not qualify for a fax-as-original exception. What is required before ordinary dispensing?
 
-A. A second copy of the same fax
-B. The original manually signed prescription
-C. A verbal confirmation from the patient
+A. A second fax of the same signed paper prescription sent by the practitioner
+B. Routine telephone confirmation of the fax without an emergency
+C. The original manually signed prescription presented for review
 
-**Proposed answer: B.**
+**Proposed answer: C.**
 
-- A — A duplicate fax does not replace the original.
-- B — 1306.11(a) requires the original before dispensing in this circumstance.
-- C — Patient confirmation cannot replace the original required prescription.
+- A — A duplicate fax does not meet the original-paper requirement.
+- B — Ordinary oral confirmation is not the distinct emergency oral exception.
+- C — 1306.11(a) requires the original before dispensing absent an exception.
 
 Rule references: UMPJE-R-0007, UMPJE-R-0010.
 
@@ -210,15 +210,15 @@ Rule references: UMPJE-R-0007, UMPJE-R-0010.
 
 Under the federal emergency oral Schedule II rule, when must the prescriber cause the follow-up prescription to be delivered, subject to the specific mailing provision?
 
-A. Within 72 hours of the first dispensing
-B. Within 30 days of the oral authorization
-C. Within seven days after oral authorization
+A. Within seven days after oral authorization
+B. Within 72 hours of the first dispensing
+C. Within 30 days of the oral authorization
 
-**Proposed answer: C.**
+**Proposed answer: A.**
 
-- A — The 72-hour rule concerns certain partial-fill pathways, not this follow-up.
-- B — Thirty days is not the federal emergency oral follow-up interval.
-- C — 1306.11(d)(4) sets seven days; a mailed paper prescription must be postmarked within that period.
+- A — 1306.11(d)(4) sets seven days; a mailed paper prescription must be postmarked within that period.
+- B — The 72-hour rule concerns certain partial-fill pathways, not this follow-up.
+- C — Thirty days is not the federal emergency oral follow-up interval.
 
 Rule references: UMPJE-R-0016.
 

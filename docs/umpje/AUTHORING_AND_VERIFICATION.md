@@ -54,3 +54,7 @@ The blueprint has four domains weighted 30/30/20/20 among scored questions. Auth
 ## 7. Production order
 
 A. Establish separate UMPJE rule/source schemas and fail-closed validator. Begin Chapter 00 and Chapters 9–13, 21–24 (federal prescription and controlled inventory backbone). B. Chapters 3–8, 14–17, 19 (product, compounding, privacy, dispensing). C. Chapters 1–2, 18, 20, 25–29 (state evidence, scope, operations). D. Generate appendices from verified rules, complete all chapter practice, then reserve and build mock Forms A–C. E. Independently review, run tests, deploy the English-only UMPJE section with a distinct navigation entry, and verify its public page. Dependencies may move individual chapters earlier; never omit an outline area.
+
+## Batch-gate supplement (2026-12-03)
+
+[Verification Standard v1.1](VERIFICATION_STANDARD_V1_1.md) governs per-batch source, legal and educational review, evidence and release controls. It supplements, not replaces, this policy.

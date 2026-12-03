@@ -1,6 +1,6 @@
 # Chapter 22 — Controlled Substance Inventory and Records
 
-> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Historical effective-date confirmation remains a release prerequisite. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
+> **Phase 1A draft — federal baseline only.** Author source review: December 3, 2026. Independent legal/realism audits and final adjudication are pending. This is not released study-bank content. Second-pass source and question QA is documented in [the review ledger](audit/PHASE1A_QA.md). Independent approval and unresolved effective-date evidence remain release prerequisites. Refer to the [rule registry](phase1a.json) and [batch status](README.md).
 
 ## 1. Simple explanation
 
@@ -25,7 +25,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 **When it applies.** Registered dispenser; inventory at the registered location and activity as required.
 
-**Limits and exceptions.** Separate-location/activity rules and specific exceptions apply. The inventory does not authorize retaining or redistributing patient-returned medication.
+**Limits and exceptions.** Keep an accurate written, typed or printed inventory at the registered location; promptly transcribe oral recordings. Separate inventories by registered location and independent registered activity are required subject to the specified exception. Stock under the registrant's control at an unregistered location belongs in the responsible registered location's inventory. Collection inventory under 1304.11(e)(7) is separate; the general inventory rule does not authorize opening sealed collection liners or redistributing patient-returned medication.
 
 **Why this matters.** Inventory is an accountability record, not just a count of currently saleable bottles.
 
@@ -73,7 +73,7 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 **When it applies.** Pharmacy controlled-substance records.
 
-**Limits and exceptions.** The red C marking is at least one inch high in the lower right corner. A qualifying computer system identifying prescriptions by number and retrieving by prescriber, patient, drug and dispensing date waives that marking requirement.
+**Limits and exceptions.** Schedule II paper prescriptions are maintained at the registered location in a separate file. For the readily retrievable mixed-paper-file method, stamp a red C at least one inch high in the lower right corner at initial filing; file with Schedule I–II prescriptions or the consecutively numbered noncontrolled file. A qualifying computer system identifying prescriptions by number and retrieving original documents by prescriber, patient, drug and dispensing date waives the marking.
 
 **Why this matters.** Separate storage, separate paper files and retrievability are different record concepts.
 
@@ -81,11 +81,11 @@ The inventory records controlled stock; dispensing and transaction records expla
 
 ### General retention and electronic accessibility — UMPJE-R-0034
 
-**Rule.** The general federal retention period for records required under Part 1304 is at least two years from the inventory or record date. Electronic controlled-prescription records must comply with Part 1311 and remain readily retrievable at the registered location; a remote computer may hold the records if accessibility requirements are satisfied.
+**Rule.** Part 1304 generally requires records and inventories to be retained and available for DEA inspection and copying for at least two years from the inventory or record date. Electronic controlled prescriptions must be in a Part 1311-compliant application, readily retrievable at the registered location, capable of producing understandable printouts or transfers, and sortable by prescriber, patient, drug and fill date. Remote computer storage is permitted if those requirements are met.
 
 **When it applies.** DEA-registered pharmacy; Part 1304 records and inventories.
 
-**Limits and exceptions.** Specific records may have distinct requirements and retention triggers; exceptions and any stricter applicable rules require separate review.
+**Limits and exceptions.** Specified financial and shipping records have a central-recordkeeping exception with notice and access conditions under 1304.04(a)(1); executed order forms are excluded from that exception. Other approved central-record locations and specific retention triggers require separate review.
 
 **Why this matters.** Do not equate a two-year general minimum with the specific two-year retention triggers for transfers.
 
@@ -128,15 +128,15 @@ Each item is a three-option single-best-answer question, independently authored 
 
 A new registrant begins dispensing operations with no controlled stock on hand. What is required for the initial inventory?
 
-A. Record an initial inventory showing zero stock.
-B. Wait until the first controlled drug is received.
-C. Use the first purchase invoice instead of an initial inventory.
+A. Take the initial inventory when the first controlled stock arrives.
+B. Take the initial inventory at the first dispensing of a controlled substance.
+C. Record an initial inventory showing zero stock.
 
-**Proposed answer: A.**
+**Proposed answer: C.**
 
-- A — 1304.11(b) requires an initial inventory even when no controlled substances are on hand.
-- B — Zero stock does not postpone the initial inventory.
-- C — An invoice is not a substitute for the initial inventory.
+- A — Zero stock does not defer the initial inventory until receipt.
+- B — Zero stock does not defer the initial inventory until the first dispensing.
+- C — 1304.11(b) requires a record of the absence of stock at commencement.
 
 Rule references: UMPJE-R-0029.
 
@@ -160,15 +160,15 @@ Rule references: UMPJE-R-0032.
 
 What is the general federal maximum interval between controlled-substance inventories?
 
-A. Six months
-B. One year
-C. Two years
+A. Two years
+B. Six months
+C. One year
 
-**Proposed answer: C.**
+**Proposed answer: A.**
 
-- A — Six months is not the general federal interval.
-- B — State law may be more frequent, but this is not the general federal interval.
-- C — 1304.11(c) requires an inventory at least every two years.
+- A — 1304.11(c) requires an inventory at least every two years.
+- B — Six months is not the general federal interval.
+- C — State law may be more frequent, but this is not the general federal interval.
 
 Rule references: UMPJE-R-0030.
 
