@@ -1,0 +1,11 @@
+# Uniform MPJE — Phase 0
+
+Baseline: 2026-12-03 | Language: English | Status: curriculum planning complete; legal content not yet verified or released.
+
+- [Legal Coverage Matrix](LEGAL_COVERAGE_MATRIX.md): 29 chapters, 31 terminal outline areas, 300 learning objectives and 8 memorization appendices.
+- [Canonical planning data](coverage-matrix.json): stable chapter/unit IDs, primary outline mappings, source leads and question targets.
+- [Source Register](SOURCE_REGISTER.md): official research starting points and access limitations.
+- [Authoring and Verification Standard](AUTHORING_AND_VERIFICATION.md): evidence, independent review, English-only delivery and release criteria.
+- [Validation script](validate_coverage.py): run `python docs/umpje/validate_coverage.py` from the repository root to verify the planning structure.
+
+This is an independent personal study project based on public legal authorities. It is not affiliated with NABP. Official [outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf) is linked rather than reproduced. Chapter 00 is orientation; Chapters 01–29 are the scored-domain curriculum. The site, study notes, released cards and question bank will be built only after the separate validation and legal evidence gates are ready. The existing Massachusetts MPJE website and banks are unchanged by this Phase 0 commit.
