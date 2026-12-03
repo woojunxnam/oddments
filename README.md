@@ -2,6 +2,10 @@
 
 이 저장소는 Massachusetts MPJE 학습·감사 시스템의 canonical source of truth입니다. 웹사이트와 향후 PDF는 `data/`에서 생성되는 output이며 독립적인 권위가 아닙니다.
 
+## Study Hub
+
+[Open the personal study hub](https://woojunxnam.github.io/oddments/). **Learn** is the shared English/Korean topic index; **Practice** links Forms A–H and supplemental practice; **Review** links existing memorization and review tools; **Archive** preserves earlier banks and original readers. The original root quiz workspace is at `site/legacy.html`. Old root `?set`, `?question` and `?seed` links redirect to it with parameters intact. Existing engines, IDs and browser storage remain separate. See [personal study preferences](docs/STUDY_EDITORIAL_GUIDE.md).
+
 ## Content status
 
 아래 수치는 현재 canonical tree에서 직접 계산한 실측값입니다.
@@ -107,8 +111,8 @@ Waiver 원본 `MA-EXP-0223`의 잘못된 정답과 `0224`의 단일 정답 모�
 
 `PUBLISHED_PRACTICE`는 온라인 이용 가능 상태입니다. 문항별 독립 법규·현실성 검토 완료를 뜻하지 않으며 canonical `RELEASED`의 감사·판정 기록은 바꾸지 않습니다. 이번 배치는 원본 2,176개·MA-REV 96개·기존 공개 MA-RW 70개의 내용과 학습 기록을 보존했습니다. 통합노트는 보호 원본과 과거 판본을 보존한 versioned overlay로 개정합니다. [공개 정책](docs/PRACTICE_PUBLICATION_POLICY.md).
 
-## Daily Refresh · RA→약국 복귀
+## Daily Refresh
 
-[복습 카드](https://woojunxnam.github.io/oddments/notes/#refresh), [오늘 10장](https://woojunxnam.github.io/oddments/notes/#refresh/today), [복귀 학습 7단계](https://woojunxnam.github.io/oddments/notes/#return), [기초 용어](https://woojunxnam.github.io/oddments/notes/#glossary)를 통합노트에 추가했습니다. 기초·실무 72장, 기존 약물 부록 127장, 장별 개요 33장과 용어 45개를 연결합니다. 랜덤·주제별·저장한 카드·자기평가 복습, 기록 백업과 전 페이지 맨 위/홈/복습 카드 이동을 지원합니다.
+[복습 카드](https://woojunxnam.github.io/oddments/notes/#refresh), [오늘 10장](https://woojunxnam.github.io/oddments/notes/#refresh/today), [기초 용어](https://woojunxnam.github.io/oddments/notes/#glossary)를 통합노트에 추가했습니다. 기초·실무 72장, 기존 약물 부록 127장, 장별 개요 33장과 용어 45개를 연결합니다. 랜덤·주제별·저장한 카드·자기평가 복습, 기록 백업과 전 페이지 맨 위/홈/복습 카드 이동을 지원합니다.
 
 기존 본문·질문·학습 기록은 보존합니다. 카드 자기평가는 합격 예측이나 임상 역량 인증이 아니며 원문의 미해결·시행일 주의 표시를 유지합니다. [내용·구현·검증 경계](docs/REFRESH_CARDS_REVIEW.md)를 확인하세요.

@@ -214,7 +214,7 @@ def prepare(output: Path) -> dict:
         manifest['representative_revision'] = data['representative_revision']
     manifest['question_ids'] = [q['question_id'] for q in data['questions']]
     (folder / 'build.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    main = (output / 'index.html').read_text(encoding='utf-8')
+    main = (output / 'legacy.html').read_text(encoding='utf-8')
     substitutions = {
         '1,024문항 · 검토 원고': '2,176문항 · 온라인 연습',
         '신규 연습문항 1,024개 · 독립 검토 대기': '온라인 연습 2,176문항 · 새 사례형 1,152개 추가',
@@ -231,7 +231,7 @@ def prepare(output: Path) -> dict:
     if data.get('representative_revision'):
         number = len(data['representative_revision']['new_ids'])
         main = main.replace('<a class="notes-entry-link" href="practice-expansion/?bank=quality">', f'<a class="notes-entry-link" href="practice-expansion/?bank=rewrite">대표 재작성 {number}문항 →</a><a class="notes-entry-link" href="practice-expansion/?bank=quality">')
-    (output / 'index.html').write_text(main, encoding='utf-8')
+    (output / 'legacy.html').write_text(main, encoding='utf-8')
     return manifest
 
 

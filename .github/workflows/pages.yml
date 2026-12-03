@@ -45,6 +45,8 @@ jobs:
         run: |
           python scripts/build_refresh.py --check
           python scripts/publish_practice.py --output /tmp/mpje-public-site
+      - name: Validate unified hub links and routes
+        run: python scripts/check_study_hub.py --site /tmp/mpje-public-site
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload built site
@@ -79,7 +81,10 @@ jobs:
                   assert 'id="ack"' not in html and 'MA-EXP-1024' in html and 'MA-CASE-1152' in html
                   assert 'const initialQuestion=byId.get(location.hash.slice(1))||filtered[0]||(!selectedNoteId?Q[0]:null);' in html
                   assert 'if(initialQuestion)openQuestion(initialQuestion);else openFilteredQuestion();' in html
-                  main=read('')
+                  hub=read('')
+                  assert 'Massachusetts MPJE · Study Hub' in hub and 'legacy.html' in hub
+                  assert hub==Path('/tmp/mpje-public-site/index.html').read_text(), 'Public hub differs from this build'
+                  main=read('legacy.html')
                   assert f"{config['published_total']:,}문항 연습 시작" in main
                   assert [x['count'] for x in manifest['collections']]==[config['question_count']]+[x['question_count'] for x in config['additional_banks']]
                   assert 'id="chaos"' in html and 'MA-REV-0096' in html
