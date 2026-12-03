@@ -144,14 +144,14 @@
 A pharmacy sells a product to another pharmacy to fill an identified patient's prescription. Which DSCSA concept applies?
 
 A. Anticipatory stock replenishment
-B. Specific patient need
-C. Automatic exemption for all ownership changes
+B. Automatic exemption for all ownership changes
+C. Specific patient need
 
-**Proposed answer: B.**
+**Proposed answer: C.**
 
 - A — This is for a named patient, not anticipatory stock.
-- B — §581(19) defines this exception.
-- C — Not all ownership transfers are exempt.
+- B — Not all ownership transfers are exempt.
+- C — §581(19) defines this exception.
 
 Rule: UMPJE-R-0111.
 
@@ -159,15 +159,15 @@ Rule: UMPJE-R-0111.
 
 How long must a dispenser keep the required DSCSA transaction records?
 
-A. Two years
-B. Three years
-C. Six years
+A. Six years
+B. Two years
+C. Three years
 
-**Proposed answer: C.**
+**Proposed answer: A.**
 
-- A — Two years is a different DEA baseline.
-- B — Three years is too short under §582(d)(1)(A).
-- C — At least six years after transaction.
+- A — At least six years after transaction.
+- B — Two years is a different DEA baseline.
+- C — Three years is too short under §582(d)(1)(A).
 
 Rule: UMPJE-R-0112.
 
@@ -175,14 +175,14 @@ Rule: UMPJE-R-0112.
 
 Absent another time determined by FDA, what is the dispenser's response deadline to an appropriate official tracing request during a recall?
 
-A. Two business days
-B. 24 hours after determining illegitimacy
+A. 24 hours after determining illegitimacy
+B. Two business days
 C. 45 calendar days
 
-**Proposed answer: A.**
+**Proposed answer: B.**
 
-- A — §582(d)(1)(D) uses two business days after request.
-- B — This is a separate notification clock.
+- A — This is a separate notification clock.
+- B — §582(d)(1)(D) uses two business days after request.
 - C — Not the DSCSA request deadline.
 
 Rule: UMPJE-R-0114.

@@ -60,14 +60,14 @@
 A violative marketed drug has a reasonable probability of serious adverse health consequences or death. Which FDA recall class fits?
 
 A. Class II
-B. Class I
-C. Class III
+B. Class III
+C. Class I
 
-**Proposed answer: B.**
+**Proposed answer: C.**
 
 - A — Class II is temporary/reversible or remote serious risk.
-- B — Class I is the stated serious hazard.
-- C — Class III has unlikely adverse consequences.
+- B — Class III has unlikely adverse consequences.
+- C — Class I is the stated serious hazard.
 
 Rule: UMPJE-R-0120.
 
@@ -76,14 +76,14 @@ Rule: UMPJE-R-0120.
 A defective batch has never been released and remains under the manufacturer's direct control. Which term fits correction of that batch?
 
 A. Class I recall solely because of a defect
-B. Market withdrawal of a distributed product
-C. Stock recovery
+B. Stock recovery
+C. Market withdrawal of a distributed product
 
-**Proposed answer: C.**
+**Proposed answer: B.**
 
 - A — Recall generally concerns a marketed product.
-- B — This stock was never distributed.
-- C — §7.3(k) describes this situation.
+- B — §7.3(k) describes this situation.
+- C — This stock was never distributed.
 
 Rule: UMPJE-R-0121.
 
