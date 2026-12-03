@@ -77,3 +77,7 @@ Phase 2D adds Chapter 04 as a complete explanatory lesson on the federal 503A/50
 ## Canonical learner navigation
 
 The home page is a book table of contents, not a chronological project log. Keep Chapter 00 and Parts I–V in the canonical order, with native independent collapsible Part disclosures, concise numbered rows and explicit partial-preview/planned status. Open Part I by default; hide the remaining chapter lists until expanded. Remove duplicated recent additions and production-phase highlight sections; preserve useful rule shortcuts inside the relevant chapter or appendix and keep MA differences as a separate link. Production history and detailed progress go in the collapsed development section and repository README. Test native summary keyboard activation and narrow-width reflow when the table of contents changes.
+
+## Exam-oriented instruction and retrospective review
+
+Follow the [exam preparation and instructional coverage standard](EXAM_PREPARATION_STANDARD.md) for new chapters and for targeted retrospective upgrades. Maintain a compact Exam essentials section with verified recall facts, meaningful comparisons and application cues; distinguish editorial priorities from actual exam frequencies. Keep unscored original recall exercises separate from unreleased bank items. Check the full outline, including common state-law principles, and track untested or incomplete learning objectives. Do not lower source or release requirements.

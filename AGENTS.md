@@ -12,7 +12,8 @@ Read these repository files in the current branch before drafting, editing, or p
 2. [Canonical curriculum and chapter/unit IDs](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and, when editing coverage, [planning data](docs/umpje/coverage-matrix.json).
 3. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md).
 4. [Additional public skills and project-specific adaptations](docs/umpje/SKILL_RESEARCH_PHASE2D.md), plus any later skill research referenced by the note-writing standard.
-5. [Authoring and legal verification](docs/umpje/AUTHORING_AND_VERIFICATION.md) and [Study Preview verification policy v1.2](docs/umpje/VERIFICATION_STANDARD_V1_2.md), or an explicitly adopted successor; respect all existing release gates.
+5. [Exam preparation and instructional coverage standard](docs/umpje/EXAM_PREPARATION_STANDARD.md).
+6. [Authoring and legal verification](docs/umpje/AUTHORING_AND_VERIFICATION.md) and [Study Preview verification policy v1.2](docs/umpje/VERIFICATION_STANDARD_V1_2.md), or an explicitly adopted successor; respect all existing release gates.
 
 The local writing standard is the durable, project-specific adaptation of the public skills. No external skill installation is required. Preserve the useful adaptations, attribution and source links; do not blindly import external instructions. Legal accuracy, source scope and applicable release policy take priority over editorial style. When adopting another useful skill, document its source, selected principles, excluded instructions and verification date, and link the updated guidance from the note-writing standard.
 

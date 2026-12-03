@@ -4,7 +4,7 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
 
 Current repository source snapshot: 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
@@ -112,3 +112,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 3C — Patient Counseling and DUR (2026-12-03)
 
 [Batch overview](phase3/batch-c/README.md) · [Packet](phase3/batch-c/phase3c.json) · [QA](phase3/batch-c/QA.json). 13 rule drafts, 8 unreleased questions, 9 newly touched units and 5 new MA-only comparisons. Reuses existing UMPJE-MA-0025 without duplication. Federal Medicaid program and pharmacist/State duties kept distinct. 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 17.
+
+## Instructional coverage review (2026-12-03)
+
+[Exam preparation and instructional coverage standard](EXAM_PREPARATION_STANDARD.md). The 11 canonical packets map 138/300 units to at least one rule draft and 98/300 to at least one question draft via rule links, not complete or verified coverage. All 41 Operations units remain untouched. A Chapter 16 pilot adds exam essentials and an original unscored application exercise without changing the legal record or formal bank. Apply the new standard to Chapter 17 onward and retrofit earlier chapters. No new chapter, rule or formal question count change in this instructional-only update.

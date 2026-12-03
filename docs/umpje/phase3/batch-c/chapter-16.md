@@ -160,19 +160,46 @@ Boundary: This provision does not set a universal number of staffed hours for ev
 
 UMPJE-R-0201 · [42 CFR 456.705(c)(1), (c)(2)(i)](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-456/subpart-K/section-456.705); [42 USC 1396r-8(g)(2)(A)(ii)(I)](https://uscode.house.gov/us/usc/t42/s1396r-8/).
 
+## Exam essentials: memorize and apply
+
+Editorial study priorities for the chapter's covered Medicaid rules, not claimed live-item frequencies. Review the scope and exceptions in the linked canonical rules.
+
+| Concept | Memorize | Apply / avoid confusing | Rule |
+|---|---|---|---|
+| Prospective DUR | For covered Medicaid prescriptions, review before each fill or delivery, subject to the specified program exceptions. | A prior program review or a declined counseling offer does not replace the applicable prescription-level review. | UMPJE-R-0192 |
+| Retrospective DUR | Review prior claims and records at least quarterly at the program level. | Quarterly review is not a deadline for checking a particular prescription; annual program reporting is a separate duty. | UMPJE-R-0195 |
+| DUR Board membership | Licensed, actively practicing physicians: at least one third and no more than 51%. Licensed, actively practicing pharmacists: at least one third. | The 51% ceiling in this provision applies to physicians, not pharmacists. | UMPJE-R-0196 |
+| Patient profile | Make reasonable efforts to collect, record and maintain the required beneficiary information. | A profile is not merely billing data, but reasonable effort is not a guarantee of a perfectly complete history. | UMPJE-R-0193 |
+| Counseling and refusal | Distinguish the offer from the consultation. A beneficiary or caregiver may refuse the consultation; state standards address offers, refusal records and counseling documentation. | Do not infer that refusal waives review, that all states use the same refill-offer rule, or that federal law always requires a signed refusal. | UMPJE-R-0199 |
+| Mail order | Medicaid mail-order pharmacies must provide telephone service toll-free for long-distance calls. | Mail delivery does not remove the applicable counseling-access requirement. | UMPJE-R-0201 |
+
+MA-only comparisons remain separate; see [MA comparisons](../../MA_COMPARISONS.md). Core authorities rechecked December 3, 2026: [42 CFR 456.705](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-456/subpart-K/section-456.705), [456.709](https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-456/subpart-K/section-456.709), and [42 USC 1396r-8(g)](https://uscode.house.gov/us/usc/t42/s1396r-8/).
+
 ## Recall
 
-The patient declines counseling. Can the pharmacist omit prospective DUR on that basis?
+A Medicaid beneficiary presents an authorized refill. The state's retrospective review was completed yesterday, and the beneficiary declines consultation. Assume the prescription is covered by the ordinary prospective-review requirement and no program exception applies. What should the pharmacist do?
+
+A. Complete the prospective review and follow applicable state refusal-documentation rules.
+
+B. Use the prior retrospective review in place of the prospective review and follow the refusal-documentation rules.
+
+C. Complete the prospective review only if the beneficiary accepts consultation.
 
 <details><summary>Need a hint?</summary>
 
-Separate review of therapy from the conversation at pickup.
+Separate a program-level review of prior claims, a prescription-level review, and the consultation.
 
 </details>
 
-<details><summary>Show the reasoning</summary>
+<details><summary>Show the answer and reasoning</summary>
 
-No. The refusal provision concerns consultation. The covered prescription still needs applicable prospective review, and the state standards determine refusal documentation.
+**Answer: A.** The deciding facts are the covered prescription and the refusal of consultation.
+
+A. Correct. The prescription still needs applicable prospective review; state standards determine refusal documentation.
+
+B. Incorrect. A review of earlier claims does not replace the prescription-level review.
+
+C. Incorrect. Refusal changes the consultation duty, not whether the prospective review applies.
 
 </details>
 
