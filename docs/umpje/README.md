@@ -1,6 +1,14 @@
-# Uniform MPJE — Phase 0
+# Uniform MPJE — Curriculum and Study Preview
 
-Baseline: 2026-12-03 | Language: English | Status: curriculum planning complete; legal content not yet verified or released.
+Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; formal question release pending.
+
+## Current snapshot
+
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 2C packet](phase2/batch-c/README.md)
+
+The six draft packets contain 135 rule records and 75 question drafts covering 97/300 learning units in part. The read-only preview shows 128 rules across 12 chapters, plus 25 clearly separated Massachusetts comparisons. Seven previously withheld rules remain withheld. These counts are drafting coverage, not a completed legal audit; no UMPJE questions are released into the formal question bank.
+
+## Phase 0 planning baseline
 
 - [Legal Coverage Matrix](LEGAL_COVERAGE_MATRIX.md): 29 chapters, 31 terminal outline areas, 300 learning objectives and 8 memorization appendices.
 - [Canonical planning data](coverage-matrix.json): stable chapter/unit IDs, primary outline mappings, source leads and question targets.
@@ -37,3 +45,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 2B — DSCSA, recalls and MA retrospective comparison (2026-12-03)
 
 [Phase 2B packet](phase2/batch-b/README.md) · [MA comparisons](MA_COMPARISONS.md). 123 rule drafts, 69 question drafts, 94/300 partial units, 116 preview cards and 24 state-only notes. Main Study Hub adds header, hero and workspace UMPJE navigation while preserving quick access. Next: Phase 2C. Formal question release remains blocked.
+
+## Phase 2C — Patient information and more readable notes (2026-12-03)
+
+[Phase 2C packet](phase2/batch-c/README.md) · [Integration review](phase2/batch-c/REVIEW.md) · [Checks](phase2/batch-c/QA.json). Adds Medication Guides, PPI and REMS teaching, 12 rule records and six draft questions. All 12 chapters gain reading introductions, selective highlights, source disclosures and unscored recall checks. Chapter 19's four existing explanations receive a deeper prose rewrite; Chapter 14 gains the new lesson while retaining its seven existing labeling-rule paragraphs. Next: Phase 2D, 503A / 503B compounding, with continued revisions of dense existing passages.

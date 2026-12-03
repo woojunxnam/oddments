@@ -68,7 +68,7 @@ jobs:
           from pathlib import Path
           from hashlib import sha256
           base = Path('/tmp/mpje-public-site/umpje')
-          files = sorted(p for p in base.iterdir() if p.suffix in ('.html', '.css')) if base.is_dir() else []
+          files = sorted(p for p in base.iterdir() if p.suffix in ('.html', '.css', '.js')) if base.is_dir() else []
           assert files, 'UMPJE preview missing from built site'
           for attempt in range(12):
               try:

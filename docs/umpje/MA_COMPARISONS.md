@@ -289,3 +289,13 @@ Chapter 19 · linked rule UMPJE-R-0122.
 **Exam reminder:** Unknown affected lot: don't dispense potentially recalled returned-to-stock medication.
 
 Sources: [247 CMR 9.11(1)(b), 9.13(3), 9.19(12)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 7.49(d)](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-C/section-7.49). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/fda-supply-chain/) (study aid).
+
+## UMPJE-MA-0025 — Handouts and Massachusetts counseling are separate duties
+
+**MA ONLY · checked 2026-12-03 · provisional preview.** Linked federal rule: UMPJE-R-0125.
+
+Under 247 CMR 9.18, a pharmacist or appropriately trained designee offers the pharmacist’s counseling services to each person receiving a prescription medication. A pharmacist or pharmacy intern provides counseling; a technician may not counsel. Counseling is required for each new drug therapy and therapy the pharmacist considers significant to the patient’s health and safety. Section 9.18 does not apply to pharmacists practicing in an inpatient setting unless otherwise required by law or regulation.
+
+Separate offering counseling from performing it. A required patient handout does not replace these state duties.
+
+Authority: [247 CMR 9.18(1)–(4), (10)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 208.24(e)](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-208/subpart-B/section-208.24).
