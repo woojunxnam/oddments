@@ -20,7 +20,7 @@ UMPJE-R-0202 · FEDERAL · [21 CFR 314.3(b), pharmaceutical equivalents and alte
 
 A student hears that products have similar exposure. That does not establish that tablets of different strengths are pharmaceutical equivalents.
 
-**Bioequivalence assesses whether comparable products deliver active ingredient or moiety at sufficiently similar rate and extent under comparable study conditions at the same molar dose.**
+**Bioavailability describes how quickly and to what extent an active ingredient or moiety becomes available at its site of action. Bioequivalence compares pharmaceutical equivalents or alternatives: their rate and extent of availability do not differ significantly when evaluated at the same molar dose under similar conditions in an appropriately designed study.**
 
 The definition includes limited intentional rate differences if the labeling reflects them, they are not essential for effective concentrations during chronic use and they are medically insignificant. Non-systemically absorbed products can use suitable alternative scientific measures.
 
@@ -54,11 +54,11 @@ UMPJE-R-0205 · AGENCY_GUIDANCE · [§1.7, A and B codes](https://www.fda.gov/dr
 
 ## AB1 and AB2 are different reference groups
 
-A reference tablet is AB2. Candidate X is AB1; candidate Y carries AB1 and AB2. Y shares the relevant code, while X does not.
+Three illustrative tablets share the same Orange Book heading and strength. The reference has AB2, candidate X has AB1, and candidate Y has AB1 and AB2. Only Y shares AB2 with the reference.
 
-**For otherwise matching products in a numbered AB group, look for a shared complete code. AB1 and AB2 alone do not establish equivalence to each other; a product can carry several codes.**
+**Compare numbered AB codes only among products of the same strength under the same Orange Book heading (same active ingredient, dosage form and route). A shared complete code identifies the FDA equivalence relationship within that group. AB1 and AB2 alone are not equivalent to one another; a product may carry multiple codes.**
 
-Check the product's exact strength and heading, plus the current FDA listing. The number identifies a comparison group, not a ranking.
+Verify the exact active ingredient, heading, strength and current listing before comparing the code. The number identifies a comparison group, not a ranking.
 
 Boundary: This is an illustrative listing, not a claim about a named current drug. State substitution rules and clinical suitability still apply.
 
@@ -126,13 +126,13 @@ UMPJE-R-0211 · STATE_VARIABLE · [A.R.S. §32-1963.01(A), (C)–(E), (G), (I), 
 
 ## State comparison: biological substitution needs a separate record
 
-A first qualifying Arizona substitution changes the product dispensed. The pharmacy records the actual product and manufacturer and meets the relevant communication rule.
+An Arizona pharmacist dispenses the prescribed biological brand for the first time. If an interchangeable product exists and no communication exception applies, keeping the original brand does not by itself remove the communication duty.
 
-**Arizona §32-1963.01(B) conditions the biological substitution route on FDA interchangeability, no qualifying prescriber bar, applicable patient information, product identification and retention. The specific name and manufacturer are entered for prescriber-accessible communication within five business days after dispensing.**
+**Arizona §32-1963.01(B) permits biological substitution only if its conditions are met. The state's definition in (L)(5) includes either an FDA interchangeability determination under 42 USC 262(k)(4) or the therapeutic-equivalence pathway specified in the latest FDA Orange Book supplement. Valid prescriber restrictions, applicable patient notification, supplier safeguards and labeling still matter.**
 
-If the electronic route is unavailable, notify by the specified alternative methods. Subsection (B)(4) provides communication exceptions where no interchangeable product is approved or an unchanged refill is supplied. Record retention follows §32-1964(A), at least seven years for prescription orders.
+Under (B)(4), the communication duty is triggered by dispensing a biological product, not just by making a substitution. Unless an exception applies, within five business days the pharmacist or designee records the actual product name and manufacturer through a prescriber-accessible electronic record. If that route is unavailable, use fax, telephone, electronic transmission or another prevailing method to communicate with the prescriber. Communication is not required if FDA has approved no interchangeable product for the prescribed product or a refill is unchanged from the prior dispensing. Under (B)(5) and §32-1964(A), retain the product record; prescription orders are kept for at least seven years.
 
-Boundary: Do not memorize five business days or seven years as a nationwide requirement. The MA statute uses a different notification and substitution-record framework. State definitions and patient/label rules must be checked.
+Boundary: Arizona's definition is not limited to the federal §262(k)(4) route. Under (C), price-difference notification applies when substitution is not prohibited and the transaction lacks third-party reimbursement. Apply the labeling requirements and the limited institutional exception in (D) and (K) as applicable. The five-business-day communication and seven-year prescription record rules are Arizona-specific, not nationwide.
 
 UMPJE-R-0212 · STATE_VARIABLE · [A.R.S. §32-1963.01(B)–(E), (I), (K), (L)(5)](https://www.azleg.gov/ars/32/01963-01.htm); [A.R.S. §32-1964(A)](https://www.azleg.gov/ars/32/01964.htm).
 
@@ -154,7 +154,7 @@ UMPJE-R-0213 · AGENCY_GUIDANCE · [§1.2 and §1.5](https://www.fda.gov/drugs/d
 |---|---|---|
 | Pharmaceutical equivalent | Same ingredient, amount, dosage form, route and quality standards; inactive ingredients may differ. | Do not confuse an alternative dosage form with an equivalent. |
 | Therapeutic equivalent | Approved pharmaceutical equivalents + demonstrated bioequivalence + expected same clinical effect and safety under labeling. | Same indication is insufficient. |
-| Orange Book | A = evaluated equivalent in relevant group; B = not currently considered equivalent. | Match the full AB-number group and exact strength/form/route. |
+| Orange Book | A = evaluated equivalent in relevant group; B = not currently considered equivalent. | Match the same active ingredient, dosage form, route and strength under the same heading, then the full numbered AB code. |
 | Biosimilar vs interchangeable | §351(k) interchangeable meets additional §262(k)(4) criteria. | Neither biosimilarity nor interchangeability is a state mandate. |
 | Purple Book | Check license type, reference product and exact presentation. | Brand or core name alone is insufficient. |
 | Substitution authority | Check valid restriction, applicable state permission or mandate, required notices/records. | Do not assume one state's deadlines apply nationally. |

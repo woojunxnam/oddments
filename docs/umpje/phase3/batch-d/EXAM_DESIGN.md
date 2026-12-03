@@ -12,7 +12,7 @@ Forward pass: cover definitions, A/B and numbered groups, RLD vs reference stand
 
 ## Original study cases
 
-### 1. A brand product is AB2. At the same strength, route and dosage form, candidate A is AB1 and candidate B is AB1/AB2. Which candidate has evidence of equivalence to the prescribed AB2 group?
+### 1. Three products have the same active ingredient, dosage form, route and strength under the same Orange Book heading. The prescribed brand is AB2; candidate A is AB1 and candidate B is AB1/AB2. Which candidate has evidence of equivalence to the prescribed AB2 group?
 
 A. Candidate A only.
 
@@ -22,7 +22,7 @@ C. Both, because both start with AB.
 
 <details><summary>Show answer and reasoning</summary>
 
-**Answer: B.** Complete AB2 code matches only candidate B.
+**Answer: B.** With the same heading and strength established, only candidate B shares the complete AB2 code.
 
 A. A does not share AB2.
 

@@ -24,21 +24,21 @@ See UMPJE-R-0202 in [packet](phase3d.json).
 
 ## UMPJE-Q-0114 · FEDERAL_ONLY
 
-Which concept assesses the rate and extent of availability at the site of action under comparable study conditions?
+Two pharmaceutical equivalents or alternatives are compared at the same molar dose under similar conditions in an appropriately designed study. Neither the rate nor the extent of availability at the site of action differs significantly. Which concept does this demonstrate?
 
 A. Bioequivalence.
 
-B. Therapeutic interchange.
+B. Bioavailability of one product.
 
-C. Reference product exclusivity.
+C. Pharmaceutical equivalence.
 
 **Answer: A**
 
-A. Correct. This identifies the bioequivalence comparison.
+A. Correct. The comparative finding, same molar dose and similar study conditions establish the ordinary bioequivalence concept.
 
-B. Incorrect. Therapeutic interchange addresses a treatment-selection decision.
+B. Incorrect. Bioavailability describes a product's availability; the question asks about the comparative finding.
 
-C. Incorrect. Exclusivity is a separate regulatory protection.
+C. Incorrect. Pharmaceutical equivalence concerns matching ingredient, amount, dosage form, route and applicable standards, rather than the comparative availability finding.
 
 See UMPJE-R-0203 in [packet](phase3d.json).
 
@@ -84,7 +84,7 @@ See UMPJE-R-0205 in [packet](phase3d.json).
 
 ## UMPJE-Q-0117 · AGENCY_GUIDANCE_ONLY
 
-A prescribed product has code AB1. The matching dosage form, route and strength of candidate X have AB2 only; candidate Y has AB1 and AB2. Which candidate shares the required code?
+Three products have the same active ingredient, dosage form, route and strength under the same Orange Book heading. The prescribed product is AB1; candidate X has AB2 only and candidate Y has AB1 and AB2. Which candidate shares the relevant complete code?
 
 A. X only.
 
@@ -94,11 +94,11 @@ C. Both because they have A codes.
 
 **Answer: B**
 
-A. Incorrect. X lacks AB1.
+A. Incorrect. X lacks AB1 in the relevant heading and strength.
 
-B. Correct. Y shares AB1.
+B. Correct. Y shares AB1 within the same heading and strength; applicable legal substitution authority must still be checked.
 
-C. Incorrect. The complete numbered code controls the comparison.
+C. Incorrect. The common AB prefix does not establish equivalence between different numbered groups.
 
 See UMPJE-R-0206 in [packet](phase3d.json).
 

@@ -21,3 +21,7 @@ FDA 46th-edition Orange Book Preface, current §314.3(b), House Code §262 throu
 ## QA boundary
 
 Six-lens same-author design and note-only traces, not independent legal or learner validation. Targeted structural checks; no full build or mobile test in this session. Existing MA bank and prior chapter article bodies unchanged; only adjacent navigation changes. Public deployment unconfirmed at commit time. Next: Chapter 18 and state/Operations foundations, with prior-note retrofits in scoped batches.
+
+## Independent review summary — subsequent author corrections (2026-12-03)
+
+[Chapter 17 correction record](../../audit/batch-a-ch17-18/chapter-17-adjudication.json). The user's supplied independent Batch A summary is the basis for targeted revisions. Arizona statutory definition and communication scope, two formal draft stems, and one unscored exercise corrected against current official sources. Supporting R-0203/R-0206 clarified. Original report files unavailable here; independent recheck of changed text and formal release pending. Prior hold topics retained.
