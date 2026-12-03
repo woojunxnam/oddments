@@ -18,8 +18,8 @@ This ledger is a structural and instructional coverage review, not an independen
 | 14 | 19 | 3 | Yes | Yes | Independent legal and item audit; current product REMS/label holds |
 | 15 | 14 | 3 | Pending | Pending | Compare packaging/PPPA/repackaging conditions; USP holds |
 | 16 | 13 | 3 | Yes | Pending | Add explicit changed-fact case and separate counseling offer/performance |
-| 17 | 12 | 3 | Yes | Yes | Independent audit: Orange/Purple Book and named state comparison |
-| 18 | 11 | 3 | Yes | Yes | Independent audit: current PREP/MA authority, VIS, reporting |
+| 17 | 12 | 3 | Yes | Yes | Independent summary received; reported AZ/AB/BE fixes applied; revised-text delta review pending |
+| 18 | 11 | 3 | Yes | Yes | Independent summary received; VIS/MA policy fixes applied; revised-text delta review and residual holds pending |
 | 19 | 4 | 1 | Pending | Pending | Compare recalls, returns, reuse and responsible parties |
 | 21 | 6 | 1 | Pending | Pending | Compare registrant/activity/renewal/exemption requirements |
 | 22 | 7 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
@@ -33,3 +33,5 @@ This ledger is a structural and instructional coverage review, not an independen
 Missing numbered chapters: 01, 02, 20, 25–29. Part II now has 11/11 partial previews, not complete content. Operations remains 0/41 touched units at this snapshot; start Chapter 26 next to reduce the imbalance, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 21, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
 [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
+
+[Batch A adjudication](audit/batch-a-ch17-18/README.md): author corrections applied to reported findings; no changes to coverage counts or release status.

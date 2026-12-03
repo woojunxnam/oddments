@@ -2,7 +2,7 @@
 
 Use fresh independent sessions. Do not stop drafting supported material while focused audits proceed. Do not treat a same-author check as independence, modify main, promote release flags or reopen withheld rules. Review the exact pinned content; return findings for adjudication.
 
-## A — Priority now: Chapters 17 and 18
+## A — Original review received: Chapters 17 and 18
 
 Pinned revision: 800f2436a1c6e3911d311c7df2a989ec25f98c18
 
@@ -29,3 +29,7 @@ Obtain authorized current official USP chapters and effective text (particularly
 3. Per question/exercise: ID (or page anchor), independently derived key, all-choice reasoning, unique defensible answer, scope, note/source trace, KEEP / REVISE / HOLD. Look for plausible competing answers and whether notes alone teach the decision; include an original one-fact variant where useful. Do not use actual recalled exam questions.
 4. Six-lens coverage: missing high-priority objectives/conditions, unnecessary detail, weak distractors, prerequisite explanation and memory cues. Separate objective completeness, educational defects and legal defects.
 5. Rank material findings and recommend bounded preview corrections/holds. No claim of formal release or real learner performance. Return report only; the author integrates after reviewing evidence. Do not waste effort on unrelated MA-bank or website styling changes.
+
+## A follow-up — review the delta only
+
+The supplied summary reports 48 KEEP / 8 REVISE. [Author adjudication](audit/batch-a-ch17-18/README.md) documents the corrections and limitations. Obtain the complete report if possible. Recheck the eight reported corrections and dependent teaching changes against current authority, including the enacted §19F amendment and residual implementation limits. Review the exact current files, not only the original pinned revision. Do not re-audit every unchanged item or elevate held content. Queue B may proceed independently.
