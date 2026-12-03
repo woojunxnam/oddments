@@ -70,9 +70,100 @@
   "limitations": [
     "Targeted data checks are not a full-curriculum JSON Schema validation or an audit of unchanged legal claims.",
     "Independent AI preview review does not constitute cross-model formal question release or proof of item validity.",
-    "Public deployment and narrow-viewport runtime results are recorded after CI completes."
+    "UMPJE desktop and six narrow-viewport reading checks passed. The whole-site workflow fails later at unchanged legacy.html at768px; subsequent exam browser steps were skipped. See DEPLOYMENT.md."
   ],
   "public_verification": {
-    "status": "PENDING_DEPLOYMENT"
-  }
+    "status": "DEPLOYED_TARGETED_CHECKS_PASS",
+    "site_commit": "4a3a5cdbc2b72cd212f3e18fccbe84be22e9c05f",
+    "workflow_run": 47156985605,
+    "job": 144433624206,
+    "deployment": "SUCCESS",
+    "umpje_asset_byte_comparison": "17/17 PASS",
+    "desktop_browser": {
+      "viewport_width": 1363,
+      "document_width": 1348,
+      "highlight_on_background": "rgb(220, 234, 255)",
+      "highlight_off_background": "rgba(0, 0, 0, 0)",
+      "highlight_restored": true,
+      "source_disclosure": true,
+      "ma0026_disclosure": true,
+      "first_recall_hint_and_full_reasoning": true,
+      "chapter_index_counts_confirmed": true
+    },
+    "mobile_runtime": [
+      {
+        "surface": "umpje-chapter-04",
+        "width": 320,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 2,
+        "contained_tables": 3
+      },
+      {
+        "surface": "umpje-chapter-04",
+        "width": 390,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 2,
+        "contained_tables": 3
+      },
+      {
+        "surface": "umpje-chapter-14",
+        "width": 320,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 1,
+        "contained_tables": 2
+      },
+      {
+        "surface": "umpje-chapter-14",
+        "width": 390,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 1,
+        "contained_tables": 2
+      },
+      {
+        "surface": "umpje-chapter-19",
+        "width": 320,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 1,
+        "contained_tables": 3
+      },
+      {
+        "surface": "umpje-chapter-19",
+        "width": 390,
+        "overflow": false,
+        "highlight_toggle": true,
+        "keyboard_source_and_recall": true,
+        "keyboard_recall_disclosures": 1,
+        "contained_tables": 3
+      }
+    ],
+    "drug_lab_responsive": {
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "result": "PASS",
+      "evidence": "The unchanged capture assertion completed for all four widths and execution advanced through mock-form-h to legacy."
+    },
+    "whole_workflow": "FAIL: unchanged legacy.html at 768px has document width 932px; UMPJE deployment, all six UMPJE reading checks and the drug-lab fix passed.",
+    "later_exam_browser_steps": "SKIPPED after legacy overflow failure",
+    "other_workflows": "QA, Online practice release QA, and Refresh cards/navigation QA were still running when this evidence was recorded.",
+    "limits": [
+      "Mobile runtime covers changed Chapter04 and representative Chapters14/19 in Chromium, not every device or a full accessibility certification.",
+      "Print behavior not separately verified.",
+      "Interstate/MOU and product-specific policies remain outside this lesson; formal question release remains false."
+    ]
+  },
+  "independent_review_hashes_verified": 5
 }
