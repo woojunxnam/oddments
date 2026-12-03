@@ -46,10 +46,14 @@ The two highlight colors distinguish a core rule from a condition or caution. Cr
 
 The website now has 128 rule anchors rather than 128 separate cards: related rules may share an explanation. Counts are based on stable rule IDs. There are 14 unscored recall sections, 48 selected highlights and 25 separate MA comparisons.
 
-The Pages verification step now includes the new JavaScript asset in its byte-for-byte public comparison. A narrow CSS correction allows the existing MA drug-lab toolbar controls to shrink within a 320-pixel layout; no MA legal text or question-bank records were changed. Runtime and deployment results are reported after the public build, separately from this prepublication record.
+The Pages verification step now includes the new JavaScript asset in its byte-for-byte public comparison. A narrow CSS correction allows the existing MA drug-lab toolbar controls to shrink within a 320-pixel layout; no MA legal text or question-bank records were changed. Runtime and deployment results are recorded separately in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Deployment follow-up — cached reading assets
 
 During the public Chapter 14 browser check, the current HTML and highlight script loaded, but the browser reused an older stylesheet with 58 CSS rules and no `.no-highlights` rule. The button changed its `aria-pressed` state while the first highlighted passage retained its yellow background.
 
-All 14 UMPJE HTML pages now reference `preview.css?v=2540a49f74e0`; the 12 chapter scripts reference `preview.js?v=a6e7a434eaad`. Each version is the first 12 characters of that asset's SHA-256, so changed asset bytes produce a new URL. The Chapter 14 and Chapter 19 page hashes in `QA.json` were refreshed; no legal content changed. Local asset and page links resolve correctly after their query strings are parsed. Public runtime and deployment re-verification are pending; this fix does not claim a completed browser pass.
+All 14 UMPJE HTML pages now reference `preview.css?v=2540a49f74e0`; the 12 chapter scripts reference `preview.js?v=a6e7a434eaad`. Each version is the first 12 characters of that asset's SHA-256. Recompute the reference suffixes when these assets change. The Chapter 14 and Chapter 19 page hashes in `QA.json` were refreshed; no legal content changed. Local asset and page links resolve correctly after their query strings are parsed. The public recheck confirmed that the versioned stylesheet loads and the highlight control works; the result is recorded below.
+
+## Public verification result
+
+The versioned build at `8aa8d7f1d3c505f6eeb3f076f51d33495ad08663` was deployed successfully. All 16 UMPJE HTML/CSS/JavaScript assets matched the build. In the public browser, the correct versioned stylesheet loaded; highlights turned transparent and returned to blue; source, recall-answer and MA disclosures worked. Chapters 14 and 19 and the updated chapter index were inspected. Full results and the remaining MA drug-lab 320px workflow failure are in [DEPLOYMENT.md](DEPLOYMENT.md).

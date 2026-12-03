@@ -56,6 +56,27 @@
   "limitations": [
     "Targeted Python data checks are not a full-curriculum JSON Schema validation or a legal audit of unchanged rules.",
     "Separate AI integration review covers new Chapter 14 presentation; the independent Chapter 19 review covers its four rewritten rules. Formal rule and question release approval remains pending.",
-    "Browser rendering and deployment are verified after publication; this prepublication report does not claim them."
-  ]
+    "Public UMPJE desktop rendering and interactions passed. UMPJE narrow-viewport runtime and print behavior remain unverified. The whole-site workflow still fails at the existing MA drug-lab 320px overflow check; see DEPLOYMENT.md."
+  ],
+  "public_verification": {
+    "site_commit": "8aa8d7f1d3c505f6eeb3f076f51d33495ad08663",
+    "workflow_run": 47149970926,
+    "deployment": "SUCCESS",
+    "umpje_asset_byte_comparison": "16/16 PASS",
+    "desktop_browser": {
+      "viewport_width": 1363,
+      "chapter14_document_width": 1348,
+      "chapter19_document_width": 1348,
+      "highlight_on_background": "rgb(220, 234, 255)",
+      "highlight_off_background": "rgba(0, 0, 0, 0)",
+      "highlight_restored": true,
+      "recall_initially_closed": true,
+      "recall_answer_revealed": true,
+      "source_disclosure_opened": true,
+      "ma0025_disclosure_opened": true,
+      "chapter_index_counts_confirmed": true
+    },
+    "mobile_runtime": "UMPJE 320/390 viewport emulation not performed; static responsive review only",
+    "whole_workflow": "FAIL: pre-existing MA drug-lab horizontal overflow at 320px; UMPJE deployment and asset checks succeeded"
+  }
 }

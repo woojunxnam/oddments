@@ -2,7 +2,7 @@
 
 **Study Preview / AUDIT_PENDING** · Sources checked December 3, 2026. Author source checks and a separate AI review of the published lesson are recorded in [the integration review](REVIEW.md). Formal release review remains pending; no formal question release.
 
-[Read the lesson](chapter-14.md) · [Canonical packet](phase2c.json) · [Separate Massachusetts comparison](MA_CANDIDATE.md) · [Integration checks](QA.json)
+[Read the lesson](chapter-14.md) · [Canonical packet](phase2c.json) · [Separate Massachusetts comparison](MA_CANDIDATE.md) · [Integration checks](QA.json) · [Public verification](DEPLOYMENT.md)
 
 This packet adds **12 rule records covering federal law and FDA guidance (UMPJE-R-0124–0135)** and **six three-option SBA drafts (UMPJE-Q-0070–0075)**. It touches Chapter 14 units U05, U06 and U07. They remain partially drafted learning units, not fully verified completed units. Rules are eligible for the provisional read-only study preview under v1.2; questions remain unscored drafts outside the formal question bank. Agency guidance and enforcement discretion are identified separately from binding regulatory duties.
 
