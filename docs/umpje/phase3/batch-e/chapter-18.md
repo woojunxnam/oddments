@@ -62,7 +62,7 @@ Assess the specific product, patient eligibility and current clinical conditions
 
 Boundary: This is CDC clinical guidance, not a universal statute fixing a consent form, age or observation interval. Follow actual state/protocol/product rules.
 
-UMPJE-R-0218 · AGENCY_GUIDANCE · [Vaccination History; Screen for Contraindications & Precautions](https://www.cdc.gov/vaccines/hcp/administration/before.html); [VIS and informed consent](https://www.cdc.gov/vaccines/hcp/vis/about/vis-faqs.html).
+UMPJE-R-0218 · AGENCY_GUIDANCE · [Vaccination History; Screen for Contraindications & Precautions](https://www.cdc.gov/vaccines/hcp/administration/before.html); [VIS and informed consent](https://www.cdc.gov/vaccines/hcp/about-vis/faq.html).
 
 ## VIS comes before the covered dose
 
@@ -78,15 +78,15 @@ UMPJE-R-0219 · FEDERAL · [42 USC 300aa-26(a),(c),(d)](https://uscode.house.gov
 
 ## VIS is not itself a consent form
 
-A legally valid one-time consent is already on file. That does not by itself waive the later dose's VIS.
+A child's representative completes valid initial verification and a one-time series consent, including any required withdrawal procedure. For dose two, supply the current VIS again; a new acknowledgment and new consent are not automatically required.
 
-**CDC distinguishes provision of a VIS from authorization to vaccinate. If state law permits one consent for a vaccine series, the ordinary covered each-dose VIS duty still applies; follow the relevant consent and verification procedures.**
+**Keep three actions separate: giving the current VIS, verifying receipt and review when required, and obtaining consent under applicable state law. Under CDC's ordinary covered-dose instructions, the current VIS is provided before every dose. A valid one-time series consent does not remove that duty.**
 
-For a parent/legal representative receiving materials away from the vaccination visit, CDC describes written or legally permitted electronic acknowledgment of receipt/review. A single consent for a series has a distinct qualified verification rule.
+When a child's parent or legal representative receives the VIS away from the vaccination visit, CDC requires written or appropriately permitted electronic acknowledgment of receipt and review of the current VIS, in addition to the applicable consent. Keep the verification according to state medical-consent retention requirements. When state law authorizes a single consent for the series, CDC does not require a fresh receipt/review acknowledgment and consent for each subsequent dose. The original acknowledgment and consent before dose one must meet any applicable state requirement for a procedure to withdraw consent. Continue providing and recording the VIS before each ordinary covered dose.
 
-Boundary: Do not infer a universal signed VIS requirement or consent procedure. The specified LTC representative provision remains separate.
+Boundary: This is a conditional series-consent explanation, not permission to vaccinate without valid consent or to omit the VIS. Do not infer a universal signed VIS requirement. The separate long-term-care representative timing provision still applies where its conditions are met.
 
-UMPJE-R-0220 · AGENCY_GUIDANCE · [Consent; absent parent/legal representative; series consent](https://www.cdc.gov/vaccines/hcp/vis/about/vis-faqs.html); [Required Use and footnotes](https://www.cdc.gov/vaccines/hcp/about-vis/instructions.html).
+UMPJE-R-0220 · AGENCY_GUIDANCE · [Consent; absent parent/legal representative; series consent](https://www.cdc.gov/vaccines/hcp/about-vis/faq.html); [Required Use and footnotes](https://www.cdc.gov/vaccines/hcp/about-vis/instructions.html).
 
 ## Document the vaccine and both VIS dates
 
@@ -143,9 +143,13 @@ UMPJE-R-0224 · AGENCY_GUIDANCE · [Managing Acute Vaccine Reactions; Syncope; A
 | Authority | State law or applicable special federal route; role, product, order, age and supervision. | UMPJE-R-0214 |
 | Named PREP route | Specified influenza and COVID-19 protections through Dec 31, 2029 under 12th amendment; age/product/conditions matter. | UMPJE-R-0215 |
 | Training | §V(d): state pharmacist training or 20-hour fallback; practical intern/technician training; current CPR; pharmacist 2 hours CE per licensing period. | UMPJE-R-0216 |
-| VIS | Before every covered dose; use the appropriate material and consider the LTC representative exception. | UMPJE-R-0219 |
+| VIS | Before every ordinary covered dose; valid series consent may remove repeated acknowledgment/consent, not VIS provision. Consider the LTC representative exception. | UMPJE-R-0219 |
 | Record | Administration date, manufacturer/lot, vaccinator identity/address/title as applicable; VIS edition date and date given. | UMPJE-R-0221 |
 | VAERS vs MedWatch | Required vaccine event categories and applicable event intervals; ordinary non-vaccine voluntary professional report 3500. | UMPJE-R-0222 |
 | Observation | CDC: generally 15 minutes for most vaccines; recommendation, not universal statutory rule. | UMPJE-R-0224 |
+
+## MA-only quick memory cues
+
+Licensed technician: national certification OR 500 post-license hours, plus all required training and supervision. MA pharmacist CE: one hour each calendar year. MIIS query before non-influenza/non-COVID vaccines; after-dose reporting is separate. See the MA-only comparison for full supported conditions.
 
 [MA-only comparisons](MA_CANDIDATES.md) · [Study exercises and decision design](EXAM_DESIGN.md) · [MA English guide](https://woojunxnam.github.io/oddments/mpje-side-notes/vaccination-administration/) · [Original notes](https://woojunxnam.github.io/oddments/notes/) · [Holds](README.md).

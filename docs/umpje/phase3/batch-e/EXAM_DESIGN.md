@@ -20,7 +20,7 @@ B. Provide the VIS only if the patient withdraws consent.
 
 C. Use the original VIS documentation instead of giving another copy.
 
-**Answer: A.** A valid series consent does not waive the ordinary each-dose VIS duty.
+**Answer: A.** A valid series consent does not waive the ordinary each-dose VIS duty. For a child's valid series consent under state law, CDC does not require a fresh receipt/review acknowledgment and consent for later doses if the original process meets applicable withdrawal requirements. Continue giving and documenting the VIS before every ordinary covered dose.
 
 Correct. The ordinary each-dose duty remains separate from consent.
 

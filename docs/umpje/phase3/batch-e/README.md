@@ -19,3 +19,7 @@ Read House Code §§247d-6d, 300aa-25, 300aa-26 through PL 119-149, 89 FR 99875 
 - Current product-specific VAERS tables, EUA/label-specific reporting and detailed emergency-response protocols; prior USP and other holds remain.
 
 No changes to old legal rule bodies, MA banks or formal release flags. Next: begin the untouched Operations domain with Chapter 26 and named state evidence; continue earlier retrofits. Deployment unconfirmed at commit time.
+
+## Independent review summary — subsequent author corrections (2026-12-03)
+
+[Chapter 18 correction record](../../audit/batch-a-ch17-18/chapter-18-adjudication.json). Supplied independent review summary addressed. VIS FAQ source refreshed, acknowledgment/consent clarified, MA policy qualification and query conditions added from official indexed pp.2–4, scope citation corrected and enacted §19F(a) amendment reconciled. Original access descriptions above are historical. Full policy PDF and screenshots still unavailable; exact current product, standing order, staffing, consent/objection, and detailed non-vaccine prescribing/administration requirements remain held. Independent recheck of amended text pending; no formal release.
