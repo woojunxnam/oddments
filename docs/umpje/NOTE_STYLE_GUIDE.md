@@ -81,3 +81,7 @@ The home page is a book table of contents, not a chronological project log. Keep
 ## Exam-oriented instruction and retrospective review
 
 Follow the [exam preparation and instructional coverage standard](EXAM_PREPARATION_STANDARD.md) for new chapters and for targeted retrospective upgrades. Maintain a compact Exam essentials section with verified recall facts, meaningful comparisons and application cues; distinguish editorial priorities from actual exam frequencies. Keep unscored original recall exercises separate from unreleased bank items. Check the full outline, including common state-law principles, and track untested or incomplete learning objectives. Do not lower source or release requirements.
+
+## Examiner-first writing
+
+Before drafting the explanation, use the [six-lens backward-design standard](EXAM_BACKWARD_DESIGN.md) and [assessment map](EXAM_ASSESSMENT_MAP.md) to identify the actual decision and prerequisites. Teach the boundary, not a guessed answer to a single item. Test a new fact variant against the lesson; preserve source scope and record unresolved gaps. Continue the documented retrospective upgrades.

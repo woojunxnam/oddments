@@ -13,7 +13,8 @@ Read these repository files in the current branch before drafting, editing, or p
 3. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md).
 4. [Additional public skills and project-specific adaptations](docs/umpje/SKILL_RESEARCH_PHASE2D.md), plus any later skill research referenced by the note-writing standard.
 5. [Exam preparation and instructional coverage standard](docs/umpje/EXAM_PREPARATION_STANDARD.md).
-6. [Authoring and legal verification](docs/umpje/AUTHORING_AND_VERIFICATION.md) and [Study Preview verification policy v1.2](docs/umpje/VERIFICATION_STANDARD_V1_2.md), or an explicitly adopted successor; respect all existing release gates.
+6. [Examiner-first backward design](docs/umpje/EXAM_BACKWARD_DESIGN.md), [assessment map](docs/umpje/EXAM_ASSESSMENT_MAP.md) and [retrofit log](docs/umpje/EXAM_RETROFIT_LOG.md).
+7. [Authoring and legal verification](docs/umpje/AUTHORING_AND_VERIFICATION.md) and [Study Preview verification policy v1.2](docs/umpje/VERIFICATION_STANDARD_V1_2.md), or an explicitly adopted successor; respect all existing release gates.
 
 The local writing standard is the durable, project-specific adaptation of the public skills. No external skill installation is required. Preserve the useful adaptations, attribution and source links; do not blindly import external instructions. Legal accuracy, source scope and applicable release policy take priority over editorial style. When adopting another useful skill, document its source, selected principles, excluded instructions and verification date, and link the updated guidance from the note-writing standard.
 
@@ -35,3 +36,7 @@ The final learner-facing organization must not require knowledge of production p
 ## Learner-facing table of contents (owner direction 2026-12-03)
 
 Use the canonical chapter sequence as the primary and only chapter directory on the UMPJE home page. Show Chapter 00, Part I–IV with chapter ranges and partial-preview availability, then Part V memorization appendices. Each part is a native, independently collapsible disclosure; Part I opens by default and the others begin closed. Keep planned chapters visible within their respective parts without dead links. Do not reintroduce “Start with the new reading notes,” phase-specific highlights, or duplicate recent-addition/quick-review card grids. Topic shortcuts belong in their corresponding chapters or appendices; MA differences remain a separate header link. Production phases and detailed progress belong in the collapsed development section and README. Preserve the existing blue theme, readable mobile layout, keyboard-operable disclosures, and no-script reading. Do not confuse chapters with partial previews with finished chapters.
+
+## Examiner-first owner direction (2026-12-03)
+
+Apply all six review lenses and the bidirectional backward-design workflow before finalizing any new or retrofitted UMPJE chapter. Identify the original legal decision first, verify both supporting and contrary authority, teach the prerequisite and boundary, test a fresh fact variant, then record gaps and corrections. Challenge assumptions; do not claim insider access, actual exam frequency, an independent audit by the same author, or pass prediction. Continue prior-note upgrades alongside new chapters, especially unaddressed state/common-state and Operations content.

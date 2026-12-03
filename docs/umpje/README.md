@@ -4,7 +4,7 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
 
 Current repository source snapshot: 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
@@ -116,3 +116,7 @@ This is an independent personal study project based on public legal authorities.
 ## Instructional coverage review (2026-12-03)
 
 [Exam preparation and instructional coverage standard](EXAM_PREPARATION_STANDARD.md). The 11 canonical packets map 138/300 units to at least one rule draft and 98/300 to at least one question draft via rule links, not complete or verified coverage. All 41 Operations units remain untouched. A Chapter 16 pilot adds exam essentials and an original unscored application exercise without changing the legal record or formal bank. Apply the new standard to Chapter 17 onward and retrofit earlier chapters. No new chapter, rule or formal question count change in this instructional-only update.
+
+## Examiner-first backward-design review (2026-12-03)
+
+[Assessment map](EXAM_ASSESSMENT_MAP.md) records an editorial 100-slot diagnostic plan across all 29 chapters, matched to the official 30/30/20/20 domain weights, plus a structural review of the 19 current chapter pages and specific gaps. No live questions or frequency estimates; source leads are not verified answers. [Six-lens standard](EXAM_BACKWARD_DESIGN.md) and [retrofit log](EXAM_RETROFIT_LOG.md) are required for new and old chapters. Counts and release statuses are unchanged. Continue Chapter 17 and prioritize missing state/Operations objectives while retrofitting earlier notes in scoped batches.

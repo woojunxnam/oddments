@@ -46,3 +46,7 @@ For each batch report: new and retrofitted chapters separately; rule/learning-un
 ## Pilot
 
 Chapter 16 now contains a concise Exam essentials table and a rewritten original unscored first recall exercise with three options and explanations of every choice. Current core federal provisions in 42 CFR 456.705, 456.709 and 42 USC 1396r-8(g) were rechecked on 2026-12-03; links are in the lesson. The existing rule records, MA comparisons, other two recalls, formal bank drafts, release flags, legal-coverage counts and chapter order are unchanged. The pilot is not a separate independent legal audit. Other chapters are not yet retrofitted. 
+
+## Examiner-first refinement
+
+The [backward-design standard](EXAM_BACKWARD_DESIGN.md) supplements this chapter contract: start from original assessable decisions, derive exact authority and necessary knowledge, then check new variants against the notes and legal source. Use the [100-slot diagnostic assessment map](EXAM_ASSESSMENT_MAP.md) and [retrofit log](EXAM_RETROFIT_LOG.md); do not infer actual item frequencies or modify release gates.
