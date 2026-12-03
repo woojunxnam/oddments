@@ -1,10 +1,10 @@
 # Massachusetts comparison notes — state-specific only
 
-Checked 2026-12-03. Only material differences or additional Massachusetts requirements are included. These are provisional author-checked annotations, not federal or nationally common answers. State scope and exceptions must be explicit. Omission of an annotation does not mean that state and federal law are identical.
+Checked 2026-12-03. 24 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
 
 ## Prescription contents: additional Massachusetts requirements (UMPJE-MA-0001)
 
-Linked rule: UMPJE-R-0004.
+Chapter 9 · linked rule UMPJE-R-0004.
 
 **Federal baseline:** Federal §1306.05 specifies ordinary controlled prescription information; authorized refill count is addressed separately.
 
@@ -12,11 +12,11 @@ Linked rule: UMPJE-R-0004.
 
 **Exam reminder:** Do not infer the Massachusetts opioid partial-fill notation is federally required on every Schedule II prescription.
 
-Sources: [M.G.L. c.94C §22(a),(c)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-22); [21 CFR 1306.05, 1306.22](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/prescription-validity/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §22(a),(c)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-22); [21 CFR 1306.05, 1306.22](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/prescription-validity/) (study aid).
 
 ## Schedule VI is a Massachusetts category (UMPJE-MA-0002)
 
-Linked rule: UMPJE-R-0038.
+Chapter 10 · linked rule UMPJE-R-0038.
 
 **Federal baseline:** The federal CSA has Schedules I–V.
 
@@ -24,11 +24,11 @@ Linked rule: UMPJE-R-0038.
 
 **Exam reminder:** There is no federal Schedule VI; do not import that category into a federal-only answer.
 
-Sources: [M.G.L. c.94C §3(6)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section3). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/schedules-registration/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §3(6)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section3). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/schedules-registration/) (study aid).
 
 ## Electronic prescription mandate (UMPJE-MA-0003)
 
-Linked rule: UMPJE-R-0007.
+Chapter 11 · linked rule UMPJE-R-0007.
 
 **Federal baseline:** Federal law recognizes several lawful controlled prescription formats, with schedule-specific conditions; it does not impose the Massachusetts statewide mandate.
 
@@ -36,11 +36,11 @@ Linked rule: UMPJE-R-0007.
 
 **Exam reminder:** A federally acceptable paper prescription is not automatically permitted under Massachusetts law. Check the applicable state exception.
 
-Sources: [M.G.L. c.94C §23(g)–(i)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-23); [21 CFR 1306.08, 1306.11, 1306.21](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/cii-core/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §23(g)–(i)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-23); [21 CFR 1306.08, 1306.11, 1306.21](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/cii-core/) (study aid).
 
 ## Schedule II prescription validity and single-fill supply (UMPJE-MA-0004)
 
-Linked rule: UMPJE-R-0009.
+Chapter 11 · linked rule UMPJE-R-0009.
 
 **Federal baseline:** Federal §1306.12(b) permits a qualifying series of separate CII prescriptions totaling up to 90 days, subject to state law. It does not establish the Massachusetts 30-day written/electronic validity rule or the Massachusetts single-fill quantity categories.
 
@@ -48,11 +48,11 @@ Linked rule: UMPJE-R-0009.
 
 **Exam reminder:** 30-day prescription validity is different from a 30-day supply. Federal multiple prescriptions are different from a single 90-day fill. Check both sets of applicable rules.
 
-Sources: [M.G.L. c.94C §23(a),(d)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-23); [21 CFR 1306.12(b)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/cii-core/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §23(a),(d)](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-23); [21 CFR 1306.12(b)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/cii-core/) (study aid).
 
 ## Additional Massachusetts controlled-label fields (UMPJE-MA-0005)
 
-Linked rule: UMPJE-R-0104.
+Chapter 14 · linked rule UMPJE-R-0104.
 
 **Federal baseline:** Federal controlled prescription label fields are specified in §§1306.14(a), 1306.24(a).
 
@@ -60,11 +60,11 @@ Linked rule: UMPJE-R-0104.
 
 **Exam reminder:** These are state additions, not universal federal fields; do not replace the prescriber name where federal law requires it.
 
-Sources: [M.G.L. c.94C §21, as amended](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-21); [St. 2025, c.16 §7](https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16); [21 CFR 1306.14(a), 1306.24(a)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/label-interchange/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §21, as amended](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-21); [St. 2025, c.16 §7](https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16); [21 CFR 1306.14(a), 1306.24(a)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/label-interchange/) (study aid).
 
 ## Massachusetts narcotic education pamphlet (UMPJE-MA-0006)
 
-Linked rule: UMPJE-R-0106.
+Chapter 14 · linked rule UMPJE-R-0106.
 
 **Federal baseline:** The federal II–IV transfer warning is a label requirement; it is not Massachusetts's separate education pamphlet.
 
@@ -72,4 +72,220 @@ Linked rule: UMPJE-R-0106.
 
 **Exam reminder:** Do not confuse the II–IV federal warning with Massachusetts's separate II/III pamphlet rule and exceptions.
 
-Sources: [M.G.L. c.94C §21](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-21); [21 CFR 290.5](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-290). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/label-interchange/) (study aid, not primary authority).
+Sources: [M.G.L. c.94C §21](https://www.mass.gov/info-details/mass-general-laws-c94c-ss-21); [21 CFR 290.5](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-290). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/label-interchange/) (study aid).
+
+## MassPAT registration and prescription validity (UMPJE-MA-0007)
+
+Chapter 9 · linked rule UMPJE-R-0002.
+
+**Federal baseline:** Federal corresponding responsibility covers legitimate medical purpose/usual professional practice.
+
+**Massachusetts difference:** MA pharmacists dispensing PMP-reportable drugs must register with and maintain MassPAT login information. Before filling, determine legitimate purpose/usual practice, valid patient-practitioner relationship, authenticity and compliance with c.94C §19(a).
+
+**Exam reminder:** Registration does not mean every prescription requires a PMP query.
+
+Sources: [247 CMR 9.15(1)–(2)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1306.04(a)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/prescription-validity/) (study aid).
+
+## Positive identification (UMPJE-MA-0008)
+
+Chapter 11 · linked rule UMPJE-R-0007.
+
+**Federal baseline:** The federal prescription-format baseline does not impose the MA customer identifier rule.
+
+**Massachusetts difference:** MA generally requires inspection of a valid government-issued ID for the ultimate user or agent receiving II–V or designated additional drugs. For serious hardship, document the reason and obtain printed name/address and signature. Commissioner modifications and the institutional sterile compounding pharmacy exception apply.
+
+**Exam reminder:** This is not only for Schedule II or the same as OTC pseudoephedrine identification.
+
+Sources: [247 CMR 9.04(14)–(15)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/cii-core/) (study aid).
+
+## Schedule V ordinary refill limit (UMPJE-MA-0009)
+
+Chapter 12 · linked rule UMPJE-R-0018.
+
+**Federal baseline:** The federal ordinary five-refill/six-month cap applies to III–IV; III–V partial fills have a separate rule.
+
+**Massachusetts difference:** MA also prohibits filling/refilling a Schedule V prescription after six months from issuance or refilling more than five times. The institutional sterile compounding pharmacy exception under 9.04(15) applies.
+
+**Exam reminder:** Federal-only: don't automatically extend the ordinary III–IV cap to V. MA: include V.
+
+Sources: [247 CMR 9.04(13),(15)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1306.22(a), 1306.23](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/refills-transfer/) (study aid).
+
+## Schedule VI validity and limited emergency supply (UMPJE-MA-0010)
+
+Chapter 12 · linked rule UMPJE-R-0018.
+
+**Federal baseline:** Federal CSA has no Schedule VI validity period.
+
+**Massachusetts difference:** MA Schedule VI is valid for one year. If expired or no refills remain and prescriber authorization cannot be obtained in a timely manner, professional judgment may permit up to 14 days or the smallest available unit-of-use packaging. See institutional sterile exception under (15).
+
+**Exam reminder:** Not automatic refill authority for federally controlled drugs.
+
+Sources: [247 CMR 9.04(12),(15)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/refills-transfer/) (study aid).
+
+## Unfilled Schedule VI transfers (UMPJE-MA-0011)
+
+Chapter 13 · linked rule UMPJE-R-0025.
+
+**Federal baseline:** Federal initial transfer under §1306.08(e) is for qualifying unfilled EPCS in II–V.
+
+**Massachusetts difference:** MA Policy 2023-10 allows initial unfilled Schedule VI electronic, paper, fax or oral prescriptions to be transferred or electronically transmitted under 247 CMR 9.00. II–V unfilled paper/fax/oral orders are not transferable under the federal pathway.
+
+**Exam reminder:** Typing paper into an electronic system does not create an original EPCS.
+
+Sources: [Policy 2023-10 I–III](https://www.mass.gov/doc/2023-10-unfilled-prescriptions-pdf/download); [247 CMR 9.14](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1306.08(e)](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/refills-transfer/) (study aid).
+
+## Schedule VI transfer and no fee (UMPJE-MA-0012)
+
+Chapter 13 · linked rule UMPJE-R-0027.
+
+**Federal baseline:** Federal §1306.25 addresses III–V refill transfer.
+
+**Massachusetts difference:** MA requires timely transfer at patient/agent request without a fee. Schedule VI may be transferred up to the authorized remaining refills; a Schedule VI prescription authorizing refills may not be transferred more than one year from issue.
+
+**Exam reminder:** One year and no fee are Massachusetts requirements.
+
+Sources: [247 CMR 9.14(1)–(4)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1306.25](https://www.ecfr.gov/current/title-21/chapter-II/part-1306). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/refills-transfer/) (study aid).
+
+## Generic-only drug identifier record (UMPJE-MA-0013)
+
+Chapter 14 · linked rule UMPJE-R-0103.
+
+**Federal baseline:** Federal ordinary patient-label requirements do not establish this MA computerized record field.
+
+**Massachusetts difference:** When a drug was distributed solely under a generic name, MA requires the dispensing pharmacist to record its NDC in the pharmacy system. If no NDC exists, record manufacturer or, if unavailable, distributor, packer or repacker.
+
+**Exam reminder:** This is a dispensing record requirement, not a new federal patient-label field.
+
+Sources: [247 CMR 9.04(7)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/label-interchange/) (study aid).
+
+## MA pharmacy license and MCSR (UMPJE-MA-0014)
+
+Chapter 21 · linked rule UMPJE-R-0046.
+
+**Federal baseline:** Federal dispensing registration uses Form 224/224a with applicable state authority.
+
+**Massachusetts difference:** MA pharmacy licensure requires an MCSR application or existing registration copy. MA's separate controlled-substance registration framework includes Schedule VI, which does not itself require DEA registration. Drug store pharmacy license expires December 31 of the applicable odd-numbered year.
+
+**Exam reminder:** MA licensure/registration is separate from DEA registration; distinguish individual and facility authority.
+
+Sources: [247 CMR 6.02(1), 6.04(2)(c),(9), 6.05(2)](https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download); [MCSR overview, M.G.L. c.94C §7, 105 CMR 700.004](https://www.mass.gov/orgs/massachusetts-controlled-substances-registration). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/schedules-registration/) (study aid).
+
+## CII perpetual inventory: ten days (UMPJE-MA-0015)
+
+Chapter 22 · linked rule UMPJE-R-0030.
+
+**Federal baseline:** Federal §1304.11 requires inventory at least every two years, with separate continuing records.
+
+**Massachusetts difference:** MA pharmacies subject to 9.21 maintain a perpetual CII inventory and physically reconcile each CII at least every ten days. MOR investigates discrepancies and controls adjustments; in MOR absence pharmacist designee may adjust and report back. Certified technicians may enter data; unlicensed individuals may not enter/adjust. Nonresident exception and institutional sterile scope apply.
+
+**Exam reminder:** Ten days is reconciliation, not federal biennial inventory.
+
+Sources: [247 CMR 9.21(8),(10)–(12)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1304.11](https://www.ecfr.gov/current/title-21/chapter-II/part-1304). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/ordering-inventory/) (study aid).
+
+## MOR change inventory (UMPJE-MA-0016)
+
+Chapter 22 · linked rule UMPJE-R-0029.
+
+**Federal baseline:** The federal initial/biennial rule does not establish a state MOR-change procedure.
+
+**Massachusetts difference:** For a resident pharmacy MOR change, attest inventory of II–V and PMP-reportable VI; file with controlled records, signatures of outgoing and incoming MOR. If outgoing MOR unavailable due to death, serious illness or termination, authorized staff pharmacist may sign with Board notice of reason. Qualifying temporary absence has an inventory requirement under 9.23(5)(c).
+
+**Exam reminder:** Not every Schedule VI drug is included: PMP-reportable subset.
+
+Sources: [247 CMR 6.10(1)–(2)(a)](https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download); [247 CMR 9.23(5)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/pharmacy-mor/) (study aid).
+
+## Paper segregation and electronic separability (UMPJE-MA-0017)
+
+Chapter 22 · linked rule UMPJE-R-0033.
+
+**Federal baseline:** Federal Part 1304 permits specified readily retrievable III–V record methods.
+
+**Massachusetts difference:** MA 9.16(2)–(3) requires Schedule II and III–V paper prescriptions segregated and electronic prescriptions electronically separable. Federal mixed-file permission alone does not settle state compliance.
+
+**Exam reminder:** Separate state filing duty from federal retrieval alternatives.
+
+Sources: [247 CMR 9.16(1)–(3)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 1304.04(h)](https://www.ecfr.gov/current/title-21/chapter-II/part-1304). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/ordering-inventory/) (study aid).
+
+## Direct delivery of controlled stock (UMPJE-MA-0018)
+
+Chapter 23 · linked rule UMPJE-R-0055.
+
+**Federal baseline:** Federal order and receiving records govern Form 222 transactions.
+
+**Massachusetts difference:** MA 9.21(7) requires drug-order deliveries containing controlled substances directly to the pharmacy. Nonresident exception and institutional sterile scope under (11)–(12) apply.
+
+**Exam reminder:** A federal ordering exception does not automatically satisfy MA receiving rules.
+
+Sources: [247 CMR 9.21(7),(11)–(12)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/ordering-inventory/) (study aid).
+
+## Closure or ownership transfer of stock (UMPJE-MA-0019)
+
+Chapter 21 · linked rule UMPJE-R-0051.
+
+**Federal baseline:** Federal registration transfer/termination and controlled inventory transfer are separate.
+
+**Massachusetts difference:** MA 6.14 closure/ownership transfer generally requires certified-mail Board notice at least 14 days before transfer unless otherwise authorized; inventory II–V and PMP-reportable VI on transfer date, required MOR signatures, readily retrievable inventory copies for at least two years and both pharmacies' attestations within ten days. Transferor cannot retain controlled substances after transfer.
+
+**Exam reminder:** 14 days before; ten days after; apply federal requirements too.
+
+Sources: [247 CMR 6.14(1)–(2)](https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download); [21 CFR 1301.52](https://www.ecfr.gov/current/title-21/chapter-II/part-1301). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/ordering-inventory/) (study aid).
+
+## Separate Board loss/theft report (UMPJE-MA-0020)
+
+Chapter 24 · linked rule UMPJE-R-0036.
+
+**Federal baseline:** Federal DEA theft/significant-loss notice: one business day; complete Form 106: 45 days.
+
+**Massachusetts difference:** MA Policy 2026-01 for resident Board-licensed pharmacies/wholesalers requires RLCS and applicable DEA Form 106 within seven calendar days of a confirmed reportable loss/theft: all theft, pilferage or diversion regardless of amount/schedule; significant II–V or PMP-reportable VI losses. Unconfirmed losses are not reported under this policy; insignificant losses are documented/trended; confirmed dispensing-error losses follow CQI. Other DEA, DPH and police duties remain.
+
+**Exam reminder:** Seven calendar days to Board is not the federal Form 106 deadline; do not generalize to all healthcare settings.
+
+Sources: [Board Policy 2026-01 II–III](https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download); [21 CFR 1301.76(b)](https://www.ecfr.gov/current/title-21/chapter-II/part-1301). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/security-loss-disposal/) (study aid).
+
+## Camera footage retention (UMPJE-MA-0021)
+
+Chapter 24 · linked rule UMPJE-R-0035.
+
+**Federal baseline:** Federal theft/significant-loss reporting does not establish this state footage interval.
+
+**Massachusetts difference:** MA 9.21(4) requires cameras designed to record controlled-substance theft/diversion; retain footage at least 14 days, or two years for known/suspected theft or diversion. Nonresident exception and institutional sterile scope apply.
+
+**Exam reminder:** 14 days ordinarily; two years for known/suspected theft or diversion.
+
+Sources: [247 CMR 9.21(4),(11)–(12)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/security-loss-disposal/) (study aid).
+
+## Drug samples and repacking (UMPJE-MA-0022)
+
+Chapter 3 · linked rule UMPJE-R-0100.
+
+**Federal baseline:** Federal law prohibits sale/purchase/trade of samples and restricts distribution.
+
+**Massachusetts difference:** MA 9.01(6) expressly prohibits accepting or purchasing samples marked not for resale for compounding, repacking or resale.
+
+**Exam reminder:** Acceptance for compounding is specifically addressed in MA.
+
+Sources: [247 CMR 9.01(6)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/fda-supply-chain/) (study aid).
+
+## Undispensed return to stock versus patient returns (UMPJE-MA-0023)
+
+Chapter 19 · linked rule UMPJE-R-0123.
+
+**Federal baseline:** DSCSA commercial return provisions are not permission to reuse patient-returned drugs.
+
+**Massachusetts difference:** MA permits return to stock of prepared but undispensed medication. Do not return to manufacturer's bottle. Use original patient or suitable container with product name, strength/concentration, manufacturer/supplier/NDC and assigned expiration; maintain policy. Previously dispensed medication generally cannot be redispensed except as authorized. Accept previously dispensed medication given in error or suspected defective/contaminated; quarantine and properly dispose, not return to inventory.
+
+**Exam reminder:** Undispensed is not the same as patient-returned after dispensing.
+
+Sources: [247 CMR 9.01(5),(7), 9.13(1)–(2)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/storage-shipping/) (study aid).
+
+## Potentially recalled return-to-stock lot (UMPJE-MA-0024)
+
+Chapter 19 · linked rule UMPJE-R-0122.
+
+**Federal baseline:** Federal recall notices govern affected product and communications.
+
+**Massachusetts difference:** MA requires recall of medication that is or may be defective; potentially affected returned-to-stock medication cannot be dispensed unless the specific lot is confirmed outside the recall. For PPA mixed-lot cells, maintain a policy to quarantine all commingled lots if one is recalled.
+
+**Exam reminder:** Unknown affected lot: don't dispense potentially recalled returned-to-stock medication.
+
+Sources: [247 CMR 9.11(1)(b), 9.13(3), 9.19(12)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download); [21 CFR 7.49(d)](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-C/section-7.49). [Existing MA study material](https://woojunxnam.github.io/oddments/mpje-side-notes/fda-supply-chain/) (study aid).

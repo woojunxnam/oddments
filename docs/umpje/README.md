@@ -33,3 +33,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 2A — FDA law and labeling (2026-12-03)
 
 [Phase 2A packet](phase2/batch-a/README.md) · [Massachusetts comparisons](MA_COMPARISONS.md). 108 draft rules, 60 draft questions, 83/300 partial learning units, 101 provisional rule cards and 6 state-only notes. Formal question bank remains blocked. Next: DSCSA and recalls.
+
+## Phase 2B — DSCSA, recalls and MA retrospective comparison (2026-12-03)
+
+[Phase 2B packet](phase2/batch-b/README.md) · [MA comparisons](MA_COMPARISONS.md). 123 rule drafts, 69 question drafts, 94/300 partial units, 116 preview cards and 24 state-only notes. Main Study Hub adds header, hero and workspace UMPJE navigation while preserving quick access. Next: Phase 2C. Formal question release remains blocked.
