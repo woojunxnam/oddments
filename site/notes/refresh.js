@@ -43,7 +43,6 @@
   function bindFooter(refresh){listen($('#rf-export'),'click',backup);listen($('#rf-import'),'click',()=>$('#rf-file').click());listen($('#rf-file'),'change',async e=>{if(await importBackup(e.target.files[0]))refresh?.();e.target.value='';});storageMessage();}
   function render(host, route, rest=[]){
     cleanup();controller=new AbortController();
-    if(route==='return'){renderPath(host);return;}
     if(route==='glossary'){renderGlossary(host,rest.join('/'));return;}
     renderCards(host,rest);
   }
@@ -54,7 +53,7 @@
     const initialChapter=rest[0]==='topic'&&chapters.has(rest[1])?rest[1]:'';
     const direct=rest[0]==='card'&&cards.has(rest[1])?rest[1]:null;
     let current=null,queue=[],queuePos=0,serial=0,shown=false,alreadyRated=false;
-    host.innerHTML=`<div id="rf-shell" class="rf-shell" style="--rf-size:${state.font}px"><header class="rf-heading"><p class="eyebrow">DAILY REFRESH · SUPPLEMENTAL REVIEW</p><h1>짧게 읽고, 차이를 이해하기</h1><p>한 줄 핵심을 읽고 → 쉬운 설명과 약국 예시 → 헷갈리는 조건 → 원문으로 연결합니다.</p><div class="rf-links"><a href="#study">MPJE 법규 학습 우선 →</a><a href="#return">합격 후 · RA→약국 복귀</a><a href="#glossary">용어 ${D.stats.terms}개 쉽게 보기</a><a href="#home">상세 통합노트</a></div></header>
+    host.innerHTML=`<div id="rf-shell" class="rf-shell" style="--rf-size:${state.font}px"><header class="rf-heading"><p class="eyebrow">DAILY REFRESH · SUPPLEMENTAL REVIEW</p><h1>짧게 읽고, 차이를 이해하기</h1><p>한 줄 핵심을 읽고 → 쉬운 설명과 약국 예시 → 헷갈리는 조건 → 원문으로 연결합니다.</p><div class="rf-links"><a href="#study">MPJE 법규 학습 우선 →</a><a href="#glossary">용어 ${D.stats.terms}개 쉽게 보기</a><a href="#home">상세 통합노트</a></div></header>
       <div class="rf-modebar" role="group" aria-label="복습 방법"><button type="button" data-mode="today">오늘 10장</button><button type="button" data-mode="random">랜덤 주제</button><button type="button" data-mode="due">복습할 카드</button><button type="button" data-mode="saved">저장한 카드</button></div>
       <p id="rf-summary" class="rf-summary"></p>
       <details class="rf-filters" ${initialChapter||direct?'open':''}><summary>주제·카드 종류·검색</summary><div class="rf-filter-grid"><label>카드 종류<select id="rf-deck"><option value="core">기초·실무 ${D.stats.curated}장</option><option value="drugs">Generic·Brand ${D.stats.drugs}장</option><option value="chapters">장별 개요 ${D.stats.chapters}장</option><option value="all">전체 ${D.stats.cards}장</option></select></label><label>노트 주제<select id="rf-topic"><option value="">모든 주제</option>${N.chapters.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('')}</select></label><label class="rf-search-label">검색<input id="rf-query" type="search" placeholder="예: DUR, refill, BUD, gabapentin" autocomplete="off" spellcheck="false"></label></div><p class="muted">필터 변경은 선택한 복습 방법 안에서 적용됩니다. 새 주제를 자유롭게 보려면 랜덤 주제를 선택하세요.</p></details>
@@ -93,7 +92,7 @@
     function showFinish(){
       if(!queue.length){showEmpty();return;}
       const done=mode==='today'?ensureDaily().completed.length:queue.filter(id=>state.reviews[id]).length;
-      $('#rf-card').innerHTML=`<section class="rf-empty"><p class="eyebrow">SESSION REVIEW</p><h2>이번 묶음을 둘러봤습니다.</h2><p>표시한 카드 ${done}장. 건너뛴 카드는 완료로 세지 않습니다. 이 수치는 시험 점수나 현장 역량 평가가 아닙니다.</p><div class="rf-actions"><button type="button" id="rf-repeat">같은 묶음 다시 보기</button><button type="button" id="rf-random-after">랜덤 주제로 계속</button><a href="#return">복귀 경로로</a></div></section>`;
+      $('#rf-card').innerHTML=`<section class="rf-empty"><p class="eyebrow">SESSION REVIEW</p><h2>이번 묶음을 둘러봤습니다.</h2><p>표시한 카드 ${done}장. 건너뛴 카드는 완료로 세지 않습니다. 이 수치는 시험 점수나 현장 역량 평가가 아닙니다.</p><div class="rf-actions"><button type="button" id="rf-repeat">같은 묶음 다시 보기</button><button type="button" id="rf-random-after">랜덤 주제로 계속</button><a href="#study">법규 학습</a></div></section>`;
       listen($('#rf-repeat'),'click',()=>newQueue());listen($('#rf-random-after'),'click',()=>{mode='random';stage='';newQueue();});summary();
     }
     function draw(){
@@ -122,20 +121,16 @@
     bindFooter(()=>{summary();if(current)draw();});
     newQueue(direct);
   }
-  function renderPath(host){
-    host.innerHTML=`<div class="rf-shell"><header class="rf-heading"><p class="eyebrow">RETURN-TO-PRACTICE BRIDGE</p><h1>RA에서 약국으로,<br>기초부터 다시 연결하기</h1><p>제품 정보·문서관리·품질 경험을 출발점으로 삼되, 환자별 판단·상담·현장 수행은 따로 준비합니다. 7단계는 고정 7일 일정이 아니라 학습 순서입니다.</p><div class="rf-links"><a href="#refresh/today">오늘 10장</a><a href="#refresh">랜덤 복습</a><a href="#glossary">기초 용어</a></div></header><section class="rf-map"><h2>먼저 처방 한 건을 따라갑니다</h2><p>접수 → 적법성 → DUR → 제품·label 검수 → 교부·상담 → 기록·인계</p><p class="muted">학습용 흐름입니다. 실제 전산 순서·직원 역할·SOP는 약국마다 확인하세요.</p></section><div class="rf-path-grid">${D.stages.map(s=>{const done=s.card_ids.filter(id=>state.reviews[id]).length;return `<section class="rf-path-card"><p class="eyebrow">STEP ${s.number}</p><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p><p class="rf-practice-note"><strong>현장 연결</strong> ${esc(s.practice)}</p><small>자기평가 기록 ${done} / ${s.card_ids.length}장 · 능력 인증 아님</small><a class="secondary-button" href="#refresh/path/${s.id}">이 단계 순서대로 보기 →</a></section>`;}).join('')}</div><section class="rf-field"><h2>현장 교육 담당자와 확인할 것</h2><p>개인 확인 목록입니다. 체크가 고용주 승인이나 독립 근무 자격을 의미하지 않습니다.</p>${D.field_checklist.map(x=>`<label><input type="checkbox" data-field="${x.id}" ${state.field.includes(x.id)?'checked':''}><span>${esc(x.text)}</span></label>`).join('')}</section><details class="rf-method"><summary>이 자료에서 아직 제공하지 않는 임상 교육</summary><p>질환별 치료 알고리즘, 개별 약물의 전체 용량·상호작용·신기능/간기능 조절, 모든 백신의 최신 시즌 protocol, 실물 기기 technique와 약국 전산 교육은 이 카드의 완결 범위가 아닙니다. 법규 시험 준비와 임상·현장 업무 준비를 따로 관리하세요.</p><p>이 페이지에는 환자 정보를 넣지 않습니다. 실제 사례는 기관의 승인된 교육·보안 환경에서 다루세요.</p></details><p id="rf-status" class="rf-status" role="status"></p>${footer()}</div>`;
-    host.querySelectorAll('[data-field]').forEach(el=>listen(el,'change',()=>{state.field=el.checked?[...new Set([...state.field,el.dataset.field])]:state.field.filter(x=>x!==el.dataset.field);save();notice('개인 확인 목록을 저장했습니다.');}));bindFooter(()=>renderPath(host));
-  }
   function renderGlossary(host,query=''){
     let initial='';try{initial=decodeURIComponent(query);}catch{}
-    host.innerHTML=`<div class="rf-shell"><header class="rf-heading"><p class="eyebrow">PLAIN-LANGUAGE PHARMACY</p><h1>낯선 용어부터 편하게</h1><p>뜻을 먼저 잡고 연결된 노트에서 적용 조건·예외를 확인합니다.</p><div class="rf-links"><a href="#return">복귀 7단계</a><a href="#refresh">복습 카드</a></div></header><label class="rf-glossary-search">용어·뜻 검색<input type="search" id="rf-term-search" placeholder="예: refill, 수량, REMS" value="${esc(initial)}" autocomplete="off"></label><p id="rf-term-count" role="status" class="rf-summary"></p><div id="rf-terms" class="rf-glossary-grid"></div></div>`;
+    host.innerHTML=`<div class="rf-shell"><header class="rf-heading"><p class="eyebrow">PLAIN-LANGUAGE PHARMACY</p><h1>낯선 용어부터 편하게</h1><p>뜻을 먼저 잡고 연결된 노트에서 적용 조건·예외를 확인합니다.</p><div class="rf-links"><a href="#refresh">복습 카드</a></div></header><label class="rf-glossary-search">용어·뜻 검색<input type="search" id="rf-term-search" placeholder="예: refill, 수량, REMS" value="${esc(initial)}" autocomplete="off"></label><p id="rf-term-count" role="status" class="rf-summary"></p><div id="rf-terms" class="rf-glossary-grid"></div></div>`;
     function run(){const q=norm($('#rf-term-search').value),rows=D.glossary.filter(t=>norm(t.term+' '+t.meaning).includes(q));$('#rf-term-count').textContent=rows.length+'개 용어';$('#rf-terms').innerHTML=rows.length?rows.map(t=>`<article class="rf-term"><h2>${esc(t.term)}</h2><p>${esc(t.meaning)}</p><a href="${linkUnit(t.note_units[0])}">조건·예외 읽기 →</a></article>`).join(''):'<p class="rf-empty">일치하는 용어가 없습니다. 짧은 영문 이름이나 한국어로 검색하세요.</p>';}
     listen($('#rf-term-search'),'input',run);run();
   }
   function mountHome(container){
     if(!container)return;
     const daily=ensureDaily();let pool=C.shuffled(D.cards.filter(c=>c.deck==='core'&&!c.flags.some(f=>['open','date-sensitive','source-gap'].includes(f))),C.dayKey()+':home'),index=0;
-    function draw(){const c=pool[index%pool.length];container.innerHTML=`<section class="rf-home"><div><p class="eyebrow">DAILY REFRESH · ${C.dayKey()}</p><h2>오늘의 짧은 복습</h2><p class="rf-home-title">${esc(c.title)}</p><p>${esc(c.takeaway)}</p><small>통합노트·학습 설명 기반. 간단한 핵심 뒤에 조건·예외를 확인하세요.</small><div class="rf-actions"><button type="button" id="rf-home-next">다른 주제 ↻</button><a class="primary-button" href="#refresh/card/${c.id}">쉽게 설명 보기 →</a></div></div><aside><strong>시험 법규부터 학습하기</strong><p>기초·실무 ${D.stats.curated}장<br>약물명 ${D.stats.drugs}장 · 장 개요 ${D.stats.chapters}장</p><a href="#refresh/today">오늘 10장 · ${daily.completed.length}/${daily.ids.length} 확인 →</a><a href="#study/today">MPJE 법규만 오늘 10개 →</a><details><summary>합격 후 실무 복귀</summary><a href="#return">RA→약국 복귀 경로 →</a></details><a href="#glossary">용어 ${D.stats.terms}개 쉽게 보기 →</a></aside></section>`;$('#rf-home-next').onclick=()=>{index++;draw();};}draw();
+    function draw(){const c=pool[index%pool.length];container.innerHTML=`<section class="rf-home"><div><p class="eyebrow">DAILY REFRESH · ${C.dayKey()}</p><h2>오늘의 짧은 복습</h2><p class="rf-home-title">${esc(c.title)}</p><p>${esc(c.takeaway)}</p><small>통합노트·학습 설명 기반. 간단한 핵심 뒤에 조건·예외를 확인하세요.</small><div class="rf-actions"><button type="button" id="rf-home-next">다른 주제 ↻</button><a class="primary-button" href="#refresh/card/${c.id}">쉽게 설명 보기 →</a></div></div><aside><strong>시험 법규부터 학습하기</strong><p>기초·실무 ${D.stats.curated}장<br>약물명 ${D.stats.drugs}장 · 장 개요 ${D.stats.chapters}장</p><a href="#refresh/today">오늘 10장 · ${daily.completed.length}/${daily.ids.length} 확인 →</a><a href="#study/today">MPJE 법규만 오늘 10개 →</a><a href="#glossary">용어 ${D.stats.terms}개 쉽게 보기 →</a></aside></section>`;$('#rf-home-next').onclick=()=>{index++;draw();};}draw();
   }
   window.MPJE_REFRESH_VIEW={render,cleanup,mountHome};
 })();

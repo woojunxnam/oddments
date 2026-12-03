@@ -58,9 +58,9 @@ def main() -> None:
             page.add_script_tag(content=(SITE/'notes/notes.js').read_text())
         else:
             page.goto(base,wait_until='networkidle')
-            expect(page.locator('#study-guide-button')).to_be_visible()
-            # Styling classes may be reused by other independent entry cards.
-            notes_entry=page.locator('a.notes-entry-primary[href="notes/"]')
+            expect(page.locator('#home-heading')).to_be_visible()
+            page.locator('[data-tab="archive"]').click()
+            notes_entry=page.locator('a[href="notes/"]')
             expect(notes_entry).to_have_count(1)
             notes_entry.click()
             expect(page).to_have_url(re.compile('/notes/$'))
@@ -197,7 +197,7 @@ def main() -> None:
             expect(page.locator('#toast')).to_contain_text('가져오기 실패')
             assert json.loads(page.evaluate('(k)=>localStorage.getItem(k)',KEY))['saved']==json.loads(prior)['saved']
             checked('real-origin reload persistence, JSON export/import, invalid import and quiz-storage isolation')
-            page.locator('.return-link').click();expect(page.locator('#study-guide-button')).to_be_visible()
+            page.locator('.return-link').click();expect(page.locator('#learn-heading')).to_be_visible()
             checked('return link preserves main-page navigation')
             nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})
             plain=nojs.new_page();plain.goto(base+'notes/book.html',wait_until='load')

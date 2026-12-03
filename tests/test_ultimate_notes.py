@@ -112,7 +112,9 @@ def test_generated_notes_match_canonical_inputs():
 
 
 def test_main_entry_and_existing_application_contracts_preserved():
-    text = (ROOT/'site/index.html').read_text()
+    hub = (ROOT/'site/index.html').read_text()
+    assert 'href="notes/"' in hub and 'href="legacy.html"' in hub
+    text = (ROOT/'site/legacy.html').read_text()
     assert text.count('href="notes/"') >= 2
     for element in ['study-guide-button', 'history-button', 'bookmark-button', 'mode-heading',
                     'question-panel', 'guide-sections', 'choice-form', 'export-study-data']:

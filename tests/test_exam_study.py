@@ -115,11 +115,14 @@ def test_artifacts_are_deterministic_and_source_linked():
     for p,text in builder.outputs().items():assert p.read_text()==text
     assert len(re.findall('<article>',(ROOT/'site/notes/study.html').read_text()))==64
 
-def test_entry_priority_and_optional_return_path():
-    main=(ROOT/'site/index.html').read_text();assert main.index('id="exam-study-title"')<main.index('id="ultimate-notes-title"')
-    index=(ROOT/'site/notes/index.html').read_text();assert index.index('href="#study"')<index.index('href="#return"')
-    assert '<details class="study-side"><summary>합격 후' in index
-    assert "link('notes/#study','MPJE 학습','om-study')" in (ROOT/'site/assets/learning-tools.js').read_text()
+def test_unified_hub_and_retired_return_route():
+    main=(ROOT/'site/index.html').read_text()
+    assert 'href="notes/#study"' in main and 'href="#learn"' in main
+    index=(ROOT/'site/notes/index.html').read_text()
+    assert 'href="#study"' in index and 'href="#return"' not in index
+    assert "link('./#learn','노트','om-study')" in (ROOT/'site/assets/learning-tools.js').read_text()
+    assert "if(route==='return'){location.replace('#refresh');return;}" in (ROOT/'site/notes/notes.js').read_text()
+
 
 def test_separate_progress_namespace_no_existing_bank_writes():
     js=(ROOT/'site/notes/study.js').read_text()

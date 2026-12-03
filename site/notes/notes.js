@@ -81,7 +81,7 @@
       html += `<a class="chapter-nav-link" href="#chapter/${c.id}" data-chapter="${c.id}"><span class="nav-num">${String(i+1).padStart(2,'0')}</span><span>${esc(c.title)}</span></a>`;
     });
     $('#chapter-nav').innerHTML = html;
-    $('#mobile-nav').innerHTML = '<a class="nav-home" href="#study">MPJE 법규 학습 · 시험 우선</a><a class="nav-item" href="#study/today">오늘 법규 10개</a><a class="nav-item" href="#study/plan">30회 시험 학습 순서</a><a class="nav-item" href="#home">전체 통합노트</a><a class="nav-item" href="#refresh">Daily Refresh · 복습 카드</a><details class="study-side"><summary>합격 후 · 실무 복귀 (선택)</summary><a class="nav-item" href="#return">RA→약국 복귀 7단계</a></details><a class="nav-item" href="#glossary">기초 용어</a><a class="nav-item" href="#search">본문 검색</a><a class="nav-item" href="#drugs">Generic · Brand 사전</a><a class="nav-item" href="#saved">북마크 · 다시 읽기</a><a class="nav-item" href="../">메인 · 문제은행 ↗</a>'+html+'<a class="nav-item" href="#sources">출처 · 편집 기록</a><a class="nav-item" href="book.html">전체 읽기 · 인쇄</a>';
+    $('#mobile-nav').innerHTML = '<a class="nav-home" href="#study">MPJE 법규 학습 · 시험 우선</a><a class="nav-item" href="#study/today">오늘 법규 10개</a><a class="nav-item" href="#study/plan">30회 시험 학습 순서</a><a class="nav-item" href="#home">전체 통합노트</a><a class="nav-item" href="#refresh">Daily Refresh · 복습 카드</a><a class="nav-item" href="#glossary">기초 용어</a><a class="nav-item" href="#search">본문 검색</a><a class="nav-item" href="#drugs">Generic · Brand 사전</a><a class="nav-item" href="#saved">북마크 · 다시 읽기</a><a class="nav-item" href="../#learn">통합 학습 목차 ↗</a>'+html+'<a class="nav-item" href="#sources">출처 · 편집 기록</a><a class="nav-item" href="book.html">전체 읽기 · 인쇄</a>';
   }
   const dialog = $('#nav-dialog');
   $('#mobile-menu').addEventListener('click', () => dialog.showModal());
@@ -209,13 +209,14 @@
   });
   let lastRoute='';
   function render(){const raw=location.hash.slice(1);const seg=raw.split('/');const route=seg[0]||'home';const id=seg[1];const target=seg[2];
+    if(route==='return'){location.replace('#refresh');return;}
     window.MPJE_REFRESH_VIEW?.cleanup();
     if(observer){observer.disconnect();observer=null;}
     document.querySelectorAll('[data-chapter]').forEach(a=>{if(route==='chapter'&&a.dataset.chapter===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     document.title=(route==='chapter'&&chapters.has(id)?chapters.get(id).title+' · ':'')+'MA MPJE 통합 노트';
     if(route==='chapter'&&chapters.has(id))renderChapter(chapters.get(id),target);
     else if(route==='study'&&window.MPJE_STUDY_VIEW){setToc(null);window.MPJE_STUDY_VIEW.render(reader,seg.slice(1));document.title='MPJE 법규 학습 · Massachusetts';}
-    else if(['refresh','return','glossary'].includes(route)&&window.MPJE_REFRESH_VIEW){setToc(null);window.MPJE_REFRESH_VIEW.render(reader,route,seg.slice(1));document.title=({refresh:'복습 카드',return:'RA→약국 복귀',glossary:'기초 용어'}[route])+' · MA MPJE 통합 노트';}
+    else if(['refresh','glossary'].includes(route)&&window.MPJE_REFRESH_VIEW){setToc(null);window.MPJE_REFRESH_VIEW.render(reader,route,seg.slice(1));document.title=({refresh:'복습 카드',glossary:'기초 용어'}[route])+' · MA MPJE 통합 노트';}
     else if(route==='search')renderSearch(decode(id||''));
     else if(route==='drugs')renderDrugs(decode(id||''));
     else if(route==='saved')renderSaved();

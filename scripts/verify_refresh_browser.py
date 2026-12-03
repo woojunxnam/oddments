@@ -100,12 +100,11 @@ def main():
         route('glossary');expect(page.locator('.rf-term')).to_have_count(45);page.locator('#rf-term-search').fill('BUD');expect(page.locator('.rf-term')).to_have_count(1)
         page.locator('#rf-term-search').fill('refill');expect(page.locator('.rf-term').first).to_contain_text('Refill');page.locator('#rf-term-search').fill('<svg onload=alert(1)>');expect(page.locator('#rf-terms svg')).to_have_count(0)
         passed('45 plain-language terms support Korean/English search and linked source reading')
-        route('return');expect(page.locator('.rf-path-card')).to_have_count(7);page.locator('[data-field=license]').check()
-        assert 'license' in page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).field',KEY)
-        expect(page.locator('.rf-field')).to_contain_text('고용주 승인')
-        page.evaluate('scrollTo(0,0)');page.wait_for_timeout(150)
-        page.screenshot(path=str(out/'return-path-desktop.png'),full_page=True)
-        passed('seven-step return path and explicitly non-certifying onsite checklist work')
+        route('return');expect(page.locator('#rf-shell')).to_be_visible()
+        expect(page.locator('.rf-path-card')).to_have_count(0)
+        assert page.evaluate('location.hash') == '#refresh'
+        expect(page.locator('a[href="#return"]')).to_have_count(0)
+        passed('retired return route redirects to flashcards')
         route('refresh/card/RF-001');page.locator('.rf-method>summary').click()
         with page.expect_download() as down:page.locator('#rf-export').click()
         dest=out/'progress-export.json';down.value.save_as(dest);exported=json.loads(dest.read_text());assert exported['application']=='oddments-refresh' and 'RF-001' in exported['saved']
