@@ -73,3 +73,7 @@ The initial improvement covers presentation and learning structure across the 12
 Continue substantive prose revisions chapter by chapter while adding new material under this guide. Track which chapters received only structural changes and which received a full explanatory rewrite. Report changed claims and unresolved issues accurately, run the relevant lightweight checks, and retain the existing formal release gates.
 
 Phase 2D adds Chapter 04 as a complete explanatory lesson on the federal 503A/503B pathways, with a comparison table, a one-fact case pair and three optional-hint recall checks. Its separately identified Massachusetts comparisons do not change the federal scope. The other chapters retain their prior editorial and review status.
+
+## Canonical learner navigation
+
+The home page is a book table of contents, not a chronological project log. Keep Chapter 00 and Parts I–V in the canonical order, with native independent collapsible Part disclosures, concise numbered rows and explicit partial-preview/planned status. Open Part I by default; hide the remaining chapter lists until expanded. Remove duplicated recent additions and production-phase highlight sections; preserve useful rule shortcuts inside the relevant chapter or appendix and keep MA differences as a separate link. Production history and detailed progress go in the collapsed development section and repository README. Test native summary keyboard activation and narrow-width reflow when the table of contents changes.

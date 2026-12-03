@@ -1,0 +1,34 @@
+/* Compact, canonical study-book contents. Native disclosures work without scripts. */
+.book-toc { margin-top: 26px; }
+.book-toc h2 { margin-top: 0; }
+.book-instructions { color: var(--muted); font-size: 14px; }
+.book-part { margin: 12px 0; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; }
+.book-part > summary { padding: 16px 18px; min-height: 56px; line-height: 1.4; color: var(--ink); }
+.book-part > summary::marker { color: var(--blue); }
+.book-part[open] > summary { border-bottom: 1px solid var(--line); }
+.part-label { display: inline-block; vertical-align: middle; max-width: calc(100% - 30px); }
+.part-kicker { display: block; font-size: 11px; font-weight: 750; letter-spacing: .075em; color: var(--blue); }
+.part-label strong { display: block; font-size: 18px; margin-top: 3px; overflow-wrap: anywhere; }
+.part-meta { display: block; font-size: 13px; color: var(--muted); margin: 5px 0 0 18px; }
+.chapter-list { list-style: none; padding: 0; margin: 0; }
+.chapter-entry { margin: 0; border-top: 1px solid var(--line); min-width: 0; }
+.chapter-entry:first-child { border-top: 0; }
+.orientation-list { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin: 18px 0 14px; }
+.chapter-row { display: grid; grid-template-columns: minmax(32px, auto) minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 12px 18px; min-height: 48px; text-decoration: none; line-height: 1.45; min-width: 0; }
+.chapter-number { color: var(--blue); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
+.chapter-name { color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
+.chapter-status { color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; }
+.is-available .chapter-row:hover { background: #edf4ff; }
+.is-available .chapter-name { color: var(--blue); }
+.is-planned .chapter-name, .is-planned .chapter-number { color: var(--muted); }
+.book-part .chapter-entry:last-child .chapter-row { border-radius: 0 0 11px 11px; }
+.development-details > summary { font-weight: 650; color: var(--blue); }
+.development-body { padding-top: 14px; }
+@media(max-width: 600px) {
+  .book-part > summary { padding: 14px 12px; }
+  .part-label strong { font-size: 16px; }
+  .chapter-row { padding: 12px; grid-template-columns: minmax(30px,auto) minmax(0,1fr); column-gap: 8px; row-gap: 2px; }
+  .chapter-status { grid-column: 2; text-align: left; white-space: normal; }
+  .chapter-name { font-size: 15px; }
+}
+@media print { .book-part { break-inside: auto; } .chapter-row { min-height: 0; padding: 6px 10px; } }
