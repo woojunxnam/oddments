@@ -10,11 +10,11 @@
 
 [Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)
 
-**2026-12-03 source snapshot (Phase 4A professional licensure):** 236 rule drafts, 138 question drafts, 167/300 partially drafted learning units (55.7%), 229 preview rules across 22/29 numbered chapters, 55 MA-only comparisons; zero formally released UMPJE questions. These are source-development counts, not verified completion or deployed-site counts.
+**2026-12-03 source snapshot (Phase 4B pharmacy licensure and management):** 247 rule drafts, 146 question drafts, 177/300 partially drafted learning units (59.0%), 240 preview rules across 23/29 numbered chapters, 61 MA-only comparisons; zero formally released UMPJE questions. These are source-development counts, not verified completion or deployed-site counts.
 
 The reading order is Chapter 00 (orientation), Chapters 01–29, then eight memorization appendices. Production batches group related laws and may be written out of order. [Curriculum plan](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and [AGENTS.md](AGENTS.md) govern continuity. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md), [adapted public skills](docs/umpje/SKILL_RESEARCH_PHASE2D.md) and [verification policy](docs/umpje/VERIFICATION_STANDARD_V1_2.md) must be read for new UMPJE authoring. UMPJE remains distinct from the existing Massachusetts notes, banks, and release status.
 
-Latest batch: [Phase 4A — Professional Licensure and Certification](docs/umpje/phase4/batch-a/README.md). First Operations chapter; explicit named-state examples and independent review pending.
+Latest batch: [Phase 4B — Pharmacy Licensure and Management](docs/umpje/phase4/batch-b/README.md). Federal transfer and named-state facility rules; independent review pending.
 
 **Separate MA online practice snapshot:** the current [publication manifest](site/practice-expansion/publication.json) records 2,349 online practice IDs and the [selection manifest](practice_expansion/2026-10-28-representative/selection.json) records 202 default representative selections. The October review figures below are historical, not the current public totals.
 
