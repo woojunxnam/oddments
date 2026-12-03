@@ -1,6 +1,48 @@
+@import url("design-tokens.css");
 /* Namespace every selector to avoid quiz-reader/notes button collisions. */
-.om-tools{position:fixed;right:14px;bottom:max(20px,env(safe-area-inset-bottom));z-index:1200;font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.3}.om-tools-menu{display:flex;flex-direction:column;gap:7px;align-items:stretch}.om-tools button,.om-tools a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:56px;min-height:44px;padding:10px 9px;border:1px solid #72837c;border-radius:12px;background:#fffefb;color:#163e37;box-shadow:0 3px 15px #0002;text-decoration:none;cursor:pointer;font:inherit;font-weight:650;margin:0;white-space:nowrap}.om-tools button:focus-visible,.om-tools a:focus-visible{outline:3px solid #d49d38;outline-offset:3px}.om-tools [hidden]{display:none!important}.om-tools button:hover,.om-tools a:hover{background:#e8f0e9}.om-tools-menu+button{margin-top:8px}.om-tools~*{pointer-events:auto}
-:root[data-theme=dark] .om-tools button,:root[data-theme=dark] .om-tools a{background:#23392f;color:#eff6ef;border-color:#82998b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .om-tools button,:root:not([data-theme=light]) .om-tools a{background:#23392f;color:#eff6ef;border-color:#82998b}}
-@media(max-width:760px){.om-tools{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px}.om-tools-menu{padding:8px;background:#f5f4ef;border:1px solid #bcc9bf;border-radius:15px;box-shadow:0 4px 25px #0002}.om-tools-menu button,.om-tools-menu a{min-width:92px}.om-tools>button{margin-left:auto;min-width:48px}.site-bottom{padding-bottom:90px!important}}
+.om-tools{position:fixed;right:14px;bottom:max(20px,env(safe-area-inset-bottom));z-index:1200;font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.3}.om-tools-menu{display:flex;flex-direction:column;gap:7px;align-items:stretch}.om-tools button,.om-tools a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:56px;min-height:44px;padding:10px 9px;border:1px solid var(--om-control,#8299b5);border-radius:12px;background:var(--om-surface,#ffffff);color:var(--om-deep,#133b71);box-shadow:0 3px 15px #0002;text-decoration:none;cursor:pointer;font:inherit;font-weight:650;margin:0;white-space:nowrap}.om-tools button:focus-visible,.om-tools a:focus-visible{outline:3px solid var(--om-focus,#1d60b3);outline-offset:3px}.om-tools [hidden]{display:none!important}.om-tools button:hover,.om-tools a:hover{background:var(--om-soft,#e8f1ff)}.om-tools-menu+button{margin-top:8px}.om-tools~*{pointer-events:auto}
+:root[data-theme=dark] .om-tools button,:root[data-theme=dark] .om-tools a{background:var(--om-dark-surface,#17273d);color:var(--om-dark-ink,#e7effb);border-color:var(--om-dark-border,#354a66)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .om-tools button,:root:not([data-theme=light]) .om-tools a{background:var(--om-dark-surface,#17273d);color:var(--om-dark-ink,#e7effb);border-color:var(--om-dark-border,#354a66)}}
+@media(max-width:760px){.om-tools{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px}.om-tools-menu{padding:8px;background:var(--om-canvas,#f4f7fc);border:1px solid var(--om-border,#d5e0ee);border-radius:15px;box-shadow:0 4px 25px #0002}.om-tools-menu button,.om-tools-menu a{min-width:92px}.om-tools>button{margin-left:auto;min-width:48px}.site-bottom{padding-bottom:90px!important}}
 @media print{.om-tools{display:none!important}}
+
+/* Shared navigation: keyboard-visible and usable in both reading themes. */
+.om-tools button,.om-tools a{border-radius:10px;box-shadow:0 2px 9px #102d551a}
+.om-tools button:focus-visible,.om-tools a:focus-visible{outline-offset:3px}
+:root[data-theme=dark] .om-tools-menu{background:var(--om-dark-surface,#17273d);border-color:var(--om-dark-border,#354a66)}
+:root[data-theme=dark] .om-tools :is(button,a):hover{background:var(--om-dark-soft,#223c5c)}
+:root[data-theme=dark] .om-tools :is(button,a):focus-visible{outline-color:var(--om-dark-focus,#b2d4ff)}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .om-tools-menu{background:var(--om-dark-surface,#17273d);border-color:var(--om-dark-border,#354a66)}
+ :root:not([data-theme=light]) .om-tools :is(button,a):hover{background:var(--om-dark-soft,#223c5c)}
+ :root:not([data-theme=light]) .om-tools :is(button,a):focus-visible{outline-color:var(--om-dark-focus,#b2d4ff)}
+}
+@media(max-width:760px){.om-tools-menu{max-height:calc(100dvh - 80px);overflow:auto}.om-tools-menu+button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.om-tools *{transition:none!important;animation:none!important}}
+
+/* The archived practice reader is generated from a protected historical
+   template. Restyle the rendered presentation, not the source questions. */
+body:has(#reader):has(#query):has(#theme){
+ --bg:var(--om-canvas,#f4f7fc);--paper:var(--om-surface,#ffffff);
+ --ink:var(--om-ink,#172b46);--muted:var(--om-muted,#4d627b);
+ --line:var(--om-border,#d5e0ee);--accent:var(--om-primary,#1759aa);
+ --pale:var(--om-soft,#e8f1ff);
+}
+body.dark:has(#reader):has(#query):has(#theme){
+ --bg:var(--om-dark-canvas,#0f1929);--paper:var(--om-dark-surface,#17273d);
+ --ink:var(--om-dark-ink,#e7effb);--muted:var(--om-dark-muted,#acbdd5);
+ --line:var(--om-dark-border,#354a66);--accent:var(--om-dark-primary,#9dc8ff);
+ --pale:var(--om-dark-soft,#223c5c);
+}
+body:has(#reader):has(#query):has(#theme) .top{background:var(--om-navy,#102d55)}
+body:has(#reader):has(#query):has(#theme) .top p,
+body:has(#reader):has(#query):has(#theme) .top a{color:var(--om-hero-text,#d8e8fb)}
+body:has(#reader):has(#query):has(#theme) :is(.case,.summary){border-color:var(--line)}
+body.dark:has(#reader):has(#query):has(#theme) button.primary{color:var(--om-navy,#102d55)}
+body:has(#reader):has(#query):has(#theme) .om-tools :is(button,a){background:var(--paper);color:var(--ink);border-color:var(--line)}
+body:has(#reader):has(#query):has(#theme) .om-tools :is(button,a):hover{background:var(--pale)}
+body.dark:has(#reader):has(#query):has(#theme) .om-tools-menu{background:var(--paper);border-color:var(--line)}
+body:has(#reader):has(#query):has(#theme) :is(.panel,.card){border-radius:var(--om-radius-card,16px)}
+body:has(#reader):has(#query):has(#theme) .choice{min-height:48px}
+body:has(#reader):has(#query):has(#theme) .panel :is(select,input[type=search]){min-height:44px;border-color:var(--om-control,#8299b5)}
+@media(prefers-reduced-motion:reduce){body:has(#reader):has(#query):has(#theme) *{scroll-behavior:auto!important;transition:none!important}}

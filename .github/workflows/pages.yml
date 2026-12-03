@@ -169,6 +169,10 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: python scripts/verify_study_hub_browser.py --base-url "$PAGE_URL"
+      - name: Verify unified blue design tokens and responsive study surfaces
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python scripts/verify_study_theme_browser.py --base-url "$PAGE_URL" --output test-results/study-theme
       - name: Exercise published Chapter 30 question review and random quiz
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
@@ -378,4 +382,13 @@ jobs:
         with:
           name: published-draft33-browser-evidence
           path: test-results/draft33-public/
+          retention-days: 14
+
+      - name: Retain study theme visual QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-theme-browser-evidence
+          path: test-results/study-theme/
+          if-no-files-found: warn
           retention-days: 14
