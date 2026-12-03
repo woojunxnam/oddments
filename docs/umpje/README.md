@@ -4,9 +4,9 @@ Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 3B packaging packet](phase3/batch-b/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Latest Phase 3C counseling packet](phase3/batch-c/README.md)
 
-Current repository source snapshot: 188 rule drafts, 104 question drafts, 129/300 partially drafted learning units (43.0%), 181 preview rules across 18/29 numbered chapters, 35 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -30,7 +30,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 13 | [Prescription Transfers and PDMP](https://woojunxnam.github.io/oddments/umpje/chapter-13.html) | Partial preview |
 | 14 | [Labeling and Patient Information](https://woojunxnam.github.io/oddments/umpje/chapter-14.html) | Partial preview |
 | 15 | [Packaging and Repackaging](https://woojunxnam.github.io/oddments/umpje/chapter-15.html) | Partial preview in source |
-| 16 | Patient Counseling and DUR | Planned |
+| 16 | [Patient Counseling and DUR](https://woojunxnam.github.io/oddments/umpje/chapter-16.html) | Partial preview in source |
 | 17 | Drug Substitution | Planned |
 | 18 | Medication Administration and Immunization | Planned |
 | 19 | [Recalls, Returns and Reuse](https://woojunxnam.github.io/oddments/umpje/chapter-19.html) | Partial preview |
@@ -108,3 +108,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 3B — Packaging and Repackaging (2026-12-03)
 
 [Batch overview](phase3/batch-b/README.md) · [Packet](phase3/batch-b/phase3b.json) · [QA](phase3/batch-b/QA.json). Adds 14 rule drafts, 8 unreleased questions, 8 partly addressed learning units and five MA-only annotations. Study Book home uses collapsible canonical Parts I–V, with no duplicate production highlight grids. Packaging covers PPPA, requests, selected exceptions, OTC tamper evidence, setting-specific FDA repackaging guidance and MA compliance packaging. Detailed current USP requirements stay held. 188 rule drafts, 104 question drafts, 129/300 partially drafted learning units (43.0%), 181 preview rules across 18/29 numbered chapters, 35 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 16.
+
+## Phase 3C — Patient Counseling and DUR (2026-12-03)
+
+[Batch overview](phase3/batch-c/README.md) · [Packet](phase3/batch-c/phase3c.json) · [QA](phase3/batch-c/QA.json). 13 rule drafts, 8 unreleased questions, 9 newly touched units and 5 new MA-only comparisons. Reuses existing UMPJE-MA-0025 without duplication. Federal Medicaid program and pharmacist/State duties kept distinct. 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. Next: Chapter 17.

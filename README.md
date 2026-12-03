@@ -10,11 +10,11 @@
 
 [Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)
 
-**2026-12-03 source snapshot (Phase 3B packaging):** 188 rule drafts, 104 question drafts, 129/300 partially drafted learning units (43.0%), 181 preview rules across 18/29 numbered chapters, 35 MA-only comparisons; zero formally released UMPJE questions. These are source-development counts, not verified completion or deployed-site counts.
+**2026-12-03 source snapshot (Phase 3C counseling and DUR):** 201 rule drafts, 112 question drafts, 138/300 partially drafted learning units (46.0%), 194 preview rules across 19/29 numbered chapters, 40 MA-only comparisons; zero formally released UMPJE questions. These are source-development counts, not verified completion or deployed-site counts.
 
 The reading order is Chapter 00 (orientation), Chapters 01–29, then eight memorization appendices. Production batches group related laws and may be written out of order. [Curriculum plan](docs/umpje/LEGAL_COVERAGE_MATRIX.md) and [AGENTS.md](AGENTS.md) govern continuity. [Note-writing standard](docs/umpje/NOTE_STYLE_GUIDE.md), [adapted public skills](docs/umpje/SKILL_RESEARCH_PHASE2D.md) and [verification policy](docs/umpje/VERIFICATION_STANDARD_V1_2.md) must be read for new UMPJE authoring. UMPJE remains distinct from the existing Massachusetts notes, banks, and release status.
 
-Latest batch: [Phase 3B — Packaging and Repackaging](docs/umpje/phase3/batch-b/README.md). The learner home page now has a collapsible canonical contents list; detailed USP and earlier holds remain open.
+Latest batch: [Phase 3C — Patient Counseling and DUR](docs/umpje/phase3/batch-c/README.md). Canonical collapsible contents maintained; earlier holds remain open.
 
 **Separate MA online practice snapshot:** the current [publication manifest](site/practice-expansion/publication.json) records 2,349 online practice IDs and the [selection manifest](practice_expansion/2026-10-28-representative/selection.json) records 202 default representative selections. The October review figures below are historical, not the current public totals.
 
