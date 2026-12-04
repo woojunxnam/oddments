@@ -644,10 +644,20 @@
       "id": "UMPJE-R-0025",
       "section": "21 CFR 1306.08(e)-(g)",
       "url": "https://www.ecfr.gov/current/title-21/section-1306.08",
-      "note": "Initial electronic controlled prescription transfer must be direct between two licensed pharmacists; state/other law must permit it. Existing Chapter 13 record reused.",
+      "note": "Read direct pharmacist-to-pharmacist communication with §1300.01(b) and DEA EPCS FAQ: a supervised person expressly authorized by state law may qualify. State authority must be verified; credential alone is insufficient. Existing Chapter 13 record reused.",
       "checked_at": "2026-12-04",
       "review": "NARROW_SUBCLAIM_AUTHOR_RECHECK",
-      "independent_review": "PENDING"
+      "independent_review": "PENDING",
+      "supplemental_sources": [
+        {
+          "url": "https://www.ecfr.gov/current/title-21/section-1300.01",
+          "section": "21 CFR 1300.01(b), definition of pharmacist"
+        },
+        {
+          "url": "https://www.deadiversion.usdoj.gov/faq/epcs-faq.html",
+          "section": "DEA EPCS FAQ, initial transfer actor interpretation"
+        }
+      ]
     }
   ],
   "research_ids": [
@@ -810,33 +820,60 @@
       "chapter": 2,
       "type": "SBA",
       "scope": "FEDERAL_NARROW",
-      "stem": "A patient asks to transfer an unfilled electronic Schedule III prescription between retail pharmacies. State law permits the transfer, and all other federal conditions are met. Who must communicate the transfer directly?",
+      "stem": "A patient requests an initial transfer of an unfilled electronic Schedule III prescription. Applicable state law expressly authorizes a supervised intern to dispense controlled substances and communicate this transfer. All other conditions are met. Under DEA's interpretation of the federal pharmacist definition, may this intern communicate the transfer directly with an eligible pharmacist?",
       "options": [
-        "Two licensed pharmacists.",
-        "A certified technician at each pharmacy.",
-        "An intern and a technician if a pharmacist later checks the record."
+        "Yes, given the stated state authority, supervision and other conditions.",
+        "No, an intern is categorically excluded even when covered by the federal pharmacist definition.",
+        "Yes, because every intern credential automatically confers this authority."
       ],
       "key": "A",
       "rationales": [
-        "The federal initial-dispensing transfer provision requires direct communication between two licensed pharmacists.",
-        "Certification does not meet the specified federal actor condition.",
-        "Later checking does not replace the direct pharmacist-to-pharmacist transfer."
+        "The federal definition can include a state-authorized person who dispenses controlled substances under a state-licensed pharmacist's supervision; DEA applies that definition to this transfer pathway.",
+        "A categorical exclusion ignores the definition and DEA's interpretation.",
+        "The required state authority, supervision and transfer conditions must actually be satisfied; a credential alone is not enough."
       ],
-      "boundary": "Federal, initial electronic controlled-prescription pathway only.",
+      "boundary": "Federal initial EPCS transfer pathway with expressly stipulated state authority; no claim that any particular state's intern law authorizes the transfer.",
       "note_anchor": "chapter-02.html#v2-federal-02",
       "exercise_anchor": "chapter-02.html#V2-PERSONNEL-RECALL-01",
       "evidence_ids": [
-        "UMPJE-R-0025"
+        "UMPJE-R-0025",
+        "UMPJE-R-0006"
       ],
       "sources": [
         {
           "url": "https://www.ecfr.gov/current/title-21/section-1306.08",
           "section": "21 CFR 1306.08(e)–(g)"
+        },
+        {
+          "url": "https://www.ecfr.gov/current/title-21/section-1300.01",
+          "section": "21 CFR 1300.01(b), definition of pharmacist"
+        },
+        {
+          "url": "https://www.deadiversion.usdoj.gov/faq/epcs-faq.html",
+          "section": "DEA EPCS FAQ, initial transfer actor interpretation"
         }
       ],
       "scored": false,
       "release_eligible": false,
-      "review": "AUTHOR_DRAFT; INDEPENDENT_PENDING"
+      "review": "AUTHOR_DRAFT; INDEPENDENT_PENDING",
+      "revision_history": [
+        {
+          "date": "2026-12-04",
+          "reason": "Cross-chapter actor-definition correction; earlier wording failed to identify the state-authorized supervised-person component of the federal pharmacist definition. Prior version preserved in Git history.",
+          "previous_stem": "A patient asks to transfer an unfilled electronic Schedule III prescription between retail pharmacies. State law permits the transfer, and all other federal conditions are met. Who must communicate the transfer directly?",
+          "previous_options": [
+            "Two licensed pharmacists.",
+            "A certified technician at each pharmacy.",
+            "An intern and a technician if a pharmacist later checks the record."
+          ],
+          "previous_key": "A",
+          "previous_rationales": [
+            "The federal initial-dispensing transfer provision requires direct communication between two licensed pharmacists.",
+            "Certification does not meet the specified federal actor condition.",
+            "Later checking does not replace the direct pharmacist-to-pharmacist transfer."
+          ]
+        }
+      ]
     },
     {
       "id": "V2-PERSONNEL-RECALL-02",
@@ -953,5 +990,10 @@
     "ma_exercises_preserved": 2,
     "unscored_exercises": 8
   },
-  "next": "R1b-03 / R2-03 Chapter 26 professional licensure, then 27 and 29; expand common-state evidence, not just archive local material."
+  "next": "R1b-03 / R2-03 Chapter 26 professional licensure, then 27 and 29; expand common-state evidence, not just archive local material.",
+  "later_correction": {
+    "date": "2026-12-04",
+    "batch": "r1b-04-prescriptions",
+    "scope": "Chapter 02 federal actor note, essentials, recall and evidence links corrected; previous QA applies to earlier version only."
+  }
 }
