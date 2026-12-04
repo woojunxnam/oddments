@@ -32,14 +32,16 @@
       "OH",
       "WA",
       "NC",
-      "FL"
+      "FL",
+      "VA"
     ],
     "other_leads_not_counted": [
       "AZ",
       "IA",
       "KS"
     ],
-    "remaining_unknown_count": 46
+    "remaining_unknown_count": 45,
+    "primary_text_checked_definition": "Reporting scenario only; other propositions have separate checked subsets."
   },
   "propositions": [
     {
@@ -54,7 +56,8 @@
         "OH",
         "WA",
         "NC",
-        "FL"
+        "FL",
+        "VA"
       ],
       "evidence": [
         {
@@ -107,14 +110,123 @@
           "zero_report": "Not established in this pilot",
           "scope": "Covered Schedule II-V dispensing; exclusions include administration, corrections-system dispensing and patients under 16",
           "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "VA",
+          "authority": "Va. Code §54.1-2521(B),(D); 18VAC76-20-40(A),(C)-(D)",
+          "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter25.2/section54.1-2521/",
+          "regulation_url": "https://law.lis.virginia.gov/admincode/title18/agency76/chapter20/section40/",
+          "operative_evidence": "Current Code displayed 2026-11-25; current regulation displayed 2026-11-20, amended effective 2022-02-17",
+          "checked_at": "2026-12-04",
+          "deadline": "Within 24 hours of dispensing or next business day, whichever is later",
+          "zero_report": "Not established in this pilot",
+          "scope": "Covered substance dispensing; exact substance list/exemptions separately required; extraordinary alternative reporting may be approved",
+          "result": "SUPPORT_CONDITIONAL"
         }
       ],
       "counterexamples": [
         "OH's elapsed 24 hours is not equivalent to WA/NC/FL business-day timing; NC event is delivery, not prescription writing.",
         "Zero-report rules differ in OH and WA; NC/FL not determined.",
-        "Drug, age, supply duration and setting exceptions differ."
+        "Drug, age, supply duration and setting exceptions differ.",
+        "Virginia explicitly uses the later of elapsed 24 hours or next business day, another distinct clock."
       ],
-      "decision": "No uniform 24-hour, one-business-day, zero-report, age or schedule rule is promoted. Four supporting sampled jurisdictions do not prove a national majority. Next expand reporting evidence; separately research query, access, confidentiality and outages."
+      "decision": "No uniform 24-hour, one-business-day, zero-report, age or schedule rule is promoted. Five supporting sampled jurisdictions do not prove a national majority. Next expand reporting evidence; separately research query, access, confidentiality and outages."
+    },
+    {
+      "id": "CS-PDMP-002",
+      "chapter": 13,
+      "outline": "2.B.7",
+      "candidate": "Pharmacist access for patient care has authorized patient relationship and purpose conditions; a credential alone does not confer unrestricted access.",
+      "comparison_scenario": "Pharmacist wishes to query a report for a person who is not a patient and has no authorized care purpose; ordinary patient-care pathway only.",
+      "status": "PILOT_SUPPORT_ONLY",
+      "core_approval": false,
+      "supporting_sample": [
+        "OH",
+        "WA",
+        "RI",
+        "FL"
+      ],
+      "unknown_count": 46,
+      "evidence": [
+        {
+          "state": "OH",
+          "authority": "ORC 4729.80(A)(6),(C)",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.80",
+          "operative_evidence": "Effective March 20, 2026",
+          "checked_at": "2026-12-04",
+          "scope": "Current patient, certified pharmacy-care purpose, approved delegate, no access denial; other statutory pathways separate",
+          "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "WA",
+          "authority": "RCW 70.225.040(1)-(3)(a)",
+          "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=70.225.040",
+          "operative_evidence": "Current official text; historical effective date not resolved",
+          "checked_at": "2026-12-04",
+          "scope": "Authorized controlled/legend drug prescribers or dispensers providing care for their patients; confidentiality and other pathways",
+          "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "RI",
+          "authority": "R.I. Gen. Laws §21-28-3.32(a)(2)-(3), (i)",
+          "url": "https://webserver.rilegislature.gov/statutes/title21/21-28/21-28-3.32-1.HTM",
+          "operative_evidence": "Version expressly effective January 1, 2023; older version excluded",
+          "checked_at": "2026-12-04",
+          "scope": "Current dispensing or prospective dispensing client, certification; authorized competent same-practice designees and confidentiality safeguards",
+          "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "FL",
+          "authority": "Fla. Stat. §893.055(4),(11)",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/893.055",
+          "operative_evidence": "2026 official compilation",
+          "checked_at": "2026-12-04",
+          "scope": "Prescriber/dispenser or designee; patient history as needed for review; other pathways separate",
+          "result": "SUPPORT_CONDITIONAL"
+        }
+      ],
+      "counterexamples": [
+        "Role, patient relation and delegate conditions differ; other statutory recipients are not tested by ordinary-care scenario."
+      ],
+      "decision": "Bounded sample comparison only. Do not promote majority or exact delegate eligibility."
+    },
+    {
+      "id": "CS-PDMP-003",
+      "chapter": 13,
+      "outline": "2.B.7",
+      "candidate": "Mandatory PDMP review and an unavailable-system exception must be evaluated independently of reporting duty.",
+      "comparison_scenario": "Ordinary outpatient covered prescription for adult, required pharmacist review cannot be performed due to system outage.",
+      "status": "STATE_VARIABLE_CONFIRMED_SAMPLE",
+      "core_approval": false,
+      "supporting_sample": [
+        "OH",
+        "FL"
+      ],
+      "unknown_count": 48,
+      "evidence": [
+        {
+          "state": "OH",
+          "authority": "OAC 4729:5-5-08(D)-(G)",
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-08",
+          "operative_evidence": "Effective November 15, 2022",
+          "checked_at": "2026-12-04",
+          "scope": "Specified triggers; professional judgment and legitimacy limits if report not immediately available",
+          "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "FL",
+          "authority": "Fla. Stat. §893.055(8)(a)-(c)",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/893.055",
+          "operative_evidence": "2026 official compilation",
+          "checked_at": "2026-12-04",
+          "scope": "Age 16 or older; nonopioid Schedule V and hospice exceptions; specified temporary technological/electrical or departmental nonoperational outage; documentation and no more than 3-day supply under specified pathway",
+          "result": "SUPPORT_CONDITIONAL"
+        }
+      ],
+      "counterexamples": [
+        "Ohio professional-judgment pathway and Florida documentation/quantity limit are not interchangeable."
+      ],
+      "decision": "No national outage quantity, age, trigger or grace period."
     }
   ],
   "research_leads": [
@@ -137,5 +249,5 @@
       "reason": "Verify current K.A.R. 68-21-2 and effective text; search leads include inconsistent older 24-hour versus next-business-day wording."
     }
   ],
-  "limitations": "Author-level narrow primary-source comparison only. Not independent review or exhaustive current legal verification. Unexamined states unknown; no legal or question release."
+  "limitations": "Author-level narrow primary-source comparison only. Not independent review or exhaustive current legal verification. Unexamined states unknown; no legal or question release. R1b-01 added Virginia reporting, Rhode Island and Florida access and Ohio/Florida outage comparison. Denominators are per proposition; no broad commonality claimed."
 }
