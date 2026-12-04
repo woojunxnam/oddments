@@ -18,6 +18,15 @@
 
 Sources checked 2026-12-04: [UMPJE overview](https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/), [official outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf) pp.2–4 visually inspected, [NABP preparation page](https://nabp.pharmacy/programs/examinations/mpje/prepare-for-the-exam/), [NASPA technician scope workgroup](https://naspa.us/resource/pharmacy-technician-scope-of-authority/) (recommendations, not enacted laws), [NASPA October 2026 immunization comparison](https://naspa.us/resource/pharmacist-and-pharmacy-technician-vaccination-authority/) (research lead, exact operative laws still needed). See [R1b-02](batches/r1b-02-scope-personnel.json) and [common-state matrix](common-state-law-matrix.json).
 
+## Midpoint follow-up (2026-12-04, reviewed commit 4966881)
+
+- **B11 — shallow comparative coverage and no completion:** the 14 research propositions use 40 proposition-jurisdiction rows across only six states (FL/NC/OH/RI/VA/WA); largest proposition has five. There are zero approved common-state claims and zero verified complete units. Open fewer new support-only candidates; deepen selected exam-relevant propositions and prepare actual end-to-end units for a separate reviewer. Maintain known counterexamples and genuine state-variable status.
+- **B12 — documentation/version drift:** the progress README tracked R1b-04 while the master plan's table and backlog still described the first pilot. Update the existing documents, make the README the current checkpoint pointer, and label immutable baseline counts explicitly. Atomic facts in batch overlays and HTML are not yet a single generated canonical source; require versioned binding before final-derived aids and release. See [Master Plan](UMPJE_MASTER_PLAN_V2.md).
+- **B13 — proprietary exam/source boundaries:** NABP's [practice-exam policy](https://nabp.pharmacy/programs/practice-exams/pre-mpje/) prohibits researchers' use of the Pre-UMPJE and AI in connection with it. Use publicly authorized blueprint/sample sources only; no confidential questions/answers or reconstructed exam items. USP's [January 2026 FAQ](https://pages.usp.org/rs/711-SXF-172/images/USP_HQS_800_FAQs_January2026.pdf) confirms licensed access routes and the nonauthoritative status of FAQs. Do not resolve exact chapter holds with those summaries.
+- **B14 — pending execution:** current-head pull-request and push QA runs were in progress, not passed; draft PR #301 unmerged. Do not confuse stored artifacts with tested live pages. Record conclusion only after exact-head verification.
+
+These are process decisions, not independent validation or new law approvals.
+
 ## Lean per-batch acceptance (supplements existing six lenses and scope gate)
 1. Scope/priority: name actual blueprint competency and decision. Is a specific number a real required fact or local/supporting trivia?
 2. Primary law: identify current authority, operative date, exact actor/setting/trigger and material exceptions. Search credible counterexample.
