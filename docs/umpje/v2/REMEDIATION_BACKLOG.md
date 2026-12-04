@@ -203,3 +203,7 @@ Remain held until individually resolved. Preserve other packet-level holds and o
 ## Progress note
 
 Plan and scope standard are prepared. R1a metadata/ID inventory completed; R1b, renderer isolation, independent review, local CI/browser checks and live deployment remain open. Use [Master Plan](UMPJE_MASTER_PLAN_V2.md) as the current working-branch checkpoint, not historical README snapshot counts as readiness.
+
+## R1b-05 / R2-05 checkpoint — 2026-12-04
+
+Chapters 14/16/17/18 received provisional revisions; Chapter 12 shortage unit CH12-U04 is author-ready for independent review, not verified complete. [Packet](batches/r1b-05-patient-care.json) records the 57 rule and 38 item dispositions, 21 source facts, six-state counseling comparison, 10 unscored exercises, and five-page static readback. Four state-only rules and two state-only items routed to optional research; no original record or MA disclosure removed. Current totals are tracked in the [progress README](../README.md); the original chapter-level routing table above remains a baseline, not a completion table. Next: Chapter 28; priority compounding after authorized operative USP text/use access, continued public-law research, and independent unit review. No majority claim, held numerical release, or formal approval.
