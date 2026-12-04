@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6A prescription changes packet](phase6/batch-a/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6B PDMP packet](phase6/batch-b/README.md)
 
-Current repository source snapshot: 351 rule drafts, 233 question drafts, 258/300 partially drafted learning units (86.0%), 344 preview rules across 29/29 numbered chapters, 92 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 363 rule drafts, 245 question drafts, 262/300 partially drafted learning units (87.3%), 356 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -186,3 +186,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 6A — Prescription changes and examiner checkpoint (2026-12-04)
 
 [Batch](phase6/batch-a/README.md) · [Packet](phase6/batch-a/phase6a.json) · [Exam design and skill review](phase6/batch-a/EXAM_DESIGN.md) · [QA](phase6/batch-a/QA.json). Nine bounded rules, nine unreleased SBAs, all four previously unlinked 2.A.2 objectives now partly linked, two MA comparisons, four new unscored boundary exercises. 351 rule drafts, 233 question drafts, 258/300 partially drafted learning units (86.0%), 344 preview rules across 29/29 numbered chapters, 92 MA-only comparisons; zero formally released UMPJE questions. Domain II 92/110 partial; 22/29 chapters with Exam Essentials. 42 objectives remain untouched. No new external skill installed; retain existing six lenses and strengthen execution via memory and decision completeness. No common-state promotion. Independent review and live deployment pending. Next: Phase 6B PDMP; continue targeted coverage, USP access, appendices and audit.
+
+## Phase 6B — Prescription drug monitoring programs (2026-12-04)
+
+[Batch](phase6/batch-b/README.md) · [Packet](phase6/batch-b/phase6b.json) · [Exam design](phase6/batch-b/EXAM_DESIGN.md) · [QA](phase6/batch-b/QA.json). Twelve scoped rule drafts, twelve original unreleased SBAs, four previously untouched objectives (all 2.B.7 units now partly linked), four MA-only annotations, three unscored boundary exercises. 363 rule drafts, 245 question drafts, 262/300 partially drafted learning units (87.3%), 356 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Domain II 96/110 partial; 22/29 chapters have Exam Essentials. 38 objectives remain untouched. Ohio and Washington named-state cases, MA 2025 session-law correction; no nationwide commonality promotion. Independent review and public deployment pending. Next: Phase 6C prioritized remaining objectives.

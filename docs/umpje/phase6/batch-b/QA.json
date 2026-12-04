@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-04",
+  "baseline": "0904dea7fa1ea22ba9e1742c34fefc0168e576dd",
+  "counts": {
+    "batch_rules": 12,
+    "batch_questions": 12,
+    "units_touched": 4,
+    "new_units": 4,
+    "cumulative_partial_units": 262,
+    "total_units": 300,
+    "cumulative_rules": 363,
+    "cumulative_questions": 245,
+    "fully_verified_units": 0,
+    "released_questions": 0,
+    "preview_rules": 356,
+    "ma_comparisons": 96,
+    "essentials": 22
+  },
+  "checks": {
+    "rule_count": true,
+    "question_count": true,
+    "unique_new_rule_ids": true,
+    "unique_new_question_ids": true,
+    "valid_units": true,
+    "question_rule_links": true,
+    "answer_structure": true,
+    "balanced_keys": true,
+    "release_flags": true,
+    "source_records": true,
+    "unique_html_ids": true,
+    "old_ids_retained": true,
+    "new_anchors": true,
+    "local_fragments": true,
+    "old_rule_articles": true,
+    "ma_count": true,
+    "ma_anchors": true,
+    "index_counts": true,
+    "readme_counts": true,
+    "no_formal_questions_visible": true,
+    "dock_preserved": true,
+    "ma_isolation": true
+  },
+  "answer_distribution": {
+    "A": 4,
+    "B": 4,
+    "C": 4
+  },
+  "answerability_traces": [
+    {
+      "id": "pdmp-apply-13-1",
+      "stem": "In Ohio, an outpatient starts a different controlled-substance dangerous drug. The pharmacist reviewed OARRS last month. The system is available. Must the pharmacist request and review another report?",
+      "answer": "Yes. A different covered drug in the patient's therapy independently triggers review, even though the annual review is current. The report must cover at least one year.",
+      "variant": "Change only the drug to the same established drug, with no other trigger. The new/different-drug trigger no longer applies; this does not override other legal or professional duties.",
+      "rule_ids": [
+        "UMPJE-R-0353"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent review or actual learner trial",
+      "release_eligible": false
+    },
+    {
+      "id": "pdmp-apply-13-2",
+      "stem": "A Washington ordinary dispenser makes a covered outpatient three-day dispensing. What is the ordinary reporting deadline?",
+      "answer": "As soon as readily available, no later than one business day from dispensing. The supply exceeds one day; assume no setting-specific exception.",
+      "variant": "Instead assume no reportable drug is dispensed during that business day. The notification is due within seven days, not the dispensing deadline.",
+      "rule_ids": [
+        "UMPJE-R-0360",
+        "UMPJE-R-0361"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent review or actual learner trial",
+      "release_eligible": false
+    },
+    {
+      "id": "pdmp-apply-13-3",
+      "stem": "A pharmacist is permitted to access a PDMP for a current patient. A coworker asks for a report on a celebrity who is not a patient. Does the ability to log in authorize the search under Ohio's patient-care access pathway?",
+      "answer": "No. The current-patient and professional-purpose conditions are absent. Keeping the resulting information private would not make the initial access permissible.",
+      "variant": "Change the subject to a current patient with a legitimate pharmacy-care purpose and all other access requirements satisfied. The pharmacist may request the report through the authorized pathway.",
+      "rule_ids": [
+        "UMPJE-R-0352"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent review or actual learner trial",
+      "release_eligible": false
+    }
+  ],
+  "limits": [
+    "Source-level JS checks only; full Python/schema/CI/browser tests not run here.",
+    "NABP outline PDF screenshot attempt failed; official text checked. MA updated DPH statute direct open failed, session law and indexed text verified.",
+    "No nationwide common-state promotion; independent audit and live deployment pending."
+  ]
+}

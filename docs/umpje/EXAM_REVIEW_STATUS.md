@@ -16,7 +16,7 @@ This ledger is a structural and instructional coverage review, not an independen
 | 10 | 13 | 1 | Pending | Pending | Consolidate schedules and classification exceptions |
 | 11 | 16 | 3 | Yes | Yes | DEA paper correction guidance, Washington CII consultation; new telemedicine rule change watch, independent review pending |
 | 12 | 8 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
-| 13 | 4 | 3 | Yes | Yes | Independent legal and item audit; expand PDMP scope only with evidence |
+| 13 | 16 | 6 | Yes | Yes | PDMP named-state reporting, query, privacy and MA amendment; U05/U06 and further state scope remain open |
 | 14 | 19 | 3 | Yes | Yes | Independent legal and item audit; current product REMS/label holds |
 | 15 | 14 | 3 | Pending | Pending | Compare packaging/PPPA/repackaging conditions; USP holds |
 | 16 | 13 | 3 | Yes | Pending | Add explicit changed-fact case and separate counseling offer/performance |
@@ -36,9 +36,9 @@ This ledger is a structural and instructional coverage review, not an independen
 
 ## Progress and priorities
 
-29/29 numbered chapters have provisional material; 258/300 objectives partly drafted, 351 canonical rule drafts, 344 visible rule anchors, 233 formal question drafts, 92 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty-two chapters have exam essentials (01, 02, 05, 06, 07, 09, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Seven lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+29/29 numbered chapters have provisional material; 262/300 objectives partly drafted, 363 canonical rule drafts, 356 visible rule anchors, 245 formal question drafts, 96 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty-two chapters have exam essentials (01, 02, 05, 06, 07, 09, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Seven lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
-Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue remaining prescription-change scope and PDMP gaps, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
+Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue remaining prescription-change and PDMP scope, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
 [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
 
@@ -47,3 +47,5 @@ Missing numbered chapters: none (partial previews only). Chapter 00 and eight ap
 [Retrofit batch 04](exam-retrofit/batch-04/README.md): Chapter 21 selectively rechecked; mastery acceptance gates added to [Exam preparation standard](EXAM_PREPARATION_STANDARD.md). This is not full legal or learner validation.
 
 Phase 6A: [prescription changes](phase6/batch-a/README.md) adds 9 rules and 4 previously untouched objectives, with four unscored variants across Chapters 09 and 11. No unit certified complete.
+
+Phase 6B: [PDMP supplement](phase6/batch-b/README.md) adds twelve rules and four previously untouched objectives, with three unscored variants. Chapter 13 has 16 rule anchors and six recall blocks. No objective certified complete.

@@ -25,3 +25,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Phase 6A — Chapters 09 and 11 (2026-12-04)
 
 [Batch](phase6/batch-a/README.md) · [Exam design](phase6/batch-a/EXAM_DESIGN.md). New source-checked correction material and exam essentials in both chapters; four changed-fact study exercises. New legal records counted separately from retrofit. Existing federal anchor text retained. Formal questions remain unreleased, independent review and live verification pending.
+
+## Phase 6B — Chapter 13 (2026-12-04)
+
+[Batch](phase6/batch-b/README.md). Existing transfer articles and recall blocks retained; PDMP lesson, seven decision cues and three new changed-fact exercises added. Twelve new canonical rule records are counted separately from the instructional retrofit. Independent review and live deployment pending.
