@@ -415,27 +415,6 @@
       "independent_review": "PENDING"
     }
   ],
-  "new_federal_candidate": {
-    "id": "V2-PDMP-F01",
-    "category": "FEDERAL",
-    "status": "AUTHOR_SOURCE_CHECK_ONLY",
-    "core_approval": false,
-    "release_eligible": false,
-    "unit_ids": [
-      "UMPJE-CH13-U07",
-      "UMPJE-CH13-U08",
-      "UMPJE-CH13-U09",
-      "UMPJE-CH13-U10"
-    ],
-    "outline": "2.B.7",
-    "title": "Federal PDMP support versus directly enforceable state requirements",
-    "statement": "Under 42 USC 280g-3, PDMP means a state-controlled program. The Secretary must condition support under this section on enactment of a program and penalties for unauthorized access or disclosure, and encourage timely dispensing reports, prescriber/dispensing consultation and permissible interstate exchange. The 24-hour reporting target in (b)(1) and consultation strategies in (b)(2)-(3) are encouragement to states, not direct universal duties of every pharmacist under this section. State and federal privacy protections are not displaced under (h)(2)-(3).",
-    "citation": "42 USC §280g-3(a)(2), (b)(1)-(5), (h)(2)-(3), (k)(7)",
-    "url": "https://uscode.house.gov/us/usc/119-142/t42/s280g-3/",
-    "source_version": "Through Public Law 119-142 (November 10, 2026); official OLRC text retrieved 2026-12-04",
-    "checked_at": "2026-12-04",
-    "limitations": "No claim that no other federal program or law imposes a separate PDMP duty. Exact local reporting/querying obligations and exemptions remain state-dependent. Independent review pending."
-  },
   "original_unscored_exercises": [
     {
       "id": "V2-PDMP-RECALL-01",
@@ -452,10 +431,13 @@
         "The actor and target match subsection (b)(1).",
         "The section does not establish that national zero-report deadline."
       ],
-      "source": "42 USC §280g-3(a)(2), (b)(1)-(5), (h)(2)-(3), (k)(7)",
+      "source": "42 USC §280g-3(b)(1), (k)(1)",
       "boundary": "If a state separately enacts a 24-hour dispensing duty, a covered dispenser must follow that state provision; the legal authority changes.",
       "scored": false,
-      "release_eligible": false
+      "release_eligible": false,
+      "rule_ids": [
+        "V2-PDMP-F01"
+      ]
     },
     {
       "id": "V2-PDMP-RECALL-02",
@@ -475,7 +457,10 @@
       "source": "42 USC §280g-3(a)(2), (h)(5)",
       "boundary": "Distinguish conditions on program support from obligations of individual dispensers.",
       "scored": false,
-      "release_eligible": false
+      "release_eligible": false,
+      "rule_ids": [
+        "V2-PDMP-F02"
+      ]
     },
     {
       "id": "V2-PDMP-RECALL-03",
@@ -518,6 +503,30 @@
       "boundary": "A current patient and authorized care purpose would satisfy those stated conditions, but any additional applicable access rules still matter.",
       "scored": false,
       "release_eligible": false
+    },
+    {
+      "id": "V2-PDMP-RECALL-05",
+      "type": "SBA",
+      "scope": "FEDERAL_SECTION_SPECIFIC",
+      "stem": "For purposes of 42 USC §280g-3(k)(1), which federal schedules are included in that section's definition of controlled substance?",
+      "options": [
+        "II, III and IV",
+        "II, III, IV and V",
+        "I through V"
+      ],
+      "key": "A",
+      "rationales": [
+        "The definition specifically lists II, III and IV.",
+        "Schedule V may be reportable under a state law, but is not included in this section-specific definition.",
+        "Schedule I and V are not included in this section-specific definition."
+      ],
+      "source": "42 USC §280g-3(k)(1); OAC 4729:8-2-01 for state-law contrast",
+      "rule_ids": [
+        "V2-PDMP-F03"
+      ],
+      "boundary": "Do not use the federal support statute definition to decide a particular state reporting list.",
+      "scored": false,
+      "release_eligible": false
     }
   ],
   "limitations": [
@@ -526,5 +535,86 @@
     "MA comparisons preserved without a new full MA law audit.",
     "This packet is an overlay, not a modification of original canonical source statuses."
   ],
-  "next": "Expand matched reporting evidence and separate query/access, privacy, data correction and outage propositions; next personnel and scope batches."
+  "next": "Expand matched reporting evidence and separate query/access, privacy, data correction and outage propositions; next personnel and scope batches.",
+  "new_federal_candidates": [
+    {
+      "category": "FEDERAL",
+      "status": "AUTHOR_SOURCE_CHECK_ONLY",
+      "core_approval": false,
+      "release_eligible": false,
+      "outline": "2.B.7",
+      "url": "https://uscode.house.gov/us/usc/119-142/t42/s280g-3/",
+      "source_version": "Through Public Law 119-142 (November 10, 2026); official OLRC text retrieved 2026-12-04",
+      "checked_at": "2026-12-04",
+      "independent_review": "PENDING",
+      "id": "V2-PDMP-F01",
+      "unit_ids": [
+        "UMPJE-CH13-U08",
+        "UMPJE-CH13-U09"
+      ],
+      "title": "Federal support strategies are not a direct nationwide dispenser mandate",
+      "statement": "Under §280g-3(b)(1)-(3), the Secretary must encourage states/localities to improve reporting so covered dispensing to an ultimate user is reported within 24 hours, and encourage PDMP consultation strategies before prescribing and dispensing. The actor is the Secretary; these provisions do not themselves impose a uniform reporting clock or mandatory-query duty on individual pharmacists. The section-specific controlled-substance definition in (k)(1) is Schedule II–IV.",
+      "citation": "42 USC §280g-3(b)(1)-(3), (k)(1)",
+      "limitations": "Does not resolve other federal program requirements or state law. Apply each actual state trigger and exception separately."
+    },
+    {
+      "category": "FEDERAL",
+      "status": "AUTHOR_SOURCE_CHECK_ONLY",
+      "core_approval": false,
+      "release_eligible": false,
+      "outline": "2.B.7",
+      "url": "https://uscode.house.gov/us/usc/119-142/t42/s280g-3/",
+      "source_version": "Through Public Law 119-142 (November 10, 2026); official OLRC text retrieved 2026-12-04",
+      "checked_at": "2026-12-04",
+      "independent_review": "PENDING",
+      "id": "V2-PDMP-F02",
+      "unit_ids": [
+        "UMPJE-CH13-U07"
+      ],
+      "title": "Condition on receipt of federal support",
+      "statement": "For support under this section, the Secretary must require states/localities to demonstrate enacted legislation or regulations implementing a PDMP and permitting appropriate penalties for unauthorized use and disclosure of PDMP information.",
+      "citation": "42 USC §280g-3(a)(2)(A)-(B)",
+      "limitations": "Funding condition, not a complete list of pharmacist duties; (h)(5) limits requiring a specific vendor/interoperability connection."
+    },
+    {
+      "category": "FEDERAL",
+      "status": "AUTHOR_SOURCE_CHECK_ONLY",
+      "core_approval": false,
+      "release_eligible": false,
+      "outline": "2.B.7",
+      "url": "https://uscode.house.gov/us/usc/119-142/t42/s280g-3/",
+      "source_version": "Through Public Law 119-142 (November 10, 2026); official OLRC text retrieved 2026-12-04",
+      "checked_at": "2026-12-04",
+      "independent_review": "PENDING",
+      "id": "V2-PDMP-F03",
+      "unit_ids": [
+        "UMPJE-CH13-U07",
+        "UMPJE-CH13-U08"
+      ],
+      "title": "Section-specific definitions",
+      "statement": "For purposes of this section, a PDMP is state-controlled and a controlled substance means a substance in federal Schedule II, III or IV. This definition is not the definition of all reportable drugs under each state's program; a state can cover Schedule V or additional drugs.",
+      "citation": "42 USC §280g-3(k)(1),(7); examples OAC 4729:8-2-01 and 4729:8-2-02",
+      "limitations": "Scope limited to the federal section; no claim that Schedule V is excluded from all PDMPs."
+    },
+    {
+      "category": "FEDERAL",
+      "status": "AUTHOR_SOURCE_CHECK_ONLY",
+      "core_approval": false,
+      "release_eligible": false,
+      "outline": "2.B.7",
+      "url": "https://uscode.house.gov/us/usc/119-142/t42/s280g-3/",
+      "source_version": "Through Public Law 119-142 (November 10, 2026); official OLRC text retrieved 2026-12-04",
+      "checked_at": "2026-12-04",
+      "independent_review": "PENDING",
+      "id": "V2-PDMP-F04",
+      "unit_ids": [
+        "UMPJE-CH13-U07",
+        "UMPJE-CH13-U10"
+      ],
+      "title": "Federal support statute preserves privacy protections",
+      "statement": "Section 280g-3(h)(2)-(3) does not preempt additional state privacy protections or supersede federal privacy/confidentiality requirements. Interstate data exchange is encouraged where allowed by state law under (b)(5).",
+      "citation": "42 USC §280g-3(b)(5), (h)(2)-(3)",
+      "limitations": "No general authorization to access or disclose identifiable data; apply actual governing privacy and recipient rules."
+    }
+  ]
 }
