@@ -33,3 +33,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Phase 6C1 — targeted supplements, eight chapters (2026-12-04)
 
 [Packet and gap ledger](phase6/batch-c1/README.md). Original rule articles and recall blocks retained; 15 new canonical scoped rules, 15 unreleased drafts and 10 new unscored changed-fact cases. Targeted summaries added without claiming full retrospective coverage of Chapters 03 and 08. MA comparisons reused. Independent review and live deployment pending.
+
+## Phase 6C2 — six targeted chapter supplements (2026-12-04)
+
+[Batch](phase6/batch-c2/README.md) · [Gap ledger](phase6/batch-c2/GAP_LEDGER.md). New substantive material, seven unscored cases and targeted tables in Chapters 03, 07, 14, 19, 22, 23. Existing legal articles and MA records retained. Full chapter essentials count stays 22/29; no formal release or independent approval.
