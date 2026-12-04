@@ -2,6 +2,14 @@
 
 Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; formal question release pending.
 
+## V2 scope reset — working branch checkpoint (2026-12-04)
+
+[Master plan V2](v2/UMPJE_MASTER_PLAN_V2.md) · [Scope verification standard](v2/SCOPE_VERIFICATION_STANDARD.md) · [Full structural triage](v2/scope-audit.json) · [Remediation backlog](v2/REMEDIATION_BACKLOG.md) · [Common-state PDMP research pilot](v2/common-state-law-matrix.json).
+
+Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (390 rules, 272 questions) and 29 chapter source files reconciled; 383 preview rule anchors. 14 structural checks passed. 231 federal keep candidates, 123 state-scoped research/move candidates, 29 guidance/standard review candidates, 7 existing withheld rules. Questions: 146 federal keep candidates, 102 state-scope rewrite/move candidates, 19 guidance/standard candidates, 5 blocked by held dependencies. All remain provisional. 283/300 units have any draft link; 184/300 retain non-state, non-held draft links; 99 state-or-held-only, 17 unlinked. Zero approved common-state rules, zero verified complete units, zero released questions. These are routing and structural counts, not legal verification or readiness.
+
+**Next work:** R1b-01 / R2-01: actual claim, item, summary and recall adjudication in Chapter 13 (PDMP). Then priority batches in the V2 backlog. Existing notes are legacy Study Preview until V2 migration; do not treat named-state facts as uniform exam keys. Independent review and live deployment not confirmed. MA materials remain unchanged.
+
 ## Current snapshot
 
 [Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6C2 gap closure packet](phase6/batch-c2/README.md)
