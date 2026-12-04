@@ -22,3 +22,7 @@
 - recall-02-3: UMPJE-R-0285 + UMPJE-MA-0074 → A. Correct. Policy 2026-02 distinguishes assigned training roles from usual credentials. The trainee counts as PT, not CPhT; the dedicated trainer can be excluded. Only the qualifying trainer is excluded during hands-on training. Changed fact: If the trainer begins independent filling outside the relationship, that exclusion no longer applies. Recalculate the staffing ratio using the actual duties.
 
 Six-lens author review: start from observable legal decision, check current primary rule and exceptions, teach task sequence, supply comparison matrix, test one changed fact, isolate unresolved scope. Draft distractors target related role, trigger, timing or setting rather than unrelated obviously illegal activity. Same-author trace only, no independent reviewer or student trial.
+
+## Distractor follow-up
+
+Avoid periodic answer keys even with a balanced distribution. Distinguish a new changed-dose oral order from an unchanged renewal, and use the on-duty pharmacist, responsible manager and Board as competing actors for the Washington staffing question. All other legal scope and release restrictions remain unchanged.

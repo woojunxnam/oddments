@@ -4,17 +4,17 @@ AUDIT_PENDING. Named-state calibration; not a scored nationwide bank.
 
 ## UMPJE-Q-0173
 
-At an ordinary Ohio pharmacy, a prescriber calls with a changed noncontrolled prescription. Which worker may accept it if all role-specific competence and supervision requirements are satisfied?
+At an ordinary Ohio pharmacy, a prescriber calls in a new noncontrolled prescription with a changed dose, rather than an unchanged renewal. Which worker may receive the new oral order, assuming all applicable role-specific safeguards are met?
 
 A. Registered pharmacy technician.
-B. Pharmacy technician trainee.
-C. Certified pharmacy technician.
+B. Certified pharmacy technician.
+C. Pharmacy technician trainee.
 
-**Answer: C.**
+**Answer: B.**
 
 - A: Registered technician may request an unchanged noncontrolled refill, not accept a new verbal order.
-- B: The trainee's permitted receipt excludes verbal orders.
-- C: Correct. Certified technician oral receipt includes new noncontrolled prescriptions.
+- B: Correct. Certified technician oral receipt includes new noncontrolled prescriptions.
+- C: The trainee's permitted receipt excludes verbal orders.
 
 Target: Receipt versus refill request. Rules: UMPJE-R-0284, UMPJE-R-0286.
 
@@ -22,15 +22,15 @@ Target: Receipt versus refill request. Rules: UMPJE-R-0284, UMPJE-R-0286.
 
 One Ohio pharmacist supervises two interns performing ordinary pharmacy work and three technician trainees. No special approval applies. What do the cited ordinary role-specific numerical limits establish?
 
-A. Both individual numerical limits are met.
+A. The combined count exceeds a universal four-person maximum.
 B. The intern count reduces the trainee maximum to one.
-C. The combined count exceeds a universal four-person maximum.
+C. Both individual numerical limits are met.
 
-**Answer: A.**
+**Answer: C.**
 
-- A: Correct. The trainee count does not reduce the intern count; actual supervision still matters.
+- A: The two rules do not impose that universal combined maximum.
 - B: The cited trainee rule explicitly preserves the separate intern count.
-- C: The two rules do not impose that universal combined maximum.
+- C: Correct. The trainee count does not reduce the intern count; actual supervision still matters.
 
 Target: Separate counts versus combined ratio. Rules: UMPJE-R-0285.
 
@@ -38,14 +38,14 @@ Target: Separate counts versus combined ratio. Rules: UMPJE-R-0285.
 
 An Ohio certified technician, approved by the pharmacist, receives a new telephone prescription for a Schedule IV medication. What should happen?
 
-A. Record it and obtain the pharmacist's later approval.
-B. Refer receipt of the order to an authorized professional.
+A. Refer receipt of the order to an authorized professional.
+B. Record it and obtain the pharmacist's later approval.
 C. Accept it if the prescriber speaks personally.
 
-**Answer: B.**
+**Answer: A.**
 
-- A: Later pharmacist review does not cure the drug-class restriction on certified technician receipt.
-- B: Correct. The certified technician pathway is for noncontrolled orders.
+- A: Correct. The certified technician pathway is for noncontrolled orders.
+- B: Later pharmacist review does not cure the drug-class restriction on certified technician receipt.
 - C: A personal call does not remove that restriction.
 
 Target: Drug class changes authority. Rules: UMPJE-R-0286.
@@ -54,15 +54,15 @@ Target: Drug class changes authority. Rules: UMPJE-R-0286.
 
 A competent Ohio intern transcribes an oral noncontrolled prescription. Before dispensing, whose positive identification must be recorded for receipt?
 
-A. Only the intern who entered the order.
-B. Only the pharmacist who approves the order.
-C. Both the intern and the supervising pharmacist.
+A. Only the pharmacist who approves the order.
+B. Both the intern and the supervising pharmacist.
+C. Only the intern who entered the order.
 
-**Answer: C.**
+**Answer: B.**
 
-- A: Intern identification alone omits the pharmacist.
-- B: The pharmacist's identification alone omits the receiving intern.
-- C: Correct. Both identities document receipt responsibility.
+- A: The pharmacist's identification alone omits the receiving intern.
+- B: Correct. Both identities document receipt responsibility.
+- C: Intern identification alone omits the pharmacist.
 
 Target: Accountability versus transcription. Rules: UMPJE-R-0287.
 
@@ -86,15 +86,15 @@ Target: National certificate versus state registration. Rules: UMPJE-R-0288.
 
 An Ohio registered technician is renewing after a full 24-month registration period; no exception applies. Which CE distribution satisfies the specified subject minimums?
 
-A. 10 hours total, including one law and two safety hours.
-B. 10 hours total, including two law and two safety hours.
-C. 10 hours total, including two law and one safety hour.
+A. 10 hours total, including two law and one safety hour.
+B. 10 hours total, including one law and two safety hours.
+C. 10 hours total, including two law and two safety hours.
 
-**Answer: B.**
+**Answer: C.**
 
-- A: Law falls short of the two-hour minimum.
-- B: Correct. Both specified subjects have two hours.
-- C: Safety falls short of the two-hour minimum.
+- A: Safety falls short of the two-hour minimum.
+- B: Law falls short of the two-hour minimum.
+- C: Correct. Both specified subjects have two hours.
 
 Target: Total hours versus topic minimum. Rules: UMPJE-R-0289.
 
@@ -118,15 +118,15 @@ Target: Training completion versus registration renewal. Rules: UMPJE-R-0290.
 
 A Washington intern is asked to supervise a pharmacy technician's delegated work. The intern has the relevant clinical knowledge. Which statement follows WAC 246-945-320?
 
-A. The intern may not supervise other pharmacy personnel.
-B. The intern may supervise if the pharmacist is on the premises.
-C. The intern may supervise if the work is purely technical.
+A. The intern may supervise if the work is purely technical.
+B. The intern may not supervise other pharmacy personnel.
+C. The intern may supervise if the pharmacist is on the premises.
 
-**Answer: A.**
+**Answer: B.**
 
-- A: Correct. Supervision of other pharmacy personnel is excluded.
-- B: Pharmacist presence does not remove that exclusion.
-- C: The exclusion is not limited to clinical tasks.
+- A: The exclusion is not limited to clinical tasks.
+- B: Correct. Supervision of other pharmacy personnel is excluded.
+- C: Pharmacist presence does not remove that exclusion.
 
 Target: Intern authority varies by state. Rules: UMPJE-R-0291.
 
@@ -134,14 +134,14 @@ Target: Intern authority varies by state. Rules: UMPJE-R-0291.
 
 A Washington hospital uses the authorized unit-dose technician-checking pathway. Pharmacist verification is complete. Which cassette meets the supply limit?
 
-A. A 72-hour supply with a nurse check before administration.
-B. A 48-hour supply with a licensed health professional checking before administration.
+A. A 48-hour supply with a licensed health professional checking before administration.
+B. A 72-hour supply with a nurse check before administration.
 C. A 48-hour supply without a subsequent licensed health professional check.
 
-**Answer: B.**
+**Answer: A.**
 
-- A: The 72-hour supply exceeds the stated maximum.
-- B: Correct. Supply and before-administration check are both satisfied.
+- A: Correct. Supply and before-administration check are both satisfied.
+- B: The 72-hour supply exceeds the stated maximum.
 - C: The later check is required.
 
 Target: Product check versus clinical approval. Rules: UMPJE-R-0292.
@@ -150,15 +150,15 @@ Target: Product check versus clinical approval. Rules: UMPJE-R-0292.
 
 Who determines the technician staffing ratio under Washington WAC 246-945-460?
 
-A. Each technician based on individual experience.
-B. The certifying organization based on certification status.
+A. The Board through a fixed statewide technician-to-pharmacist ratio.
+B. The on-duty pharmacist alone, without the manager's involvement.
 C. The responsible pharmacy manager, ensuring satisfactory supervision.
 
 **Answer: C.**
 
-- A: Individual technicians do not determine the facility ratio under this rule.
-- B: National certification does not set the legal staffing decision.
-- C: Correct. The manager must ensure adequate supervision.
+- A: The cited rule does not prescribe a fixed statewide numerical ratio.
+- B: WAC 246-945-460 assigns the staffing-ratio determination to the responsible pharmacy manager, not solely to the on-duty pharmacist.
+- C: Correct. The manager sets the ratio and ensures adequate supervision.
 
 Target: Fixed ratio versus accountable staffing. Rules: UMPJE-R-0293.
 
@@ -166,14 +166,14 @@ Target: Fixed ratio versus accountable staffing. Rules: UMPJE-R-0293.
 
 An Ohio pharmacist supervises a licensed remote dispensing pharmacy via an adequate video system. Which location satisfies the supervising pharmacist's location requirement?
 
-A. Within Ohio, with the remaining requirements satisfied.
-B. Any US state, provided the pharmacist is Ohio-licensed.
+A. Any US state, provided the pharmacist is Ohio-licensed.
+B. Within Ohio, with the remaining requirements satisfied.
 C. Any jurisdiction, provided the pharmacy is in Ohio.
 
-**Answer: A.**
+**Answer: B.**
 
-- A: Correct. Physical location in Ohio is required while acting in this role.
-- B: Ohio licensure alone is insufficient.
+- A: Ohio licensure alone is insufficient.
+- B: Correct. Physical location in Ohio is required while acting in this role.
 - C: The pharmacy's location is not the only condition.
 
 Target: Remote technology versus geographical authorization. Rules: UMPJE-R-0294.
@@ -182,14 +182,14 @@ Target: Remote technology versus geographical authorization. Rules: UMPJE-R-0294
 
 A qualified Ohio intern is working at a remote dispensing pharmacy with no pharmacist physically onsite. Which proposed service is outside the intern's authority there?
 
-A. Reconstituting a prepackaged dangerous drug, subject to other requirements.
-B. Counseling the patient about a new medication.
-C. Performing authorized nonjudgment prescription data entry.
+A. Counseling the patient about a new medication.
+B. Performing authorized nonjudgment prescription data entry.
+C. Reconstituting a prepackaged dangerous drug, subject to other requirements.
 
-**Answer: B.**
+**Answer: A.**
 
-- A: Reconstitution is the stated exception to the compounding restriction.
-- B: Correct. Remote-site interns cannot provide counseling.
-- C: Authorized technical entry is not the prohibited clinical service.
+- A: Correct. Remote-site interns cannot provide counseling.
+- B: Authorized technical entry is not the prohibited clinical service.
+- C: Reconstitution is the stated exception to the compounding restriction.
 
 Target: Setting changes intern authority. Rules: UMPJE-R-0295.

@@ -8,3 +8,7 @@ Checked December 4, 2026. Current Ohio and Washington official HTML text reviewe
 - Full authorized current USP 795/797/800 and facility-specific compounding requirements remain unavailable in this batch. Ohio personnel-training duties are state regulatory text only; no USP BUD, test frequency or training interval invented.
 - Ohio intern licensure detailed application, authorized immunization program conditions, technician renewal calendar dates, and Washington additional facility/credential rules remain open. Do not infer authority for federal emergency Schedule II oral receipt from general intern phone-order wording.
 - Earlier holds and independent audits remain unchanged.
+
+## Item-writing follow-up
+
+The initial answer positions were balanced but periodic. Permuted options and aligned rationales, retained four answers per position, and clarified Q-0173 and Q-0182 without changing legal rules. No independent psychometric or legal approval.
