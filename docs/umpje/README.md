@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4D storage packet](phase4/batch-d/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5A scope packet](phase5/batch-a/README.md)
 
-Current repository source snapshot: 271 rule drafts, 163 question drafts, 198/300 partially drafted learning units (66.0%), 264 preview rules across 25/29 numbered chapters, 68 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 283 rule drafts, 172 question drafts, 207/300 partially drafted learning units (69.0%), 276 preview rules across 26/29 numbered chapters, 71 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -15,7 +15,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | Chapter | Topic | Status |
 |---:|---|---|
 | 00 | Orientation and study guide | Planned |
-| 01 | Scope of Pharmacy Practice | Planned |
+| 01 | [Scope of Pharmacy Practice](https://woojunxnam.github.io/oddments/umpje/chapter-01.html) | Partial preview in source |
 | 02 | Pharmacy Personnel | Planned |
 | 03 | [FDA and Drug Regulation](https://woojunxnam.github.io/oddments/umpje/chapter-03.html) | Partial preview |
 | 04 | [Federal Compounding Law](https://woojunxnam.github.io/oddments/umpje/chapter-04.html) | Partial preview |
@@ -162,3 +162,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 4D (2026-12-04)
 
 [Chapter 29 packet](phase4/batch-d/README.md): 13 bounded records, 9 draft SBAs, 11 newly touched units, 4 MA comparisons and three unscored changed-fact exercises. 271 rule drafts, 163 question drafts, 198/300 partially drafted learning units (66.0%), 264 preview rules across 25/29 numbered chapters, 68 MA-only comparisons; zero formally released UMPJE questions. Operations 41/41 objectives touched only in part; 13/25 chapters with exam essentials. Two-jurisdiction comparison pilot, no common-state promotion. Prior QA fixes retained; deployment and independent audit not confirmed. Next Chapter 01, then 02 and current USP expansion.
+
+## Phase 5A (2026-12-04)
+
+[Chapter 01 packet](phase5/batch-a/README.md): 12 named-state records, 9 draft SBAs, 9 newly touched units, 3 MA comparisons and three unscored exercises. 283 rule drafts, 172 question drafts, 207/300 partially drafted learning units (69.0%), 276 preview rules across 26/29 numbered chapters, 71 MA-only comparisons; zero formally released UMPJE questions. Professional Practice: 44/89 units touched. 14/26 chapters have Exam Essentials. Independent review and deployment pending. Next Chapter 02.

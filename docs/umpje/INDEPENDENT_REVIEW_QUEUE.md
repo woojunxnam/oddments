@@ -37,3 +37,7 @@ The supplied summary reports 48 KEEP / 8 REVISE. [Author adjudication](audit/bat
 ## D — Operations technology and storage
 
 Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d/phase4d.json) at the pinned revision selected for audit. New Chapter 29: 13 rule drafts, 9 question drafts, 4 MA comparisons and three unscored exercises. Verify DEA storage and access exceptions, equivalent state settings, Ohio emergency access/kit/accountability, CDC July 2026 guidance vs product labeling, MA break release and video/log retention. Neither state example nor guidance is a universal legal key. Recheck Chapter 28 EPCS/central-fill and MA shared-service conditions; no claim of independent approval.
+
+## E — Professional scope
+
+[Chapter 01](phase5/batch-a/phase5a.json): 12 rules, 9 draft questions, 3 comparisons and three unscored exercises. Review state authorization boundaries, Ohio consult/agent/records, Idaho 2025 statute and emergency pathway, Washington agreement changes, MA regulation vs statutory qualification wording. Direct MA statute and later PDF images unavailable; do not promote held qualification findings. Pin exact revision before independent review.
