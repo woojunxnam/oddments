@@ -1,6 +1,6 @@
 # UMPJE Master Study Guide — Version 2.0 recovery plan
 
-Adopted for this working branch: 2026-12-04. Baseline d2857e74d02ef161257b8ff5d7f1688cd99be56b. Status: R0/R1a prepared; four remediation batches through R1b-04 recorded. Nine chapters have provisional V2 revisions; independent approval, remaining migration and deployment open. For the live checkpoint use the [UMPJE progress README](../README.md); dates and figures below are dated review snapshots, not automatic live counters.
+Adopted for this working branch: 2026-12-04. Baseline d2857e74d02ef161257b8ff5d7f1688cd99be56b. Status: R0/R1a prepared; five remediation batches through R1b-05 recorded. Thirteen chapters have provisional V2 revisions; independent approval, remaining migration and deployment open. For the live checkpoint use the [UMPJE progress README](../README.md); dates and figures below are dated review snapshots, not automatic live counters.
 
 ## Mission and non-negotiable boundaries
 
@@ -18,10 +18,10 @@ One canonical legal record supplies the text, memory tables, recall and question
 | --- | --- | --- |
 | R0 | Fix blueprint, source hierarchy, scope standard and frozen baseline; prohibit unapproved core promotion. | Prepared |
 | R1a | Reconcile all source records and IDs, dependencies, chapter anchors, category and scope flags, existing holds, objectives. | Structural checks complete: see scope-audit.json |
-| R1b | Review actual legal claims and stems, rationales, public prose, worked examples, recall, tables and crosslinks; assign KEEP/REWRITE/MOVE/HOLD with reasons. Isolate state-only and unresolved content; preserve source records. | In progress: 118 distinct existing rule records and 87 draft items dispositioned across four batches; 79/123 state-scoped rules and 66/102 state-scoped items routed/reclassified; not a full legal audit |
-| R2 | Research comparable state-law propositions with enacted evidence and contrary cases; approved commonality only after gate. | 14 propositions, 40 proposition-jurisdiction evidence rows across FL/NC/OH/RI/VA/WA; 9 support-only, 4 state-variable, 1 federal/state boundary; no promotions |
-| R3 | Rebuild core in priority batches; test note-only answerability; retire outdated parallel teaching. | 9/29 provisional V2 chapter revisions (01,02,09,11,12,13,26,27,29); no complete verified unit |
-| R4 | Reverify federal claims, changing rules and current authorized USP; distinguish adoption from standard itself. | OPEN; USP access dependency |
+| R1b | Review actual legal claims and stems, rationales, public prose, worked examples, recall, tables and crosslinks; assign KEEP/REWRITE/MOVE/HOLD with reasons. Isolate state-only and unresolved content; preserve source records. | In progress: 175 distinct existing rule records and 125 draft items dispositioned across five batches; 83/123 state-scoped rules and 68/102 state-scoped items routed/reclassified; not a full legal audit |
+| R2 | Research comparable state-law propositions with enacted evidence and contrary cases; approved commonality only after gate. | 15 propositions, 46 proposition-jurisdiction evidence rows across FL/GA/MN/NC/OH/PA/RI/VA/WA; 9 support-only, 5 state-variable, 1 federal/state boundary; no promotions |
+| R3 | Rebuild core in priority batches; test note-only answerability; retire outdated parallel teaching. | 13/29 provisional V2 chapter revisions (01,02,09,11,12,13,14,16,17,18,26,27,29); CH12-U04 author-ready for independent review; no complete verified unit |
+| R4 | Reverify federal claims, changing rules and current authorized USP; distinguish adoption from standard itself. | OPEN; public USP chapter previews located; full licensed text and usage permission unresolved; no held numerical standards released |
 | R5 | Generate 8 appendices from approved records; check exact conditions and exceptions. | OPEN |
 | R6 | Rebuild original SBA bank from approved rules; all choices supported, independent legal and realism audit. | OPEN |
 | R7 | Integrated audit: legal/learning completeness, boundary variants, scope and source freshness, CI, accessibility. | OPEN |
