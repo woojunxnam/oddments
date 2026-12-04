@@ -29,3 +29,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Phase 6B — Chapter 13 (2026-12-04)
 
 [Batch](phase6/batch-b/README.md). Existing transfer articles and recall blocks retained; PDMP lesson, seven decision cues and three new changed-fact exercises added. Twelve new canonical rule records are counted separately from the instructional retrofit. Independent review and live deployment pending.
+
+## Phase 6C1 — targeted supplements, eight chapters (2026-12-04)
+
+[Packet and gap ledger](phase6/batch-c1/README.md). Original rule articles and recall blocks retained; 15 new canonical scoped rules, 15 unreleased drafts and 10 new unscored changed-fact cases. Targeted summaries added without claiming full retrospective coverage of Chapters 03 and 08. MA comparisons reused. Independent review and live deployment pending.

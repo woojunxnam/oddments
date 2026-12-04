@@ -6,17 +6,17 @@ This ledger is a structural and instructional coverage review, not an independen
 |---|---:|---:|---|---|---|
 | 01 | 12 | 3 | Yes | Yes | Ohio, Washington and Idaho authority pathways; MA-only scope; state prevalence and independent review pending |
 | 02 | 12 | 3 | Yes | Yes | Ohio and Washington authority matrix; current MA staffing policy; other jurisdictions and independent review pending |
-| 03 | 22 | 1 | Pending | Pending | Consolidate approval/marketing, adulteration/misbranding decisions |
+| 03 | 23 | 2 | Pending | Yes | Added personal importation scope and changed-fact practice; FDA recall, import program and full essentials pending |
 | 04 | 16 | 3 | Pending | Yes | Add compact comparison and memory table; retain existing one-fact exercises |
 | 05 | 6 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
 | 06 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
 | 07 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
-| 08 | 15 | 3 | Pending | Pending | Build permitted-disclosure and reporting comparison; verify time-sensitive privacy scope |
-| 09 | 13 | 3 | Yes | Yes | Prescription changes, Ohio/Washington adaptation and EPCS annotation; independent review and remaining validity scope pending |
+| 08 | 17 | 4 | Pending | Yes | Added selected legal-process/public-health disclosures; current privacy amendments and full essentials pending |
+| 09 | 14 | 4 | Yes | Yes | Added Ohio veterinary fields; interstate and foreign prescriber scope still partial |
 | 10 | 13 | 1 | Pending | Pending | Consolidate schedules and classification exceptions |
-| 11 | 16 | 3 | Yes | Yes | DEA paper correction guidance, Washington CII consultation; new telemedicine rule change watch, independent review pending |
-| 12 | 8 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
-| 13 | 16 | 6 | Yes | Yes | PDMP named-state reporting, query, privacy and MA amendment; U05/U06 and further state scope remain open |
+| 11 | 17 | 4 | Yes | Yes | Added Ohio opioid statutory window; telemedicine and wider state scope held |
+| 12 | 13 | 5 | Yes | Yes | Added Ohio first-fill/refill, noncontrolled emergency supply and status-change bridge; controlled interaction and other state details pending |
+| 13 | 18 | 7 | Yes | Yes | Added Ohio noncontrolled transfers and federal central fill; further state scope and review pending |
 | 14 | 19 | 3 | Yes | Yes | Independent legal and item audit; current product REMS/label holds |
 | 15 | 14 | 3 | Pending | Pending | Compare packaging/PPPA/repackaging conditions; USP holds |
 | 16 | 13 | 3 | Yes | Pending | Add explicit changed-fact case and separate counseling offer/performance |
@@ -25,9 +25,9 @@ This ledger is a structural and instructional coverage review, not an independen
 | 19 | 4 | 1 | Pending | Pending | Compare recalls, returns, reuse and responsible parties |
 | 20 | 19 | 3 | Yes | Yes | Federal agency authority, Ohio discipline, MA comparison; independent procedural review pending |
 | 21 | 6 | 3 | Yes | Yes | Targeted essentials/variant retrofit; link Ch27 transfer; independent review pending |
-| 22 | 7 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
+| 22 | 8 | 4 | Yes | Yes | Added Ohio record minimum; state inventory triggers and further records remain open |
 | 23 | 13 | 1 | Pending | Pending | Consolidate ordering/receipt/distribution form and clock decisions |
-| 24 | 12 | 3 | Yes | Yes | Independent audit of selected retrofit, pending detailed disposal units |
+| 24 | 14 | 5 | Yes | Yes | Added DEA breakage and Ohio Aug 2026 loss reporting; further discrepancy and state scope pending |
 | 25 | 12 | 3 | Yes | Yes | Ohio liability/CQI, Washington access, federal fraud and ethics; independent and common-state review pending |
 | 26 | 12 | 3 | Yes | Yes | New examiner-first lesson; author checks only; state evidence and FL CE hold remain |
 | 27 | 11 | 3 | Yes | Yes | New examiner-first lesson; federal transition and scoped state examples; independent review pending |
@@ -36,7 +36,7 @@ This ledger is a structural and instructional coverage review, not an independen
 
 ## Progress and priorities
 
-29/29 numbered chapters have provisional material; 262/300 objectives partly drafted, 363 canonical rule drafts, 356 visible rule anchors, 245 formal question drafts, 96 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty-two chapters have exam essentials (01, 02, 05, 06, 07, 09, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Seven lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+29/29 numbered chapters have provisional material; 275/300 objectives partly drafted, 378 canonical rule drafts, 371 visible rule anchors, 260 formal question drafts, 96 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty-two chapters have exam essentials (01, 02, 05, 06, 07, 09, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Seven lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
 Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue remaining prescription-change and PDMP scope, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
@@ -49,3 +49,5 @@ Missing numbered chapters: none (partial previews only). Chapter 00 and eight ap
 Phase 6A: [prescription changes](phase6/batch-a/README.md) adds 9 rules and 4 previously untouched objectives, with four unscored variants across Chapters 09 and 11. No unit certified complete.
 
 Phase 6B: [PDMP supplement](phase6/batch-b/README.md) adds twelve rules and four previously untouched objectives, with three unscored variants. Chapter 13 has 16 rule anchors and six recall blocks. No objective certified complete.
+
+Phase 6C1: [gap ledger and targeted supplements](phase6/batch-c1/README.md) link thirteen previously unlinked objectives. 25 remain unlinked. Eight existing chapter bodies preserved; ten new variants and targeted tables. The two targeted tables in Chapters 03 and 08 are not counted as full Exam Essentials. No objective certified complete.

@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6B PDMP packet](phase6/batch-b/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6C1 gap closure packet](phase6/batch-c1/README.md)
 
-Current repository source snapshot: 363 rule drafts, 245 question drafts, 262/300 partially drafted learning units (87.3%), 356 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 378 rule drafts, 260 question drafts, 275/300 partially drafted learning units (91.7%), 371 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -190,3 +190,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 6B — Prescription drug monitoring programs (2026-12-04)
 
 [Batch](phase6/batch-b/README.md) · [Packet](phase6/batch-b/phase6b.json) · [Exam design](phase6/batch-b/EXAM_DESIGN.md) · [QA](phase6/batch-b/QA.json). Twelve scoped rule drafts, twelve original unreleased SBAs, four previously untouched objectives (all 2.B.7 units now partly linked), four MA-only annotations, three unscored boundary exercises. 363 rule drafts, 245 question drafts, 262/300 partially drafted learning units (87.3%), 356 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Domain II 96/110 partial; 22/29 chapters have Exam Essentials. 38 objectives remain untouched. Ohio and Washington named-state cases, MA 2025 session-law correction; no nationwide commonality promotion. Independent review and public deployment pending. Next: Phase 6C prioritized remaining objectives.
+
+## Phase 6C1 — targeted gap closure (2026-12-04)
+
+[Batch](phase6/batch-c1/README.md) · [Gap ledger](phase6/batch-c1/GAP_LEDGER.md) · [Packet](phase6/batch-c1/phase6c1.json) · [Exam design](phase6/batch-c1/EXAM_DESIGN.md) · [QA](phase6/batch-c1/QA.json). Reconciled 24 prior canonical packets against the 300-unit matrix; all 38 previously unlinked objectives enumerated. Fifteen original rules, fifteen unreleased SBAs, thirteen newly linked objectives, ten unscored changed-fact cases in eight chapters. 378 rule drafts, 260 question drafts, 275/300 partially drafted learning units (91.7%), 371 preview rules across 29/29 numbered chapters, 96 MA-only comparisons; zero formally released UMPJE questions. Domain I 75/89; II 104/110; III 55/60; IV 41/41. Consolidated Exam Essentials 22/29; new targeted supplements to Chapters 03 and 08 are not complete chapter retrospectives. Existing MA comparisons reused; none duplicated. Twenty-five objectives remain unlinked; previously linked incomplete objectives remain open. No formal release or independent approval. Next Phase 6C2, prioritizing remaining FDA/DEA/state scopes, then USP and date-sensitive legal dependencies. Public deployment pending.
