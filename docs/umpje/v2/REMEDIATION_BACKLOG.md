@@ -58,7 +58,11 @@ Order is editorial priority, not predicted test frequency. Move local details on
 
 [Author disposition and practice packet](batches/r1b-01-pdmp.json): all 13 Chapter 13 named-state records and their 13 draft items routed MOVE; supported narrow local scope after fresh author checks. Four federal candidate propositions and five original unscored exercises in V2 overlay only. Local rules/recalls collapsed; four existing PDMP MA annotations preserved. Five federal transfer rules still need current review; eCFR blocked. Independent review and further common-state evidence open. No increase in verified coverage. The following remains the ordered remediation queue.
 
-## Immediate substantive batches
+## Live checkpoint and remaining queue
+
+2026-12-04 — V2 midpoint review (baseline through R1b-04, reviewed commit `496688136938a311353f1a43cba6fcaecb9dd79e`). The counts and chapter rows above and the 116-objective list below remain frozen-baseline triage, not current completion. R1b-01 through R1b-04 are recorded in the [active README](../README.md); nine chapter previews have received V2 remediation, 79/123 state-scoped rule records and 66/102 state-scoped question drafts have been routed or reclassified. No approved common-state principle or verified complete unit yet. Next R1b-05: Chapters 14, 16, 17, 18. Alongside the next bounded batch, prioritize an end-to-end federal unit review packet and deepen one existing substantive common-state candidate; see the [Master Plan midpoint correction](UMPJE_MASTER_PLAN_V2.md#midpoint-correction--depth-and-closure-alongside-breadth). Current authorized USP access, independent review and approved-core enforcement remain open. The following is the original queue retained for traceability.
+
+## Original substantive batch queue
 
 1. R1b-01 / R2-01: Chapter 13 PDMP. Review R-0352–0363, Q-0234–0245, prior transfer material and all corresponding public memory/recall; separate reporting, query, access, confidentiality and failure/exemption pathways. [Expanded proposition-specific pilot](common-state-law-matrix.json) is research-only. Explicitly review current AZ effective dates, IA recodification and KS rule version before counting. No national deadline.
 2. R1b-02 / R2-02: Chapters 01 and 02. Research actual authority, delegated tasks, supervision and professional judgment; normalize actor/task/setting; no universal ratio, age, certification or broad prescribing authority inferred.
