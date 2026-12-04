@@ -20,15 +20,15 @@ Rule: UMPJE-R-0298. AUDIT_PENDING.
 
 Which record documents the actual ingredient lot and the pharmacist approving a particular New Mexico compound?
 
-A. Compounding record
+A. Inventory purchasing policy
 B. Master formulation record alone
-C. Inventory purchasing policy
+C. Compounding record
 
-**Answer: A**
+**Answer: C**
 
-- A: The batch-specific record captures actual source and approval.
+- A: A purchasing policy is not the batch record.
 - B: The master formula is the planned procedure.
-- C: A purchasing policy is not the batch record.
+- C: The batch-specific record captures actual source and approval.
 
 Rule: UMPJE-R-0299. AUDIT_PENDING.
 
@@ -36,15 +36,15 @@ Rule: UMPJE-R-0299. AUDIT_PENDING.
 
 A dispensed New Mexico compound already has the usual prescription information, preparation name, strength, quantity, preparation date and BUD. Which additional item is required?
 
-A. Prescriber's DEA number on every label
+A. Lot or batch number
 B. USP edition year
-C. Lot or batch number
+C. Prescriber's DEA number on every label
 
-**Answer: C**
+**Answer: A**
 
-- A: Not a universal additional compounded-label field here.
+- A: The identifier permits preparation traceability.
 - B: The rule does not require the edition year on the label.
-- C: The identifier permits preparation traceability.
+- C: Not a universal additional compounded-label field here.
 
 Rule: UMPJE-R-0300. AUDIT_PENDING.
 
@@ -52,14 +52,14 @@ Rule: UMPJE-R-0300. AUDIT_PENDING.
 
 A Missouri Board-regulated pharmacy prepares a manufactured sterile drug per its labeling. It is not a vaccine within the specified exception. Does following the label alone remove it from 20 CSR 2220-2.200?
 
-A. No; the state rule specifically includes this preparation.
-B. Yes; the USP immediate-use exemption always controls.
+A. Yes; the USP immediate-use exemption always controls.
+B. No; the state rule specifically includes this preparation.
 C. Yes; all manufacturer-directed preparation is exempt.
 
-**Answer: A**
+**Answer: B**
 
-- A: Missouri expressly includes manufacturer-directed preparation.
-- B: MO excludes the cited immediate-use exemption.
+- A: MO excludes the cited immediate-use exemption.
+- B: Missouri expressly includes manufacturer-directed preparation.
 - C: The state rule does not provide that blanket exclusion.
 
 Rule: UMPJE-R-0301. AUDIT_PENDING.
@@ -84,15 +84,15 @@ Rule: UMPJE-R-0302. AUDIT_PENDING.
 
 Under the Missouri Board's adopted-framework guide, a Category 2 preparation is aseptically processed from all sterile inputs with no sterility test. Refrigerated stability is 6 days. Which BUD ceiling controls?
 
-A. 10 days
+A. 6 days
 B. 4 days
-C. 6 days
+C. 10 days
 
-**Answer: C**
+**Answer: A**
 
-- A: The general 10-day refrigerated ceiling cannot override shorter stability.
+- A: The shorter stability limit controls.
 - B: 4 days is the all-sterile room-temperature limit; the stem specifies refrigeration.
-- C: The shorter stability limit controls.
+- C: The general 10-day refrigerated ceiling cannot override shorter stability.
 
 Rule: UMPJE-R-0303. AUDIT_PENDING.
 
@@ -100,15 +100,15 @@ Rule: UMPJE-R-0303. AUDIT_PENDING.
 
 Under Missouri's adopted framework, an active Category 3 compounder passed the periodic aseptic competency assessment. What is the routine maximum interval until reassessment?
 
-A. 3 months
+A. 12 months
 B. 6 months
-C. 12 months
+C. 3 months
 
-**Answer: A**
+**Answer: C**
 
-- A: The Board guide identifies the Category 3 three-month cycle.
+- A: Annual didactic training is distinct from this reassessment.
 - B: Six months is the Category 1/2 cycle.
-- C: Annual didactic training is distinct from this reassessment.
+- C: The Board guide identifies the Category 3 three-month cycle.
 
 Rule: UMPJE-R-0304. AUDIT_PENDING.
 
@@ -116,14 +116,14 @@ Rule: UMPJE-R-0304. AUDIT_PENDING.
 
 A Missouri PEC certification report identifies a deficiency capable of compromising preparation sterility. What should the pharmacy do before further compounding?
 
-A. Document review and continue until the next certification.
-B. Investigate and correct the deficiency; recertify if needed.
+A. Investigate and correct the deficiency; recertify if needed.
+B. Document review and continue until the next certification.
 C. Assign Category 1 BUDs without correcting the deficiency.
 
-**Answer: B**
+**Answer: A**
 
-- A: Review alone is insufficient.
-- B: The rule requires investigation and correction before further compounding.
+- A: The rule requires investigation and correction before further compounding.
+- B: Review alone is insufficient.
 - C: A shorter BUD does not cure a sterility-threatening defect.
 
 Rule: UMPJE-R-0305. AUDIT_PENDING.
@@ -148,15 +148,15 @@ Rule: UMPJE-R-0307. AUDIT_PENDING.
 
 During Ohio's published transition period a licensee wants to use newer USP BUDs but retain the older corresponding compounding requirements. What is the correct decision?
 
-A. Do not selectively use the new BUDs without full compliance with the new corresponding standards.
+A. Use the new BUDs with only a documented risk assessment.
 B. Use the new BUDs because the deadline has not arrived.
-C. Use the new BUDs with only a documented risk assessment.
+C. Do not selectively use the new BUDs without full compliance with the new corresponding standards.
 
-**Answer: A**
+**Answer: C**
 
-- A: Full compliance is the condition for early use.
+- A: A hazardous-drug assessment is not the transition condition.
 - B: The transition period does not authorize mixing frameworks.
-- C: A hazardous-drug assessment is not the transition condition.
+- C: Full compliance is the condition for early use.
 
 Rule: UMPJE-R-0308. AUDIT_PENDING.
 
@@ -164,14 +164,14 @@ Rule: UMPJE-R-0308. AUDIT_PENDING.
 
 Under Ohio's pharmacy compounding rule, which is sufficient to substitute a risk assessment for full USP 800 when compounding an antineoplastic HD in the referenced Table 1?
 
-A. An assessment updated every 12 months
-B. Neither; the antineoplastic provision requires full USP 800.
+A. Neither; the antineoplastic provision requires full USP 800.
+B. An assessment updated every 12 months
 C. A written acknowledgment by employees of reproductive capability
 
-**Answer: B**
+**Answer: A**
 
-- A: Annual review belongs to the alternative pathway, not this one.
-- B: Paragraph C controls the named antineoplastic preparation.
+- A: Paragraph C controls the named antineoplastic preparation.
+- B: Annual review belongs to the alternative pathway, not this one.
 - C: Acknowledgment cannot override paragraph C.
 
 Rule: UMPJE-R-0309. AUDIT_PENDING.
@@ -181,13 +181,13 @@ Rule: UMPJE-R-0309. AUDIT_PENDING.
 A Missouri Board-regulated pharmacy compounds sterile NIOSH-listed hazardous drugs. Its manager says the rule only recommends USP 800. Which conclusion is correct?
 
 A. No handling policies are needed unless the Board mandates the entire chapter.
-B. Only product sterility policies are needed.
-C. Hazardous-drug handling policies, including spill control, are required.
+B. Hazardous-drug handling policies, including spill control, are required.
+C. Only product sterility policies are needed.
 
-**Answer: C**
+**Answer: B**
 
 - A: The state rule requires handling policies.
-- B: Product quality does not replace exposure controls.
-- C: The policy obligation is express.
+- B: The policy obligation is express.
+- C: Product quality does not replace exposure controls.
 
 Rule: UMPJE-R-0310. AUDIT_PENDING.

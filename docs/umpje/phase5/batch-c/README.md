@@ -17,3 +17,7 @@
 ## Next steps
 
 Priority independent audit of recent changes and numeric boundaries in this packet, plus prior personnel batch. Continue Chapter 20/25 and PDMP/prescription corrections without waiting for all audits. No formal question release until required reviews and gates pass.
+
+## Delivery check
+
+An earlier production exam-study check (run [47361241824](https://github.com/woojunxnam/oddments/actions/runs/47361241824)) failed its published-page assertion after synchronization retries; this does not establish a legal-content defect or successful publication. Phase 5C Pages and QA were pending when checked. Verify current deployment before promoting the preview. Answer positions were rebalanced without altering keys or rationales.
