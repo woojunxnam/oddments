@@ -54,9 +54,13 @@ Order is editorial priority, not predicted test frequency. Move local details on
 | 28 | 23 — DEA Ordering and Distribution | P2 | 8/9 | 8 | 0 | 0 | 0 |
 | 29 | 24 — Theft, Loss and Drug Disposal | P2 | 12/12 | 9 | 3 | 1 | 1 |
 
+## First substantive batch — R1b-01 / R2-01
+
+[Author disposition and practice packet](batches/r1b-01-pdmp.json): all 13 Chapter 13 named-state records and their 13 draft items routed MOVE; supported narrow local scope after fresh author checks. Four federal candidate propositions and five original unscored exercises in V2 overlay only. Local rules/recalls collapsed; four existing PDMP MA annotations preserved. Five federal transfer rules still need current review; eCFR blocked. Independent review and further common-state evidence open. No increase in verified coverage. The following remains the ordered remediation queue.
+
 ## Immediate substantive batches
 
-1. R1b-01 / R2-01: Chapter 13 PDMP. Review R-0352–0363, Q-0234–0245, prior transfer material and all corresponding public memory/recall; separate reporting, query, access, confidentiality and failure/exemption pathways. [Four-state pilot](common-state-law-matrix.json) is research-only. Explicitly review current AZ effective dates, IA recodification and KS rule version before counting. No national deadline.
+1. R1b-01 / R2-01: Chapter 13 PDMP. Review R-0352–0363, Q-0234–0245, prior transfer material and all corresponding public memory/recall; separate reporting, query, access, confidentiality and failure/exemption pathways. [Expanded proposition-specific pilot](common-state-law-matrix.json) is research-only. Explicitly review current AZ effective dates, IA recodification and KS rule version before counting. No national deadline.
 2. R1b-02 / R2-02: Chapters 01 and 02. Research actual authority, delegated tasks, supervision and professional judgment; normalize actor/task/setting; no universal ratio, age, certification or broad prescribing authority inferred.
 3. R1b-03 / R2-03: Chapters 26, 27, 29. Professional and facility credentials, PIC responsibilities, access/security and pharmacist absence; actively search remote-supervision and other exception pathways.
 4. R1b-04: Remaining P0 medication-use chapters. Recheck federal controlled-prescription rules alongside separate state law, labeling, substitution, counseling and administration. Existing exact-local answers move or rewrite.
