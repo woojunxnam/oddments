@@ -1,4 +1,4 @@
-# UMPJE chapter review status — 2026-12-03
+# UMPJE chapter review status — 2026-12-04
 
 This ledger is a structural and instructional coverage review, not an independent legal certificate. All 20 existing chapter files were fetched at baseline commit 733df6289d14db265019195a1030fc9da10112d7. Source-note blocks and recall blocks were present in each. The new Chapter 18 packet was added at 800f2436a1c6e3911d311c7df2a989ec25f98c18; Chapter 24 receives a targeted retrofit in this batch. The table reflects those two changes. "Essentials" means an explicit exam-essentials summary is present; "variant" means an explicit changed-fact marker is present, not that all boundary concepts have been tested. Other cases may also teach contrasts. A presence check does not establish full six-lens review, legal accuracy, complete unit coverage or independent approval.
 
@@ -27,12 +27,13 @@ This ledger is a structural and instructional coverage review, not an independen
 | 24 | 12 | 3 | Yes | Yes | Independent audit of selected retrofit, pending detailed disposal units |
 | 26 | 12 | 3 | Yes | Yes | New examiner-first lesson; author checks only; state evidence and FL CE hold remain |
 | 27 | 11 | 3 | Yes | Yes | New examiner-first lesson; federal transition and scoped state examples; independent review pending |
+| 28 | 11 | 3 | Yes | Yes | Expand remote personnel, final verification and device-specific authority; independent review pending |
 
 ## Progress and priorities
 
-23/29 numbered chapters have provisional material; 177/300 objectives partly drafted, 247 canonical rule drafts, 240 visible rule anchors, 146 formal question drafts, 61 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Eleven chapters have exam essentials (12, 13, 14, 16, 17, 18, 21, 22, 24, 26, 27). Twelve lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+24/29 numbered chapters have provisional material; 187/300 objectives partly drafted, 258 canonical rule drafts, 251 visible rule anchors, 154 formal question drafts, 64 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twelve chapters have exam essentials (12, 13, 14, 16, 17, 18, 21, 22, 24, 26, 27, 28). Twelve lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
-Missing numbered chapters: 01, 02, 20, 25, 28–29. Part II has 11/11 partial previews, not complete content. Operations has 20/41 touched units; continue Chapter 28, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
+Missing numbered chapters: 01, 02, 20, 25, 29. Part II has 11/11 partial previews, not complete content. Operations has 30/41 touched units; continue Chapter 29, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
 [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
 

@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.0",
+  "batch": "UMPJE-PHASE4C-20261204",
+  "baseline_commit": "6c5067bc48370f46b8252e93ac15a453d49ba9d6",
+  "checked_at": "2026-12-04",
+  "language": "en",
+  "status": "AUDIT_PENDING",
+  "release_eligible": false,
+  "sources": {
+    "CFR1311": {
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "source_version": "Current eCFR text checked December 4, 2026",
+      "checked_at": "2026-12-04"
+    },
+    "CFR1306": {
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "source_version": "Current eCFR text checked December 4, 2026",
+      "checked_at": "2026-12-04"
+    },
+    "FL0265": {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.0265",
+      "source_version": "2026 Florida Statutes, current posted",
+      "checked_at": "2026-12-04"
+    },
+    "FL0235": {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.0235",
+      "source_version": "2026 Florida Statutes, current posted",
+      "checked_at": "2026-12-04"
+    },
+    "MA202102": {
+      "url": "https://www.mass.gov/doc/2021-02-shared-pharmacy-service-models-including-central-fill-remote-processing-and-telepharmacy-pdf/download",
+      "source_version": "Board policy revised February 6, 2025",
+      "checked_at": "2026-12-04"
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "UMPJE-R-0248",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U02",
+        "UMPJE-CH28-U09"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Application noncompliance requires a stop",
+      "statement": "Before initial use, a pharmacy must ensure its electronic controlled-substance prescription (EPCS) application has been audited or certified as required. If the application provider notifies the pharmacy that the application is noncompliant, the pharmacy must immediately stop using it to process controlled-substance prescriptions. Resume only after notice of compliance and installation of relevant updates.",
+      "applicability": "21 CFR 1311.200(a)–(d) distinguishes initial assurance, subsequent noncompliance and any identified limitations on additional required prescription information.",
+      "example": "The vendor notifies the pharmacy that its EPCS application failed compliance. The pharmacist cannot simply keep processing controlled prescriptions because the screen still works.",
+      "exceptions": "Do not assume that a software outage creates an exception allowing an oral Schedule II prescription. A replacement prescription must independently satisfy the applicable prescription rules.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.200(a)–(d)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0249",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U01",
+        "UMPJE-CH28-U02"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "An image is not a replacement for the electronic prescription record",
+      "statement": "The receiving pharmacy must retain the electronic prescription record. The last intermediary must digitally sign immediately before transmission, or the first pharmacy application must digitally sign on receipt, unless the transmitted practitioner's digital signature is verified under the regulatory pathway. When the practitioner's signature is transmitted, verify it and check the certificate revocation list, and archive the record with the verification indication.",
+      "applicability": "A practitioner may sign through a compliant EPCS application without transmitting the practitioner's individual digital signature; the receiving application must check or display the signing indication as required. Do not infer an unsigned prescription solely from a missing handwritten or displayed signature image.",
+      "example": "An EPCS database record was deleted, and only a screenshot remains. Do not use the screenshot as an original paper Schedule II prescription. Escalate to recover the compliant electronic record or arrange a lawful replacement after checking dispensing status.",
+      "exceptions": "A visual copy cannot by itself restore the missing electronic record, audit history or required signature evidence. Recovery depends on what authentic electronic record and associated evidence actually survive.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.205(b)",
+            "§1311.210",
+            "§1311.305(a)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        },
+        {
+          "source_id": "CFR1306",
+          "sections": [
+            "§1306.08(a),(d)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        },
+        {
+          "source_id": "CFR1306",
+          "sections": [
+            "§1306.11(a)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0250",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U01",
+        "UMPJE-CH28-U02"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Authorized access and traceable dispensing",
+      "statement": "The pharmacy application must limit access to authorized users by role or individual. The application must support recording the date and quantity dispensed and the name or initials of the dispenser for each dispensing, and maintain the required audit trail of events, actions and changes.",
+      "applicability": "The pharmacy assigns permissions only to authorized employees. The audit trail includes the event's date and time, type, applicable user identification and success or failure; audit records must be protected against unauthorized deletion and must not be modifiable.",
+      "example": "A technician uses an assigned account to enter authorized data. The pharmacist's authorized functions and subsequent dispensing documentation remain distinguishable.",
+      "exceptions": "Authorization to access software is not authorization under state law to perform every pharmacist function. Never use shared credentials as a substitute for attributable records.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.200(e)–(f)",
+            "§1311.205(b)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0251",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U02",
+        "UMPJE-CH28-U09"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Audit daily; report qualifying incidents within one business day",
+      "statement": "The pharmacy application must analyze its audit trail at least once each calendar day and generate an incident report. The pharmacy determines whether an identified event compromised or could have compromised prescription record integrity. Report a qualifying security incident to DEA and the application service provider, if applicable, within one business day.",
+      "applicability": "The daily review and the reporting deadline are separate requirements. Authorized access changes may be auditable events but are not automatically reportable security incidents.",
+      "example": "Unauthorized alteration of an EPCS record is identified and determined capable of compromising record integrity. Apply the one-business-day reporting rule.",
+      "exceptions": "Do not automatically apply the theft/significant-loss reporting or DEA Form 106 rules to a prescription-record security incident. Analyze both if the facts implicate both.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.215"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0252",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U01",
+        "UMPJE-CH28-U09"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Daily backup and retrievable electronic retention",
+      "statement": "The pharmacy application must back up controlled-substance prescription records daily. Electronic prescription records must be retained electronically for at least two years from creation or receipt, or longer when other applicable law requires. Records must be readable, readily retrievable and available to DEA on request.",
+      "applicability": "When changing application providers or transferring prescription files to another pharmacy, preserve a readable, retrievable electronic format capable of display and printing. Digitally signed records must be migrated with their digital signatures.",
+      "example": "A pharmacy changes vendors. Exporting screenshots while discarding the original digitally signed electronic records is not sufficient.",
+      "exceptions": "Distinguish the federal minimum from a longer state retention requirement. Printing for inspection is not permission to destroy the required electronic record.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.205(b)",
+            "§1311.305(a)–(d)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0253",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U03",
+        "UMPJE-CH28-U09"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Replacement prescriptions and transmission errors",
+      "statement": "An electronic controlled prescription is invalid if required prescription information changes during transmission. If a pharmacy receives a paper or oral controlled prescription previously transmitted electronically to the same pharmacy, check the records and void one if both were received. If the electronic prescription was originally transmitted to another pharmacy, check with that pharmacy.",
+      "applicability": "If the original electronic prescription at the other pharmacy was not dispensed, that pharmacy must void or cancel it; if it was dispensed, the receiving pharmacist must not dispense the paper prescription and must void it. Apply the exact applicable replacement pathway and separate prescription validity rules.",
+      "example": "A patient presents a valid paper prescription after an EPCS failure. The pharmacist checks where the original was sent and whether it was dispensed before proceeding.",
+      "exceptions": "A replacement is not an initial electronic transfer under §1306.08(e)–(f). A Schedule II fax ordinarily requires the original manually signed prescription before dispensing unless a specified exception applies; emergency oral Schedule II rules are separate.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1306",
+          "sections": [
+            "§1306.08(d)–(f)",
+            "§1306.11"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        },
+        {
+          "source_id": "CFR1311",
+          "sections": [
+            "§1311.200(g)–(i)"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0254",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U04",
+        "UMPJE-CH28-U05"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Central fill: Schedule II record responsibilities",
+      "statement": "For Schedule II central filling, the retail pharmacy sends the required prescription information to the central fill pharmacy. For a paper original, record CENTRAL FILL and the specified central fill identity, transmitting pharmacist and transmission date; for an electronic prescription, add the specified information to the electronic record. The retail pharmacy retains the original prescription for two years from filling.",
+      "applicability": "Both pharmacies document their parts of the transaction. Retail records include receipt date, delivery method and receiving employee. Central fill retains the transmitted information, retail identity and DEA number, receipt and filling dates, filling pharmacist, and delivery date and method.",
+      "example": "The retail pharmacy sends a valid Schedule II prescription to a central fill pharmacy, which prepares the medication. Both pharmacies have record obligations; outsourcing filling does not outsource accountability.",
+      "exceptions": "Central fill requires applicable authorization; it is not simply forwarding a prescription for independent dispensing. State requirements can add restrictions.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1306",
+          "sections": [
+            "§1306.15"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0255",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U05"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "FEDERAL",
+      "jurisdiction": "United States — federal",
+      "title": "Central fill: Schedule III–V and refill accounting",
+      "statement": "Schedule III–V central fill records must include the number of refills already dispensed and remaining. Retail retains the original prescription for two years from the last refill under the text of §1306.27.",
+      "applicability": "The retail pharmacy must record the transmission and central fill details and its receipt of the filled prescription; central fill records receipt, fill or refill, pharmacist identity and delivery details. These are in addition to the transmitted prescription and refill information.",
+      "example": "A retail pharmacy sends a Schedule IV refill to central fill. The central fill pharmacy must receive refill accounting information, not merely the medication name and quantity.",
+      "exceptions": "Central filling does not create new authorized refills or extend a prescription's lawful refill period. The two-year rule does not override longer applicable retention requirements.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "CFR1306",
+          "sections": [
+            "§1306.27"
+          ],
+          "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+          "source_version": "Current eCFR text checked December 4, 2026",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0256",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U04",
+        "UMPJE-CH28-U10"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "STATE_VARIABLE",
+      "jurisdiction": "Florida — expressly named state example",
+      "title": "Florida: centralized filling is a defined arrangement",
+      "statement": "Florida permits centralized prescription filling between pharmacies with the same owner or a written contract specifying services, responsibilities and compliance. Each pharmacy must maintain a policy and procedure manual covering the required matters.",
+      "applicability": "The manual addresses compliance, the pharmacists responsible for dispensing and counseling, tracking, pharmacy identification on labels, data confidentiality and integrity, and quality assurance. Centralized filling under this statute is not considered a prescription transfer or wholesale distribution.",
+      "example": "Two separately owned Florida pharmacies propose central filling. They need the statutory written agreement and both must maintain required policies.",
+      "exceptions": "This is a named Florida example, not a national rule. Check federal controlled-substance requirements and the jurisdiction's separate licensing and service restrictions.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "FL0265",
+          "sections": [
+            "§465.0265"
+          ],
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.0265",
+          "source_version": "2026 Florida Statutes, current posted",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0257",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U06",
+        "UMPJE-CH28-U07"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "STATE_VARIABLE",
+      "jurisdiction": "Florida — expressly named state example",
+      "title": "Florida: distinguish outpatient devices from facility systems",
+      "statement": "Florida's outpatient automated pharmacy system provisions require the statutory location conditions, Board notification of location and changes, and access to live, real-time pharmacist counseling before dispensing. These outpatient systems may not dispense substances controlled under federal or Florida law.",
+      "applicability": "A Florida-licensed pharmacist may supervise the system electronically without being physically present at the system. The statute separately addresses systems serving specified facilities; do not apply the outpatient restriction as a blanket rule for those systems.",
+      "example": "A Florida outpatient dispensing device offers a Schedule IV drug. Electronic supervision and a counseling link do not remove the outpatient controlled-substance prohibition.",
+      "exceptions": "This provision does not grant unlimited authority for remote operation of a retail pharmacy or technician final verification. Facility automated systems require their own analysis.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "FL0235",
+          "sections": [
+            "§465.0235"
+          ],
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.0235",
+          "source_version": "2026 Florida Statutes, current posted",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    },
+    {
+      "rule_id": "UMPJE-R-0258",
+      "version": 1,
+      "chapter": 28,
+      "unit_ids": [
+        "UMPJE-CH28-U07",
+        "UMPJE-CH28-U08",
+        "UMPJE-CH28-U10"
+      ],
+      "primary_outline_code": "4.B",
+      "category": "STATE_VARIABLE",
+      "jurisdiction": "Florida — expressly named state example",
+      "title": "Florida: automation requires testing and documented quality assurance",
+      "statement": "Under Florida's outpatient automated pharmacy system provisions, policies address authorized access, stocking, pharmacist verification, patient confidentiality, and quality assurance. The system must be tested before first use, on restart, and following modifications affecting filling, stocking, restocking or verification.",
+      "applicability": "The policies must be reviewed annually with documentation. Preserve the specified policies and quality assurance records for four years. Document required dispensing information and the pharmacist responsible for verifying dosage and directions and providing counseling.",
+      "example": "A modification changes the system's stocking verification workflow. Do not rely only on the previous annual policy review; perform the required testing.",
+      "exceptions": "Validation and barcode accuracy do not themselves confer authority to perform final checking. State-specific personnel rules remain a separate unresolved decision family.",
+      "teaching_note": "Identify the setting, actor, legal record, required action and boundary before choosing an answer.",
+      "authority": [
+        {
+          "source_id": "FL0235",
+          "sections": [
+            "§465.0235"
+          ],
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.0235",
+          "source_version": "2026 Florida Statutes, current posted",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "effective_date_evidence": null,
+      "unknown_historical_effective_date": true,
+      "freshness": "RECHECK_BEFORE_RELEASE",
+      "status": "SOURCE_VERIFIED",
+      "review_level": "AUTHOR_SOURCE_CHECK_ONLY",
+      "audit_ids": [],
+      "adjudication": null,
+      "release_eligible": false,
+      "preview_eligible": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "UMPJE-Q-0147",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0248"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "A vendor notifies a pharmacy that its EPCS application is noncompliant. When may processing of controlled prescriptions through that application resume?",
+      "options": [
+        "After an internal pharmacist review alone.",
+        "After notice of compliance and installation of relevant updates.",
+        "After the next calendar-day audit, regardless of the notice."
+      ],
+      "correct": "B",
+      "rationales": [
+        "Internal review does not satisfy the resumption conditions.",
+        "Correct. Both conditions are required.",
+        "The audit schedule is a separate requirement."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Application noncompliance requires a stop",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0148",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0249"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "The only surviving copy of a deleted electronic Schedule II prescription is a screenshot. Which action is appropriate?",
+      "options": [
+        "Print the screenshot and treat it as a new signed paper prescription.",
+        "Dispense and create a new audit trail afterward.",
+        "Recover the compliant electronic record or obtain a lawful replacement before dispensing."
+      ],
+      "correct": "C",
+      "rationales": [
+        "A screenshot is not a new original paper prescription.",
+        "Later documentation does not repair the missing authorization.",
+        "Correct. Establish a valid prescription and preserve required records."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "An image is not a replacement for the electronic prescription record",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0149",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0251"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "How often must the EPCS application analyze its audit trail?",
+      "options": [
+        "At least once each calendar day.",
+        "At least once each business day.",
+        "Only after a reported security incident."
+      ],
+      "correct": "A",
+      "rationales": [
+        "Correct. The audit frequency is a calendar-day rule.",
+        "Weekends are not excluded from the daily requirement.",
+        "Incident reporting is separate."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Audit daily; report qualifying incidents within one business day",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0150",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0251"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "An EPCS security incident could compromise prescription record integrity. What is the federal reporting deadline?",
+      "options": [
+        "Within two calendar days.",
+        "Within one business day.",
+        "At the next annual software review."
+      ],
+      "correct": "B",
+      "rationales": [
+        "The regulation specifies one business day.",
+        "Correct. Report to DEA and the application service provider, if applicable.",
+        "Annual review cannot replace prompt reporting."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Audit daily; report qualifying incidents within one business day",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0151",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0252"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "A pharmacy migrates digitally signed EPCS records to a new application provider. What must be preserved?",
+      "options": [
+        "Readable electronic records without the digital signatures.",
+        "Printed images and dispensing dates only.",
+        "Readable, retrievable electronic records with their digital signatures."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Digitally signed records must move with their signatures.",
+        "Printing alone does not meet electronic retention duties.",
+        "Correct. Preserve the required electronic records and signatures."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Daily backup and retrievable electronic retention",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0152",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0255"
+      ],
+      "type": "SBA",
+      "scope": "FEDERAL",
+      "stem": "Which additional information is required when sending a Schedule IV prescription to central fill?",
+      "options": [
+        "Refills already dispensed and remaining.",
+        "A new prescriber authorization for each lawful remaining refill.",
+        "A Schedule II emergency oral authorization."
+      ],
+      "correct": "A",
+      "rationales": [
+        "Correct. Refill accounting is required.",
+        "Central filling does not itself mandate a new prescription for an authorized refill.",
+        "The Schedule II emergency rule is unrelated."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Central fill: Schedule III–V and refill accounting",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Federal draft; not scored or released"
+    },
+    {
+      "id": "UMPJE-Q-0153",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0256"
+      ],
+      "type": "SBA",
+      "scope": "STATE_VARIABLE",
+      "stem": "Two separately owned Florida pharmacies arrange centralized prescription filling. What must support the arrangement under §465.0265?",
+      "options": [
+        "A verbal agreement and a manual kept only at central fill.",
+        "A written contract assigning services and responsibilities, and required manuals at both pharmacies.",
+        "A prescription transfer for every centrally filled prescription, with no contract."
+      ],
+      "correct": "B",
+      "rationales": [
+        "The contract must be written and each pharmacy maintains the manual.",
+        "Correct. The statutory arrangement requires both.",
+        "The statute distinguishes centralized filling from a transfer."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Florida: centralized filling is a defined arrangement",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Named-state calibration; not a national answer key"
+    },
+    {
+      "id": "UMPJE-Q-0154",
+      "chapter": 28,
+      "rule_ids": [
+        "UMPJE-R-0258"
+      ],
+      "type": "SBA",
+      "scope": "STATE_VARIABLE",
+      "stem": "A Florida outpatient automated pharmacy system is modified in a way that affects stocking verification. What is required?",
+      "options": [
+        "Only document the change at the next annual review.",
+        "No testing if the prior software version was tested.",
+        "Test the system following the modification."
+      ],
+      "correct": "C",
+      "rationales": [
+        "Annual review is not a substitute for testing.",
+        "The new modification is a testing trigger.",
+        "Correct. The statute requires testing following relevant modifications."
+      ],
+      "status": "AUDIT_PENDING",
+      "audit_ids": [],
+      "release_eligible": false,
+      "learning_objective": "Florida: automation requires testing and documented quality assurance",
+      "target_misconception": "Confusing the controlling condition with a related but legally distinct process.",
+      "editorial_use": "Named-state calibration; not a national answer key"
+    }
+  ],
+  "coverage": {
+    "batch_rules": 11,
+    "batch_questions": 8,
+    "units_touched": 10,
+    "new_units": 10,
+    "cumulative_partial_units": 187,
+    "total_units": 300,
+    "cumulative_rules": 258,
+    "cumulative_questions": 154,
+    "fully_verified_units": 0,
+    "released_questions": 0
+  },
+  "holds": [
+    {
+      "topic": "Detailed remote processing, technician loading, barcode final-check delegation and standalone telepharmacy authorizations across states",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "MA automated dispensing devices: full current primary policy and exact authorized roles and setting exceptions; direct source access incomplete",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "Cross-jurisdiction prevalence and common-state promotion; no national numerical rule inferred from Florida or Massachusetts",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    },
+    {
+      "topic": "HIPAA technical safeguards: coordinate with Chapter 08 and separately check current rulemaking before expanding",
+      "status": "HOLD_FOR_FOCUSED_REVIEW"
+    }
+  ]
+}

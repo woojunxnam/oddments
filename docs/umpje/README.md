@@ -1,12 +1,12 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-03 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4B pharmacy management packet](phase4/batch-b/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4C technology packet](phase4/batch-c/README.md)
 
-Current repository source snapshot: 247 rule drafts, 146 question drafts, 177/300 partially drafted learning units (59.0%), 240 preview rules across 23/29 numbered chapters, 61 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 258 rule drafts, 154 question drafts, 187/300 partially drafted learning units (62.3%), 251 preview rules across 24/29 numbered chapters, 64 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -42,7 +42,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 25 | Liability, Malpractice and Ethics | Planned |
 | 26 | [Professional Licensure and Certification](https://woojunxnam.github.io/oddments/umpje/chapter-26.html) | Partial preview in source |
 | 27 | [Pharmacy Licensure and Management](https://woojunxnam.github.io/oddments/umpje/chapter-27.html) | Partial preview in source |
-| 28 | Pharmacy Technology and Automation | Planned |
+| 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
 | 29 | Storage, Handling and Security | Planned |
 
 **Memorization appendices (planned):** A01 Numbers and Deadlines; A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
@@ -154,3 +154,7 @@ This is an independent personal study project based on public legal authorities.
 ## Examiner checkpoint (2026-12-04)
 
 [Evidence-based examiner review](EXAMINER_CHECKPOINT_2026-12-04.md) reconciles all 15 canonical packets at `ff78bec3de4979f75028f94d0bdddf53010bfec6`: 177/300 rule-linked units, 132/300 formal draft-question-linked units, 9/31 terminal outline areas without linked rules; zero promoted common-state principles. It records actual item-writing issues, held dependencies, and failed QA after successful Pages deployment. No legal or release-status changes. Next: address delivery blockers and continue missing coverage, particularly USP, practice/personnel, technology/security, prescription changes and PDMP. Maintain existing independent verification requirements.
+
+## Phase 4C (2026-12-04)
+
+[Chapter 28 packet](phase4/batch-c/README.md): 11 rules, eight draft SBAs, three MA comparisons, three unscored changed-fact decisions. 187/300 units partially drafted. Named Florida examples are not common-state findings. Independent review and formal release remain pending. Next: Chapter 29 and QA repairs.
