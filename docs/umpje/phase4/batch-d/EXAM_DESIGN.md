@@ -1,0 +1,27 @@
+# Examiner-first decisions
+
+Outline 4.C; each unit only partly addressed. Six-lens workflow: identify decision and competing pathway, verify current official scope and exceptions, explain actual workflow, teach prerequisites, test alternate facts, and record remaining legal/educational gaps.
+
+| Unit | Decision | Rule | Boundary |
+|---|---|---|---|
+| U03 | Controlled storage: a cabinet is not the only permitted pharmacy arrangement | UMPJE-R-0259 | Do not generalize the pharmacy exception to all practitioners or to Schedule I. State security duties and special drug requirements remain applicable. Collection liners have a separate rule; see Chapter 24. |
+| U04 | Controlled access: employee restrictions and approved exceptions | UMPJE-R-0260 | This restriction concerns access roles and specified history, not a blanket prohibition on every type of employment or every felony. State licensure requirements are separate. |
+| U01, U04 | When ordinary outpatient pharmacist supervision is unavailable | UMPJE-R-0261 | This is the named Ohio outpatient rule; separate authorized service models must be assessed under their own law. Do not apply the institutional temporary-absence or emergency-access exception to this ordinary setting. |
+| U01, U02 | Temporary absence inside an institutional facility is a different pathway | UMPJE-R-0262 | This is not a universal lunch-break rule, and does not permit unauthorized unsupervised stock access when the pharmacy is closed. |
+| U02, U11 | Emergency access to an institutional pharmacy requires a controlled process | UMPJE-R-0263 | The immediate-need pathway differs from ordinary closure or routine stocking. Fire, flood and similar exigent circumstances have their own subsection (I). No national two-person or retention rule is inferred. |
+| U11 | An emergency kit bridges immediate treatment, not ordinary stock supply | UMPJE-R-0264 | A general facility order or policy does not erase the specific Ohio controlled e-kit prescription requirement. Check the facility license and service agreement; do not apply this exact timing to all states. |
+| U11 | Shift reconciliation and tamper-evident kit exception | UMPJE-R-0265 | Qualifying automated systems follow (E), including distinct blind-count and annual reconciliation provisions. Access to controlled substances is limited under (F) to authorized administering health professionals; do not treat a kit exception as permission for arbitrary staff access. |
+| U05, U07 | Storage temperature is product-specific, not one universal drug range | UMPJE-R-0266 | This is vaccine-specific CDC guidance, not a universal USP drug-storage table or federal statute. Exact product stability, diluent and opened-product conditions vary. |
+| U06 | Temperature excursion: isolate, assess, then decide | UMPJE-R-0267 | This is a vaccine-specific safety workflow; confirmed unusable or expired stock follows applicable disposition procedures. General non-vaccine excursion limits and individual product stability remain separate. |
+| U06, U07 | Refrigerator monitoring and excursion procedure | UMPJE-R-0268 | Other record provisions and vaccine program requirements may apply. The Ohio alternative is not a nationwide retention rule. |
+| U08 | Adulterated and expired stock must be separated and secured | UMPJE-R-0269 | One year is the maximum segregated storage period for this Ohio license scope, not a grace period for dispensing or a universal pharmacy rule. Recall and return rules have additional conditions (Chapter 19); disposal rules are in Chapter 24. |
+| U09 | Delivery responsibilities continue until delivery is completed | UMPJE-R-0270 | This is Ohio's delivery rule, not a universal two-day or signature mandate. Apply other controlled-substance, valid-prescription, consent and record duties; no unauthorized extra dispensing is implied. |
+| U10 | Clean premises and maintained equipment protect drug integrity | UMPJE-R-0271 | Do not substitute wholesale-distributor premises standards for retail pharmacy requirements. Exact USP storage definitions and pest-control specifications need separate source verification. |
+
+## Answerability traces
+
+- recall-29-1: UMPJE-R-0262 → A. Correct. This is the limited institutional absence pathway. Independent final verification is not authorized by this exception. Ordinary permitted work under this rule is not emergency access to a closed pharmacy. Changed fact: If the pharmacist's professional judgment instead requires closure for security, close and remove staff. Do not apply the temporary-absence exception.
+- recall-29-2: UMPJE-R-0267 → B. A normal current temperature does not establish viability. Correct. Document the excursion and consult the manufacturer or immunization program. Premature discard is not CDC's initial response. Changed fact: If the manufacturer confirms viability under the documented conditions, the initial hold may be resolved according to the guidance and applicable program procedures.
+- recall-29-3: UMPJE-R-0262 + UMPJE-MA-0065 → C. The new-prescription exception includes a log and follow-up. The qualified pickup exception permits release under these conditions. Correct. Counseling follow-up occurs within a reasonable time on return. Changed fact: If the pharmacist left the premises instead of taking an onsite break, this temporary-absence exception does not apply.
+
+Same-author trace only. Formal drafts are separate; no actual learner or independent examiner trial. Check prior chapters 19, 22–24, 27–28 for overlaps, not new duplicate records.

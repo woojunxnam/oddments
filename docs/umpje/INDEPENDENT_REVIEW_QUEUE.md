@@ -33,3 +33,7 @@ Obtain authorized current official USP chapters and effective text (particularly
 ## A follow-up — review the delta only
 
 The supplied summary reports 48 KEEP / 8 REVISE. [Author adjudication](audit/batch-a-ch17-18/README.md) documents the corrections and limitations. Obtain the complete report if possible. Recheck the eight reported corrections and dependent teaching changes against current authority, including the enacted §19F amendment and residual implementation limits. Review the exact current files, not only the original pinned revision. Do not re-audit every unchanged item or elevate held content. Queue B may proceed independently.
+
+## D — Operations technology and storage
+
+Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d/phase4d.json) at the pinned revision selected for audit. New Chapter 29: 13 rule drafts, 9 question drafts, 4 MA comparisons and three unscored exercises. Verify DEA storage and access exceptions, equivalent state settings, Ohio emergency access/kit/accountability, CDC July 2026 guidance vs product labeling, MA break release and video/log retention. Neither state example nor guidance is a universal legal key. Recheck Chapter 28 EPCS/central-fill and MA shared-service conditions; no claim of independent approval.

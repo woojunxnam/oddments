@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4C technology packet](phase4/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 4D storage packet](phase4/batch-d/README.md)
 
-Current repository source snapshot: 258 rule drafts, 154 question drafts, 187/300 partially drafted learning units (62.3%), 251 preview rules across 24/29 numbered chapters, 64 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 271 rule drafts, 163 question drafts, 198/300 partially drafted learning units (66.0%), 264 preview rules across 25/29 numbered chapters, 68 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -43,7 +43,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 26 | [Professional Licensure and Certification](https://woojunxnam.github.io/oddments/umpje/chapter-26.html) | Partial preview in source |
 | 27 | [Pharmacy Licensure and Management](https://woojunxnam.github.io/oddments/umpje/chapter-27.html) | Partial preview in source |
 | 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
-| 29 | Storage, Handling and Security | Planned |
+| 29 | [Storage, Handling and Security](https://woojunxnam.github.io/oddments/umpje/chapter-29.html) | Partial preview in source |
 
 **Memorization appendices (planned):** A01 Numbers and Deadlines; A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
 
@@ -158,3 +158,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 4C (2026-12-04)
 
 [Chapter 28 packet](phase4/batch-c/README.md): 11 rules, eight draft SBAs, three MA comparisons, three unscored changed-fact decisions. 187/300 units partially drafted. Named Florida examples are not common-state findings. Independent review and formal release remain pending. Next: Chapter 29 and QA repairs.
+
+## Phase 4D (2026-12-04)
+
+[Chapter 29 packet](phase4/batch-d/README.md): 13 bounded records, 9 draft SBAs, 11 newly touched units, 4 MA comparisons and three unscored changed-fact exercises. 271 rule drafts, 163 question drafts, 198/300 partially drafted learning units (66.0%), 264 preview rules across 25/29 numbered chapters, 68 MA-only comparisons; zero formally released UMPJE questions. Operations 41/41 objectives touched only in part; 13/25 chapters with exam essentials. Two-jurisdiction comparison pilot, no common-state promotion. Prior QA fixes retained; deployment and independent audit not confirmed. Next Chapter 01, then 02 and current USP expansion.
