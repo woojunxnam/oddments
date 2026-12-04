@@ -21,3 +21,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Batch 05 — Chapters 05–07 (2026-12-04)
 
 [Phase 5C](phase5/batch-c/README.md) adds 16 named-state rules, 12 unreleased questions, 5 MA comparisons and three changed-fact cases with original decision tables. 19 new units touched; no independent review or formal release. Current USP full text remains held, not replaced by state guide summaries.
+
+## Phase 6A — Chapters 09 and 11 (2026-12-04)
+
+[Batch](phase6/batch-a/README.md) · [Exam design](phase6/batch-a/EXAM_DESIGN.md). New source-checked correction material and exam essentials in both chapters; four changed-fact study exercises. New legal records counted separately from retrofit. Existing federal anchor text retained. Formal questions remain unreleased, independent review and live verification pending.

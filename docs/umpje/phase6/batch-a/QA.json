@@ -1,0 +1,106 @@
+{
+  "checked_at": "2026-12-04",
+  "baseline": "c9ad52b478ae8e74e1cad2e4328e93a6cbbd993e",
+  "counts": {
+    "batch_rules": 9,
+    "batch_questions": 9,
+    "units_touched": 4,
+    "new_units": 4,
+    "cumulative_partial_units": 258,
+    "total_units": 300,
+    "cumulative_rules": 351,
+    "cumulative_questions": 233,
+    "fully_verified_units": 0,
+    "released_questions": 0,
+    "preview_rules": 344,
+    "chapters": 29,
+    "ma_comparisons": 92,
+    "essentials": 22
+  },
+  "checks": {
+    "rule_count": true,
+    "question_count": true,
+    "unique_rule_ids": true,
+    "unique_question_ids": true,
+    "valid_unit_ids": true,
+    "four_distinct_units": true,
+    "question_rule_links": true,
+    "answer_structure": true,
+    "answer_distribution": true,
+    "release_flags": true,
+    "sources_present": true,
+    "ma_count": true,
+    "unique_html_ids": true,
+    "ma_index_ids": true,
+    "local_fragments": true,
+    "new_anchor_counts": true,
+    "original_rule_articles_preserved": true,
+    "no_formal_questions_in_preview": true,
+    "dock_preserved": true,
+    "index_counts": true,
+    "ma_isolation": true
+  },
+  "answer_distribution": {
+    "A": 3,
+    "B": 3,
+    "C": 3
+  },
+  "answerability_traces": [
+    {
+      "ch": 9,
+      "id": "recall-09-2",
+      "stem": "A valid noncontrolled Ohio prescription has no DAW instruction. The pharmacist wants to switch from a short-acting to a long-acting form without contacting the prescriber. Is this allowed under Ohio's adaptation exception?",
+      "answer": "No. The Ohio exception expressly prohibits changing between short-acting and long-acting forms, even if other conditions are satisfied. If the desired modification falls outside the exception, determine the proper authorized pathway before dispensing.",
+      "variant": "Change only the intended action to a strength adjustment of the same immediate-release drug that preserves frequency and duration, with all other paragraph (E) conditions met. That may fit the exception.",
+      "rule_ids": [
+        "UMPJE-R-0346"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent or actual learner test",
+      "release_eligible": false
+    },
+    {
+      "ch": 9,
+      "id": "recall-09-3",
+      "stem": "A prescriber digitally signs an electronic controlled prescription and then changes a required strength field. Is a pharmacist's later electronic annotation a substitute for cancellation?",
+      "answer": "No. The prescriber application must cancel the prescription when required data are altered after signing. Pharmacy-side authorized annotations are a separate record function, not authority to cure a changed signed prescription.",
+      "variant": "Instead assume the signed electronic order arrives intact and a valid dispensing event requires a Part 1306 notation. Retain the annotation electronically in the prescription record or linked files.",
+      "rule_ids": [
+        "UMPJE-R-0350",
+        "UMPJE-R-0351"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent or actual learner test",
+      "release_eligible": false
+    },
+    {
+      "ch": 11,
+      "id": "recall-11-2",
+      "stem": "In Washington, a qualifying package-size change to a Schedule II paper prescription has patient consent and no prescriber prohibition. Can the pharmacist proceed without contacting the prescriber?",
+      "answer": "No under the commission's interpretation: oral prescriber consultation is additionally required. Patient consent and state eligibility do not replace consultation.",
+      "variant": "Change only the drug to a noncontrolled prescription and assume all WAC adaptation conditions are satisfied; the specific Schedule II overlay no longer governs, but other applicable requirements remain.",
+      "rule_ids": [
+        "UMPJE-R-0349",
+        "UMPJE-R-0348"
+      ],
+      "answerability_check": "Same-author note-only trace; not independent or actual learner test",
+      "release_eligible": false
+    },
+    {
+      "ch": 11,
+      "id": "recall-11-3",
+      "stem": "A Massachusetts patient asks to fill a future-dated Schedule II prescription today. The prescriber agrees to move the earliest-fill date forward by phone. May the pharmacist make that change under Policy 2018-01?",
+      "answer": "No. MA Policy 2018-01 §II requires a new prescription for a change to the earliest date to be filled; prescriber agreement alone does not remove that restriction.",
+      "variant": "Change the missing field to the actual date of issuance rather than an existing earliest-fill date. Under §III(A)(i)(a), the omitted issue date may be added after prescriber consultation, assuming all other applicable requirements are met.",
+      "rule_ids": [
+        "UMPJE-R-0343"
+      ],
+      "ma_id": "UMPJE-MA-0091",
+      "answerability_check": "Same-author note-only trace; not independent or actual learner test",
+      "release_eligible": false
+    }
+  ],
+  "limits": [
+    "Source-level JS checks only; full Python/schema/CI and browser checks not run here.",
+    "MA official text accessible; PDF images unavailable.",
+    "Independent legal review pending; live deployment unconfirmed."
+  ]
+}

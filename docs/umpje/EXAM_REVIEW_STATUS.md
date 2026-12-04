@@ -12,9 +12,9 @@ This ledger is a structural and instructional coverage review, not an independen
 | 06 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
 | 07 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
 | 08 | 15 | 3 | Pending | Pending | Build permitted-disclosure and reporting comparison; verify time-sensitive privacy scope |
-| 09 | 6 | 1 | Pending | Pending | Compare prescription validity and authorized actors |
+| 09 | 13 | 3 | Yes | Yes | Prescription changes, Ohio/Washington adaptation and EPCS annotation; independent review and remaining validity scope pending |
 | 10 | 13 | 1 | Pending | Pending | Consolidate schedules and classification exceptions |
-| 11 | 14 | 1 | Pending | Pending | Compare ordinary and emergency prescription pathways |
+| 11 | 16 | 3 | Yes | Yes | DEA paper correction guidance, Washington CII consultation; new telemedicine rule change watch, independent review pending |
 | 12 | 8 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
 | 13 | 4 | 3 | Yes | Yes | Independent legal and item audit; expand PDMP scope only with evidence |
 | 14 | 19 | 3 | Yes | Yes | Independent legal and item audit; current product REMS/label holds |
@@ -36,12 +36,14 @@ This ledger is a structural and instructional coverage review, not an independen
 
 ## Progress and priorities
 
-29/29 numbered chapters have provisional material; 254/300 objectives partly drafted, 342 canonical rule drafts, 335 visible rule anchors, 224 formal question drafts, 90 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty chapters have exam essentials (01, 02, 05, 06, 07, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Nine lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+29/29 numbered chapters have provisional material; 258/300 objectives partly drafted, 351 canonical rule drafts, 344 visible rule anchors, 233 formal question drafts, 92 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty-two chapters have exam essentials (01, 02, 05, 06, 07, 09, 11, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Seven lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
-Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue prescription-change and PDMP gaps, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
+Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue remaining prescription-change scope and PDMP gaps, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
 [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
 
 [Batch A adjudication](audit/batch-a-ch17-18/README.md): author corrections applied to reported findings; no changes to coverage counts or release status.
 
 [Retrofit batch 04](exam-retrofit/batch-04/README.md): Chapter 21 selectively rechecked; mastery acceptance gates added to [Exam preparation standard](EXAM_PREPARATION_STANDARD.md). This is not full legal or learner validation.
+
+Phase 6A: [prescription changes](phase6/batch-a/README.md) adds 9 rules and 4 previously untouched objectives, with four unscored variants across Chapters 09 and 11. No unit certified complete.
