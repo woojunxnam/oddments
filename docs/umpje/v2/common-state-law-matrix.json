@@ -743,9 +743,12 @@
         "RI",
         "AZ",
         "KS",
-        "MA"
+        "MA",
+        "AL",
+        "KY",
+        "NC"
       ],
-      "unknown_count": 40,
+      "unknown_count": 37,
       "evidence": [
         {
           "state": "OH",
@@ -836,15 +839,46 @@
           "checked_at": "2026-12-04",
           "scope": "Pharmacist or intern provides counseling for a new prescription/new therapy and when professionally appropriate; refusal and other exceptions must be evaluated under whole section.",
           "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "AL",
+          "authority": "Ala. Admin. Code r. 680-X-2-.21(1),(4)",
+          "url": "https://admincode.legislature.state.al.us/api/rule/680-X-2-.21",
+          "operative_evidence": "Official current rule PDF, history through October 25, 1999; pages 1–3 visually inspected; chapter index retains rule.",
+          "checked_at": "2026-12-04",
+          "scope": "New prescriptions require an offer; refills when appropriate. Pharmacist or designee ordinarily makes face-to-face offer; professional judgment allows another communication method. Pharmacist or properly supervised intern performs counseling.",
+          "result": "SUPPORT_CONDITIONAL",
+          "verification_limit": "Full later-amendment history not exhaustively audited; independent review pending."
+        },
+        {
+          "state": "KY",
+          "authority": "201 KAR 2:210 §§6(1)–(4), 7, 9",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/201/002/210/",
+          "operative_evidence": "Legislative Research Commission current HTML, unmarked operative text; history lists February 5, 2025 effective amendment.",
+          "checked_at": "2026-12-04",
+          "scope": "Offer on original order and refills as professional discretion dictates. Pharmacist ordinarily offers face to face; technician/intern or alternative mode permitted when impractical/inappropriate. Separate refusal record and institution exception.",
+          "result": "SUPPORT_CONDITIONAL",
+          "verification_limit": "Use unmarked regulation, not alternate markup or 2026 proposed amendment; current-version independent check pending."
+        },
+        {
+          "state": "NC",
+          "authority": "21 NCAC 46 .2504(d)(1)–(3), (e)(1)–(2), (g)",
+          "url": "https://reports.oah.state.nc.us/ncac/title%2021%20-%20occupational%20licensing%20boards%20and%20commissions/chapter%2046%20-%20pharmacy/chapter%2046%20rules.pdf#page=55",
+          "operative_evidence": "Official OAH compilation, amended effective September 1, 2024. Parsed primary text retrieved; board 2025 rule-review report corroborates amendment date.",
+          "checked_at": "2026-12-04",
+          "scope": "New or transferred prescription requires an offer; other prescriptions when professionally necessary. Supervised employee, technician, intern or pharmacist may offer in pharmacy; pharmacist or supervised intern counsels unless refused under ordinary pharmacy route. Institutional and other special pathways are separate.",
+          "result": "SUPPORT_CONDITIONAL",
+          "verification_limit": "Primary PDF text accessible, screenshot attempts at PDF pages 55–56 failed. Visual check and independent current-version verification pending; do not present as fully audited."
         }
       ],
       "counterexamples": [
         "OH requires an offer for new and refill; WA uses initial new/change and professional judgment; VA uses new prescription and discretionary refill under the state statute.",
         "OH permits a personally supervised intern to counsel under its rule; PA says only a pharmacist may counsel under §27.19(e)(1).",
         "GA and MN require personal pharmacist initiation in the specified new-prescription setting; an offer, actual consultation, delivery route, refusal and documentation cannot be treated as one identical national rule.",
-        "RI allows delegated offer but reserves initiation of professional discussion to pharmacist/intern; AZ requires oral consultation under its triggers with narrow documented alternative/refusal pathways; KS adds annual maintenance offer; MA requires actual counseling in the stated new-prescription situation."
+        "RI allows delegated offer but reserves initiation of professional discussion to pharmacist/intern; AZ requires oral consultation under its triggers with narrow documented alternative/refusal pathways; KS adds annual maintenance offer; MA requires actual counseling in the stated new-prescription situation.",
+        "AL allows designee offer; KY defaults to pharmacist face-to-face offer with a discretionary impractical/inappropriate alternative; NC expressly includes transfer prescriptions and allows specified supervised employees to offer but requires an authorized professional for ordinary pharmacy counseling."
       ],
-      "decision": "Ten matched public-law jurisdictions support an affirmative offer-or-discussion duty for the narrow ordinary nonexempt new-therapy pickup scenario. A pure offer is not sufficient in every jurisdiction; actual counseling, actor, refill, refusal, documentation and setting vary. This is a common-principle candidate, not a verified majority or uniform national rule. Existing six rows preserved; AZ and KS later-amendment checks not exhaustive. Independent validation pending.",
+      "decision": "Thirteen author-level matched public-law rows support the narrow affirmative new-therapy offer-or-discussion candidate; ten carried from R2-06, three added in depth pilot. OH, WA and VA re-read in current turn; other seven earlier rows not freshly rechecked. NC primary text checked but PDF screenshot failed. No majority conclusion, no independent approval. State offer, actual counseling, refill, actors and documentation remain distinct.",
       "research_leads": [
         {
           "state": "IL",
@@ -870,7 +904,33 @@
           "authority": "481 IAC 552.23",
           "status": "HOLD_CURRENT_VERSION_RECONCILIATION"
         }
-      ]
+      ],
+      "depth_pilot": {
+        "as_of": "2026-12-04",
+        "baseline_head": "c6774539b9db661679c1897629c67d919c680765",
+        "rechecked_existing": [
+          "OH",
+          "WA",
+          "VA"
+        ],
+        "added": [
+          "AL",
+          "KY",
+          "NC"
+        ],
+        "carried_not_rechecked": [
+          "PA",
+          "GA",
+          "MN",
+          "RI",
+          "AZ",
+          "KS",
+          "MA"
+        ],
+        "candidate_payer_scope": "Ordinary nonexempt community pharmacy, adult self-administering patient present for first-ever dispensing of new therapy, no refusal or other exception. Test state-law duty independent of Medicaid payment. A common minimum of an affirmative offer or actual counseling is not a claim that offer alone satisfies every law.",
+        "review_status": "AUTHOR_SOURCE_CHECK_ONLY",
+        "next": "Resolve source/version leads and seek disconfirming jurisdictions. Review each row against fixed ordinary scenario before majority claim. Independently validate supporting and contrary evidence; separately cross-check operative UMPJE adoption jurisdictions."
+      }
     },
     {
       "id": "CS-CENTRAL-FILL-001",
@@ -1015,5 +1075,5 @@
       "reason": "Verify current K.A.R. 68-21-2 and effective text; search leads include inconsistent older 24-hour versus next-business-day wording."
     }
   ],
-  "limitations": "Author-level narrow primary-source comparison only. Not independent review or exhaustive current legal verification. Unexamined states unknown; no legal or question release. R1b-01 added Virginia reporting, Rhode Island and Florida access and Ohio/Florida outage comparison. Denominators are per proposition; no broad commonality claimed. R2-02 adds scope agreement, technical delegation and staffing comparisons. Each sample uses its own denominator; not full legal verification of each state's entire practice law. R2-03 adds five bounded licensure, CE, facility, access and federal/state security propositions. NC CE is a lead only. None approved as a majority-state rule. R2-04 adds three bounded prescription change, ordinary noncontrolled continuity and animal-patient content propositions. No national commonality approval. R2-06 deepens the counseling candidate to 10 matched jurisdictions and adds scoped central-fill and USP adoption comparisons. Direct-access/current-version research leads are not counted. No majority or legal release."
+  "limitations": "Author-level narrow primary-source comparison only. Not independent review or exhaustive current legal verification. Unexamined states unknown; no legal or question release. R1b-01 added Virginia reporting, Rhode Island and Florida access and Ohio/Florida outage comparison. Denominators are per proposition; no broad commonality claimed. R2-02 adds scope agreement, technical delegation and staffing comparisons. Each sample uses its own denominator; not full legal verification of each state's entire practice law. R2-03 adds five bounded licensure, CE, facility, access and federal/state security propositions. NC CE is a lead only. None approved as a majority-state rule. R2-04 adds three bounded prescription change, ordinary noncontrolled continuity and animal-patient content propositions. No national commonality approval. R2-06 deepens the counseling candidate to 10 matched jurisdictions and adds scoped central-fill and USP adoption comparisons. Direct-access/current-version research leads are not counted. No majority or legal release. Depth pilot adds AL/KY/NC counseling rows, with NC screenshot unavailable; no majority or independent approval."
 }
