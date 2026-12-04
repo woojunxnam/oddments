@@ -53,3 +53,7 @@ Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d
 ## H — Regulatory agencies and enforcement
 
 [Chapter 20](phase5/batch-d/phase5d.json): 19 records, 16 draft questions, 5 MA comparisons and three changed-fact exercises. Priority: limited FDA retail exemption, 483 versus final determination, DEA Form 82 and warrant exceptions, §824 ordinary and imminent-danger actions, OCR/CMS clock distinction, Ohio subpoena/discipline/reporting, MA 7-day vs 15-business-day hearings and 14-calendar-day disclosures, 20.02 vs other immediate adverse-event duties. Reconcile 20.05 vs 9.23 MOR clocks before final release. Pin exact revision; review independently.
+
+## I — Liability, errors and ethics
+
+[Phase 5E](phase5/batch-e/phase5e.json): 12 rules, 12 draft questions, three MA notes and three changed-fact exercises. Check Ohio case precedential scope, post-verification vs notification/reporting and 10-day triggers, MA adopted QRE definition and 24-hour/two-year clocks, Washington access, FCA and AKS mental states, professional ethics status. MA PDF images unavailable. Pin exact revision before independent audit.

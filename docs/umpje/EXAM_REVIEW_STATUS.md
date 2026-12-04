@@ -28,6 +28,7 @@ This ledger is a structural and instructional coverage review, not an independen
 | 22 | 7 | 3 | Yes | Yes | Independent legal and item audit; revisit uncovered units |
 | 23 | 13 | 1 | Pending | Pending | Consolidate ordering/receipt/distribution form and clock decisions |
 | 24 | 12 | 3 | Yes | Yes | Independent audit of selected retrofit, pending detailed disposal units |
+| 25 | 12 | 3 | Yes | Yes | Ohio liability/CQI, Washington access, federal fraud and ethics; independent and common-state review pending |
 | 26 | 12 | 3 | Yes | Yes | New examiner-first lesson; author checks only; state evidence and FL CE hold remain |
 | 27 | 11 | 3 | Yes | Yes | New examiner-first lesson; federal transition and scoped state examples; independent review pending |
 | 28 | 11 | 3 | Yes | Yes | Expand remote personnel, final verification and device-specific authority; independent review pending |
@@ -35,9 +36,9 @@ This ledger is a structural and instructional coverage review, not an independen
 
 ## Progress and priorities
 
-28/29 numbered chapters have provisional material; 246/300 objectives partly drafted, 330 canonical rule drafts, 323 visible rule anchors, 212 formal question drafts, 87 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Nineteen chapters have exam essentials (01, 02, 05, 06, 07, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 26, 27, 28, 29). Nine lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+29/29 numbered chapters have provisional material; 254/300 objectives partly drafted, 342 canonical rule drafts, 335 visible rule anchors, 224 formal question drafts, 90 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Twenty chapters have exam essentials (01, 02, 05, 06, 07, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 27, 28, 29). Nine lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
-Missing numbered chapters: 25. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue Chapter 25 and authorized USP expansion, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
+Missing numbered chapters: none (partial previews only). Chapter 00 and eight appendices remain planned. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue prescription-change and PDMP gaps, authorized USP expansion and state-commonality research, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
 [Independent review queue](INDEPENDENT_REVIEW_QUEUE.md) · [Retrofit log](EXAM_RETROFIT_LOG.md) · [Six-lens workflow](EXAM_BACKWARD_DESIGN.md).
 

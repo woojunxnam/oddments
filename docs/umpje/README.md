@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5D enforcement packet](phase5/batch-d/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5E liability packet](phase5/batch-e/README.md)
 
-Current repository source snapshot: 330 rule drafts, 212 question drafts, 246/300 partially drafted learning units (82.0%), 323 preview rules across 28/29 numbered chapters, 87 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 342 rule drafts, 224 question drafts, 254/300 partially drafted learning units (84.7%), 335 preview rules across 29/29 numbered chapters, 90 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -39,7 +39,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 22 | [Controlled Substance Inventory and Records](https://woojunxnam.github.io/oddments/umpje/chapter-22.html) | Partial preview |
 | 23 | [DEA Ordering and Distribution](https://woojunxnam.github.io/oddments/umpje/chapter-23.html) | Partial preview |
 | 24 | [Theft, Loss and Drug Disposal](https://woojunxnam.github.io/oddments/umpje/chapter-24.html) | Partial preview |
-| 25 | Liability, Malpractice and Ethics | Planned |
+| 25 | [Liability, Malpractice and Ethics](https://woojunxnam.github.io/oddments/umpje/chapter-25.html) | Partial preview in source |
 | 26 | [Professional Licensure and Certification](https://woojunxnam.github.io/oddments/umpje/chapter-26.html) | Partial preview in source |
 | 27 | [Pharmacy Licensure and Management](https://woojunxnam.github.io/oddments/umpje/chapter-27.html) | Partial preview in source |
 | 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
@@ -178,3 +178,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 5D (2026-12-04)
 
 [Chapter 20 packet](phase5/batch-d/README.md): 19 bounded records, 16 draft SBAs, 10 newly touched objectives, 5 MA comparisons and three changed-fact exercises. 330 rule drafts, 212 question drafts, 246/300 partially drafted learning units (82.0%), 323 preview rules across 28/29 numbered chapters, 87 MA-only comparisons; zero formally released UMPJE questions. Regulatory & Legal Obligations 44/60 partial; 19/28 chapters with Exam Essentials. Federal-state interaction, FDA/DEA/OCR/CMS authority, Ohio discipline and MA emergency and disclosure clocks. Independent review and deployment not confirmed. Next Chapter 25.
+
+## Phase 5E (2026-12-04)
+
+[Chapter 25 packet](phase5/batch-e/README.md): 12 rules, 12 draft SBAs, eight newly touched objectives, three MA comparisons and three changed-fact exercises. 342 rule drafts, 224 question drafts, 254/300 partially drafted learning units (84.7%), 335 preview rules across 29/29 numbered chapters, 90 MA-only comparisons; zero formally released UMPJE questions. Domain III 52/60; 20/29 with Exam Essentials. All numbered chapters represented, not complete coverage. Next prescription changes, PDMP, USP and other gaps, common-state evidence, Chapter 00 and appendices; independent review and deployment pending.
