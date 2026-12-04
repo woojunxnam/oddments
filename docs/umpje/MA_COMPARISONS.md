@@ -1,6 +1,6 @@
 # Massachusetts comparison notes — state-specific only
 
-Checked 2026-12-04. 77 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
+Checked 2026-12-04. 82 selected differences; not an exhaustive state-law survey or federal answer key. Provisional author-checked annotations. Omission does not establish identical law.
 
 ## Prescription contents: additional Massachusetts requirements (UMPJE-MA-0001)
 
@@ -919,3 +919,63 @@ Chapter 2 · linked rule UMPJE-R-0286 · MA ONLY.
 **Study reminder:** This is a handling rule, not authority to prescribe, receive every oral order or transfer federally controlled prescriptions. Do not broaden the hydrocodone provision to all hydrocodone formulations.
 
 [247 CMR 8.05(1)–(3)](https://www.mass.gov/doc/247-cmr-8-pharmacy-interns-and-technicians/download#page=5) · checked 2026-12-04.
+
+## Combined record exception for specified nonsterile preparations (UMPJE-MA-0078)
+
+Chapter 5 · UMPJE-R-0299 · MA ONLY.
+
+**Comparison baseline:** NM distinguishes the reusable recipe from the actual batch record.
+
+**Massachusetts requirement:** Under MA Policy 2023-07 VI, each compounded nonsterile preparation needs a record. For premeasured kits and flavoring added to conventional nonsterile products, that record may also serve as the master formulation. Record date, prescription ID, component identification/source/lot/expiry, applicable amounts and calculations, BUD/storage and preparer identity.
+
+**Study reminder:** The combined-record option is limited; it does not eliminate required documentation. MA BUDs follow the current USP 795, not the NM default table.
+
+[V(A), VI(B)–(C)](https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download) · checked 2026-12-04.
+
+## Defective preparation: reporting, recall, and pre-dispensing finding (UMPJE-MA-0079)
+
+Chapter 5 · UMPJE-R-0296 · MA ONLY.
+
+**Comparison baseline:** Quality-control findings and notification duties depend on whether the preparation was dispensed and the governing law.
+
+**Massachusetts requirement:** MA Policy 2024-04 requires Board reporting within 7 days for defective sterile or complex nonsterile compounds dispensed into, within or from MA. Recall defective dispensed preparations, segregate remaining stock, immediately contact recipients upon recall and retain defective preparation records for at least 10 years. A defect detected before dispensing is recommended for CQI documentation and does not require the policy's defective-product report.
+
+**Study reminder:** Do not wait 7 days to recall or contact recipients. Actual or suspected serious adverse drug events trigger immediate separate reporting. Apply statutory recall duties to suspected defective dispensed product; simple nonsterile compounds are not exempt from recall/log duties.
+
+[pp. 1–2](https://www.mass.gov/doc/2024-04-defective-drug-preparations-pdf/download); [§39D(e)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D) · checked 2026-12-04.
+
+## 2026-03: environmental monitoring notifications and loss of control (UMPJE-MA-0080)
+
+Chapter 6 · UMPJE-R-0306 · MA ONLY.
+
+**Comparison baseline:** MO's adopted framework has periodic environmental monitoring; state response requirements can add obligations.
+
+**Massachusetts requirement:** MA Policy 2026-03 replaces 2023-09. MOR, designated PIC or pharmacist designee reports action-level results within 1 business day after receipt of the microbiology report. More than 15 CFU recovered in an ISO 5 area is significant loss of control requiring recall of CSPs within BUD, surveillance, prescriber contact and microbiologist involvement. Action-level nonviable particles require suspension until fully remediated and all classified areas recertified unless the Board directs otherwise.
+
+**Study reminder:** An action-level result is not merely a scheduling issue. The one-business-day clock and the greater-than-15 threshold are MA-specific. See Sections III–V for remediation before restarting.
+
+[II–IV](https://www.mass.gov/doc/2026-03-action-level-environmental-monitoring-results/download) · checked 2026-12-04.
+
+## Remediation BUD is not the ordinary BUD (UMPJE-MA-0081)
+
+Chapter 6 · UMPJE-R-0303 · MA ONLY.
+
+**Comparison baseline:** Ordinary Category 2 BUD ceilings are conditional on the governing adopted standard.
+
+**Massachusetts requirement:** MA Policy 2026-03 V allows certain continued sterile compounding during viable-result remediation only after assessment, implemented remediation, repeat sampling scheduled, risk assessment and mitigation. ISO 7 buffer room: 24 hours room/4 days refrigerated. Other ISO 7 or ISO 8 areas: same ceiling when any starting component is nonsterile; all sterile inputs: 4 days room/10 days refrigerated.
+
+**Study reminder:** These are restricted remediation ceilings, not permission to resume in an affected ISO 5 PEC. The ISO 5 exceptions and nonviable suspension are distinct. Use shorter dates when applicable; Board direction can alter the pathway.
+
+[V, ISO Class 7 and 8 provisions](https://www.mass.gov/doc/2026-03-action-level-environmental-monitoring-results/download) · checked 2026-12-04.
+
+## Separate MA hazardous nonsterile room (UMPJE-MA-0082)
+
+Chapter 7 · UMPJE-R-0310 · MA ONLY.
+
+**Comparison baseline:** Missouri requires policies; other state requirements may mandate particular containment.
+
+**Massachusetts requirement:** MA Policy 2023-07 VII(C)(2) requires separate space and containment hood for HD nonsterile compounding; hazardous and nonhazardous nonsterile compounding may not share the room or primary control.
+
+**Study reminder:** Do not read the policy's future-language about a dedicated room for all complex nonsterile work as proof that it is currently required for every non-HD compound. Check current specialty license requirements.
+
+[VII(C)(1)–(2)](https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download) · checked 2026-12-04.

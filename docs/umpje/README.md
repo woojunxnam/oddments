@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5B personnel packet](phase5/batch-b/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5C compounding packet](phase5/batch-c/README.md)
 
-Current repository source snapshot: 295 rule drafts, 184 question drafts, 217/300 partially drafted learning units (72.3%), 288 preview rules across 27/29 numbered chapters, 77 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 311 rule drafts, 196 question drafts, 236/300 partially drafted learning units (78.7%), 304 preview rules across 27/29 numbered chapters, 82 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -170,3 +170,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 5B (2026-12-04)
 
 [Chapter 02 packet](phase5/batch-b/README.md): 12 named-state records, 12 draft SBAs, 10 newly touched units, 6 MA comparisons, three unscored exercises and a role-by-task matrix. 295 rule drafts, 184 question drafts, 217/300 partially drafted learning units (72.3%), 288 preview rules across 27/29 numbered chapters, 77 MA-only comparisons; zero formally released UMPJE questions. Professional Practice 54/89 units touched; 15/27 chapters have Exam Essentials. Current MA Policy 2026-02 and Ohio remote/credential rules checked. No common-state promotion. Independent review and deployment pending. Next authorized USP expansion; remaining Chapters 20 and 25.
+
+## Phase 5C (2026-12-04)
+
+[Compounding packet](phase5/batch-c/README.md): 16 new scoped state rules, 12 unreleased SBAs, 19 newly touched units, 5 MA comparisons; three changed-fact exercises. 311 rule drafts, 196 question drafts, 236/300 partially drafted learning units (78.7%), 304 preview rules across 27/29 numbered chapters, 82 MA-only comparisons; zero formally released UMPJE questions. Professional Practice 73/89; 22/32 outline 1.E units partially linked (not verified USP completion); 18/27 chapters have Exam Essentials. Current USP full text unavailable; state adoption, training, BUD and remediation differences supported only in named jurisdictions. Next Chapter 20, Chapter 25 and gap review.

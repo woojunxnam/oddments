@@ -17,3 +17,7 @@ Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessm
 ## Batch 04 — Chapter 21 (2026-12-03)
 
 [Teaching revision](exam-retrofit/batch-04/README.md) · [QA](exam-retrofit/batch-04/QA.json). Five memory rows, two new unscored variants and crosslinks to Chapter 27's business transfer rules. Original articles and MA entries preserved. Selected federal sources rechecked; full independent audit pending. Eleven of 23 chapters have exam essentials. No new formal rules/questions or completed units from this retrofit.
+
+## Batch 05 — Chapters 05–07 (2026-12-04)
+
+[Phase 5C](phase5/batch-c/README.md) adds 16 named-state rules, 12 unreleased questions, 5 MA comparisons and three changed-fact cases with original decision tables. 19 new units touched; no independent review or formal release. Current USP full text remains held, not replaced by state guide summaries.

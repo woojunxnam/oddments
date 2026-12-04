@@ -45,3 +45,7 @@ Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d
 ## F — Personnel and delegation
 
 [Chapter 02](phase5/batch-b/phase5b.json): 12 records, 12 draft questions, 6 MA comparisons and three unscored exercises. Priority: OH ordinary vs remote intern/CPhT privileges, Ohio May/April 2026 amendments, WA tech-check-tech and intern supervision, MA 2026-02 counting and named exceptions, MA 8.05 handling, federal transfer crosslinks, scope of vaccine-policy exceptions. MA PDF images failed; use original official current PDFs when independently auditing. Verify the matrix cell by cell. Pin exact revision before review.
+
+## G — Compounding and adopted editions (high priority)
+
+[Phase 5C packet](phase5/batch-c/phase5c.json): 16 scoped rules, 12 draft SBAs, 5 MA comparisons. Verify NM BUD earlier-expiration and stability exceptions; MO 2023 adoption, guide cells, actual compounder cadence and jurisdiction; Ohio one-hour exemption, June 2026 transition/February 2027 implementation and risk assessment; MA 2026-03 response and remediation, 2024-04 reporting and 2023-07 records/HD separation. Inspect authorized official USP editions; Board guide and MA policy images were unavailable. Pin exact revision and review before release. No common-state promotion.

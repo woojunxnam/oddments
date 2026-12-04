@@ -8,9 +8,9 @@ This ledger is a structural and instructional coverage review, not an independen
 | 02 | 12 | 3 | Yes | Yes | Ohio and Washington authority matrix; current MA staffing policy; other jurisdictions and independent review pending |
 | 03 | 22 | 1 | Pending | Pending | Consolidate approval/marketing, adulteration/misbranding decisions |
 | 04 | 16 | 3 | Pending | Yes | Add compact comparison and memory table; retain existing one-fact exercises |
-| 05 | 1 | 1 | Pending | Pending | Full current USP text needed; do not teach unverified BUDs |
-| 06 | 1 | 1 | Pending | Pending | Full current sterile USP text needed; hold exact BUD/facility/competency claims |
-| 07 | 6 | 1 | Pending | Pending | Expand supported hazardous handling decisions; USP holds remain |
+| 05 | 6 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
+| 06 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
+| 07 | 9 | 2 | Yes | Yes | Named-state compounding expansion; full USP and independent review remain held |
 | 08 | 15 | 3 | Pending | Pending | Build permitted-disclosure and reporting comparison; verify time-sensitive privacy scope |
 | 09 | 6 | 1 | Pending | Pending | Compare prescription validity and authorized actors |
 | 10 | 13 | 1 | Pending | Pending | Consolidate schedules and classification exceptions |
@@ -34,7 +34,7 @@ This ledger is a structural and instructional coverage review, not an independen
 
 ## Progress and priorities
 
-27/29 numbered chapters have provisional material; 217/300 objectives partly drafted, 295 canonical rule drafts, 288 visible rule anchors, 184 formal question drafts, 77 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Fifteen chapters have exam essentials (01, 02, 12, 13, 14, 16, 17, 18, 21, 22, 24, 26, 27, 28, 29). Twelve lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
+27/29 numbered chapters have provisional material; 236/300 objectives partly drafted, 311 canonical rule drafts, 304 visible rule anchors, 196 formal question drafts, 82 MA-only comparisons. Zero completed legally verified units and zero released formal questions. Eighteen chapters have exam essentials (01, 02, 05, 06, 07, 12, 13, 14, 16, 17, 18, 21, 22, 24, 26, 27, 28, 29). Nine lack consolidated essentials; Chapter 16 still needs explicit changed-fact exercise. No completed full six-lens or legal approval implied.
 
 Missing numbered chapters: 20, 25. Part II has 11/11 partial previews, not complete content. Operations has 41/41 touched units (partial, not complete); continue authorized USP expansion and Chapters 20 and 25, keeping canonical reading order. Prioritize retrofit of Chapters 09–11, 23, followed by remaining chapters with current accessible authority. Continue only supported portions of USP topics; do not fabricate missing text.
 
