@@ -41,3 +41,7 @@ Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d
 ## E — Professional scope
 
 [Chapter 01](phase5/batch-a/phase5a.json): 12 rules, 9 draft questions, 3 comparisons and three unscored exercises. Review state authorization boundaries, Ohio consult/agent/records, Idaho 2025 statute and emergency pathway, Washington agreement changes, MA regulation vs statutory qualification wording. Direct MA statute and later PDF images unavailable; do not promote held qualification findings. Pin exact revision before independent review.
+
+## F — Personnel and delegation
+
+[Chapter 02](phase5/batch-b/phase5b.json): 12 records, 12 draft questions, 6 MA comparisons and three unscored exercises. Priority: OH ordinary vs remote intern/CPhT privileges, Ohio May/April 2026 amendments, WA tech-check-tech and intern supervision, MA 2026-02 counting and named exceptions, MA 8.05 handling, federal transfer crosslinks, scope of vaccine-policy exceptions. MA PDF images failed; use original official current PDFs when independently auditing. Verify the matrix cell by cell. Pin exact revision before review.
