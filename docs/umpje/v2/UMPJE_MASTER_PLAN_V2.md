@@ -1,6 +1,6 @@
 # UMPJE Master Study Guide — Version 2.0 recovery plan
 
-Adopted for this working branch: 2026-12-04. Baseline d2857e74d02ef161257b8ff5d7f1688cd99be56b. Status: R0 policy and R1 structural inventory prepared; substantive adjudication and deployment remain open.
+Adopted for this working branch: 2026-12-04. Baseline d2857e74d02ef161257b8ff5d7f1688cd99be56b. Status: R0/R1a prepared; R1b/R2 author pilot Chapter 13 completed in part; independent review, remaining migration and deployment open.
 
 ## Mission and non-negotiable boundaries
 
@@ -18,9 +18,9 @@ One canonical legal record supplies the text, memory tables, recall and question
 | --- | --- | --- |
 | R0 | Fix blueprint, source hierarchy, scope standard and frozen baseline; prohibit unapproved core promotion. | Prepared |
 | R1a | Reconcile all source records and IDs, dependencies, chapter anchors, category and scope flags, existing holds, objectives. | Structural checks complete: see scope-audit.json |
-| R1b | Review actual legal claims and stems, rationales, public prose, worked examples, recall, tables and crosslinks; assign KEEP/REWRITE/MOVE/HOLD with reasons. Isolate state-only and unresolved content; preserve source records. | OPEN |
-| R2 | Research comparable state-law propositions with enacted evidence and contrary cases; approved commonality only after gate. | Pilot started; no promotions |
-| R3 | Rebuild core in priority batches; test note-only answerability; retire outdated parallel teaching. | OPEN |
+| R1b | Review actual legal claims and stems, rationales, public prose, worked examples, recall, tables and crosslinks; assign KEEP/REWRITE/MOVE/HOLD with reasons. Isolate state-only and unresolved content; preserve source records. | In progress: 13 local rules and 13 draft items routed by author; independent review pending |
+| R2 | Research comparable state-law propositions with enacted evidence and contrary cases; approved commonality only after gate. | PDMP pilot: five reporting, four access, two outage jurisdictions; no promotions |
+| R3 | Rebuild core in priority batches; test note-only answerability; retire outdated parallel teaching. | Chapter 13 PDMP provisional revision in branch; no complete unit |
 | R4 | Reverify federal claims, changing rules and current authorized USP; distinguish adoption from standard itself. | OPEN; USP access dependency |
 | R5 | Generate 8 appendices from approved records; check exact conditions and exceptions. | OPEN |
 | R6 | Rebuild original SBA bank from approved rules; all choices supported, independent legal and realism audit. | OPEN |
