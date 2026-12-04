@@ -4,9 +4,9 @@ Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
-[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5C compounding packet](phase5/batch-c/README.md)
+[Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 5D enforcement packet](phase5/batch-d/README.md)
 
-Current repository source snapshot: 311 rule drafts, 196 question drafts, 236/300 partially drafted learning units (78.7%), 304 preview rules across 27/29 numbered chapters, 82 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
+Current repository source snapshot: 330 rule drafts, 212 question drafts, 246/300 partially drafted learning units (82.0%), 323 preview rules across 28/29 numbered chapters, 87 MA-only comparisons; zero formally released UMPJE questions. Partial drafting, not a completed audit or deployment confirmation. Seven previously withheld rules remain withheld.
 
 ## Study book: canonical reading order
 
@@ -34,7 +34,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 17 | [Drug Substitution](https://woojunxnam.github.io/oddments/umpje/chapter-17.html) | Partial preview in source |
 | 18 | [Medication Administration and Immunization](https://woojunxnam.github.io/oddments/umpje/chapter-18.html) | Partial preview in source |
 | 19 | [Recalls, Returns and Reuse](https://woojunxnam.github.io/oddments/umpje/chapter-19.html) | Partial preview |
-| 20 | Regulatory Agencies and Enforcement | Planned |
+| 20 | [Regulatory Agencies and Enforcement](https://woojunxnam.github.io/oddments/umpje/chapter-20.html) | Partial preview in source |
 | 21 | [DEA Registration and Authorization](https://woojunxnam.github.io/oddments/umpje/chapter-21.html) | Partial preview |
 | 22 | [Controlled Substance Inventory and Records](https://woojunxnam.github.io/oddments/umpje/chapter-22.html) | Partial preview |
 | 23 | [DEA Ordering and Distribution](https://woojunxnam.github.io/oddments/umpje/chapter-23.html) | Partial preview |
@@ -174,3 +174,7 @@ This is an independent personal study project based on public legal authorities.
 ## Phase 5C (2026-12-04)
 
 [Compounding packet](phase5/batch-c/README.md): 16 new scoped state rules, 12 unreleased SBAs, 19 newly touched units, 5 MA comparisons; three changed-fact exercises. 311 rule drafts, 196 question drafts, 236/300 partially drafted learning units (78.7%), 304 preview rules across 27/29 numbered chapters, 82 MA-only comparisons; zero formally released UMPJE questions. Professional Practice 73/89; 22/32 outline 1.E units partially linked (not verified USP completion); 18/27 chapters have Exam Essentials. Current USP full text unavailable; state adoption, training, BUD and remediation differences supported only in named jurisdictions. Next Chapter 20, Chapter 25 and gap review.
+
+## Phase 5D (2026-12-04)
+
+[Chapter 20 packet](phase5/batch-d/README.md): 19 bounded records, 16 draft SBAs, 10 newly touched objectives, 5 MA comparisons and three changed-fact exercises. 330 rule drafts, 212 question drafts, 246/300 partially drafted learning units (82.0%), 323 preview rules across 28/29 numbered chapters, 87 MA-only comparisons; zero formally released UMPJE questions. Regulatory & Legal Obligations 44/60 partial; 19/28 chapters with Exam Essentials. Federal-state interaction, FDA/DEA/OCR/CMS authority, Ohio discipline and MA emergency and disclosure clocks. Independent review and deployment not confirmed. Next Chapter 25.

@@ -49,3 +49,7 @@ Review [Chapter 28](phase4/batch-c/phase4c.json) and [Chapter 29](phase4/batch-d
 ## G — Compounding and adopted editions (high priority)
 
 [Phase 5C packet](phase5/batch-c/phase5c.json): 16 scoped rules, 12 draft SBAs, 5 MA comparisons. Verify NM BUD earlier-expiration and stability exceptions; MO 2023 adoption, guide cells, actual compounder cadence and jurisdiction; Ohio one-hour exemption, June 2026 transition/February 2027 implementation and risk assessment; MA 2026-03 response and remediation, 2024-04 reporting and 2023-07 records/HD separation. Inspect authorized official USP editions; Board guide and MA policy images were unavailable. Pin exact revision and review before release. No common-state promotion.
+
+## H — Regulatory agencies and enforcement
+
+[Chapter 20](phase5/batch-d/phase5d.json): 19 records, 16 draft questions, 5 MA comparisons and three changed-fact exercises. Priority: limited FDA retail exemption, 483 versus final determination, DEA Form 82 and warrant exceptions, §824 ordinary and imminent-danger actions, OCR/CMS clock distinction, Ohio subpoena/discipline/reporting, MA 7-day vs 15-business-day hearings and 14-calendar-day disclosures, 20.02 vs other immediate adverse-event duties. Reconcile 20.05 vs 9.23 MOR clocks before final release. Pin exact revision; review independently.
