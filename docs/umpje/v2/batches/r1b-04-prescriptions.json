@@ -1879,12 +1879,17 @@
         "https://www.ecfr.gov/current/title-21/section-1306.08",
         "https://www.deadiversion.usdoj.gov/faq/epcs-faq.html"
       ],
-      "disposition": "REVISE_CH02_AND_MATCH_OVERLAY; preserve ID; no broad technician permission"
+      "disposition": "REVISE_CH02_AND_MATCH_OVERLAY; preserve ID; no broad technician permission",
+      "commits": [
+        "bc50e6247b14bb1d06165185a2729a13e7505c89",
+        "63224d0e033a023fb107a2cd4f465778e7e577fb"
+      ]
     },
     {
       "target": "Chapter 23 / CH23-U08",
       "finding": "§1301.52 source-access gap already resolved in R1b-03, link Chapter 27 atomic facts; not complete unit.",
-      "disposition": "ADD_SOURCE_CROSS_REFERENCE_ONLY"
+      "disposition": "ADD_SOURCE_CROSS_REFERENCE_ONLY",
+      "commit": "508086a981720a66e399d33c8bd16ecec76c7288"
     }
   ],
   "holds": [
@@ -2384,5 +2389,50 @@
       "exercises": 4
     }
   ],
-  "exercise_count_policy": "12 exercises: 9 related/reinforcement, 3 boundary probes; global uniqueness unverified; no canonical release count increase."
+  "exercise_count_policy": "12 exercises: 9 related/reinforcement, 3 boundary probes; global uniqueness unverified; no canonical release count increase.",
+  "final_structural_qa": {
+    "checked_commit": "508086a981720a66e399d33c8bd16ecec76c7288",
+    "checked_at": "2026-12-04",
+    "status": "PASS_STATIC_READBACK_ONLY",
+    "primary_chapters": [
+      "09",
+      "11",
+      "12"
+    ],
+    "checks": [
+      "Original anchors preserved and IDs unique",
+      "Internal fragment links resolve",
+      "Tag nesting balanced",
+      "MA comparison details byte-preserved",
+      "Twelve exercise blocks match structured stems, options, rationales, keys, source links and teaching anchors",
+      "All new exercises unscored and release-ineligible",
+      "Original local research retained in optional details"
+    ],
+    "correction_checks": [
+      {
+        "chapter": "02",
+        "old_ids": true,
+        "unique_ids": true,
+        "ma_preserved": true,
+        "local_links": true
+      },
+      {
+        "chapter": "23",
+        "old_ids": true,
+        "unique_ids": true,
+        "ma_preserved": true,
+        "local_links": true
+      },
+      {
+        "chapter": "02 exercise",
+        "aligned": true,
+        "unscored": true
+      },
+      {
+        "chapter": "23 links",
+        "valid": true
+      }
+    ],
+    "limitations": "No independent legal audit, browser rendering, accessibility, full-site link crawl or CI run claimed."
+  }
 }
