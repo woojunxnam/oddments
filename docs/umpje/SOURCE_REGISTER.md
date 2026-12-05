@@ -90,3 +90,17 @@ See the [V3 notes-first plan](v2/UMPJE_MASTER_PLAN_V3.md#official-source-archive
 | Other sources | See source register and V3 acquisition priorities | pending | NOT_ARCHIVED | Previously checked locators are not archived originals |
 
 GitHub import checkpoint, 2026-12-05: 15 originals, 5,252,529 bytes. All original bytes were checked against their registered SHA-256 before import; repository binary readback matched all 15 hashes, file lengths and Git blob IDs. Archive commit: `505b30d46d36928ae63f2557c98db67581828c38`. See [manifest](sources/manifest.json) and [SHA256SUMS](sources/SHA256SUMS). Subsequent owner-authorized cleanup: all 15 corresponding Drive files were moved to Trash, and the former archive folder was confirmed empty. GitHub originals remain intact. Historical Drive-upload references describe acquisition provenance, not current file locations. No new legal claim is approved by archiving or by this register amendment.
+
+## Chapter 19 source acquisition — 2026-12-05
+
+The following government web captures supplement the 15 byte-verified original PDFs. Captured browser-serialized HTML is preserved without editing in UTF-8; SHA-256 verification covers the stored capture, not the underlying server bytes.
+
+| Source | Version / scope | Archive | Bytes | SHA-256 |
+| --- | --- | --- | ---: | --- |
+| [FDA — Exemptions under the Drug Supply Chain Security Act](https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act) | agency_web_capture | [HTML capture](sources/fda/2026/DSCSA-exemptions-2026-12-05.html) | 569181 | `510b42b6ab70413255d3c521df2966395655fb1b828125329996d80211e56abd` |
+| [21 CFR Part 7 — 2025 annual edition](https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol1/xhtml/CFR-2025-title21-vol1-part7.html) | historical_annual_cfr_web_capture | [HTML capture](sources/cfr/2025/CFR-2025-title21-vol1-part7.html) | 90599 | `e991f7bacf284107eb30cfb716657351534d1d47b615cfcd63dc78efbab6ec0b` |
+| [21 USC 360eee-1 — Requirements, through Public Law 119-136](https://uscode.house.gov/us/usc/119-136/t21/s360eee-1/) | statute_web_capture | [HTML capture](sources/uscode/2026/21-USC-360eee-1-PL119-136.html) | 100180 | `2bdf7d151353d6427fd519871b171b641bc9e29730bd670d3c13c71e26ca616f` |
+
+- [FDA exemption letter, August 6, 2026](https://www.fda.gov/media/194424/download), pp. 1–3 reviewed; operative November 27, 2026 to November 27, 2027. Official PDF retrieved but not committed: direct binary handoff to GitHub unavailable without the retired Drive workflow. Status: PDF_ARCHIVE_PENDING; related official FDA HTML captured. Do not miscount it as a sixteenth original PDF.
+- [21 USC 360eee](https://uscode.house.gov/us/usc/119-136/t21/s360eee/), [FDA illegitimate product reporting](https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/notify-fda-illegitimate-products), [WA WAC 246-945-485](https://app.leg.wa.gov/wac/default.aspx?cite=246-945-485), [RCW 69.70.020](https://app.leg.wa.gov/RCW/default.aspx?cite=69.70.020), [.050](https://app.leg.wa.gov/RCW/default.aspx?cite=69.70.050), and [OH 4729:5-10-04](https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-10-04): reviewed official URLs, original files not archived in this batch.
+- Part 7 and Part 1317 current eCFR direct section retrieval was unavailable; 2025 annual GPO text and existing source-checked notes were used with clear dates. Reconcile current operative CFR and amendment history before formal approval.
