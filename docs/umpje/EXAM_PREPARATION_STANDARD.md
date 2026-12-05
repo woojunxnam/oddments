@@ -2,6 +2,10 @@
 
 Adopted as an editorial improvement on 2026-12-03; no change to legal authority, audit requirements, formal release status or fixed curriculum. Read with [NOTE_STYLE_GUIDE.md](NOTE_STYLE_GUIDE.md), [AUTHORING_AND_VERIFICATION.md](AUTHORING_AND_VERIFICATION.md) and [VERIFICATION_STANDARD_V1_2.md](VERIFICATION_STANDARD_V1_2.md).
 
+## Active notes-first priority — December 5, 2026
+
+Follow [V3 completion plan](v2/UMPJE_MASTER_PLAN_V3.md). Until the study notes completion gate passes, prioritize source-backed understanding, exact memory tables, decision boundaries, exceptions and explanatory worked examples. Preserve existing question drafts and prior assessment design for the later question phase; do not generate new questions, quizzes, recall prompts or mocks in the notes phase. Use reviewer checklists for learning completeness. This changes sequencing, not legal, source-rights, scope or independent verification gates.
+
 ## Exam evidence and limits
 
 Use the current [NABP UMPJE Content Outline](https://nabp.pharmacy/wp-content/uploads/Uniform-MPJE-Content-Outline.pdf), printed pp.2–5, and [public sample format](https://nabp.pharmacy/wp-content/uploads/2026/04/UMPJE-Sample-Questions.pdf), checked 2026-12-03. The four official scored-domain weights are 30/30/20/20. The publicly supplied examples illustrate concise decisions with three alternatives; they are not evidence of exact live question distribution or subtopic weights. Link rather than reproduce or transform protected sample or recalled items. Build original questions from independently verified law. Use the learner's preference for direct legal knowledge and short applications as an editorial choice; it is not evidence of a measured UMPJE question-style distribution. NABP's [exam services explanation](https://nabp.pharmacy/members/programs-services/exam-services/) and [Pre-UMPJE description](https://nabp.pharmacy/programs/practice-exams/pre-mpje/) establish that federal law alone is insufficient: common state-law principles also matter. MA-only annotations are not evidence of general state commonality.
