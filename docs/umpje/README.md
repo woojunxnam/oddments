@@ -2,7 +2,11 @@
 
 Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; formal question release pending.
 
-## V2 scope reset — working branch checkpoint (2026-12-04)
+## Active V3 notes-first plan — December 5, 2026
+
+[Master plan V3](v2/UMPJE_MASTER_PLAN_V3.md) is the controlling execution order. Complete Study Guide, Chapter 00, all 29 numbered chapters, and all eight memorization appendices, then independently verify and release the notes before resuming practice-bank development. Existing 272 draft questions are preserved, unreleased, and frozen during notes development; no new quizzes or mocks. Original source preservation is tracked in the [Source Register](SOURCE_REGISTER.md#original-source-archive--december-5-2026). DEA Pharmacist's Manual 2022 original is archived privately and hash-verified; other originals and authorized USP access remain pending. No new rule/unit approval or deployment from planning adoption.
+
+## V2 scope reset — working branch checkpoint (2026-12-04; historical baseline)
 
 [Master plan V2](v2/UMPJE_MASTER_PLAN_V2.md) · [Scope verification standard](v2/SCOPE_VERIFICATION_STANDARD.md) · [Full structural triage](v2/scope-audit.json) · [Remediation backlog](v2/REMEDIATION_BACKLOG.md) · [Common-state PDMP research pilot](v2/common-state-law-matrix.json).
 
