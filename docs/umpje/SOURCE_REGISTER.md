@@ -63,3 +63,17 @@ Public USP-NF DOI pages for 795, 797 and 800 display only introductions and subs
 - [WAC 246-945-100(1)–(2)](https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-100) (effective 2024-05-16) identifies USP 795 and 797 official November 1, 2023 and references 800/825. Subsection (2) provides public inspection at the commission's office, Department of Health, Town Center 2, 111 Israel Road S.E., Tumwater, WA 98501, or contact USP for copies. This is a legitimate source-access lead, **not retrieved full text or authorization to ingest/reproduce it**.
 - [Ohio Admin. Code 4729:7-1-01](https://codes.ohio.gov/ohio-administrative-code/rule-4729:7-1-01) (effective June 1, 2026), [Rhode Island 216-RICR-40-15-1 §1.2](https://rules.sos.ri.gov/regulations/part/216-40-15-1) and [MA 247 CMR 9.01(3)](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download) (page 49 screenshot checked) show different incorporation/version approaches. The earlier Ohio implementation/transition guidance must be reconciled with the later reference rule before its dates are assigned in core. None of the cited adoption provisions establishes full current USP numerical tables by itself.
 - Public official eCFR Part 1311 Subpart C and Part 1306 retrieved; scoped EPCS and central fill facts checked. OSHA 1910.1200, 1910.132 and 1910.151 public requirements reviewed separately from USP. No held USP number lifted. No licensed NABP content used.
+
+
+## Original source archive — December 5, 2026
+
+See the [V3 notes-first plan](v2/UMPJE_MASTER_PLAN_V3.md#official-source-archive-and-provenance). Retain original permitted files privately, versioned by title/date, and maintain public official-source citations without exposing private archive links. Store retrieval date, publication/effective date, native format, byte count, SHA-256, authority, source URL/section, permissions, affected chapters and current-law recheck date. Do not conflate link checks, archive status and legal verification.
+
+| Source ID | Original/version | Retrieval | Archive status | Integrity / limitation |
+|---|---|---|---|---|
+| DEA-GUIDE | [DEA Pharmacist's Manual, 2022](https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-046R1%29%28EO-DEA154R1%29_Pharmacist%27s_Manual_DEA.pdf) | 2026-12-05 | ARCHIVED_PRIVATE | PDF 1,117,093 bytes; SHA-256 `3d5aa51972f0c7dd6d844e2e834534c23e05d6df198f80c4f465f7bfacce4ed4`; upload metadata matched; supplementary guidance, not proof of current law |
+| DEA-CFR | GovInfo annual CFR 2025 Title 21 vol. 9 | 2026-12-05 attempt | NOT_ARCHIVED | Transfer size limit; retry part-level originals, reconcile with current CFR |
+| USP | Current authorized chapters and applicable adoption | pending | ACCESS_BLOCKED | No unauthorized copying, publication or AI ingestion; verify permission/edition and use authorized review |
+| Other sources | See source register and V3 acquisition priorities | pending | NOT_ARCHIVED | Previously checked locators are not archived originals |
+
+No new legal claim is approved by archiving or by this register amendment.
