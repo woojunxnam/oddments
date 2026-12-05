@@ -1,10 +1,12 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-04 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-05 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Active V3 notes-first plan — December 5, 2026
 
-[Master plan V3](v2/UMPJE_MASTER_PLAN_V3.md) is the controlling execution order. Complete Study Guide, Chapter 00, all 29 numbered chapters, and all eight memorization appendices, then independently verify and release the notes before resuming practice-bank development. Existing 272 draft questions are preserved, unreleased, and frozen during notes development; no new quizzes or mocks. Original source preservation is tracked in the [Source Register](SOURCE_REGISTER.md#original-source-archive--december-5-2026). DEA Pharmacist's Manual 2022 original is archived privately and hash-verified; other originals and authorized USP access remain pending. No new rule/unit approval or deployment from planning adoption.
+[Master plan V3](v2/UMPJE_MASTER_PLAN_V3.md) is the controlling execution order. Complete Study Guide, Chapter 00, all 29 numbered chapters, and all eight memorization appendices, then independently verify and release the notes before resuming practice-bank development. Existing 272 draft questions are preserved, unreleased, and frozen during notes development; no new quizzes or mocks. Original source preservation is tracked in the [Source Register](SOURCE_REGISTER.md#original-source-archive--december-5-2026). Ten original government PDFs are archived privately: DEA Pharmacist's Manual, seven 2025 annual CFR parts, March 20 2026 DEA Form 222 amendment and blank DEA Form 41. Historical editions require current-law checks. Additional originals and authorized USP access remain pending. No new rule/unit approval or deployment from planning adoption.
+
+**V3 N1/N2-01 — December 5, 2026:** [Batch review and gap ledger](v2/batches/n1-n2-01-notes-first.md). Re-read Chapters 04–07 and 29 against their existing objective IDs; current full USP and AI-use permissions remain blocked. Added [A04 DEA Forms](../../site/umpje/appendix-a04.html) partial preview (13 numbered form designations plus CSOS, 9 ordering comparisons, 4 worked explanations). Verified selected current CFR provisions and March 20, 2026 amendment; Form 41 detailed R-0063 HOLD remains; no new rule ID, completed objective, independent approval or practice item. Chapter 00 and canonical home navigation link A04. Two of eight appendices have partial previews; none complete. Next: A05 product/schedule master list and A02 required elements; continue authorized USP access and federal compounding review. No formal release or deployment.
 
 ## V2 scope reset — working branch checkpoint (2026-12-04; historical baseline)
 
@@ -77,7 +79,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
 | 29 | [Storage, Handling and Security](https://woojunxnam.github.io/oddments/umpje/chapter-29.html) | Partial preview in source |
 
-**Memorization appendices (A01 initial source preview; remainder planned):** [A01 Numbers and Deadlines](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a01.html); A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
+**Memorization appendices (A01 and A04 partial source previews; 0 complete):** [A01 Numbers and Deadlines](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a01.html); A02 Required Elements; A03 Personnel Authority Matrix; [A04 DEA Forms Master Table](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a04.html); A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
 
 ## Reusable authoring skills and workflow
 
