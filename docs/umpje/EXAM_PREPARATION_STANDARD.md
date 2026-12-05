@@ -1,5 +1,7 @@
 # UMPJE exam preparation and instructional coverage standard
 
+
+> **Active production priority (2026-12-05):** Follow the [V3 Study Guide and Notes Completion Plan](v2/CONTENT_COMPLETION_PLAN_V3.md). Complete student-facing notes, source-backed explanations and memorization appendices before adding new practice questions or mocks. Existing question drafts and prior audit gates are preserved; assessment-specific completion requirements apply in the later assessment phase, not as a requirement to expand the bank during V3. Worked explanations are permitted.
 Adopted as an editorial improvement on 2026-12-03; no change to legal authority, audit requirements, formal release status or fixed curriculum. Read with [NOTE_STYLE_GUIDE.md](NOTE_STYLE_GUIDE.md), [AUTHORING_AND_VERIFICATION.md](AUTHORING_AND_VERIFICATION.md) and [VERIFICATION_STANDARD_V1_2.md](VERIFICATION_STANDARD_V1_2.md).
 
 ## Active notes-first priority — December 5, 2026
