@@ -5,12 +5,12 @@ This repository directory is the primary archive of permitted government-source 
 ## How to use
 
 - Read the original PDF for source context and cite the exact section, page and edition. The [Source Register](../SOURCE_REGISTER.md) records authority, legal scope, source dates and verification limitations.
-- The [manifest](manifest.json) gives official URLs, byte counts, SHA-256 and Git blob hashes. Original bytes are preserved. The 2025 annual CFR is a historical snapshot; check current eCFR, statutes, amendments and effective dates before applying any rule.
+- The [manifest](manifest.json) gives official URLs, byte counts, SHA-256 and Git blob hashes. Original PDF bytes are preserved. Web captures are stored as retrieved serialized HTML and identified separately; they are not original PDF files or byte-identical HTTP responses. The 2025 annual CFR is a historical snapshot; check current eCFR, statutes, amendments and effective dates before applying any rule.
 - Federal Register publications may have different publication and effective dates. Agency manuals, FAQs, reference tables and blank forms do not independently establish controlling law.
 - Add new permissible editions without overwriting earlier snapshots. Do not commit licensed USP/NABP text, protected test content, restricted or personal material. Record links and access limitations for materials without redistribution or AI-use rights.
 - This directory is outside the learner site content. Archiving is not legal verification, independent approval or a release decision.
 
-## Original files (15)
+## Original PDFs (15)
 
 | Document | Original PDF | Official source | Size (bytes) |
 | --- | --- | --- | ---: |
@@ -33,3 +33,13 @@ This repository directory is the primary archive of permitted government-source 
 ## Integrity
 
 Run from this directory: `sha256sum -c SHA256SUMS` (or equivalent SHA-256 verifier). The imported copies were checked against the pre-existing registered hashes before creating Git objects. The subsequent repository readback is tracked in the project batch log.
+
+## Official government web captures (3)
+
+Retrieved December 5, 2026. The stored UTF-8 HTML strings were verified on GitHub readback. Browser serialization can differ from server bytes. Use source URLs for current-law verification; do not execute archived page scripts. The FDA exemption letter PDF itself was retrieved and reviewed but could not be transferred directly to GitHub in this session; link to the official letter until binary archiving is available.
+
+| Document | Archived capture | Official source |
+| --- | --- | --- |
+| FDA — Exemptions under the Drug Supply Chain Security Act | [HTML](fda/2026/DSCSA-exemptions-2026-12-05.html) | [Issuer](https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act) |
+| 21 CFR Part 7 — 2025 annual edition | [HTML](cfr/2025/CFR-2025-title21-vol1-part7.html) | [Issuer](https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol1/xhtml/CFR-2025-title21-vol1-part7.html) |
+| 21 USC 360eee-1 — Requirements, through Public Law 119-136 | [HTML](uscode/2026/21-USC-360eee-1-PL119-136.html) | [Issuer](https://uscode.house.gov/us/usc/119-136/t21/s360eee-1/) |
