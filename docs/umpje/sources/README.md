@@ -1,6 +1,6 @@
 # UMPJE official source archive
 
-This repository directory is the primary archive of permitted government-source originals for the UMPJE study project. The existing private Drive copies are retained as backup.
+This repository directory is the primary archive of permitted government-source originals for the UMPJE study project. All 15 former private Drive PDF copies were moved to Trash at the owner's request on 2026-12-05 after verified GitHub import. This folder is the sole project-maintained source archive. Do not create further Drive backups without explicit instruction.
 
 ## How to use
 
