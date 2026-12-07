@@ -4,6 +4,8 @@ Updated: 2026-12-07 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+December 7, V4-02B-02 incremental Study Preview: [prescription modification pathways](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#v4-modification-pathways-09) and [paper vs electronic integrity](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#v4-modification-epcs-11); [research record](v2/batches/v4-02b-02-prescription-modification.md). Conditional state comparisons remain optional; no complete chapter, national field list or formal item release. Deployment confirmation tracked in Actions.
+
 December 7 incremental Study Preview: [Prescription validity](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#v4-prescription-screen-09) and [initial fill vs. partial-fill clocks](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#v4-cii-clock-11) selected for publication; [research record](v2/batches/v4-02b-01-prescription-validity.md). These are narrow author-checked additions, not whole-book V4 approval. The full V4 working branch remains under review. Deployment verification is tracked separately in Actions.
 
 [Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6C2 gap closure packet](phase6/batch-c2/README.md)
