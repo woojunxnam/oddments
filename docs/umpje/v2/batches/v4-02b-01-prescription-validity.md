@@ -5,7 +5,7 @@ Checked: 2026-12-07. Provisional author research; independent review and final a
 ## Federal primary authorities and learner decisions
 
 - [21 CFR 1306.03–.05](https://www.ecfr.gov/current/title-21/chapter-II/part-1306): practitioner authority/DEA status, legitimate purpose and corresponding responsibility, date/signature and required patient, drug and prescriber fields. DOB is not listed in the general federal field list; state additions may apply. Do not assume authority to correct missing fields.
-- [21 CFR 1306.12–.13](https://www.ecfr.gov/current/title-21/chapter-II/part-1306): CII no refills; conditional multiple prescriptions up to 90 days total; distinct partial-fill pathways and clocks. [§1306.22](https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.22): CIII–IV six months/five refills. DEA Pharmacist's Manual 2022 explains no general federal CII initial-fill deadline; guidance is not an independent legal rule. Current operative authority and state restrictions govern.
+- [21 CFR 1306.12–.13](https://www.ecfr.gov/current/title-21/chapter-II/part-1306): CII no refills; conditional multiple prescriptions up to 90 days total; distinct partial-fill pathways and clocks. [§1306.22](https://www.ecfr.gov/current/title-21/section-1306.22): CIII–IV six months/five refills. DEA Pharmacist's Manual 2022 explains no general federal CII initial-fill deadline; guidance is not an independent legal rule. Current operative authority and state restrictions govern.
 - Worked distinctions in Chapters 09 and 11, not new practice items. Federal, comparative and unresolved layers separated. No national numerical claim, no core promotion.
 
 ## Initial CII dispensing — all adopter rows
@@ -33,7 +33,7 @@ Checked: 2026-12-07. Provisional author research; independent review and final a
 |---|---|---|
 | OH | [OAC 4729:5-5-15(B)(4),(14)-(15)](https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15) | Owner physical address and surname, animal name where applicable and species; specified veterinarian diagnosis/days-supply exceptions. Scope is outpatient dangerous drugs; distinguish conditional exceptions and state-specific requirements. |
 | VA | [Va. Code §54.1-3410(A)(1)](https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3410/) | For CII animal prescription, owner full name and address, and animal species. Do not extend this CII comparison to all drug classes without checking. |
-| FL | [Fla. Stat. §893.04(1)(c)(1)](https://www.flsenate.gov/Laws/Statutes/2026/893.04) | Controlled prescription for animal: owner full name and address. Do not confuse prescription elements with dispensing label elements. |
+| FL | [Fla. Stat. §893.04(1)(c)(1), (3)](https://www.flsenate.gov/Laws/Statutes/2026/893.04) | Controlled prescription for animal: owner full name and address, and animal species. Do not confuse prescription elements with dispensing label elements. |
 | RI | [R.I. Gen. Laws §21-28-3.18(a)](https://webserver.rilegislature.gov/Statutes/TITLE21/21-28/21-III/21-28-3.18.htm) | Animal prescription: owner full name and address and species. Apply exact controlled prescription scope; no universal veterinary checklist. |
 
 Other nine active states and Colorado remain PENDING for this field proposition. No inference from silence.
