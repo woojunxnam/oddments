@@ -34,7 +34,7 @@ This repository directory is the primary archive of permitted government-source 
 
 Run from this directory: `sha256sum -c SHA256SUMS` (or equivalent SHA-256 verifier). The imported copies were checked against the pre-existing registered hashes before creating Git objects. The subsequent repository readback is tracked in the project batch log.
 
-## Official government web captures (3)
+## Official government web captures — December 5 (3)
 
 Retrieved December 5, 2026. The stored UTF-8 HTML strings were verified on GitHub readback. Browser serialization can differ from server bytes. Use source URLs for current-law verification; do not execute archived page scripts. The FDA exemption letter PDF itself was retrieved and reviewed but could not be transferred directly to GitHub in this session; link to the official letter until binary archiving is available.
 
@@ -43,3 +43,18 @@ Retrieved December 5, 2026. The stored UTF-8 HTML strings were verified on GitHu
 | FDA — Exemptions under the Drug Supply Chain Security Act | [HTML](fda/2026/DSCSA-exemptions-2026-12-05.html) | [Issuer](https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act) |
 | 21 CFR Part 7 — 2025 annual edition | [HTML](cfr/2025/CFR-2025-title21-vol1-part7.html) | [Issuer](https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol1/xhtml/CFR-2025-title21-vol1-part7.html) |
 | 21 USC 360eee-1 — Requirements, through Public Law 119-136 | [HTML](uscode/2026/21-USC-360eee-1-PL119-136.html) | [Issuer](https://uscode.house.gov/us/usc/119-136/t21/s360eee-1/) |
+
+## Chapter 20 government web captures — December 7, 2026 (6)
+
+U.S. Code copies are the versions displayed through Public Law 119-149 (November 23, 2026). The September 29 DEA case illustrates application of hearing/default rules, not a new regulation. The 2026 FDA IOM and draft CGMP guidance were reviewed via public official locators; their PDF originals were not added in this batch.
+
+| Document | Archived capture | Official source |
+| --- | --- | --- |
+| 21 USC 374 — Inspection | [HTML](uscode/2026/21-USC-374-PL119-149.html) | [Issuer](https://uscode.house.gov/us/usc/119-149/t21/s374/) |
+| 21 USC 880 — Administrative inspections and warrants | [HTML](uscode/2026/21-USC-880-PL119-149.html) | [Issuer](https://uscode.house.gov/us/usc/119-149/t21/s880/) |
+| 21 USC 824 — Denial, revocation or suspension of registration | [HTML](uscode/2026/21-USC-824-PL119-149.html) | [Issuer](https://uscode.house.gov/us/usc/119-149/t21/s824/) |
+| 21 USC 877 — Judicial review | [HTML](uscode/2026/21-USC-877-PL119-149.html) | [Issuer](https://uscode.house.gov/us/usc/119-149/t21/s877/) |
+| 42 USC 1320a-7 — Exclusion of certain individuals and entities | [HTML](uscode/2026/42-USC-1320a-7-PL119-149.html) | [Issuer](https://uscode.house.gov/us/usc/119-149/t42/s1320a-7/) |
+| DEA final order, September 29, 2026 — default procedure | [HTML](federal-register/2026/FR-2026-09-29-2026-19842-DEA-Final-Order.html) | [Issuer](https://www.govinfo.gov/content/pkg/FR-2026-09-29/html/2026-19842.htm) |
+
+Total archive: 15 original PDFs and nine government HTML captures (24 files).
