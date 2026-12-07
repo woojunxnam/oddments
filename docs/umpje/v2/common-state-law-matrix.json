@@ -581,11 +581,10 @@
       "status": "STATE_VARIABLE_CONFIRMED_SAMPLE",
       "core_approval": false,
       "supporting_sample": [
-        "WA",
         "NC",
-        "FL"
+        "WA"
       ],
-      "unknown_count": 47,
+      "unknown_count": 48,
       "evidence": [
         {
           "state": "WA",
@@ -613,12 +612,75 @@
           "operative_evidence": "2026 statutory compilation",
           "checked_at": "2026-12-04",
           "result": "SUPPORT_CONDITIONAL"
+        },
+        {
+          "state": "NC",
+          "authority": "N.C. Gen. Stat. §90-85.15A(c),(e)",
+          "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15A.html",
+          "operative_evidence": "Current official statute HTML; history includes 2025-25",
+          "scope": "Ordinary supervision: no more than two technicians per pharmacist unless the pharmacist-manager obtains written Board approval. Additional technicians must be certified for approval; Board response within 60 days. Section (e) exempts students enrolled in Board-approved schools from this section.",
+          "result": "SUPPORT_CONDITIONAL",
+          "model": "FIXED_LIMIT_WITH_APPROVAL",
+          "remaining_limit": "Verify additional setting-specific provisions; school-student exemption does not establish an unlimited intern ratio.",
+          "checked_at": "2026-12-07",
+          "evidence_batch": "V4-02A-01",
+          "archive_status": "LOCATOR_ONLY_NO_NEW_ORIGINAL"
+        },
+        {
+          "state": "WA",
+          "authority": "WAC 246-945-460(1)-(2)",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-460",
+          "operative_evidence": "Current official codified HTML; WSR 20-12-072 effective 2020-07-01",
+          "scope": "Responsible pharmacy manager determines the ratio of technicians to pharmacists on duty and ensures satisfactory supervision. This section states no fixed numeric maximum.",
+          "result": "SUPPORT_CONDITIONAL",
+          "model": "MANAGER_DETERMINED",
+          "remaining_limit": "Do not interpret manager determination as unrestricted delegation; separately review specialized settings and worker categories.",
+          "checked_at": "2026-12-07",
+          "evidence_batch": "V4-02A-01",
+          "archive_status": "LOCATOR_ONLY_NO_NEW_ORIGINAL"
+        },
+        {
+          "state": "FL",
+          "authority": "Fla. Stat. §465.014(1); FAC 64B16-27.4001(1)-(4); repeal of 64B16-27.410",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.014",
+          "related_urls": [
+            "https://flrules.org/gateway/ruleno.asp?id=64B16-27.4001",
+            "https://flrules.org/Gateway/View_notice.asp?id=30370232",
+            "https://flrules.org/gateway/ruleno.asp?id=64B16-27.410",
+            "https://flrules.elaws.us/fac/64b16-27.4001"
+          ],
+          "operative_evidence": "Official statute and final-rule metadata: successor amended effective 2026-01-18; old ratio rule repealed 2026-01-19. Full successor text retrieved from secondary codification dated 2026-03-07; official adopted text not retrieved.",
+          "scope": "Statute's starting limit is one registered technician unless Board guidelines permit more. Secondary current rule text describes supervising pharmacist's determination in consultation with manager/consultant, task volume/complexity, training and support factors, and written utilization policies and training documentation. Former numeric schedule is repealed.",
+          "result": "HOLD",
+          "model": "STATUTORY_DEFAULT_WITH_FACTORS_PENDING_PRIMARY_TEXT",
+          "remaining_limit": "Obtain authoritative full adopted 2026 rule text and check subsequent changes before marking model as operative evidence; no historical ratio may be memorized as current.",
+          "checked_at": "2026-12-07",
+          "evidence_batch": "V4-02A-01",
+          "archive_status": "LOCATOR_ONLY_NO_NEW_ORIGINAL"
+        },
+        {
+          "state": "KS",
+          "authority": "K.A.R. 68-5-16; Kansas Board of Pharmacy technician FAQ",
+          "url": "https://www.pharmacy.ks.gov/licensing-registration/pharmacy-technicians",
+          "related_urls": [
+            "https://sos.ks.gov/publications/register/2020/Vol_39_No_04_January_23_2020_pages_81-110.pdf",
+            "https://www.pharmacy.ks.gov/home/showpublisheddocument/8094/638602583597530000"
+          ],
+          "operative_evidence": "Current Board FAQ corroborates 2020 rule text and August 2024 unofficial Board compilation; Secretary of State PDF screenshot redirected to 404; current controlling codification not secured.",
+          "scope": "Board FAQ describes 4 technicians per pharmacist overall, no more than 2 who have not passed a Board-approved certification exam, including technicians supervised across locations.",
+          "result": "HOLD",
+          "model": "FIXED_LIMIT_CREDENTIAL_SUBCAP_PENDING_PRIMARY_VERSION",
+          "remaining_limit": "Reconcile current Secretary of State codification and official source bytes; Board FAQ and historical text are not a substitute for current primary-law verification.",
+          "checked_at": "2026-12-07",
+          "evidence_batch": "V4-02A-01",
+          "archive_status": "LOCATOR_ONLY_NO_NEW_ORIGINAL"
         }
       ],
       "counterexamples": [
-        "Washington uses manager determination rather than a fixed statewide ratio; North Carolina and Florida statutes contain explicit exception routes."
+        "Washington uses manager determination rather than a fixed statewide ratio; North Carolina and Florida statutes contain explicit exception routes.",
+        "2026 Florida rule 64B16-27.410 repealed January 19; do not import its former numeric limits. Its replacement 64B16-27.4001 took effect January 18, but official full text remains to be secured."
       ],
-      "decision": "Demonstrated variation; no exact national count."
+      "decision": "Fixed cap and manager-determined model directly supported in NC and WA. Prior FL row preserved historically, now successor-text HOLD; KS guidance corroboration HOLD. Remaining jurisdictions pending. No nationwide numeric cap or independent approval."
     },
     {
       "id": "CS-LICENSE-001",
