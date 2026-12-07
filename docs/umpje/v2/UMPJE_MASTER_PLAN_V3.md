@@ -1,5 +1,7 @@
 # UMPJE Master Study Guide — V3 notes-first completion plan
 
+**Superseded for execution sequencing and adopter-coverage scope by [V4](UMPJE_MASTER_PLAN_V4.md) on 2026-12-07.** Preserve the archive, permission, notes-first, review and release policies below.
+
 Adopted 2026-12-05 following the owner's explicit instruction: complete the English study notes and study guide before developing practice questions. This supersedes the sequencing in [V2](UMPJE_MASTER_PLAN_V2.md) and the prior exam-preparation standard, not the legal verification, source permissions, scope, or release gates. Do not restart the corpus, change denominators, delete original MA materials, or merge this draft PR merely because the plan is adopted.
 
 ## Baseline and reevaluation
