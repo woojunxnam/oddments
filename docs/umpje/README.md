@@ -4,6 +4,8 @@ Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+Grouped F1/F2/F3 closeout: Florida CII upper bound and sterile USP incorporation advanced to bounded conditional; 685/1,274 conditional, 206 HOLD, 383 PENDING. Four held-only objective teaching locations checked; canonical and independent gates remain. [Evidence and finite completion gates](v2/batches/v4-1-f1f2-f3-closeout.md).
+
 F1-03 grouped: emergency refill, prescription transfer, pharmacist prescribing scope, and Montana USP adoption. Nine active HOLD cells advanced to conditional; ledger 683/1,274 conditional, 208 HOLD, 383 PENDING. Seven study pages updated. [Evidence and remaining gates](v2/batches/v4-1-f1-03-grouped-continuity-transfer-scope.md).
 
 F1-02: Florida staffing, new verbal receipt, and ordinary final check advanced to bounded conditional evidence; exact unchanged refill-acceptance HOLD retained. State ledger 674/1,274 conditional, 217 HOLD, 383 PENDING. Chapter 02 and A03 updated. [Evidence and remaining gates](v2/batches/v4-1-f1-02-florida-personnel.md).
