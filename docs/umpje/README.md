@@ -94,6 +94,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 
 ## Current snapshot
 
+V4.1-E5-03 / Finalization F1: WV Schedule II initial-fill HOLD resolved conditionally; 671/1,274 state evidence cells conditional. WV personnel authority rechecked without duplicate credit. Remaining work consolidated into F1 core laws, F2 licensed USP accuracy, F3 independent whole-book acceptance and deployment. [Batch and finish gates](v2/batches/v4-1-e5-03-finalization-core.md).
+
 V4.1-E5-02: PDMP reporting comparison now 12/13 active conditional, 670/1,274 state evidence cells conditional; RI and CO HOLD. [Source checks](v2/batches/v4-1-e5-02-state-decision-gates.md).
 
 V4.1-E5-01: 57 A01 memorization rows; three high-impact federal held-rule families rechecked without lifting canonical HOLDs. [Evidence and remaining gates](v2/batches/v4-1-e5-01-federal-gates.md).
