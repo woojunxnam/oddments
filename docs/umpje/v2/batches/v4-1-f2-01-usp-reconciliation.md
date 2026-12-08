@@ -1,0 +1,13 @@
+# V4.1 — F2-01: USP source reconciliation and scoped recall
+Checked December 8, 2026. F1 is already recorded in [E5-03](v4-1-e5-03-finalization-core.md). No restart, no new questions, no independently approved technical rules.
+
+## Findings
+- [USP 800 FAQ, January 21, 2026](https://pages.usp.org/rs/711-SXF-172/images/USP_HQS_800_FAQs_January2026.pdf?version=0), pages 1, 3–4 and 15 visually rechecked. Chapter 07 and A06 already distinguish actual NIOSH Table 1 antineoplastics from Table 1 membership, drug/form-specific assessment of risk, the restriction on automated tablet/capsule counting of Table 1 antineoplastics, and recommended rather than mandatory USP medical surveillance. Preserve these bounded distinctions. The FAQ is explanatory, not controlling text or a compliance certificate.
+- [USP 797 DOI preview (2025 citation)](https://doi.usp.org/USPNF/USPNF_M99925_09_01.html) exposes introduction/scope only. The citation year does not establish an operative date for all technical clauses. Do not infer a new edition's BUD or testing requirements from a DOI.
+- [USP 825 revision proposal](https://doi.usp.org/USPNF/USPNF_M11915_50101_01.html) identifies the January 1, 2024 official version as the basis for proposed revisions. A proposal is not evidence of an operative requirement. Confirm whether later text has become official in the licensed edition.
+- [USP Compounding Compendium FAQ, April 2025](https://pages.usp.org/rs/711-SXF-172/images/USP22_USP_HQS_Compounding_Compendium_FAQ_V4_4_8_2025_2.pdf?version=0), both pages visually rechecked: licensed USP-NF or Compendium access is required for the full standards. No paid access obtained or purchased.
+
+## Teaching and acceptance
+A06 rapid recall now maps existing conditional nonsterile BUD numbers to water activity, formulation, preservative and storage conditions instead of a bare numeric sequence. It also states that the tables are provisional and distinguishes the latest-looking DOI citation and a proposal from operative technical text. Existing detailed tables and row IDs are preserved. No new technical values, verified state cells, or new formal questions credited.
+
+Remaining access gate: compare current licensed <795>, <797>, <800> and relevant <825> text with Chapters 05–07 and A06, including exact effective editions, cleaning/testing intervals, environmental action levels, personnel requalification, stability/BUD exceptions and jurisdiction adoption. No public reproduction of licensed chapters. A source-backed bounded public preview is useful but not final verification. Independent F3 review still required. Existing state matrix unchanged: 671 conditional, 220 HOLD, 383 PENDING.
