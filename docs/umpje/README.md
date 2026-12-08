@@ -4,6 +4,8 @@ Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+F2-01: A06 rapid recall now ties existing provisional nonsterile BUD numbers to preparation and storage conditions; 800 FAQ distinctions rechecked, 797 bibliographic preview and 825 proposal separated from operative standards. Licensed text still required. [Evidence and remaining gates](v2/batches/v4-1-f2-01-usp-reconciliation.md).
+
 V4.1-E5-03 / Finalization F1: WV Schedule II initial-fill HOLD resolved conditionally; 671/1,274 state evidence cells conditional. WV personnel authority rechecked without duplicate credit. Remaining work consolidated into F1 core laws, F2 licensed USP accuracy, F3 independent whole-book acceptance and deployment. [Batch and finish gates](v2/batches/v4-1-e5-03-finalization-core.md).
 
 V4.1-E5-02: PDMP reporting comparison now 12/13 active conditional, 670/1,274 state evidence cells conditional; RI and CO HOLD. [Source checks](v2/batches/v4-1-e5-02-state-decision-gates.md).
