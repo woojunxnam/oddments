@@ -1,8 +1,10 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-07 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Current snapshot
+
+V4.1-E3: **300/300 learning objectives partially author-reviewed**, 29/29 numbered chapter drafts, 6/8 appendix previews. This is distinct from canonical draft linkage (283/300) and is not final verification. Next: E4 integrated study-note and appendix completion, E5 independent verification. See [batch evidence](v2/batches/v4-1-e3-pharmacy-operations.md).
 
 December 7, V4-02B-02 incremental Study Preview: [prescription modification pathways](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#v4-modification-pathways-09) and [paper vs electronic integrity](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#v4-modification-epcs-11); [research record](v2/batches/v4-02b-02-prescription-modification.md). Conditional state comparisons remain optional; no complete chapter, national field list or formal item release. Deployment confirmation tracked in Actions.
 
@@ -250,3 +252,5 @@ This is an independent personal study project based on public legal authorities.
 **V4.1-E1B — December 8, 2026:** [Prescription and labeling conversion](v2/batches/v4-1-e1b-prescription-labeling.md). Synchronized Chapters 09, 11, 12 and 14. Nine additional objectives partially reviewed; 273/300 partial, 27 pending. E1 remaining queue addressed provisionally. Updated EPCS, OUD, earliest-fill, CIII–IV authorization, iPLEDGE and 503B labels. No new questions, state evidence credit or independent approvals. Version, USP and deployment boundaries retained. Next E2 personnel/administration.
 
 **V4.1-E2 — December 8, 2026:** [Personnel, immunization and licensure](v2/batches/v4-1-e2-personnel-immunization.md). Synchronized Chapters 01, 02, 18 and 26; thirteen additional partial objectives. 286/300 partial, 14 pending. Federal VIS/VAERS/MedWatch/PREP, separate scope, delegation, specialty CE and reporting decisions; 91 state propositions, 668/1,274 conditional. No new questions, archived sources or independent approval. Remaining product/age/consent, state, USP and deployment limitations retained. Next E3 operations.
+
+**V4.1-E3 — December 8, 2026:** [Pharmacy operations](v2/batches/v4-1-e3-pharmacy-operations.md). Chapters 27–29 integrated with fourteen additional partially reviewed objectives; **300/300 partial V4 author review**, zero independently complete. Facility closure and custody, federal EPCS/fax/backup and vaccine storage/DSCSA distinctions. 91 state propositions, 668/1,274 conditional, 223 HOLD, 383 PENDING; no new state-cell credit, formal questions, original archives or independent approval. Canonical draft linkage remains 283/300. Next E4 appendix and whole-book integration, then E5 verification. Deployment separately checked.
