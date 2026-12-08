@@ -4,6 +4,8 @@ Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+V4.1-E5-01: 57 A01 memorization rows; three high-impact federal held-rule families rechecked without lifting canonical HOLDs. [Evidence and remaining gates](v2/batches/v4-1-e5-01-federal-gates.md).
+
 V4.1-E4B: all 29 numbered public chapters structurally reviewed against 300 objectives; A01 50 number/trigger rows and A08 35 contrasts; targeted scope and mobile-table repairs. **Author integration only; no independent completion.** [Integration record](v2/batches/v4-1-e4b-whole-book-integration.md). E5 targeted legal/technical and independent verification next.
 
 V4.1-E4A: **8/8 memorization appendix previews**, 300/300 objectives partially author-reviewed. A01 expanded and A07/A08 added; [integration record](v2/batches/v4-1-e4a-memorization-appendices.md). E4B whole-book consistency and readiness gate next; no independent completion claim.
@@ -262,3 +264,5 @@ This is an independent personal study project based on public legal authorities.
 **V4.1-E4A — December 8, 2026:** [Integrated memorization appendices](v2/batches/v4-1-e4a-memorization-appendices.md). A01 43 clock rows; A02–A06 targeted alignment; A07 14 scoped decision patterns and two all-adopter comparisons; A08 33 confusable-rule rows. All eight appendices and Chapter 00 have partial previews and global learning-tools assets. Previous QA failure traced to missing asset markers and repaired in source. 300/300 partially reviewed objectives; zero independently complete. No new question or rule approvals, no new evidence credits. Next E4B chapter/appendix readiness and consistency review, then E5 independent verification. CI and public deployment separately checked.
 
 **V4.1-E4B — December 8, 2026:** [Whole-book integration](v2/batches/v4-1-e4b-whole-book-integration.md). 279 visible canonical-linked objectives, 17 supplemental locations, 4 held-only; 300/300 partial author review remains distinct from legal approval. A01 50 rows, A08 35; corrected named-state exam-heading scope, ordinary closure decision and scroll table wrappers. No new questions or approved state rules. E5 verification next.
+
+**V4.1-E5-01 — December 8, 2026:** [Federal gate recheck and USP access](v2/batches/v4-1-e5-01-federal-gates.md). A01 50 → 57 rows; rechecked three held-rule families covering four held-only objectives, expanded future telemedicine implementation timeline, documented licensed USP access. No canonical HOLD lifted, new questions or state credits. 29/29 chapters, 8/8 appendix previews, 300/300 partial; independent review, high-impact state scope, USP and exact deployment remain open.
