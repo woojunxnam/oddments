@@ -4,6 +4,8 @@ Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+F1-03 grouped: emergency refill, prescription transfer, pharmacist prescribing scope, and Montana USP adoption. Nine active HOLD cells advanced to conditional; ledger 683/1,274 conditional, 208 HOLD, 383 PENDING. Seven study pages updated. [Evidence and remaining gates](v2/batches/v4-1-f1-03-grouped-continuity-transfer-scope.md).
+
 F1-02: Florida staffing, new verbal receipt, and ordinary final check advanced to bounded conditional evidence; exact unchanged refill-acceptance HOLD retained. State ledger 674/1,274 conditional, 217 HOLD, 383 PENDING. Chapter 02 and A03 updated. [Evidence and remaining gates](v2/batches/v4-1-f1-02-florida-personnel.md).
 
 F2-01: A06 rapid recall now ties existing provisional nonsterile BUD numbers to preparation and storage conditions; 800 FAQ distinctions rechecked, 797 bibliographic preview and 825 proposal separated from operative standards. Licensed text still required. [Evidence and remaining gates](v2/batches/v4-1-f2-01-usp-reconciliation.md).
