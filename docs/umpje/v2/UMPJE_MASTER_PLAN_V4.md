@@ -1,6 +1,8 @@
 # UMPJE Master Study Guide — V4 national integrated notes-first plan
 
-Adopted 2026-12-07 per owner direction. This is the controlling UMPJE execution order, replacing the V3 sequence where inconsistent. Preserve the frozen 29 chapters, 300 objective IDs, 31 blueprint leaves, six examiner-first review lenses, existing 390 draft rule IDs, 272 unreleased question drafts, MA comparisons, prior versions, permissions, review and release controls. No new quiz, question or mock until the notes-only completion gate. This is an English study-guide project, not a state-by-state law encyclopedia.
+Adopted 2026-12-07 per owner direction. This is the controlling UMPJE execution order, replacing the V3 sequence where inconsistent. Preserve the frozen 29 chapters, 300 objective IDs, 31 blueprint leaves, six examiner-first review lenses, existing 390 draft rule IDs, 272 unreleased question drafts, MA comparisons, prior versions, permissions, review and release controls. No new quiz, question or mock until the notes-only completion gate.
+
+**V4.1 exam-first implementation addendum (2026-12-08):** [Exam Readiness Standard](EXAM_READINESS_STANDARD_V4_1.md) governs student-facing conversion, exact-number extraction, readiness measurement, and priority of remaining work. Continue from the current checkpoint; do not restart. The V4 legal evidence, source-use and independent-review gates remain in force. This is an English study-guide project, not a state-by-state law encyclopedia.
 
 ## 1. Exam scope and research universe
 
