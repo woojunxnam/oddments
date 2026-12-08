@@ -1,6 +1,6 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-07 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Active V4 national integrated notes-first plan — December 7, 2026
 
@@ -93,6 +93,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 **Midpoint execution review (2026-12-04, audited `4966881`):** [Master Plan midpoint correction](v2/UMPJE_MASTER_PLAN_V2.md#midpoint-correction--depth-and-closure-alongside-breadth) · [Scope verification standard](v2/SCOPE_VERIFICATION_STANDARD.md) · [Blind-spot review](v2/BLIND_SPOT_REVIEW.md). Deduplicated all four V2 packets: 118 existing rule records, 87 existing item records dispositioned at differing author-review depths; 37 unscored study exercises. Comparative matrix: 14 propositions / 40 proposition-jurisdiction evidence rows / 6 distinct jurisdictions (FL, NC, OH, RI, VA, WA); 9 support-only, 4 confirmed variable samples, 1 federal-state boundary; all unapproved. Focus next on actual decision-level closure in addition to R1b-05 breadth, prepare a federal unit for separate review, deepen a substantive state-law candidate including nonparticipating states, resolve authorized USP access, bind overlay facts to canonical versions and implement/test release enforcement. At the checked head GitHub Actions pull-request and push QA were in progress (no conclusion); draft PR #301 unmerged. No new chapter or legal approval from this review. Historical counts remain unchanged.
 
 ## Current snapshot
+
+V4.1-E3: **300/300 learning objectives partially author-reviewed**, 29/29 numbered chapter drafts, 6/8 appendix previews. This is distinct from canonical draft linkage (283/300) and is not final verification. Next: E4 integrated study-note and appendix completion, E5 independent verification. See [batch evidence](v2/batches/v4-1-e3-pharmacy-operations.md).
 
 [Read the study notes](https://woojunxnam.github.io/oddments/umpje/) · [Note-writing standard](NOTE_STYLE_GUIDE.md) · [Examiner-first design](EXAM_BACKWARD_DESIGN.md) · [Assessment map](EXAM_ASSESSMENT_MAP.md) · [Exam preparation standard and coverage audit](EXAM_PREPARATION_STANDARD.md) · [Latest Phase 6C2 gap closure packet](phase6/batch-c2/README.md)
 
@@ -327,3 +329,5 @@ This is an independent personal study project based on public legal authorities.
 **V4.1-E1B — December 8, 2026:** [Prescription and labeling conversion](v2/batches/v4-1-e1b-prescription-labeling.md). Chapters 09, 11, 12, 14; nine additional partial objectives, 273/300 partial, 27 pending. E1 pending queue addressed provisionally. EPCS/OUD, early fill, additional CIII–IV authorization, current iPLEDGE and 503B label distinctions. No new state cells, questions or source archives; state, USP, version and independent-review limits remain. Next E2.
 
 **V4.1-E2 — December 8, 2026:** [Personnel, immunization and licensure](v2/batches/v4-1-e2-personnel-immunization.md). Four chapters 01, 02, 18, 26; thirteen additional partial objectives. Federal VIS/VAERS/MedWatch/PREP and concrete scope, delegation, specialty CE and reporting decisions. Three bounded state propositions: 8 new conditional, 34 PENDING; 91 propositions and 668/1,274 conditional. 286/300 partial, 14 pending. No new questions, archives or independent approvals. Next E3 operations.
+
+**V4.1-E3 — December 8, 2026:** [Pharmacy operations](v2/batches/v4-1-e3-pharmacy-operations.md). Chapters 27–29 integrated with fourteen additional partially reviewed objectives; **300/300 partial V4 author review**, zero independently complete. Facility closure and custody, federal EPCS/fax/backup and vaccine storage/DSCSA distinctions. 91 state propositions, 668/1,274 conditional, 223 HOLD, 383 PENDING; no new state-cell credit, formal questions, original archives or independent approval. Canonical draft linkage remains 283/300. Next E4 appendix and whole-book integration, then E5 verification. Deployment separately checked.
