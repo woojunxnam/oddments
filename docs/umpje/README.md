@@ -1,6 +1,6 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-09 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Active V4 national integrated notes-first plan — December 7, 2026
 
@@ -94,6 +94,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 
 ## Current snapshot
 
+**December 9 final acceptance checkpoint:** [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) consolidates remaining work without a new phase. All 40 public preview HTML files structurally inspected at 45baa91; its Pages job verified 43 public assets byte-for-byte. A01/A02 CII requester/documentation recall clarified. Corrected stale orientation and appendix availability. Main's missing exam-study-entry anchor restored and regression assertion added. Final independent adjudication and licensed USP access outstanding; no new question or evidence-cell credit.
+
 Grouped F1/F2/F3 closeout: Florida CII upper bound and sterile USP incorporation advanced to bounded conditional; 685/1,274 conditional, 206 HOLD, 383 PENDING. Four held-only objective teaching locations checked; canonical and independent gates remain. [Evidence and finite completion gates](v2/batches/v4-1-f1f2-f3-closeout.md).
 
 F1-03 grouped: emergency refill, prescription transfer, pharmacist prescribing scope, and Montana USP adoption. Nine active HOLD cells advanced to conditional; ledger 683/1,274 conditional, 208 HOLD, 383 PENDING. Seven study pages updated. [Evidence and remaining gates](v2/batches/v4-1-f1-03-grouped-continuity-transfer-scope.md).
@@ -124,7 +126,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 
 | Chapter | Topic | Status |
 |---:|---|---|
-| 00 | [Orientation and study guide](https://woojunxnam.github.io/oddments/umpje/chapter-00.html) | Preview in working-branch source; deployment unconfirmed |
+| 00 | [Orientation and study guide](https://woojunxnam.github.io/oddments/umpje/chapter-00.html) | Partial preview in source |
 | 01 | [Scope of Pharmacy Practice](https://woojunxnam.github.io/oddments/umpje/chapter-01.html) | Partial preview in source |
 | 02 | [Pharmacy Personnel](https://woojunxnam.github.io/oddments/umpje/chapter-02.html) | Partial preview in source |
 | 03 | [FDA and Drug Regulation](https://woojunxnam.github.io/oddments/umpje/chapter-03.html) | Partial preview |
@@ -155,7 +157,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
 | 29 | [Storage, Handling and Security](https://woojunxnam.github.io/oddments/umpje/chapter-29.html) | Partial preview in source |
 
-**Memorization appendices (A01–A05 partial source previews; 0 complete):** [A01 Numbers and Deadlines](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a01.html); [A02 Required Elements](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a02.html); [A03 Personnel Authority Matrix](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a03.html); [A04 DEA Forms Master Table](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a04.html); [A05 Drug Schedule Master List](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a05.html); A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
+**Memorization appendices (A01–A08 partial source previews; 0 independently complete):** [A01 Numbers and Deadlines](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a01.html); [A02 Required Elements](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a02.html); [A03 Personnel Authority Matrix](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a03.html); [A04 DEA Forms Master Table](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a04.html); [A05 Drug Schedule Master List](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/site/umpje/appendix-a05.html); A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
 
 ## Reusable authoring skills and workflow
 
