@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "review_date": "2026-12-09",
+  "timezone": "America/New_York",
+  "reviewer": "independent agent /root/f1_delta_independent",
+  "review_type": "F4 bounded independent primary-source and teaching review; pre-author-delta",
+  "status": "SOURCE_REVIEW_COMPLETE_REPAIRS_SPECIFIED",
+  "public_parent": "3d90371c87c18659da1a9a5fa6848012865cc392",
+  "research_parent": "587a3507a67a0d3275c769ca302a8480ddfa317a",
+  "public_edits_made": false,
+  "canonical_or_ledger_mutations": false,
+  "counts_unchanged": {
+    "PASS": 73,
+    "HOLD": 227,
+    "REVISE": 0
+  },
+  "formal_release_approval": false,
+  "inputs": [
+    {
+      "path": "site/umpje/chapter-20.html",
+      "local_path": "/workspace/scratch/b2201f1f8f8e/reviews/f4-dea-input/chapter-20.html",
+      "bytes": 84932,
+      "sha256": "f6fec8055aa2a551706be4f1ba2a643698d0d4aa0c477f9b8c21b634f88a38e9",
+      "git_blob_sha": "9defdd0b274b036222cf5b8590ed0281ccd1b675"
+    },
+    {
+      "path": "site/umpje/chapter-21.html",
+      "local_path": "/workspace/scratch/b2201f1f8f8e/reviews/f4-dea-input/chapter-21.html",
+      "bytes": 50137,
+      "sha256": "b59e3da3407b98993c81a7775cbbe5419166b67574ad8c7b87e50216c42a30c8",
+      "git_blob_sha": "ae61acbb4f3e3e99ee5fcf5eb372d2afe20a920c"
+    },
+    {
+      "path": "site/umpje/appendix-a01.html",
+      "local_path": "/workspace/scratch/b2201f1f8f8e/reviews/f4-dea-input/appendix-a01.html",
+      "bytes": 41686,
+      "sha256": "e957da3056216687400b3bfec4679089f7ac1fb85388ad862e9e5a2a29ee8258",
+      "git_blob_sha": "10e37fb17e8c9d5c84cda75dcf4d5dd5bf629eb1"
+    }
+  ],
+  "scope_files": [
+    "docs/umpje/coverage-matrix.json",
+    "docs/umpje/v2/v4-objective-triage.json",
+    "docs/umpje/audits/2026-12-09-final/objective_dispositions.json"
+  ],
+  "scope_interpretation": "Original scope_target is FEDERAL for both objectives. A provisional federal-plus-state-overlay route does not enlarge frozen objective scope. No state overlay required for federal closure.",
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH20-U02",
+      "frozen_objective": "DEA administrative inspections, warrants and registration actions",
+      "frozen_scope": "FEDERAL",
+      "baseline_disposition": "HOLD",
+      "source_review": "Original source-access blocker resolved; existing principal numerical and exception claims supported",
+      "recommended_current_disposition": "HOLD_PENDING_EXACT_DRAFT_DELTA",
+      "candidate_after_repairs": "PASS for full frozen federal objective, subject to exact draft review",
+      "required_findings": [
+        "F4-DEA-01",
+        "F4-DEA-02",
+        "F4-DEA-03",
+        "F4-DEA-04"
+      ]
+    },
+    {
+      "objective_id": "UMPJE-CH21-U07",
+      "frozen_objective": "Registration surrender, transfer, suspension and termination",
+      "frozen_scope": "FEDERAL",
+      "baseline_disposition": "HOLD",
+      "source_review": "1301.51/.52 independently read in full; current federal teaching on surrender/transfer/termination supported. Suspension/enforcement cross-reference awaits exact repaired text.",
+      "recommended_current_disposition": "HOLD_PENDING_EXACT_DRAFT_DELTA",
+      "candidate_after_repairs": "May be PASS for full frozen federal scope after complete cross-referenced suspension procedure is verified; not a state-law finding",
+      "required_findings": [
+        "F4-DEA-01",
+        "F4-DEA-02",
+        "F4-DEA-04"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F4-DEA-01",
+      "type": "teaching_completeness",
+      "priority": "required_for_proposed_full_closure",
+      "location": "chapter-20.html#v3-20-dea-procedure, after immediate-suspension/stock discussion; cross-reference chapter-21.html#v4-02c-05",
+      "repair": "Add immediate post-service certificate/order-form/permit duties and DEA-directed stock delivery or sealing; distinguish limited-substance orders and voluntary surrender. Add the immediately suspended registrant's right to request an earlier hearing, granted as early as reasonably possible.",
+      "sources": [
+        "S07"
+      ],
+      "scope": "Both frozen federal objectives",
+      "boundary": "The regulation says immediately upon service, not an invented 30-day grace period. Do not treat permitted ordinary appeals as automatically restoring authority."
+    },
+    {
+      "id": "F4-DEA-02",
+      "type": "precision_and_procedural_reference",
+      "priority": "required_for_proposed_full_closure",
+      "location": "chapter-20.html#v3-20-dea-procedure, hearing/default row and compact following reference",
+      "repair": "State OALJ filing plus service on DEA for hearing request and answer; change unexcused default may waive to the definite legal consequence. Distinguish good-cause late-request relief to OALJ by 45 days after OSC receipt, thereafter Administrator, and motion to set aside a default final order within 30 days after issuance.",
+      "sources": [
+        "S08",
+        "S09"
+      ],
+      "scope": "CH20-U02; overlapping suspension procedure in CH21-U07",
+      "boundary": "These are good-cause remedies, not an extension of the initial 30-day filing deadline. Default admission is factual; final registration action remains separate."
+    },
+    {
+      "id": "F4-DEA-03",
+      "type": "teaching_completeness",
+      "priority": "required_for_proposed_full_closure",
+      "location": "chapter-20.html#v3-20-dea-procedure, judicial-review row and source note",
+      "repair": "Specify D.C. Circuit or circuit of principal place of business. Separate §1316.67 ordinary final-order effective date, at least 30 days after publication unless stated public-interest findings require earlier effectiveness, from §877 petition deadline of 30 days after notice. Cite §1316.68 for service of five copies on DEA Administrator as procedural reference.",
+      "sources": [
+        "S02",
+        "S06"
+      ],
+      "scope": "CH20-U02",
+      "boundary": "No assertion that a petition stays an operative suspension. Do not describe publication and receipt/notice as interchangeable triggers."
+    },
+    {
+      "id": "F4-DEA-04",
+      "type": "date_boundary",
+      "priority": "retain_current_rule_and_dated_note",
+      "location": "Any new §1301.36 citations; existing chapter-21 future-telemedicine note",
+      "repair": "Keep current December 9 paragraph numbering and label January 1, 2027 renumbering/special-registration changes as future if mentioned.",
+      "sources": [
+        "S13"
+      ],
+      "scope": "Both objectives",
+      "boundary": "No early application of special-telemedicine cross-suspension or future registration framework."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "authority": "21 USC 880(a)–(d)",
+      "url": "https://uscode.house.gov/us/usc/t21/s880/",
+      "retrieval_ref": "turn876240969view2",
+      "currency": "Public Law 119-154, December 2, 2026",
+      "finding": "Inspections, exclusions, statutory warrant exceptions, administrative probable cause, normal business hours, ten-day execution/return and property receipt/inventory are supported."
+    },
+    {
+      "id": "S02",
+      "authority": "21 CFR Part 1316, Subpart A; §§1316.47, .67–.68",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1316",
+      "retrieval_refs": [
+        "turn962627657view0",
+        "turn742836277view3",
+        "turn956554170view3"
+      ],
+      "currency": "eCFR through December 7, 2026; title last amended December 4",
+      "finding": "Read administrative inspection subpart to completion, plus hearing-request/answer and final-order/judicial-petition provisions. Part 1316 warrants are not criminal-search authority."
+    },
+    {
+      "id": "S03",
+      "authority": "21 CFR 1316.07",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1316/subpart-A/section-1316.07",
+      "retrieval_ref": "turn907362945view0",
+      "currency": "Standalone retrieval through November 30; cross-checked December 7 Part 1316",
+      "finding": "Standalone text reproduces the malformed-looking conveyance wording. Controlling 21 USC 880(c)(3) supplies mobility/impracticability; existing teaching already preserves that condition."
+    },
+    {
+      "id": "S04",
+      "authority": "21 USC 876",
+      "url": "https://uscode.house.gov/us/usc/t21/s876/",
+      "retrieval_ref": "turn876240969view3",
+      "currency": "Public Law 119-154, December 2, 2026",
+      "finding": "Qualifying investigation, relevant/material records or witnesses, and judicial enforcement are distinct from a general search warrant."
+    },
+    {
+      "id": "S05",
+      "authority": "21 USC 824(a)–(h)",
+      "url": "https://uscode.house.gov/us/usc/t21/s824/",
+      "retrieval_ref": "turn742836277view1",
+      "currency": "Public Law 119-154, December 2, 2026",
+      "finding": "Grounds, limited-substance action, ordinary OSC/CAP process, imminent-danger suspension, and sealed-stock distinction independently supported. Additional (g)/(h) paths are bounded reference material, not newly imposed state scope."
+    },
+    {
+      "id": "S06",
+      "authority": "21 USC 877",
+      "url": "https://uscode.house.gov/us/usc/t21/s877/",
+      "retrieval_ref": "turn742836277view2",
+      "currency": "Public Law 119-154, December 2, 2026",
+      "finding": "Final-decision review lies in D.C. Circuit or circuit of principal business. Petition in court and delivery to Attorney General within 30 days after notice. Substantial-evidence factual findings are conclusive."
+    },
+    {
+      "id": "S07",
+      "authority": "21 CFR 1301.36(a),(c)–(i), current paragraph numbering",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.36",
+      "retrieval_refs": [
+        "turn909324663view0",
+        "turn876240969view1"
+      ],
+      "currency": "Current December 2026 text; future amendment flagged separately",
+      "finding": "Immediate post-service certificate/forms duties, DEA-directed stock delivery or sealing, limited-substance order treatment, expedited hearing on request after immediate suspension, and conditional pending-renewal extension."
+    },
+    {
+      "id": "S08",
+      "authority": "21 CFR 1301.37(c)–(d)",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.37",
+      "retrieval_ref": "turn909324663view1",
+      "currency": "Current eCFR retrieval December 9, 2026",
+      "finding": "Request and answer due within 30 days of OSC receipt; file with OALJ and serve DEA. Specific admissions/denials, lack-of-information treatment, good-cause late-answer provision and amendment procedure read."
+    },
+    {
+      "id": "S09",
+      "authority": "21 CFR 1301.43(a),(c)–(f)",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.43",
+      "retrieval_ref": "turn909324663view2",
+      "currency": "Current eCFR retrieval December 9, 2026",
+      "finding": "Default waives hearing and admits factual allegations unless excused; final agency action is separate. Good-cause relief has distinct 45-day OSC-receipt and 30-day default-final-order-issuance routes."
+    },
+    {
+      "id": "S10",
+      "authority": "21 CFR 1301.51",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.51",
+      "retrieval_ref": "turn476569651view0",
+      "currency": "Current text including November 25, 2026 OTP terminology amendment",
+      "finding": "Same-registrant modifications, collector authorization, new certificate retained with old certificate to expiration; no fee. No transfer-to-new-registrant inference."
+    },
+    {
+      "id": "S11",
+      "authority": "21 CFR 1301.52(a)–(f)",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.52",
+      "retrieval_ref": "turn476569651view1",
+      "currency": "Current eCFR retrieval December 9, 2026",
+      "finding": "Termination/surrender receipt, written assignment consent, closure return/disposal, 14-day SAC business-transfer notice subject to waiver, inventory/order/record custody, and collector cessation distinguished."
+    },
+    {
+      "id": "S12",
+      "authority": "87 FR 68036; correction 87 FR 73246",
+      "url": "https://www.federalregister.gov/documents/2022/11/14/2022-24425/default-provisions-for-hearing-proceedings-relating-to-the-revocation-suspension-or-denial-of-a",
+      "correction_url": "https://www.federalregister.gov/documents/2022/11/29/2022-25823/default-provisions-for-hearing-proceedings-relating-to-the-revocation-suspension-or-denial-of-a",
+      "retrieval_refs": [
+        "turn692846417view0",
+        "turn673064195view0"
+      ],
+      "effective_date": "2022-12-14",
+      "finding": "Answer/default amendments effective December 14, 2022; final rule retains 30-day request period rather than proposed 15 days. Applicability to OSCs/hearings issued on or after effective date."
+    },
+    {
+      "id": "S13",
+      "authority": "91 FR 77660, amendment at 77728, instruction 7",
+      "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations",
+      "retrieval_refs": [
+        "turn956554170view1",
+        "turn956554170view2"
+      ],
+      "effective_date": "2027-01-01",
+      "finding": "Future §1301.36 special-registration provisions and paragraph renumbering are not effective December 9. Existing current-number citations remain correct at audit date."
+    }
+  ],
+  "existing_claims_supported": [
+    "Controlled premises and required-record scope; three excluded data classes require written consent",
+    "Form 82 is notice, not a warrant; all stated statutory/regulatory warrant exceptions",
+    "Consent: authorized person, voluntary/informed, written/two witnesses/duplicate wherever possible",
+    "Controlling statutory mobile-conveyance impracticability condition",
+    "Administrative probable cause and ordinary ten-day warrant execution/return",
+    "21 USC 824(a) grounds and limited-substance action; state action distinct from federal action",
+    "Ordinary OSC appearance and corrective-plan opportunity; imminent-danger exception and continued suspension",
+    "30-day hearing request/answer and 30-day final-decision judicial petition use distinct triggers",
+    "Suspended/revoked sealed stock is not voluntary disposal",
+    "Same-registrant modification, termination/surrender, assignment versus 14-day stock-business transfer"
+  ],
+  "verified_reference_not_new_scope_requirement": [
+    "21 USC 824(g): expired/ceased-business seizure or sealing is for registrant/successor benefit and has a separate 180-day no-disposal boundary; not the appeal-bound sealed-stock route",
+    "21 USC 824(h): a registration prohibition requires both qualifying subsection(a) condition and prior suspension/revocation history; added in 2021",
+    "21 CFR 1316.03(d): samples trigger DEA Form 400 receipt; §1316.11 normal business hours; §1316.13 does not create a universal annual retail-pharmacy inspection mandate"
+  ],
+  "limitations": [
+    "Exact revised public bytes have not yet been submitted; no final promotion made here",
+    "No independent approval of state comparison matrix, canonical R identifiers, practice questions, USP content, telemedicine full objective or entire chapters",
+    "Failed direct 2025/2026 §1316.07 PDF retrieval is not claimed as evidence; standalone and current full-part eCFR plus controlling statute were read",
+    "Current-source currency is stated explicitly; audit date is not a claim every source was updated December 9"
+  ]
+}
