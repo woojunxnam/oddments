@@ -94,6 +94,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 
 ## Current snapshot
 
+**December 9 final correction pass:** Part 2 applicability and consent clarified from current §§2.11–.12, .31, .33; DSCSA dated exemption added to A01 (58 rows), Part 2 contrast to A08 (36 rows); marijuana partial-scheduling source rechecked. Public cross-chapter fragment destinations repaired; existing research destinations preserved. [Single remaining-work register](FINAL_ACCEPTANCE.md) updated. No new state-cell or independent approval credit. New publication QA pending.
+
 **December 9 final acceptance checkpoint:** [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) consolidates remaining work without a new phase. All 40 public preview HTML files structurally inspected at 45baa91; its Pages job verified 43 public assets byte-for-byte. A01/A02 CII requester/documentation recall clarified. Corrected stale orientation and appendix availability. Main's missing exam-study-entry anchor restored and regression assertion added. Final independent adjudication and licensed USP access outstanding; no new question or evidence-cell credit.
 
 Grouped F1/F2/F3 closeout: Florida CII upper bound and sterile USP incorporation advanced to bounded conditional; 685/1,274 conditional, 206 HOLD, 383 PENDING. Four held-only objective teaching locations checked; canonical and independent gates remain. [Evidence and finite completion gates](v2/batches/v4-1-f1f2-f3-closeout.md).
