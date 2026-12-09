@@ -1,0 +1,322 @@
+{
+  "schema_version": "independent-practice-delta-1.0",
+  "reviewed_on": "2026-12-09",
+  "timezone": "America/New_York",
+  "baseline_public_commit": "1078840f63bc3aea2a7afcbfb76fb493bec8434d",
+  "baseline_research_commit": "61aa3b90784a778e232a0c938b8da3739a9130bf",
+  "candidate": "Local exact files in oddments-audit/site/umpje; not a deployed-version assertion",
+  "candidate_hashes": [
+    {
+      "file": "site/umpje/chapter-05.html",
+      "sha256": "4c468b6e70cc0eec775127b63c657e0fa702a6cdcf61a8c7ff254ff060356339",
+      "git_blob_sha1": "744623477b0edf960aa60efa930bac5bff3b5f7a",
+      "bytes": 31409
+    },
+    {
+      "file": "site/umpje/chapter-06.html",
+      "sha256": "dbe0703f3a3edbc08c851f0e87f7cdbd31965799e4b0b6990358c67d6b7aa86a",
+      "git_blob_sha1": "19c94d031bb42d80b1c362b6d0417e4b57446230",
+      "bytes": 52447
+    },
+    {
+      "file": "site/umpje/chapter-07.html",
+      "sha256": "53c7e0e7a2d6f1a86c271e8f6e6af88dceae8673b2f61db9788c191c5741e479",
+      "git_blob_sha1": "365722ecc93c7ef453f69a5e6d2a61275c2cc664",
+      "bytes": 44454
+    },
+    {
+      "file": "site/umpje/chapter-08.html",
+      "sha256": "51e775f64ea62e819d4a56dd7c017b11733ec629da952228d43c2e6094f1b530",
+      "git_blob_sha1": "4638921a5c0ed2c6953b6f7e280db37cab42858f",
+      "bytes": 50080
+    },
+    {
+      "file": "site/umpje/appendix-a01.html",
+      "sha256": "59e11cba6ca1115d252e8ac9c31e7b0b4fafdb6acb9ed9d505fd71599ff261de",
+      "git_blob_sha1": "147c737dff8357006ee3af2f1ea379159b7cd08f",
+      "bytes": 40955
+    },
+    {
+      "file": "site/umpje/appendix-a06.html",
+      "sha256": "a46242bd53500cd989d36fd8a132cb9285005ac366bc50cbdeae6bda89ab1d63",
+      "git_blob_sha1": "3cc80e540ff719658f511cb5e39e869a21639971",
+      "bytes": 37540
+    },
+    {
+      "file": "site/umpje/appendix-a08.html",
+      "sha256": "c77e9e63e515899d55b595a81af2eff5fb716b97e2dbaccb1d926445b88fb228",
+      "git_blob_sha1": "d03752b591708520532886e8c216389b8b704455",
+      "bytes": 23885
+    },
+    {
+      "file": "site/umpje/index.html",
+      "sha256": "3d915718819594b287aa9d7ec279b18f83127238debd67f48305af8c2e377c32",
+      "git_blob_sha1": "ff024e4d50f3904552d9e45b8085dc5752267930",
+      "bytes": 16907
+    }
+  ],
+  "checks": [
+    {
+      "id": "D-01",
+      "status": "PASS",
+      "scope": "Chapter 08 #v42-hipaa-2027-watch and A01-32",
+      "finding_resolved": "PR-01",
+      "conclusion": "The identified missing future-rule notice is corrected. Publication, effective and compliance dates are separated. Current December 2026 30-day access plus permissible30-day extension and NPP acknowledgment are preserved; future15-calendar-day access, up-to30-day extension and acknowledgment removal are explicitly dated. This is a targeted notice, not an exhaustive2027 rule treatment.",
+      "official_sources": [
+        "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23429.htm",
+        "https://www.hhs.gov/hipaa/for-professionals/privacy/2026-privacy-final-rule/index.html",
+        "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E"
+      ]
+    },
+    {
+      "id": "D-02",
+      "status": "PASS FOR PRESENTATION CORRECTION; TECHNICAL HOLD RETAINED",
+      "scope": "Chapters 05/06/07 technical sections; A06; A08-29; index A06 status",
+      "finding_resolved": "PR-02 presentation defect only",
+      "conclusion": "All 20 enumerated technical blocks are descendants of closed details elements with explicit historical-research/HOLD labels. H1/introduction and cross-reference wording no longer promote them as active approved memorization. The remaining active Ch07 facility-list annual interval was removed and replaced with a HOLD link; visible A06 rapid-recall label was corrected. No new licensed-text evidence was added, so every underlying technical-objective HOLD remains.",
+      "official_sources": [
+        "https://pages.usp.org/rs/711-SXF-172/images/USP_HQS_800_FAQs_January2026.pdf"
+      ]
+    },
+    {
+      "id": "D-03",
+      "status": "HOLD UNCHANGED",
+      "scope": "CH08-U05 and CH08-U07",
+      "finding_resolved": null,
+      "conclusion": "The baseline teaching-completeness observations concerning personal representatives/minors and full safeguards were not addressed by this targeted patch. No new defect is introduced by the patch; do not infer those broader objectives are now complete.",
+      "official_sources": []
+    },
+    {
+      "id": "D-04",
+      "status": "OUTSIDE THIS DELTA APPROVAL",
+      "scope": "Other full-file changes, including A01 MATE row",
+      "finding_resolved": null,
+      "conclusion": "The exact file hashes identify the inspected candidate, but this approval is anchor/issue scoped. A separate MATE change visible in the A01 diff is for the controlled-substance reviewer/root to adjudicate. No independent full-file or whole-book approval is granted.",
+      "official_sources": []
+    }
+  ],
+  "technical_structure_checks": [
+    {
+      "file": "chapter-05.html",
+      "anchor": "v4-02d-01",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-05"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-06.html",
+      "anchor": "v41-quick-06",
+      "closed_hold_ancestors": [
+        "usp-quick-hold-06"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-06.html",
+      "anchor": "v4-02d-02",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-06"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-2",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-3",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-4",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-5",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-6",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "chapter-07.html",
+      "anchor": "v4-hd-07-7",
+      "closed_hold_ancestors": [
+        "usp-technical-hold-07"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "nonsterile",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "pathway",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "sterile-bud",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "containers",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "personnel",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "facility",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "monitoring",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "hazards",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "records",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "worked",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    },
+    {
+      "file": "appendix-a06.html",
+      "anchor": "rapid",
+      "closed_hold_ancestors": [
+        "usp-technical-research-hold"
+      ],
+      "passed": true
+    }
+  ],
+  "objective_outcomes": {
+    "UMPJE-CH08-U11": {
+      "baseline": "REVISE",
+      "delta": "HOLD at full-objective level; PR-01 future-notice defect resolved. Narrow correction PASS does not grant full-objective acceptance.",
+      "remaining_limit": "The targeted future-effective notice was reviewed; complete objective coverage and every relevant effective-versus-compliance transition were not affirmatively accepted."
+    },
+    "USP_technical_objectives": {
+      "baseline": "HOLD",
+      "delta": "HOLD retained; PR-02 presentation defect resolved",
+      "objectives": [
+        "UMPJE-CH05-U01",
+        "UMPJE-CH05-U02",
+        "UMPJE-CH05-U03",
+        "UMPJE-CH05-U04",
+        "UMPJE-CH05-U05",
+        "UMPJE-CH05-U06",
+        "UMPJE-CH05-U07",
+        "UMPJE-CH05-U08",
+        "UMPJE-CH05-U09",
+        "UMPJE-CH05-U10",
+        "UMPJE-CH06-U01",
+        "UMPJE-CH06-U02",
+        "UMPJE-CH06-U03",
+        "UMPJE-CH06-U04",
+        "UMPJE-CH06-U05",
+        "UMPJE-CH06-U06",
+        "UMPJE-CH06-U07",
+        "UMPJE-CH06-U08",
+        "UMPJE-CH06-U09",
+        "UMPJE-CH06-U10",
+        "UMPJE-CH06-U11",
+        "UMPJE-CH06-U12",
+        "UMPJE-CH06-U13",
+        "UMPJE-CH07-U04",
+        "UMPJE-CH07-U05",
+        "UMPJE-CH07-U06",
+        "UMPJE-CH07-U07",
+        "UMPJE-CH07-U08",
+        "UMPJE-CH07-U09",
+        "UMPJE-CH07-U10",
+        "UMPJE-CH07-U11",
+        "UMPJE-CH07-U12"
+      ]
+    },
+    "UMPJE-CH08-U05": "HOLD unchanged",
+    "UMPJE-CH08-U07": "HOLD unchanged",
+    "all_other_baseline_dispositions": "Unchanged"
+  },
+  "residual_material_defects_in_requested_delta": [],
+  "verification_limits": [
+    "HTML structure, text and diff inspection performed; browser rendering not separately exercised.",
+    "No full current licensed USP chapters acquired or authenticated.",
+    "No new questions, remote edits, deployment or canonical objective-state mutation by this reviewer.",
+    "Visible named-state NM/OH figures were left in place under the explicitly permitted state-law scope; this is not fresh independent approval of every such figure.",
+    "A01/A02/A07/A08 and Chapter 29 duplicate-copy screen remains bounded to USP memorization treatment."
+  ],
+  "post_correction_assignment_rollup": {
+    "PASS": 22,
+    "HOLD": 112,
+    "REVISE": 0,
+    "basis": "CH08-U11 moves from baseline REVISE to full-objective HOLD after the identified defect is corrected. All other baseline objective dispositions remain unchanged."
+  }
+}

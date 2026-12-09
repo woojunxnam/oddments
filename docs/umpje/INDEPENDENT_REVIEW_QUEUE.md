@@ -1,5 +1,11 @@
 # Independent UMPJE review queue — December 3, 2026
 
+## December 9 execution completed — objective dispositions and repair re-review
+
+The full 300-objective disposition pass has now returned from three fresh independent AI sessions. Read the [baseline and exact-delta reports](audits/2026-12-09-final/README.md) before assigning further work; do not restart the same baseline audit. Baseline counts were 64 PASS /10 REVISE /226 HOLD. After author correction and independent repair checks: **68 bounded PASS /0 REVISE /232 HOLD**. Every frozen objective is represented once. Review coverage is not complete legal approval.
+
+The next reviewer should work from the [specific residual objective blockers](audits/2026-12-09-final/objective_dispositions.json), current licensed USP access where required, and changed law; do not inherit authored state-cell approvals. Formal release, canonical verified-complete flags, source-held technical numbers and the frozen question drafts are unchanged. Exact-current publication and actual mobile rendering are distinct from this legal audit.
+
 Use fresh independent sessions. Do not stop drafting supported material while focused audits proceed. Do not treat a same-author check as independence, modify main, promote release flags or reopen withheld rules. Review the exact pinned content; return findings for adjudication.
 
 ## A — Original review received: Chapters 17 and 18
@@ -66,3 +72,4 @@ This replaces the *execution order* of the historical queues above, not the evid
 Read the [frozen 300 objective register](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/docs/umpje/v2/v4-objective-triage.json) and [E4B teaching-anchor trace](v2/batches/v4-1-e4b-whole-book-integration.md). The 279 linked, 17 supplemental and four held-only objectives require distinct evidence; page existence is not proof of answerability. Group the review by the four official outline domains, including the appendices. Use exactly one result per objective: PASS, REVISE or HOLD (or NOT REVIEWED if not reached). Report actor, action, conditions, current official provision/date, anchor, missing decision or exception, and exact replacement if needed. If sources inaccessible or conflicting, HOLD rather than guessing. Technical USP review requires authorized current full text. Do not promote a state-specific limit to a national answer, or accept a candidate claim without supporting applicable law. For a shared state claim, consult the [adopter ledger](https://github.com/woojunxnam/oddments/blob/umpje-v2-scope-reset/docs/umpje/v2/adopter-coverage-v4.json), including unknowns and contrary law; apply existing broader evidence gates. Include independently derived counterexamples and check cross-chapter/appendix consistency without producing new practice items. Return report only, not repository mutations; adjudicate corrections before claiming completion.
 
 Acceptance report format: `objective_id | chapter anchor | PASS/REVISE/HOLD/NOT REVIEWED | legal provision + URL | effective/checked dates | decisive fact and exception | exact correction or specific blocker`. Reconcile totals to 300. Separate source validity from instructional quality, structural QA, and deployment. No pass-rate estimate. Independent verification remains outstanding until an actual fresh reviewer returns evidence.
+

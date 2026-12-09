@@ -1,5 +1,21 @@
 # UMPJE final acceptance — single remaining-work register
 
+## Current adjudicated checkpoint — December 9, 2026
+
+This section supersedes the historical progress snapshots below. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
+
+- Three fresh independent AI review sessions inspected all 300 frozen objectives at public `1078840f63bc3aea2a7afcbfb76fb493bec8434d` / research `61aa3b90784a778e232a0c938b8da3739a9130bf`. Baseline: 64 PASS, 10 REVISE, 226 HOLD. Every ID is represented exactly once.
+- The ten revision-objective defects were corrected and independently rechecked. Current bounded dispositions: **68 PASS, 0 REVISE, 232 HOLD**. Six corrected objectives retain a wider source/teaching HOLD. This is not whole-guide approval or promotion of canonical `verified_complete` flags.
+- Corrected practitioner-distribution safeguards, EPCS factors/audit timing, legal drug definitions and scheduling procedure, current MATE alternatives/crosslinks, OTC format/exemption distinction, and the future HIPAA rule. Isolated 20 source-held USP technical blocks as historical research outside numeric memorization.
+- Exactly 14 public UMPJE HTML files changed; other UMPJE asset bytes remain equal to the baseline. No MA notes/banks or 272 frozen UMPJE question drafts changed. Research-only content is preserved on its own branch; no whole-branch merge.
+- Structural checks cover all 40 HTML pages, UMPJE cross-page fragments, local assets and 277 scroll-wrapped tables. See [static QA](audits/2026-12-09-final/static_qa.json). Live desktop navigation/disclosure was observed; actual mobile viewport testing remains unverified. External destinations were not exhaustively fetched.
+- Parent publication: Pages run [48336585173](https://github.com/woojunxnam/oddments/actions/runs/48336585173) passed the 43-asset UMPJE exact-byte check on December 9 at 16:06:27 UTC. The new correction must receive its own post-commit publication verification; the preceding success is not reused as current proof.
+- Remaining gates: the 232 documented objective HOLDs; authorized current full USP text and technical adjudication; actual mobile rendering and exact-current deployment/CI evidence. State ledger unchanged: 696 conditional, 207 HOLD, 371 PENDING / 1,274.
+
+**Release decision: retain Study Preview; formal whole-guide acceptance HOLD.** Known revision findings are resolved. Current-source and full-scope completion remain distinct. No new production phase is introduced.
+
+## Historical acceptance records
+
 Updated 2026-12-09. Research baseline 2cfde25abe64365df6702bcb698a0cbbe8d2e0d7; public baseline 45baa9144245d602a2caa2e42f3a5f231e11806b. This consolidates F1/F2/F3, not a new phase. Preserve the 272 frozen question drafts, 300 objectives, original MA notes and banks. Existing [verification policy](VERIFICATION_STANDARD_V1_2.md), [V4 master plan](https://github.com/woojunxnam/oddments/blob/5bc8aecbee118902717c61d204dfe91c29a665c0/docs/umpje/v2/UMPJE_MASTER_PLAN_V4.md) and [exam readiness standard](https://github.com/woojunxnam/oddments/blob/5bc8aecbee118902717c61d204dfe91c29a665c0/docs/umpje/v2/EXAM_READINESS_STANDARD_V4_1.md) remain in effect.
 
 ## Verified checkpoint
@@ -90,3 +106,4 @@ Baselines: public `dc1717491337fc59e705b3b0d6a524eab8bf93eb`; research `5bc8aecb
 - **KEEP, bounded** — §1306.07(b),(f) three-day emergency direct dispensing (no prescribing, renewal or extension) and 45-day named-patient injection/implant route; §1306.26 eligible nonprescription controlled-product conditions; §1307.11 controlled dosage-unit denominator and registered LTCF ADS exclusion. Checked current eCFR against A01/Ch10/Ch11/Ch23. §1305.29 CSOS and §1311.215 EPCS audit clocks corroborated by official 2025 CFR and current secondary text; direct current eCFR retrieval failed, so no new current-source approval for these two.
 - **REPAIR — evidence navigation:** four relative references in this register resolve to absent files on main. Confirmed all four exist at the pinned research commit; switched to exact GitHub research URLs. No copying research JSON onto main and no alteration of MA content or question drafts.
 - **HOLD — acceptance:** USP licensed full text remains unavailable; A06's conditional public-source framework is not complete current technical approval. Independent review of frozen objectives and full responsive/live-browser verification remain pending. Direct public site retrieval and local git network access were unavailable; previous Pages/CI status is not evidence for this delta. New source validation and publication status must be separately recorded. No new phase or percentage-of-readiness claim.
+
