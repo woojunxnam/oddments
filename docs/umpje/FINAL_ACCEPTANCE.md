@@ -1,12 +1,24 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Latest targeted F1 delta — December 9, 2026
+## Current targeted adjudication — F2, December 9, 2026
+
+[F2 follow-up and exact sources](audits/2026-12-09-final/f2-pdmp-followup.md) · [cumulative objective overlay](audits/2026-12-09-final/f2-objective-adjudication.json).
+
+- **71 bounded PASS / 229 HOLD / 0 REVISE out of 300.** Fresh independent source and exact-draft review closes CH24-U03, CH24-U10 and CH29-U03 within their frozen FEDERAL scope. The historical 68/232 register remains unchanged; only the three documented overrides are applied.
+- CH13-U07–U10 remain HOLD. Selected FL/MD reporting corrections, NC delegate transition and targeted queries, WV pharmacist implementation and RI 2026 act/access safeguards now have independent delta checks. RI/MD/NC/WV matched query-outage authority and wider jurisdiction coverage remain incomplete.
+- State-evidence status counts remain **697 conditional / 207 HOLD / 370 PENDING (1,274)**. Ten existing PDMP cells gain source detail; no new conditional or core-approval credit. Named-state numbers remain optional reference material.
+- Four public pages change: Ch13, Ch24, A07 and index. Static QA covers 40 HTML pages, 1,648 internal links, 278 tables and preservation of existing IDs/MA disclosures/recall sections. No original MA content or frozen question drafts changed. Formal release and canonical verified-complete flags remain held.
+- Parent run [48355341739](https://github.com/woojunxnam/oddments/actions/runs/48355341739) passed the 43-asset UMPJE publication step at 17:01:58 UTC and the prior-failing MA random-quiz step. Other parent checks were running at the last pre-commit observation. New F2 deployment/CI and actual mobile coverage require their own observations.
+
+This section is the latest adjudication. Prior checkpoints below are historical, with their original evidence boundaries. Remaining acceptance gates: 229 objective HOLDs; authorized full USP text and technical adjudication; unresolved state-specific legal scope; actual mobile/interaction and applicable external-link checks; current publication/CI verification. Separate AI review is not external professional certification.
+
+## Historical F1 author checkpoint — December 9, 2026
 
 [Transport, collection and storage review](audits/2026-12-09-final/f1-transport-collection-storage.md): CH24-U03 and U10 federal teaching expanded; CH29-U03 current §1301.75 retrieved and NE ordinary storage conditional evidence added. RI and WA remain HOLD. **697 conditional / 207 HOLD / 370 PENDING (1,274)**. Three objective HOLDs have concrete author-level advances, not independent PASS. The pinned independent 68 PASS / 232 HOLD / 0 REVISE baseline below remains unchanged; no new formal release or questions. Parent Pages `48347676216` verified 43 UMPJE assets but failed at the unrelated existing MA Chapter 30 random-quiz feedback assertion. New deployment, independent delta and mobile rendering remain open.
 
-## Current adjudicated checkpoint — December 9, 2026
+## Historical 68/232 adjudicated checkpoint — December 9, 2026
 
-This section supersedes the historical progress snapshots below. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
+This preserved checkpoint superseded the still-earlier progress snapshots below; the F2 section above supplies the current cumulative result. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
 
 - Three fresh independent AI review sessions inspected all 300 frozen objectives at public `1078840f63bc3aea2a7afcbfb76fb493bec8434d` / research `61aa3b90784a778e232a0c938b8da3739a9130bf`. Baseline: 64 PASS, 10 REVISE, 226 HOLD. Every ID is represented exactly once.
 - The ten revision-objective defects were corrected and independently rechecked. Current bounded dispositions: **68 PASS, 0 REVISE, 232 HOLD**. Six corrected objectives retain a wider source/teaching HOLD. This is not whole-guide approval or promotion of canonical `verified_complete` flags.

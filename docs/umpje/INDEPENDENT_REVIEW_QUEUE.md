@@ -1,5 +1,13 @@
 # Independent UMPJE review queue — December 3, 2026
 
+## Latest targeted closure — F2, December 9, 2026
+
+Use the preserved [300-objective baseline](audits/2026-12-09-final/objective_dispositions.json) plus the [three-override cumulative record](audits/2026-12-09-final/f2-objective-adjudication.json). Current counts: **71 bounded PASS / 229 HOLD / 0 REVISE**. CH24-U03, CH24-U10 and CH29-U03 now pass their frozen federal objective following independent source/exact-draft review. Do not repeat these closed delta checks without changed teaching or law.
+
+The [F2 PDMP follow-up](audits/2026-12-09-final/f2-pdmp-followup.md) narrows source gaps but **CH13-U07–U10 remain HOLD**. Next assignments should address a specific residual actor/jurisdiction/query-outage, reporting-clock or interstate-access gap using current primary authority, then inspect the exact teaching correction. Licensed USP work still requires authorized full text. Do not turn a prescriber or EPCS exception into dispenser PDMP authority.
+
+State ledger **697 conditional / 207 HOLD / 370 PENDING** is unchanged in status. No common-state approval, canonical completion, formal bank release or question change. Read the attached reviewer boundaries before giving approval credit; the frozen historical report below is not the latest cumulative tally.
+
 ## December 9 execution completed — objective dispositions and repair re-review
 
 The full 300-objective disposition pass has now returned from three fresh independent AI sessions. Read the [baseline and exact-delta reports](audits/2026-12-09-final/README.md) before assigning further work; do not restart the same baseline audit. Baseline counts were 64 PASS /10 REVISE /226 HOLD. After author correction and independent repair checks: **68 bounded PASS /0 REVISE /232 HOLD**. Every frozen objective is represented once. Review coverage is not complete legal approval.
