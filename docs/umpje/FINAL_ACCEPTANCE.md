@@ -1,5 +1,9 @@
 # UMPJE final acceptance — single remaining-work register
 
+## Latest targeted F1 delta — December 9, 2026
+
+[Transport, collection and storage review](audits/2026-12-09-final/f1-transport-collection-storage.md): CH24-U03 and U10 federal teaching expanded; CH29-U03 current §1301.75 retrieved and NE ordinary storage conditional evidence added. RI and WA remain HOLD. **697 conditional / 207 HOLD / 370 PENDING (1,274)**. Three objective HOLDs have concrete author-level advances, not independent PASS. The pinned independent 68 PASS / 232 HOLD / 0 REVISE baseline below remains unchanged; no new formal release or questions. Parent Pages `48347676216` verified 43 UMPJE assets but failed at the unrelated existing MA Chapter 30 random-quiz feedback assertion. New deployment, independent delta and mobile rendering remain open.
+
 ## Current adjudicated checkpoint — December 9, 2026
 
 This section supersedes the historical progress snapshots below. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
