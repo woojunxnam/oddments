@@ -1,0 +1,762 @@
+{
+  "schema_version": "1.0",
+  "review_id": "operations-independent-delta-2026-12-09",
+  "reviewer": "independent_operations_review",
+  "as_of": "2026-12-09",
+  "timezone": "America/New_York",
+  "baseline_public_commit": "1078840f63bc3aea2a7afcbfb76fb493bec8434d",
+  "baseline_research_commit": "61aa3b90784a778e232a0c938b8da3739a9130bf",
+  "baseline_json": "/workspace/scratch/b2201f1f8f8e/reviews/operations_review.json",
+  "baseline_sha256": "efbcbf6c5fa0251e2f8870d6b5d99e0cc862e3a3c80f6fc83abd2fc3fe638c91",
+  "baseline_result_counts": {
+    "HOLD": 83,
+    "PASS": 14,
+    "REVISE": 4
+  },
+  "full_book_approval": false,
+  "remote_changes_made": false,
+  "candidate_status": "LOCAL_UNCOMMITTED_CANDIDATE_SNAPSHOT",
+  "candidate_files": {
+    "chapter-21": {
+      "repository_path": "site/umpje/chapter-21.html",
+      "review_snapshot": "/workspace/scratch/b2201f1f8f8e/reviews/operations_delta_sources/chapter-21.html",
+      "sha256": "7cff1717e6ec69beebb975f3a1974c6a9bbbbe8caf57267074537ae062757f0b",
+      "bytes": 44058
+    },
+    "chapter-23": {
+      "repository_path": "site/umpje/chapter-23.html",
+      "review_snapshot": "/workspace/scratch/b2201f1f8f8e/reviews/operations_delta_sources/chapter-23.html",
+      "sha256": "5e5254d12d86d81e04b5a82663350e9ae71e90b428da9992cc23cfb345becb32",
+      "bytes": 46623
+    },
+    "chapter-28": {
+      "repository_path": "site/umpje/chapter-28.html",
+      "review_snapshot": "/workspace/scratch/b2201f1f8f8e/reviews/operations_delta_sources/chapter-28.html",
+      "sha256": "804a9586a60cd3d67b1ba68a28844a8eeb7bb9c812c3912f676b3c981b6db51b",
+      "bytes": 63666
+    },
+    "appendix-a01": {
+      "repository_path": "site/umpje/appendix-a01.html",
+      "review_snapshot": "/workspace/scratch/b2201f1f8f8e/reviews/operations_delta_sources/appendix-a01.html",
+      "sha256": "59e11cba6ca1115d252e8ac9c31e7b0b4fafdb6acb9ed9d505fd71599ff261de",
+      "bytes": 40955
+    }
+  },
+  "scope": "Narrow independent delta re-review of OPS-01, OPS-02 and OPS-03 across four objectives, plus A01-19 linkage. All 101 baseline objective dispositions are preserved; only the specified four receive delta decisions.",
+  "excluded_changes": [
+    "A01-32 HIPAA timing revision was visible in the file diff but is outside this operations correction review.",
+    "Chapter 11 crosslink is assigned to the controlled-substances reviewer; this report does not independently accept that chapter.",
+    "No deployment, rendered-page or whole-book acceptance is claimed."
+  ],
+  "correction_resolutions": [
+    {
+      "correction_id": "OPS-01",
+      "status": "RESOLVED",
+      "objective_ids": [
+        "UMPJE-CH23-U07",
+        "UMPJE-CH23-U09"
+      ],
+      "reviewed_anchors": [
+        "UMPJE-R-0061",
+        "UMPJE-R-0390",
+        "v4-02c-07",
+        "gap-c2-23-essentials"
+      ],
+      "candidate_file": "chapter-23",
+      "source_ids": [
+        "r76",
+        "r74"
+      ],
+      "rationale": "The three substantive copies now state the practitioner-distribution incorporation in 21 CFR 1301.76(c), name its four routes, and apply 1301.74(a), (b), and (e). They distinguish ordinary patient dispensing, preserve separate DSCSA duties, and include carrier/warehouse precautions. The former nonpractitioner-only navigation/summary title is corrected. No further defect found in this correction.",
+      "residual_limits": "This resolves the scope defect only. Complete independent verification of the distribution exemption and state boundaries, and of the separate DSCSA/trading-partner branch, is not supplied by this narrow delta."
+    },
+    {
+      "correction_id": "OPS-02",
+      "status": "RESOLVED_FOR_BOUNDED_TEACHING",
+      "objective_ids": [
+        "UMPJE-CH21-U09"
+      ],
+      "reviewed_anchors": [
+        "UMPJE-R-0081",
+        "v4-02c-05",
+        "A01-19"
+      ],
+      "candidate_files": [
+        "chapter-21",
+        "appendix-a01"
+      ],
+      "source_ids": [
+        "mate",
+        "matefaq"
+      ],
+      "rationale": "The lesson now identifies the physician certification routes, distinct eligible-provider routes, recent-graduate five-year window, and eight-hour curriculum condition. It retains the qualified-practitioner, first applicable registration/renewal, veterinarian and one-time boundaries. The 2025 pharmacy-school addition and remaining PA/advanced-practice-nursing curriculum wording are expressly flagged; no automatic PharmD exemption is inferred. The supplement and A01-19 now direct the reader to the expanded lesson and current statute.",
+      "residual_limits": "The pharmacy-school recent-graduate route remains HOLD until authoritative implementation or other sufficient primary authority resolves the retained curriculum wording. The whole exemption objective therefore remains HOLD even though the corrected bounded lesson is acceptable."
+    },
+    {
+      "correction_id": "OPS-03",
+      "status": "RESOLVED",
+      "objective_ids": [
+        "UMPJE-CH28-U02"
+      ],
+      "reviewed_anchors": [
+        "v41-operations-28"
+      ],
+      "candidate_file": "chapter-28",
+      "source_ids": [
+        "epcs"
+      ],
+      "rationale": "The chapter now teaches two-of-three practitioner signing factors, separates them from pharmacy permissions, and states provider independent audit or DEA-approved certification before use and on relevant functionality change or every two years, whichever occurs first. It cites 1311.115 and 1311.300 and preserves the correct archival and noncompliance distinctions.",
+      "residual_limits": "PASS is bounded to this federal EPCS system objective. State mandates, downtime exceptions and other technology objectives retain their own baseline dispositions."
+    }
+  ],
+  "objective_delta": [
+    {
+      "objective_id": "UMPJE-CH21-U09",
+      "objective": "MATE Act training and applicable registrant exemptions",
+      "baseline_disposition": "REVISE",
+      "delta_disposition": "HOLD",
+      "public_anchor": "https://woojunxnam.github.io/oddments/umpje/chapter-21.html#UMPJE-R-0081",
+      "scope": "FEDERAL",
+      "reason": "Specific teaching defect resolved. Current primary statute supports the bounded routes taught, but the pharmacy-school graduate route retains unresolved statutory curriculum wording. No automatic exemption or complete route determination is approved.",
+      "correction_ids": [
+        "OPS-02"
+      ],
+      "source_ids": [
+        "mate",
+        "matefaq"
+      ],
+      "baseline_record_preserved": true
+    },
+    {
+      "objective_id": "UMPJE-CH23-U07",
+      "objective": "Pharmacy-to-practitioner distribution and applicable registration threshold",
+      "baseline_disposition": "REVISE",
+      "delta_disposition": "HOLD",
+      "public_anchor": "https://woojunxnam.github.io/oddments/umpje/chapter-23.html#v4-02c-07",
+      "scope": "FEDERAL",
+      "reason": "Practitioner-distribution scope defect resolved. Baseline 1307.11 full-criteria independent-source gap and incomplete state wholesale/registration boundaries remain; correction acceptance does not establish full-objective completion.",
+      "correction_ids": [
+        "OPS-01"
+      ],
+      "source_ids": [
+        "r76",
+        "r74",
+        "distribute"
+      ],
+      "baseline_record_preserved": true
+    },
+    {
+      "objective_id": "UMPJE-CH23-U09",
+      "objective": "Suspicious orders, authorized trading partners and separate DSCSA duties",
+      "baseline_disposition": "REVISE",
+      "delta_disposition": "HOLD",
+      "public_anchor": "https://woojunxnam.github.io/oddments/umpje/chapter-23.html#UMPJE-R-0390",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "reason": "Practitioner-distribution scope defect resolved. Separate DSCSA/trading-partner and state suspicious-order/wholesale branches are not fully independently established by this delta.",
+      "correction_ids": [
+        "OPS-01"
+      ],
+      "source_ids": [
+        "r74",
+        "r76",
+        "dscsa"
+      ],
+      "baseline_record_preserved": true
+    },
+    {
+      "objective_id": "UMPJE-CH28-U02",
+      "objective": "Controlled e-prescribing system requirements, audit and authentication",
+      "baseline_disposition": "REVISE",
+      "delta_disposition": "PASS",
+      "public_anchor": "https://woojunxnam.github.io/oddments/umpje/chapter-28.html#v41-operations-28",
+      "scope": "FEDERAL",
+      "reason": "Federal two-factor signing and provider audit/certification cadence are now explicit and supported by the independently read current Part 1311. Existing archive, pharmacy access and actor distinctions remain adequate for this bounded objective.",
+      "correction_ids": [
+        "OPS-03"
+      ],
+      "source_ids": [
+        "epcs"
+      ],
+      "baseline_record_preserved": true
+    }
+  ],
+  "residual_hold_count": 86,
+  "applied_delta_result_counts": {
+    "HOLD": 86,
+    "PASS": 15
+  },
+  "applied_delta_objectives": [
+    {
+      "objective_id": "UMPJE-CH20-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH20-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U01",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U02",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U04",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U06",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH21-U09",
+      "disposition": "HOLD",
+      "review_basis": "NARROW_DELTA"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U01",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U07",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U11",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH22-U12",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U01",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U02",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U03",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U04",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U05",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U07",
+      "disposition": "HOLD",
+      "review_basis": "NARROW_DELTA"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH23-U09",
+      "disposition": "HOLD",
+      "review_basis": "NARROW_DELTA"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U01",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U08",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U11",
+      "disposition": "PASS",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH24-U12",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH25-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH26-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH27-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U02",
+      "disposition": "PASS",
+      "review_basis": "NARROW_DELTA"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH28-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U01",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U02",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U03",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U04",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U05",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U06",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U07",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U08",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U09",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U10",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    },
+    {
+      "objective_id": "UMPJE-CH29-U11",
+      "disposition": "HOLD",
+      "review_basis": "PINNED_BASELINE"
+    }
+  ],
+  "source_catalog": {
+    "mate": {
+      "provision": "21 USC 823(m)(1)–(4), current training conditions",
+      "official_url": "https://uscode.house.gov/us/usc/119-124/t21/s823/",
+      "independently_checked_at": "2026-12-09",
+      "source_currency_or_effective_date": "OLRC laws in effect through Pub. L.119-124 (2026-10-15); relevant amendments Pub.L.119-44, 2025-12-01",
+      "access_status": "READ_CURRENT_PRIMARY_TEXT",
+      "note": "Physician and nonphysician alternatives differ. The amended pharmacy-school graduate category retains PA/advanced-nursing curriculum language; do not silently supply a statutory correction."
+    },
+    "matefaq": {
+      "provision": "DEA MATE Act FAQ",
+      "official_url": "https://www.deadiversion.usdoj.gov/faq/MATE_Act_faq.html",
+      "independently_checked_at": "2026-12-09",
+      "source_currency_or_effective_date": "EO-DEA268, DEA-DC-075, 2023-08-31; live retrieval 2026-12-09",
+      "access_status": "READ_CURRENT_PRIMARY_TEXT",
+      "note": "Older guidance still refers to §823(l) and omits later statutory expansions; current statute controls."
+    },
+    "r74": {
+      "provision": "21 CFR 1301.74",
+      "official_url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301/section-1301.74",
+      "independently_checked_at": "2026-12-09",
+      "source_currency_or_effective_date": "eCFR displayed through 2026-12-07 (Part 1311 through 2026-12-04)",
+      "access_status": "READ_CURRENT_PRIMARY_TEXT",
+      "note": "Some individual-section endpoints failed; the corresponding current full Part/Subpart was read where indicated in the report."
+    },
+    "r76": {
+      "provision": "21 CFR 1301.76",
+      "official_url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301/section-1301.76",
+      "independently_checked_at": "2026-12-09",
+      "source_currency_or_effective_date": "eCFR displayed through 2026-12-07 (Part 1311 through 2026-12-04)",
+      "access_status": "READ_CURRENT_PRIMARY_TEXT",
+      "note": "Some individual-section endpoints failed; the corresponding current full Part/Subpart was read where indicated in the report."
+    },
+    "epcs": {
+      "provision": "21 CFR Part 1311 Subpart C, §§1311.115, .200–.215, .300, .305",
+      "official_url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311/subpart-C",
+      "independently_checked_at": "2026-12-09",
+      "source_currency_or_effective_date": "eCFR through 2026-12-04",
+      "access_status": "READ_CURRENT_PRIMARY_TEXT",
+      "note": ""
+    }
+  },
+  "current_olrc_link_check": {
+    "official_url": "https://uscode.house.gov/us/usc/t21/s823/",
+    "retrieved_at": "2026-12-09",
+    "access_result": "REACHABLE_CURRENT_OLRC_PAGE",
+    "displayed_currency": "Laws in effect through Pub. L.119-154 (December 2, 2026)",
+    "limitation": "This final URL check read the page header. Operative subsection verification supporting this review is documented against the official OLRC 119-124 version in the baseline source catalog; the final URL check is not represented as a new full-subsection reading."
+  },
+  "verification": {
+    "baseline_unchanged": true,
+    "candidate_snapshot_matches_root_working_files": true,
+    "visible_text_diffs_read": [
+      "chapter-21",
+      "chapter-23",
+      "chapter-28",
+      "appendix-a01"
+    ],
+    "corrected_anchors_exist": true,
+    "chapter21_internal_route_link_valid": true,
+    "appendix_a01_route_link_valid": true,
+    "objective_ids_unique": 101,
+    "new_questions_created": false,
+    "remote_edits_or_commits": false,
+    "new_full_state_review": false
+  },
+  "acceptance_statement": "All three reported correction sets are resolved within their reviewed boundaries. This is not full-book approval. Three formerly REVISE objectives move to HOLD for explicit remaining legal/source boundaries; one moves to PASS. The unchanged 83 baseline HOLD objectives have not been promoted."
+}

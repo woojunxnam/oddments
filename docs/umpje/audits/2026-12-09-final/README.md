@@ -1,0 +1,75 @@
+# UMPJE final review and correction record — December 9, 2026
+
+**Decision: retain the bounded Study Preview. Formal whole-guide approval remains HOLD.** This review completes an independent disposition pass across the frozen 300 objectives and repairs the identified material revision findings. It does not certify every legal statement, state overlay, technical standard or question.
+
+Public baseline: `1078840f63bc3aea2a7afcbfb76fb493bec8434d`. Research baseline: `61aa3b90784a778e232a0c938b8da3739a9130bf`. The previous `dc17174` / `5bc8aec` checkpoint is historical. The previously uncommitted-copy issue had already been resolved before this review. This correction uses each branch's own parent; it does not merge unrelated research content onto main.
+
+## What was independently reviewed
+
+Three fresh AI review sessions received separate, nonoverlapping assignments, inspected the actual pinned teaching locations and reopened current primary authorities for their stated legal findings. Authored state-evidence cells were treated as leads, not inherited independent approval. Each session returned a baseline report and separately reviewed the author's subsequent correction. The baseline reports remain preserved.
+
+| Assignment | Objectives | Baseline PASS / REVISE / HOLD | After correction PASS / REVISE / HOLD |
+|---|---:|---:|---:|
+| Practice, personnel, FDA, compounding, privacy, patient care — Chapters 01–08 and 15–19 | 134 | 22 / 1 / 111 | 22 / 0 / 112 |
+| Controlled substances and labeling — Chapters 09–14 | 65 | 28 / 5 / 32 | 31 / 0 / 34 |
+| Operations and regulatory obligations — Chapters 20–29 | 101 | 14 / 4 / 83 | 15 / 0 / 86 |
+| **Total** | **300** | **64 / 10 / 226** | **68 / 0 / 232** |
+
+All 300 IDs match the frozen register exactly; none is duplicated or missing. There are zero objectives without a review disposition. This is **disposition coverage**, not 300 completed legal verifications. The 68 PASS results concern the bounded objective described by the reviewer. HOLD can mean missing current source, incomplete independent review, unresolved applicability, or incomplete teaching; it does not mean 232 proven errors. A corrected lesson can pass while its broader objective remains HOLD. No canonical `verified_complete` flags, formal release flags or state-evidence approvals were promoted.
+
+The ten REVISE objective findings are repaired and independently rechecked. Six move to HOLD because their wider scope still lacks complete evidence; four move to bounded PASS. The separate USP presentation defect was corrected without promoting its technical claims.
+
+## Material corrections and why they matter
+
+| Location | Corrected decision |
+|---|---|
+| Chapter 23 — distribution | Added the practitioner-distribution bridge in **21 CFR 1301.76(c)**. A qualifying pharmacy stock-distribution exemption does not remove the incorporated recipient-verification, suspicious-order and carrier/warehouse safeguards in **1301.74(a), (b), (e)**. Ordinary dispensing to a patient remains distinct. Corrected the related navigation label. |
+| Chapter 28 — EPCS | Added prescriber signing with **two of three authentication factors** under **1311.115**. The application provider's independent audit or approved certification occurs before use and on relevant functionality change or **every two years, whichever comes first**, under **1311.300(a), (e)**. Distinguished signing from pharmacy permissions and EPCS from CSOS. |
+| Chapters 10–11 and 21, A01 — legal categories and MATE | Explained statutory narcotic/depressant/stimulant categories, immediate precursors and product-specific exclusions. Added ordinary rescheduling procedure and the difference between a proposal and an effective action. Expanded current **21 USC 823(m)** physician credentials, eligible training, five-year graduate window and eight-hour curriculum. Chapter 11 now links directly to the complete MATE explanation. The amended pharmacy-school clause's retained PA/advanced-nursing curriculum wording remains explicitly unresolved. |
+| Chapter 14 — OTC labels | Distinguished the **greater-than-60%** small-package format condition from an FDA-granted exemption/deferral. Excluded required principal-display-panel information from that calculation. A pharmacist cannot create an exemption by deciding the package is too small. **21 CFR 201.66(d)(10), (e)**. |
+| Chapter 08 and A01 — HIPAA transition | Added the final rule published **November 19, 2026**, effective **January 19, 2027**, compliance **July 19, 2027**. Kept the current December 2026 access and NPP acknowledgment rules separate from the future 15-calendar-day access period, permitted one-time up-to-30-day extension, and removal of the acknowledgment requirement. This targeted notice is not a complete review of every 2027 provision. |
+| Chapters 05–07, A06 and A08 — USP evidence boundary | Placed **20 targeted technical blocks** inside closed, explicitly labeled historical-research HOLD sections. Retained evidence and anchor IDs. Removed a residual active annual facility-list interval from the NIOSH section and linked it to HOLD. Corrected A06 contents, crosslinks and index status. These source-held numbers are outside current numeric memorization; they are not declared false. |
+
+### Official authorities for the correction
+
+- [21 CFR 1301.76(c)](https://www.ecfr.gov/current/title-21/section-1301.76) and [1301.74(a), (b), (e)](https://www.ecfr.gov/current/title-21/section-1301.74).
+- [21 CFR Part 1311, Subpart C](https://www.ecfr.gov/current/title-21/chapter-II/part-1311/subpart-C), especially §§1311.115 and 1311.300.
+- [21 USC 802](https://uscode.house.gov/us/usc/t21/s802/), [811](https://uscode.house.gov/us/usc/t21/s811/), [823(m)](https://uscode.house.gov/us/usc/t21/s823/), and [21 CFR Part 1308](https://www.ecfr.gov/current/title-21/chapter-II/part-1308).
+- [21 CFR 201.66](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-C/section-201.66).
+- [Current 45 CFR 164.524](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.524), [164.520](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.520), [91 FR 74848 / 2026-23429](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23429.htm), and [HHS overview](https://www.hhs.gov/hipaa/for-professionals/privacy/2026-privacy-final-rule/index.html).
+
+Checked December 9, 2026. Root current eCFR displays were generally current through December 7; current OLRC sections displayed laws through Public Law 119-154, December 2. Individual independent reports preserve their own exact source dates and access limitations. Public USP FAQs do not substitute for authorized current full text. No licensed USP text was copied.
+
+## Source and structural verification
+
+The existing coverage validator passes **31 terminal outline areas, 29 chapters and 300 objectives**. It is a planning-map validator, not legal approval.
+
+The corrected 40 HTML files pass the bounded static check: unique IDs, one main/H1, English language, viewport metadata, existing UMPJE page and fragment destinations, UMPJE assets, and table scroll wrappers. The final machine counts are in [static_qa.json](static_qa.json). The script [verify_static.py](verify_static.py) uses Python and `lxml`; it is an audit aid, not a new release bypass or replacement for existing CI. It inventories URLs outside the UMPJE subtree without claiming all were fetched. A successfully parsed document is not complete HTML/accessibility conformance.
+
+The [asset manifest](public_asset_manifest.json) identifies all 43 UMPJE assets and confirms exactly 14 public HTML files changed. All other UMPJE asset bytes remain equal to the pinned public baseline. No MA note, MA question bank, frozen UMPJE question draft, rule registry or release flag is included in the change set.
+
+## Observed browser and publication evidence
+
+The live cloud browser was used for desktop inspection: readable blue layout, Part I initially open, keyboard expansion of Part II, Chapter 12 navigation, and answer disclosure. The inspected page had no document-wide horizontal overflow at the observed 1363 CSS-pixel viewport; its six tables used scroll containers. This was the then-live page, before the present correction. It is not a mobile test or evidence that every corrected asset was published.
+
+The available browser did not expose viewport resizing. Therefore **actual mobile rendering remains unverified**. Viewport metadata and 277 scroll-wrapped tables are structural evidence only. Existing MA-oriented responsive QA is not counted as UMPJE mobile validation.
+
+At the pre-commit checkpoint, [Pages run 48336585173](https://github.com/woojunxnam/oddments/actions/runs/48336585173) had successfully completed its exact-byte UMPJE publication check for the parent `1078840` at 16:06:27 UTC. The overall job continued through unrelated existing MA tests. That success does not certify this new correction. New branch heads, read-back and exact-current publication must be checked after commit; subsequent observed deployment evidence belongs in the final acceptance register or a separate deployment record.
+
+## Remaining acceptance gates
+
+1. **Current-source and teaching HOLDs:** the 232 objective dispositions each point to their exact blocker. Examples include full state branches, exact current exempt-product entries, broader marijuana litigation/product-authority questions, full privacy transitions, and the MATE pharmacy-school curriculum ambiguity. Preserve a bounded usable lesson without pretending the wider objective is complete.
+2. **USP:** authorized current complete chapters, operative editions, relevant adopted law, exact technical conditions and exceptions, followed by independent technical adjudication. Historical tables remain outside memorization until that evidence exists.
+3. **Publication and responsive behavior:** verify this correction's actual public bytes and CI, and obtain actual mobile viewport testing. Do not infer either from the previous run or from static wrappers.
+
+The state-evidence ledger remains **696 conditional / 207 HOLD / 371 PENDING = 1,274**. Those evidence cells are different units from the 300 objective dispositions. Neither series is a study-completion percentage or a predicted exam result. The formal question bank remains frozen at **272 drafts**.
+
+## Review records
+
+| Assignment | Pinned baseline | Exact repair review |
+|---|---|---|
+| Controlled substances and labeling | [Report](controlled_review.md) · [Complete JSON, gzip](controlled_review.json.gz) | [Report](controlled_delta_review.md) · [JSON](controlled_delta_review.json) |
+| Operations | [Report](operations_review.md) · [Complete JSON, gzip](operations_review.json.gz) | [Report](operations_delta_review.md) · [JSON](operations_delta_review.json) |
+| Practice and privacy | [Report](practice_review.md) · [Complete JSON, gzip](practice_review.json.gz) | [Report](practice_delta_review.md) · [JSON](practice_delta_review.json) |
+
+The original baseline JSON files are gzip-compressed without changing their contents; the readable Markdown reports retain the individual objective reasoning. A publication link was adjusted to the compressed JSON filename without changing its findings. The consolidated [300-objective JSON](objective_dispositions.json) and [TSV](objective_dispositions.tsv) separate baseline disposition, correction outcome and residual boundary. Final asset hashes are in [public_asset_manifest.json](public_asset_manifest.json). Index progress wording was updated after the reviewer's hash snapshot; this administrative status-only delta is separately author-checked.
