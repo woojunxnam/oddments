@@ -4,6 +4,8 @@ Updated: 2026-12-09 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+**December 9 matched-source update:** WA Apple Health PDMP query/outage and IA ordinary controlled-storage federal cross-reference conditionally checked; MD pharmacist query confirmed, outage remains held. 694 conditional, 207 HOLD, 373 PENDING. [Final acceptance register](FINAL_ACCEPTANCE.md). No independent approval or question release; licensed USP and current deployment remain separate.
+
 **December 9 remaining-gate check:** ordinary PDMP care-purpose access now has bounded author-source evidence across all 13 operational adopters; VA ordinary CII storage conditionally resolved. NC/WV mandatory-query triggers confirmed but outage rules held. Ledger 692 conditional, 207 HOLD, 375 PENDING. Latest prior production and publication QA green; new release separate. [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) is the sole remaining-work register; independent review and licensed USP remain open.
 
 **December 9 final correction pass:** Part 2 applicability and consent clarified from current §§2.11–.12, .31, .33; DSCSA dated exemption added to A01 (58 rows), Part 2 contrast to A08 (36 rows); marijuana partial-scheduling source rechecked. Restored three broken cross-chapter fragment destinations. [Single remaining-work register](FINAL_ACCEPTANCE.md) updated. No new state-cell or independent approval credit. New publication QA pending.
