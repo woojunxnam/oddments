@@ -1,0 +1,1017 @@
+{
+  "schema_version": "1.0",
+  "review_date": "2026-12-09",
+  "timezone": "America/New_York",
+  "review_type": "independent_targeted_administrative_consistency",
+  "result": "PASS",
+  "blocking_findings": [],
+  "scope": "Cumulative objective overlay, current admin summaries, evidence hashes and full-value state-ledger comparison. No legal re-audit, public edits or deployment verification.",
+  "variant_summary": {
+    "main": {
+      "counts": {
+        "PASS": 73,
+        "HOLD": 227,
+        "REVISE": 0,
+        "total": 300
+      },
+      "unchanged_from_F2": 298,
+      "new_ids": [
+        "UMPJE-CH21-U03",
+        "UMPJE-CH21-U05"
+      ],
+      "overlay_sha256": "41e17d3f93f598383ed5005502a7109ffd261bd3cdec9fa21902ecf115478383",
+      "public_files": [
+        "site/umpje/appendix-a01.html",
+        "site/umpje/appendix-a07.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/chapter-21.html",
+        "site/umpje/index.html"
+      ]
+    },
+    "research": {
+      "counts": {
+        "PASS": 73,
+        "HOLD": 227,
+        "REVISE": 0,
+        "total": 300
+      },
+      "unchanged_from_F2": 298,
+      "new_ids": [
+        "UMPJE-CH21-U03",
+        "UMPJE-CH21-U05"
+      ],
+      "overlay_sha256": "41e17d3f93f598383ed5005502a7109ffd261bd3cdec9fa21902ecf115478383",
+      "public_files": [
+        "site/umpje/appendix-a01.html",
+        "site/umpje/appendix-a07.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/chapter-21.html",
+        "site/umpje/index.html"
+      ]
+    }
+  },
+  "state_ledger": {
+    "counts": {
+      "AUTHOR_SOURCE_REVIEW_CONDITIONAL": 698,
+      "HOLD": 206,
+      "PENDING": 370
+    },
+    "conditional_groups": {
+      "operational": 694,
+      "scheduled": 4
+    },
+    "changed_cells": [
+      {
+        "id": "CS-PDMP-001",
+        "state": "CO"
+      }
+    ],
+    "unchanged_cells": 1273,
+    "core_approval_field_counts": {
+      "False": 1175,
+      "absent": 99
+    },
+    "no_true_approval": true
+  },
+  "checks": [
+    {
+      "check": "Frozen baseline identity",
+      "result": "PASS",
+      "details": {
+        "git_blob_sha": "34ceeec172c94df98fe8e570012cc0b7a5e6a360",
+        "counts": {
+          "HOLD": 232,
+          "PASS": 68
+        }
+      }
+    },
+    {
+      "check": "main: prior overlay hash",
+      "result": "PASS",
+      "details": {
+        "sha256": "865ff66ee698b58e20e9b63f057cd3636c5484c124b67c9cf34de32b653bf14b"
+      }
+    },
+    {
+      "check": "main: date and parent identity",
+      "result": "PASS",
+      "details": {
+        "main": "0f1c4b1086fd3ba098f711d885bfca1b1a0875a7",
+        "umpje-v2-scope-reset": "3f567813a90ffd59f178e794e25b590b3125921e"
+      }
+    },
+    {
+      "check": "main: unique five cumulative overrides",
+      "result": "PASS",
+      "details": {
+        "override_ids": [
+          "UMPJE-CH24-U03",
+          "UMPJE-CH24-U10",
+          "UMPJE-CH29-U03",
+          "UMPJE-CH21-U03",
+          "UMPJE-CH21-U05"
+        ]
+      }
+    },
+    {
+      "check": "main: prior three decisions preserved",
+      "result": "PASS",
+      "details": {
+        "preserved_ids": [
+          "UMPJE-CH24-U03",
+          "UMPJE-CH24-U10",
+          "UMPJE-CH29-U03"
+        ]
+      }
+    },
+    {
+      "check": "main: recomputed objective counts and no double counting",
+      "result": "PASS",
+      "details": {
+        "counts": {
+          "PASS": 73,
+          "HOLD": 227,
+          "REVISE": 0,
+          "total": 300
+        },
+        "changed_from_F2": [
+          "UMPJE-CH21-U03",
+          "UMPJE-CH21-U05"
+        ],
+        "unchanged_from_F2": 298,
+        "unchanged_from_frozen": 295
+      }
+    },
+    {
+      "check": "main: scoped transitions and no formal promotion",
+      "result": "PASS",
+      "details": {
+        "all_five": "HOLD to PASS; frozen FEDERAL; formal_release_approval false"
+      }
+    },
+    {
+      "check": "main: four PDMP objectives stay HOLD",
+      "result": "PASS",
+      "details": {
+        "ids": [
+          "UMPJE-CH13-U07",
+          "UMPJE-CH13-U08",
+          "UMPJE-CH13-U09",
+          "UMPJE-CH13-U10"
+        ]
+      }
+    },
+    {
+      "check": "main: approval and question flags",
+      "result": "PASS",
+      "details": {
+        "formal_guide_approval": false,
+        "canonical_verified_complete_flags_changed": false,
+        "approved_common_state_rules": 0,
+        "new_questions": 0,
+        "frozen_question_drafts_modified": false
+      }
+    },
+    {
+      "check": "main: independent reviewer report hashes",
+      "result": "PASS",
+      "details": [
+        {
+          "file": "f3-dea-delta.json",
+          "expected": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+          "actual": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+          "matches": true
+        },
+        {
+          "file": "f3-colorado-delta.json",
+          "expected": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+          "actual": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+          "matches": true
+        },
+        {
+          "file": "f3-static-qa.json",
+          "expected": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+          "actual": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "main: exact-draft and source artifact hashes",
+      "result": "PASS",
+      "details": [
+        {
+          "path": "reviews/f3-staged-main/site/umpje/chapter-21.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-main/site/umpje/appendix-a01.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/site/umpje/chapter-21.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/site/umpje/appendix-a01.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-dea-source-review.md",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-dea-source-review.json",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/chapter-13.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/appendix-a07.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/chapter-13.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/appendix-a07.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/docs/umpje/v2/adopter-coverage-v4.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "main: static report totals and exact public candidate",
+      "result": "PASS",
+      "details": {
+        "reported_totals": {
+          "html": 40,
+          "internal_links": 1652,
+          "tables": 279,
+          "asset_references": 190,
+          "prior_ids": 1565,
+          "MA_disclosures": 189,
+          "recalls": 146
+        },
+        "candidate_hashes": [
+          {
+            "path": "site/umpje/appendix-a01.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/appendix-a07.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/chapter-13.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/chapter-21.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/index.html",
+            "matches": true
+          }
+        ],
+        "scope": "Report consistency only; static suite not rerun here."
+      }
+    },
+    {
+      "check": "main: no premature F3 publication claim",
+      "result": "PASS",
+      "details": {
+        "schema_version": "1.0",
+        "review_date": "2026-12-09",
+        "phase": "pre_commit",
+        "new_content_commit": null,
+        "publication_status": "PENDING_NEW_F3_COMMIT",
+        "whole_workflow_status": "NOT_YET_OBSERVED",
+        "note": "F2 deployment evidence is archived separately and is not reused as proof of F3 publication."
+      }
+    },
+    {
+      "check": "main: staged scope preserves canonical and banks",
+      "result": "PASS",
+      "details": {
+        "forbidden_paths": [],
+        "public_paths": [
+          "site/umpje/appendix-a01.html",
+          "site/umpje/appendix-a07.html",
+          "site/umpje/chapter-13.html",
+          "site/umpje/chapter-21.html",
+          "site/umpje/index.html"
+        ]
+      }
+    },
+    {
+      "check": "main: follow-up figures and public hashes",
+      "result": "PASS",
+      "details": {
+        "73 bounded PASS / 227 HOLD / 0 REVISE": true,
+        "298 unchanged": true,
+        "698 conditional / 206 HOLD / 370 PENDING": true,
+        "694 operational + 4 scheduled conditional": true,
+        "CH13-U07": true,
+        "followup_hash_chapter-21.html": true,
+        "followup_hash_appendix-a01.html": true,
+        "followup_hash_chapter-13.html": true,
+        "followup_hash_appendix-a07.html": true,
+        "followup_hash_index.html": true,
+        "review_date_December_9_2026": true
+      }
+    },
+    {
+      "check": "main: current admin sections agree",
+      "result": "PASS",
+      "details": [
+        {
+          "path": "docs/umpje/README.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/FINAL_ACCEPTANCE.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/audits/2026-12-09-final/README.md",
+          "current_summary_consistent": true
+        }
+      ]
+    },
+    {
+      "check": "research: prior overlay hash",
+      "result": "PASS",
+      "details": {
+        "sha256": "865ff66ee698b58e20e9b63f057cd3636c5484c124b67c9cf34de32b653bf14b"
+      }
+    },
+    {
+      "check": "research: date and parent identity",
+      "result": "PASS",
+      "details": {
+        "main": "0f1c4b1086fd3ba098f711d885bfca1b1a0875a7",
+        "umpje-v2-scope-reset": "3f567813a90ffd59f178e794e25b590b3125921e"
+      }
+    },
+    {
+      "check": "research: unique five cumulative overrides",
+      "result": "PASS",
+      "details": {
+        "override_ids": [
+          "UMPJE-CH24-U03",
+          "UMPJE-CH24-U10",
+          "UMPJE-CH29-U03",
+          "UMPJE-CH21-U03",
+          "UMPJE-CH21-U05"
+        ]
+      }
+    },
+    {
+      "check": "research: prior three decisions preserved",
+      "result": "PASS",
+      "details": {
+        "preserved_ids": [
+          "UMPJE-CH24-U03",
+          "UMPJE-CH24-U10",
+          "UMPJE-CH29-U03"
+        ]
+      }
+    },
+    {
+      "check": "research: recomputed objective counts and no double counting",
+      "result": "PASS",
+      "details": {
+        "counts": {
+          "PASS": 73,
+          "HOLD": 227,
+          "REVISE": 0,
+          "total": 300
+        },
+        "changed_from_F2": [
+          "UMPJE-CH21-U03",
+          "UMPJE-CH21-U05"
+        ],
+        "unchanged_from_F2": 298,
+        "unchanged_from_frozen": 295
+      }
+    },
+    {
+      "check": "research: scoped transitions and no formal promotion",
+      "result": "PASS",
+      "details": {
+        "all_five": "HOLD to PASS; frozen FEDERAL; formal_release_approval false"
+      }
+    },
+    {
+      "check": "research: four PDMP objectives stay HOLD",
+      "result": "PASS",
+      "details": {
+        "ids": [
+          "UMPJE-CH13-U07",
+          "UMPJE-CH13-U08",
+          "UMPJE-CH13-U09",
+          "UMPJE-CH13-U10"
+        ]
+      }
+    },
+    {
+      "check": "research: approval and question flags",
+      "result": "PASS",
+      "details": {
+        "formal_guide_approval": false,
+        "canonical_verified_complete_flags_changed": false,
+        "approved_common_state_rules": 0,
+        "new_questions": 0,
+        "frozen_question_drafts_modified": false
+      }
+    },
+    {
+      "check": "research: independent reviewer report hashes",
+      "result": "PASS",
+      "details": [
+        {
+          "file": "f3-dea-delta.json",
+          "expected": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+          "actual": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+          "matches": true
+        },
+        {
+          "file": "f3-colorado-delta.json",
+          "expected": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+          "actual": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+          "matches": true
+        },
+        {
+          "file": "f3-static-qa.json",
+          "expected": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+          "actual": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "research: exact-draft and source artifact hashes",
+      "result": "PASS",
+      "details": [
+        {
+          "path": "reviews/f3-staged-main/site/umpje/chapter-21.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-main/site/umpje/appendix-a01.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/site/umpje/chapter-21.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/site/umpje/appendix-a01.html",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-dea-source-review.md",
+          "matches": true
+        },
+        {
+          "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-dea-source-review.json",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/chapter-13.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/appendix-a07.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/chapter-13.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/appendix-a07.html",
+          "matches": true
+        },
+        {
+          "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/docs/umpje/v2/adopter-coverage-v4.json",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "check": "research: static report totals and exact public candidate",
+      "result": "PASS",
+      "details": {
+        "reported_totals": {
+          "html": 40,
+          "internal_links": 1652,
+          "tables": 279,
+          "asset_references": 190,
+          "prior_ids": 1565,
+          "MA_disclosures": 189,
+          "recalls": 146
+        },
+        "candidate_hashes": [
+          {
+            "path": "site/umpje/appendix-a01.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/appendix-a07.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/chapter-13.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/chapter-21.html",
+            "matches": true
+          },
+          {
+            "path": "site/umpje/index.html",
+            "matches": true
+          }
+        ],
+        "scope": "Report consistency only; static suite not rerun here."
+      }
+    },
+    {
+      "check": "research: no premature F3 publication claim",
+      "result": "PASS",
+      "details": {
+        "schema_version": "1.0",
+        "review_date": "2026-12-09",
+        "phase": "pre_commit",
+        "new_content_commit": null,
+        "publication_status": "PENDING_NEW_F3_COMMIT",
+        "whole_workflow_status": "NOT_YET_OBSERVED",
+        "note": "F2 deployment evidence is archived separately and is not reused as proof of F3 publication."
+      }
+    },
+    {
+      "check": "research: staged scope preserves canonical and banks",
+      "result": "PASS",
+      "details": {
+        "forbidden_paths": [],
+        "public_paths": [
+          "site/umpje/appendix-a01.html",
+          "site/umpje/appendix-a07.html",
+          "site/umpje/chapter-13.html",
+          "site/umpje/chapter-21.html",
+          "site/umpje/index.html"
+        ]
+      }
+    },
+    {
+      "check": "research: follow-up figures and public hashes",
+      "result": "PASS",
+      "details": {
+        "73 bounded PASS / 227 HOLD / 0 REVISE": true,
+        "298 unchanged": true,
+        "698 conditional / 206 HOLD / 370 PENDING": true,
+        "694 operational + 4 scheduled conditional": true,
+        "CH13-U07": true,
+        "followup_hash_chapter-21.html": true,
+        "followup_hash_appendix-a01.html": true,
+        "followup_hash_chapter-13.html": true,
+        "followup_hash_appendix-a07.html": true,
+        "followup_hash_index.html": true,
+        "review_date_December_9_2026": true
+      }
+    },
+    {
+      "check": "research: current admin sections agree",
+      "result": "PASS",
+      "details": [
+        {
+          "path": "docs/umpje/README.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/FINAL_ACCEPTANCE.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+          "current_summary_consistent": true
+        },
+        {
+          "path": "docs/umpje/audits/2026-12-09-final/README.md",
+          "current_summary_consistent": true
+        }
+      ]
+    },
+    {
+      "check": "Exactly one complete state cell changes",
+      "result": "PASS",
+      "details": {
+        "changed_cells": [
+          {
+            "id": "CS-PDMP-001",
+            "state": "CO",
+            "before": "HOLD",
+            "after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL"
+          }
+        ],
+        "unchanged_cells": 1273
+      }
+    },
+    {
+      "check": "State ledger computed totals",
+      "result": "PASS",
+      "details": {
+        "AUTHOR_SOURCE_REVIEW_CONDITIONAL": 698,
+        "HOLD": 206,
+        "PENDING": 370
+      }
+    },
+    {
+      "check": "Operational and scheduled split preserved",
+      "result": "PASS",
+      "details": {
+        "conditional_groups": {
+          "operational": 694,
+          "scheduled": 4
+        },
+        "operational_adopters": [
+          "AZ",
+          "FL",
+          "IA",
+          "KS",
+          "MD",
+          "MT",
+          "NC",
+          "NE",
+          "OH",
+          "RI",
+          "VA",
+          "WA",
+          "WV"
+        ],
+        "future_adopters": {
+          "CO": "2026-12-16"
+        }
+      }
+    },
+    {
+      "check": "Approval values and field absence unchanged",
+      "result": "PASS",
+      "details": {
+        "field_counts": {
+          "False": 1175,
+          "absent": 99
+        },
+        "approved_common_rules": 0
+      }
+    },
+    {
+      "check": "Reporting pool and scheduled Colorado cell",
+      "result": "PASS",
+      "details": {
+        "operational_conditional": 12,
+        "scheduled_conditional": 1,
+        "HOLD": [
+          "RI"
+        ]
+      }
+    },
+    {
+      "check": "main: overlay matches actual ledger",
+      "result": "PASS",
+      "details": {
+        "ledger_sha256": "c471481af334e5ee29802c84408b38271927230928d8211f8bb86c2cfe59eb7a"
+      }
+    },
+    {
+      "check": "research: overlay matches actual ledger",
+      "result": "PASS",
+      "details": {
+        "ledger_sha256": "c471481af334e5ee29802c84408b38271927230928d8211f8bb86c2cfe59eb7a"
+      }
+    },
+    {
+      "check": "Main/research current administrative records agree; branch history preserved",
+      "result": "PASS",
+      "details": {
+        "current_sections": [
+          {
+            "path": "docs/umpje/README.md",
+            "current_sections_identical": true
+          },
+          {
+            "path": "docs/umpje/FINAL_ACCEPTANCE.md",
+            "current_sections_identical": true
+          },
+          {
+            "path": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+            "current_sections_identical": true
+          },
+          {
+            "path": "docs/umpje/audits/2026-12-09-final/README.md",
+            "current_sections_identical": true
+          }
+        ],
+        "research_specific_README_prelude_preserved": true,
+        "other_staged_audit_records_identical": true
+      }
+    },
+    {
+      "check": "Follow-up/admin local links resolve except permitted pending report",
+      "result": "PASS",
+      "details": {
+        "scope": "F3 current admin sections and the new F3 follow-up only; unchanged historical links outside the partial baseline snapshot are not tested.",
+        "resolved_link_occurrences": 42,
+        "pending_links": [
+          {
+            "variant": "main",
+            "from": "docs/umpje/README.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "main",
+            "from": "docs/umpje/FINAL_ACCEPTANCE.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "main",
+            "from": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "main",
+            "from": "docs/umpje/audits/2026-12-09-final/README.md",
+            "target": "f2-publication-mobile.md"
+          },
+          {
+            "variant": "main",
+            "from": "docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+            "target": "f2-publication-mobile.md"
+          },
+          {
+            "variant": "research",
+            "from": "docs/umpje/README.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "research",
+            "from": "docs/umpje/FINAL_ACCEPTANCE.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "research",
+            "from": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+            "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+          },
+          {
+            "variant": "research",
+            "from": "docs/umpje/audits/2026-12-09-final/README.md",
+            "target": "f2-publication-mobile.md"
+          },
+          {
+            "variant": "research",
+            "from": "docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+            "target": "f2-publication-mobile.md"
+          }
+        ],
+        "excluded_pending_artifact": "f2-publication-mobile.md, explicitly under preparation; no deployment finding inferred."
+      }
+    },
+    {
+      "check": "Inputs unchanged during administrative review",
+      "result": "PASS",
+      "details": []
+    }
+  ],
+  "input_manifest": [
+    {
+      "role": "frozen_original",
+      "path": "oddments-audit/docs/umpje/audits/2026-12-09-final/objective_dispositions.json",
+      "bytes": 242725,
+      "sha256": "3abba49ce7a90177375ce7a9288e03c0933a1ffcba16adcf3193c3ff6faf6666",
+      "git_blob_sha": "34ceeec172c94df98fe8e570012cc0b7a5e6a360"
+    },
+    {
+      "role": "main_F3_overlay",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-objective-adjudication.json",
+      "bytes": 7432,
+      "sha256": "41e17d3f93f598383ed5005502a7109ffd261bd3cdec9fa21902ecf115478383",
+      "git_blob_sha": "08a7c2dd14802fc6150628f0d635cdb7665ee8a3"
+    },
+    {
+      "role": "main_F2_overlay",
+      "path": "reviews/f3-baseline-main/docs/umpje/audits/2026-12-09-final/f2-objective-adjudication.json",
+      "bytes": 4539,
+      "sha256": "865ff66ee698b58e20e9b63f057cd3636c5484c124b67c9cf34de32b653bf14b",
+      "git_blob_sha": "5407da8cd072c727949435d36e08f12f5d87e20b"
+    },
+    {
+      "role": "main_review_evidence",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-dea-delta.json",
+      "bytes": 11673,
+      "sha256": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+      "git_blob_sha": "435dd532d30615c673b20409962141b9fd9776a3"
+    },
+    {
+      "role": "main_review_evidence",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-colorado-delta.json",
+      "bytes": 6113,
+      "sha256": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+      "git_blob_sha": "c937b8af33c1638761197a0e0d36aa3104c6e8c3"
+    },
+    {
+      "role": "main_review_evidence",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-static-qa.json",
+      "bytes": 19709,
+      "sha256": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+      "git_blob_sha": "8ac5ad1d1b64775364eb865ef6f2fe8a867c2861"
+    },
+    {
+      "role": "main_followup",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+      "bytes": 11352,
+      "sha256": "7cbf9dfa5f0d988e6a836e55d9afd5259db274a39b39893abef94f573d81ba83",
+      "git_blob_sha": "df712d7e268f977dea46c17837002e6e74016545"
+    },
+    {
+      "role": "main_admin_summary",
+      "path": "reviews/f3-staged-main/docs/umpje/README.md",
+      "bytes": 57214,
+      "sha256": "72482fe430d2bdc5adb82f783c2e0100d9963247b877737185a2ac4d33b500b2",
+      "git_blob_sha": "0d6eff6fdcacaf726e3725bf2475380f9135a76a"
+    },
+    {
+      "role": "main_admin_summary",
+      "path": "reviews/f3-staged-main/docs/umpje/FINAL_ACCEPTANCE.md",
+      "bytes": 35397,
+      "sha256": "db4d3a84581519f88b21e7125c1b7e571c881740d56868a408976e4246fefc5f",
+      "git_blob_sha": "2a9b583beb6699a5e35d68d87601e89bc565248c"
+    },
+    {
+      "role": "main_admin_summary",
+      "path": "reviews/f3-staged-main/docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+      "bytes": 14515,
+      "sha256": "001a025ca1a5fbba4a1bccd188ef2ed8ce890ad1e3294ff0a6fc1c4ea5781716",
+      "git_blob_sha": "002f4207903a9ac6808be490c32093251bf252f4"
+    },
+    {
+      "role": "main_admin_summary",
+      "path": "reviews/f3-staged-main/docs/umpje/audits/2026-12-09-final/README.md",
+      "bytes": 13560,
+      "sha256": "959e70211f48b79e0be1803b2e98b5a0c6b6a4a68a8e104b583f6e431bff6942",
+      "git_blob_sha": "5dcc0b04b5174795a709d5c30538c386e1a1dc90"
+    },
+    {
+      "role": "research_F3_overlay",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-objective-adjudication.json",
+      "bytes": 7432,
+      "sha256": "41e17d3f93f598383ed5005502a7109ffd261bd3cdec9fa21902ecf115478383",
+      "git_blob_sha": "08a7c2dd14802fc6150628f0d635cdb7665ee8a3"
+    },
+    {
+      "role": "research_F2_overlay",
+      "path": "reviews/f3-baseline-research/docs/umpje/audits/2026-12-09-final/f2-objective-adjudication.json",
+      "bytes": 4539,
+      "sha256": "865ff66ee698b58e20e9b63f057cd3636c5484c124b67c9cf34de32b653bf14b",
+      "git_blob_sha": "5407da8cd072c727949435d36e08f12f5d87e20b"
+    },
+    {
+      "role": "research_review_evidence",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-dea-delta.json",
+      "bytes": 11673,
+      "sha256": "c76a836bd0cb668cde23bc10603f3a3f6835c5acf5eceffa14b331005ff5a466",
+      "git_blob_sha": "435dd532d30615c673b20409962141b9fd9776a3"
+    },
+    {
+      "role": "research_review_evidence",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-colorado-delta.json",
+      "bytes": 6113,
+      "sha256": "a6110bba808d730c367eb7a74ddcccde200da63507ec15c70acc0c370546372c",
+      "git_blob_sha": "c937b8af33c1638761197a0e0d36aa3104c6e8c3"
+    },
+    {
+      "role": "research_review_evidence",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-static-qa.json",
+      "bytes": 19709,
+      "sha256": "8f179161f8e25e3a0e7c2291793cc20673c1af304dd536f0f5d0683ac91fad25",
+      "git_blob_sha": "8ac5ad1d1b64775364eb865ef6f2fe8a867c2861"
+    },
+    {
+      "role": "research_followup",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+      "bytes": 11352,
+      "sha256": "7cbf9dfa5f0d988e6a836e55d9afd5259db274a39b39893abef94f573d81ba83",
+      "git_blob_sha": "df712d7e268f977dea46c17837002e6e74016545"
+    },
+    {
+      "role": "research_admin_summary",
+      "path": "reviews/f3-staged-research/docs/umpje/README.md",
+      "bytes": 91046,
+      "sha256": "ba68d1ae1cb8207cfda1ad8921c1be6983fe093e96fa885d024d40a96858309d",
+      "git_blob_sha": "ff8fed4bcc6bf2a0898cae2c48c878d3609be648"
+    },
+    {
+      "role": "research_admin_summary",
+      "path": "reviews/f3-staged-research/docs/umpje/FINAL_ACCEPTANCE.md",
+      "bytes": 35397,
+      "sha256": "db4d3a84581519f88b21e7125c1b7e571c881740d56868a408976e4246fefc5f",
+      "git_blob_sha": "2a9b583beb6699a5e35d68d87601e89bc565248c"
+    },
+    {
+      "role": "research_admin_summary",
+      "path": "reviews/f3-staged-research/docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+      "bytes": 14515,
+      "sha256": "001a025ca1a5fbba4a1bccd188ef2ed8ce890ad1e3294ff0a6fc1c4ea5781716",
+      "git_blob_sha": "002f4207903a9ac6808be490c32093251bf252f4"
+    },
+    {
+      "role": "research_admin_summary",
+      "path": "reviews/f3-staged-research/docs/umpje/audits/2026-12-09-final/README.md",
+      "bytes": 13560,
+      "sha256": "959e70211f48b79e0be1803b2e98b5a0c6b6a4a68a8e104b583f6e431bff6942",
+      "git_blob_sha": "5dcc0b04b5174795a709d5c30538c386e1a1dc90"
+    },
+    {
+      "role": "staged_research_ledger",
+      "path": "reviews/f3-staged-research/docs/umpje/v2/adopter-coverage-v4.json",
+      "bytes": 599297,
+      "sha256": "c471481af334e5ee29802c84408b38271927230928d8211f8bb86c2cfe59eb7a",
+      "git_blob_sha": "3f4df7ca797a4084b44c85312fb913826591f7e0"
+    },
+    {
+      "role": "baseline_research_ledger",
+      "path": "reviews/f3-baseline-research/docs/umpje/v2/adopter-coverage-v4.json",
+      "bytes": 597566,
+      "sha256": "8b28b8bc05ba556501cf80cafc71f0cd8b8d87beecffc820044d4f2c5d5e643d",
+      "git_blob_sha": "ff00ba52d2a9f3e7b2cc585db0fda690875d88c5"
+    }
+  ],
+  "pending_artifact_exclusion": [
+    {
+      "variant": "main",
+      "from": "docs/umpje/README.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "main",
+      "from": "docs/umpje/FINAL_ACCEPTANCE.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "main",
+      "from": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "main",
+      "from": "docs/umpje/audits/2026-12-09-final/README.md",
+      "target": "f2-publication-mobile.md"
+    },
+    {
+      "variant": "main",
+      "from": "docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+      "target": "f2-publication-mobile.md"
+    },
+    {
+      "variant": "research",
+      "from": "docs/umpje/README.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "research",
+      "from": "docs/umpje/FINAL_ACCEPTANCE.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "research",
+      "from": "docs/umpje/INDEPENDENT_REVIEW_QUEUE.md",
+      "target": "audits/2026-12-09-final/f2-publication-mobile.md"
+    },
+    {
+      "variant": "research",
+      "from": "docs/umpje/audits/2026-12-09-final/README.md",
+      "target": "f2-publication-mobile.md"
+    },
+    {
+      "variant": "research",
+      "from": "docs/umpje/audits/2026-12-09-final/f3-registration-colorado-followup.md",
+      "target": "f2-publication-mobile.md"
+    }
+  ],
+  "public_content_edited": false,
+  "ledger_edited": false,
+  "formal_guide_approval": false
+}

@@ -1,0 +1,182 @@
+{
+  "review_id": "F3-CO-CS-PDMP-001-final-delta",
+  "reviewer": "/root/pdmp_ri_independent",
+  "review_date": "2026-12-09",
+  "result": "PASS_SCOPED",
+  "scope": "Exact final staged Colorado reporting public wording and single research-ledger cell",
+  "blocking_findings": [],
+  "remaining_recommendations": [],
+  "source_review": "f3-colorado-source-review.json",
+  "snapshots": [
+    {
+      "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/chapter-13.html",
+      "sha256": "55ffa80cd53a453d627d71453763abbdf5568bdffa568319a02a657b629ed753",
+      "bytes": 109272
+    },
+    {
+      "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-main/site/umpje/appendix-a07.html",
+      "sha256": "84c67d6fb1c670fd4b00f339b040cd9c80c6cd0f8cc764331c7ea443058d0580",
+      "bytes": 27921
+    },
+    {
+      "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/chapter-13.html",
+      "sha256": "63bf275bdaf62e516f285b78562c1b9542e43cb814d0e7388be18d0433ab7045",
+      "bytes": 125882
+    },
+    {
+      "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/site/umpje/appendix-a07.html",
+      "sha256": "84c67d6fb1c670fd4b00f339b040cd9c80c6cd0f8cc764331c7ea443058d0580",
+      "bytes": 27921
+    },
+    {
+      "path": "/workspace/scratch/b2201f1f8f8e/reviews/f3-staged-research/docs/umpje/v2/adopter-coverage-v4.json",
+      "sha256": "c471481af334e5ee29802c84408b38271927230928d8211f8bb86c2cfe59eb7a",
+      "bytes": 599297
+    }
+  ],
+  "baseline_heads": {
+    "main": "0f1c4b1086fd3ba098f711d885bfca1b1a0875a7",
+    "research": "3f567813a90ffd59f178e794e25b590b3125921e"
+  },
+  "checks": [
+    {
+      "name": "Source version",
+      "result": "PASS",
+      "finding": "August compilation 12670 is read with the November 30 amendment and current statutes; no false standalone November consolidation claim."
+    },
+    {
+      "name": "Drug scope",
+      "result": "PASS",
+      "finding": "Schedule II–V statement explicitly excludes testosterone; statutory exclusion date retained in detail."
+    },
+    {
+      "name": "Separate clocks",
+      "result": "PASS",
+      "finding": "Ordinary outlet-business-day report, open-day zero, ten-business-day correction and hospital outpatient >24-hour following-day deadlines are distinct."
+    },
+    {
+      "name": "Exceptions",
+      "result": "PASS",
+      "finding": "Hospital/EMS, attestation, granted no-automation waiver and solely IRB/FDA investigational interventional-trial boundaries retained."
+    },
+    {
+      "name": "Receipt trigger",
+      "result": "PASS",
+      "finding": "The recommended 14-day period after receiving OSP registration or DEA license is now explicit in both Chapter 13 variants."
+    },
+    {
+      "name": "Outage separation",
+      "result": "PASS",
+      "finding": "Prescriber-query technical failure is not represented as automatic reporting relief."
+    },
+    {
+      "name": "Scheduled scope",
+      "result": "PASS",
+      "finding": "Colorado remains scheduled for December 16, 2026; no active-adopter, national-number, whole-chapter or objective approval."
+    },
+    {
+      "name": "Public consistency",
+      "result": "PASS",
+      "finding": "Colorado text is consistent between Chapter 13 and A07; detail remains in a closed optional-research disclosure with a unique linked anchor."
+    },
+    {
+      "name": "Ledger delta",
+      "result": "PASS",
+      "finding": "Exactly one cell changes in full-value comparison. Other 1,273 cells, including approval-flag presence/absence, are unchanged."
+    },
+    {
+      "name": "Counts",
+      "result": "PASS",
+      "finding": "698 conditional / 206 HOLD / 370 PENDING; 694 operational plus 4 scheduled conditional; reporting pool 13 conditional and 1 HOLD."
+    }
+  ],
+  "html_delta": [
+    {
+      "branch": "main",
+      "page": "chapter-13.html",
+      "rows": 79,
+      "changed_rows": 1,
+      "only_changed_row": "Colorado reporting",
+      "all_other_table_rows_unchanged": true
+    },
+    {
+      "branch": "main",
+      "page": "appendix-a07.html",
+      "rows": 51,
+      "changed_rows": 1,
+      "only_changed_row": "Colorado reporting",
+      "all_other_table_rows_unchanged": true
+    },
+    {
+      "branch": "research",
+      "page": "chapter-13.html",
+      "rows": 86,
+      "changed_rows": 1,
+      "only_changed_row": "Colorado reporting",
+      "all_other_table_rows_unchanged": true
+    },
+    {
+      "branch": "research",
+      "page": "appendix-a07.html",
+      "rows": 51,
+      "changed_rows": 1,
+      "only_changed_row": "Colorado reporting",
+      "all_other_table_rows_unchanged": true
+    }
+  ],
+  "ledger": {
+    "changed_cells": [
+      {
+        "id": "CS-PDMP-001",
+        "state": "CO",
+        "before": "HOLD",
+        "after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL"
+      }
+    ],
+    "unchanged_cells": 1273,
+    "counts": {
+      "AUTHOR_SOURCE_REVIEW_CONDITIONAL": 698,
+      "HOLD": 206,
+      "PENDING": 370
+    },
+    "conditional_groups": {
+      "operational": 694,
+      "scheduled": 4
+    },
+    "core_approval_field_counts": {
+      "false": 1175,
+      "absent": 99
+    },
+    "no_core_approval_true": true,
+    "CO_core_approval": false,
+    "approved_common_rules": 0,
+    "propositions": 91,
+    "total_cells": 1274,
+    "future_adopters": [
+      {
+        "state": "CO",
+        "start": "2026-12-16"
+      }
+    ],
+    "reporting_pool": {
+      "conditional": 13,
+      "HOLD": 1,
+      "active_reviewed": 12,
+      "future_reviewed": 1
+    }
+  },
+  "approval_limits": [
+    "No full Chapter 13 or PDMP objective-level PASS.",
+    "Four PDMP objectives remain HOLD.",
+    "Separate F3 federal-objective adjudication is outside this review.",
+    "No other Colorado transfer or initial-fill closure.",
+    "No vendor-field or generic reporting-outage approval.",
+    "Exact staged-byte review only; no commit or deployment claim."
+  ],
+  "encoding_observation": {
+    "actual_codepoint": "U+2013",
+    "utf8_hex": "e28093",
+    "literal_backslash_u2013_count": 0,
+    "resolved": "Escaped tool display only; actual ledger is correct."
+  }
+}

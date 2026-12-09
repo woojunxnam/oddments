@@ -1,6 +1,14 @@
 # Independent UMPJE review queue — December 3, 2026
 
-## Latest targeted closure — F2, December 9, 2026
+## Latest targeted closure — F3, December 9, 2026
+
+Apply the [five-override cumulative record](audits/2026-12-09-final/f3-objective-adjudication.json) once to the unchanged frozen register: **73 bounded PASS / 227 HOLD / 0 REVISE**. New F3 closures are **CH21-U03 and CH21-U05** in their frozen FEDERAL scope. Their current sources and exact-draft evidence are in the [F3 follow-up](audits/2026-12-09-final/f3-registration-colorado-followup.md). Preserve the three F2 closures; do not repeat unchanged legal or visual checks.
+
+Only Colorado reporting cell CS-PDMP-001/CO moves to conditional. State totals: **698 conditional / 206 HOLD / 370 PENDING**, including 694 operational and 4 scheduled conditional. Colorado remains scheduled for December 16 with no core approval. CH13-U07–U10 remain HOLD; selected current-source repairs do not complete all jurisdiction, actor, query-outage, reporting or interstate-access requirements. RI reporting and remaining matched query-outage gaps are candidates for the next focused source task; do not expand into new curriculum or bank work.
+
+Licensed USP technical closure still requires authorized current full text. The [publication record](audits/2026-12-09-final/f3-publication.json) and [prior F2 mobile spot checks](audits/2026-12-09-final/f2-publication-mobile.md) are separate technical evidence. No canonical completion, whole-guide approval, common-state rule approval or frozen-question change.
+
+## Historical F2 targeted closure — December 9, 2026
 
 Use the preserved [300-objective baseline](audits/2026-12-09-final/objective_dispositions.json) plus the [three-override cumulative record](audits/2026-12-09-final/f2-objective-adjudication.json). Current counts: **71 bounded PASS / 229 HOLD / 0 REVISE**. CH24-U03, CH24-U10 and CH29-U03 now pass their frozen federal objective following independent source/exact-draft review. Do not repeat these closed delta checks without changed teaching or law.
 
