@@ -1,6 +1,14 @@
 # Independent UMPJE review queue — December 3, 2026
 
-## Latest targeted closure — F3, December 9, 2026
+## Latest targeted closure — F4, December 9, 2026
+
+The [eight-override cumulative record](audits/2026-12-09-final/f4-objective-adjudication.json) gives **76 bounded PASS / 224 HOLD / 0 REVISE**. Newly closed: **CH20-U01, CH20-U02 and CH21-U07**, all frozen FEDERAL objectives. Their source-access/procedural gaps and exact revised teaching were independently resolved; do not reopen the same unchanged claims or require a new state survey for these federal objectives.
+
+State evidence remains **698 conditional / 206 HOLD / 370 PENDING**; no cell changes in F4. The four PDMP objectives remain HOLD, including the residual RI reporting/query-source reconciliation. Licensed USP technical objectives still require authorized current full text and independent technical adjudication. Continue only existing answer-relevant gaps, not new curriculum or bank work.
+
+[F4 evidence and source chain](audits/2026-12-09-final/f4-enforcement-followup.md) · [F4 publication observation](audits/2026-12-09-final/f4-publication.json) · [confirmed parent F3 publication](audits/2026-12-09-final/f3-publication-final.md). No canonical completion, formal guide approval, common-state rule approval or frozen-question change.
+
+## Historical F3 targeted closure — December 9, 2026
 
 Apply the [five-override cumulative record](audits/2026-12-09-final/f3-objective-adjudication.json) once to the unchanged frozen register: **73 bounded PASS / 227 HOLD / 0 REVISE**. New F3 closures are **CH21-U03 and CH21-U05** in their frozen FEDERAL scope. Their current sources and exact-draft evidence are in the [F3 follow-up](audits/2026-12-09-final/f3-registration-colorado-followup.md). Preserve the three F2 closures; do not repeat unchanged legal or visual checks.
 
