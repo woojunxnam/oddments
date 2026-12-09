@@ -1,5 +1,13 @@
 # UMPJE final review and correction record — December 9, 2026
 
+## Latest continuation — F2 (December 9, 2026)
+
+[Targeted PDMP follow-up and independent F1 closure](f2-pdmp-followup.md) · [cumulative adjudication overlay](f2-objective-adjudication.json). **Latest: 71 bounded PASS / 229 HOLD / 0 REVISE.** Three frozen federal objectives (CH24-U03, CH24-U10, CH29-U03) move from HOLD to PASS; the four PDMP objectives stay HOLD. State evidence remains 697 conditional / 207 HOLD / 370 PENDING. Formal whole-guide approval remains HOLD.
+
+The rest of this file and `objective_dispositions.json` preserve the historical 68/232 correction checkpoint. Apply the separately recorded three overrides for current totals. New F2 legal-content hashes, reviewer reports and static QA are linked from the follow-up; publication must be verified for its own new commit.
+
+## Preserved initial final-review record
+
 **Decision: retain the bounded Study Preview. Formal whole-guide approval remains HOLD.** This review completes an independent disposition pass across the frozen 300 objectives and repairs the identified material revision findings. It does not certify every legal statement, state overlay, technical standard or question.
 
 Public baseline: `1078840f63bc3aea2a7afcbfb76fb493bec8434d`. Research baseline: `61aa3b90784a778e232a0c938b8da3739a9130bf`. The previous `dc17174` / `5bc8aec` checkpoint is historical. The previously uncommitted-copy issue had already been resolved before this review. This correction uses each branch's own parent; it does not merge unrelated research content onto main.
