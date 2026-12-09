@@ -94,6 +94,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 
 ## Current snapshot
 
+**December 9 final acceptance audit:** all 31 official terminal outline areas mapped to 300 unique objectives, 40 public baseline HTML files structurally screened, selected federal high-impact rules rechecked, emergency oral follow-up and destruction/telemedicine notes corrected. MD storage/disposal and RI query guidance reconciled. Ledger 696 conditional, 207 HOLD, 371 PENDING. [Final acceptance findings](FINAL_ACCEPTANCE.md). Retain provisional preview; independent review, licensed USP and new deployment verification remain open.
+
 **December 9 matched-source update:** WA Apple Health PDMP query/outage and IA ordinary controlled-storage federal cross-reference conditionally checked; MD pharmacist query confirmed, outage remains held. 694 conditional, 207 HOLD, 373 PENDING. [Final acceptance register](FINAL_ACCEPTANCE.md). No independent approval or question release; licensed USP and current deployment remain separate.
 
 **December 9 remaining-gate check:** ordinary PDMP care-purpose access now has bounded author-source evidence across all 13 operational adopters; VA ordinary CII storage conditionally resolved. NC/WV mandatory-query triggers confirmed but outage rules held. Ledger 692 conditional, 207 HOLD, 375 PENDING. Latest prior production and publication QA green; new release separate. [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) is the sole remaining-work register; independent review and licensed USP remain open.
