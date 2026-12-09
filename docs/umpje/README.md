@@ -94,6 +94,8 @@ Baseline `d2857e74d02ef161257b8ff5d7f1688cd99be56b`: all 26 canonical packets (3
 
 ## Current snapshot
 
+**December 9 remaining-gate check:** ordinary PDMP care-purpose access now has bounded author-source evidence across all 13 operational adopters; VA ordinary CII storage conditionally resolved. NC/WV mandatory-query triggers confirmed but outage rules held. Ledger 692 conditional, 207 HOLD, 375 PENDING. Latest prior production and publication QA green; new release separate. [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) is the sole remaining-work register; independent review and licensed USP remain open.
+
 **December 9 final correction pass:** Part 2 applicability and consent clarified from current §§2.11–.12, .31, .33; DSCSA dated exemption added to A01 (58 rows), Part 2 contrast to A08 (36 rows); marijuana partial-scheduling source rechecked. Public cross-chapter fragment destinations repaired; existing research destinations preserved. [Single remaining-work register](FINAL_ACCEPTANCE.md) updated. No new state-cell or independent approval credit. New publication QA pending.
 
 **December 9 final acceptance checkpoint:** [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) consolidates remaining work without a new phase. All 40 public preview HTML files structurally inspected at 45baa91; its Pages job verified 43 public assets byte-for-byte. A01/A02 CII requester/documentation recall clarified. Corrected stale orientation and appendix availability. Main's missing exam-study-entry anchor restored and regression assertion added. Final independent adjudication and licensed USP access outstanding; no new question or evidence-cell credit.
