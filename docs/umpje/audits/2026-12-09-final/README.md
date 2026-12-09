@@ -1,6 +1,12 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Latest continuation — F2 (December 9, 2026)
+## Latest continuation — F3 (December 9, 2026)
+
+[DEA registration and Colorado reporting](f3-registration-colorado-followup.md) · [cumulative five-override adjudication](f3-objective-adjudication.json) · [post-commit publication](f3-publication.json). **Latest: 73 bounded PASS / 227 HOLD / 0 REVISE.** Only CH21-U03 and CH21-U05 close in this continuation. Colorado reporting gains one conditional evidence cell; totals **698 conditional / 206 HOLD / 370 PENDING**. Colorado remains scheduled for December 16 and Ch13-U07–U10 remain HOLD. Formal whole-guide approval remains HOLD.
+
+The original 68/232 register and F2 overlay remain unchanged historical records. Apply the F3 cumulative overlay once, not both overlays additively. [Archived F2 deployment/mobile evidence](f2-publication-mobile.md) identifies its own prior commit and bounded top-viewport coverage. F3 source, independent exact-draft, static and administrative checks are linked from the follow-up.
+
+## Historical continuation — F2 (December 9, 2026)
 
 [Targeted PDMP follow-up and independent F1 closure](f2-pdmp-followup.md) · [cumulative adjudication overlay](f2-objective-adjudication.json). **Latest: 71 bounded PASS / 229 HOLD / 0 REVISE.** Three frozen federal objectives (CH24-U03, CH24-U10, CH29-U03) move from HOLD to PASS; the four PDMP objectives stay HOLD. State evidence remains 697 conditional / 207 HOLD / 370 PENDING. Formal whole-guide approval remains HOLD.
 

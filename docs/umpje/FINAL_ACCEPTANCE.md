@@ -1,6 +1,19 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current targeted adjudication — F2, December 9, 2026
+## Current targeted adjudication — F3, December 9, 2026
+
+[F3 source/draft review](audits/2026-12-09-final/f3-registration-colorado-followup.md) · [cumulative objective overlay](audits/2026-12-09-final/f3-objective-adjudication.json) · [post-commit publication record](audits/2026-12-09-final/f3-publication.json).
+
+- **73 bounded PASS / 227 HOLD / 0 REVISE out of 300.** Only CH21-U03 and CH21-U05 close in F3. The original frozen 68/232 register and F2's three overrides are preserved; the cumulative overlay applies five overrides once.
+- **698 conditional / 206 HOLD / 370 PENDING = 1,274 state-evidence cells.** Only CS-PDMP-001/CO changes HOLD to conditional. Colorado remains a December 16 scheduled adopter, `core_approval=false`; 694 operational and 4 scheduled conditional. Other 1,273 cells are unchanged. CH13-U07–U10 remain HOLD.
+- Chapter 21/A01 now distinguish EMS 30 days before first delivery from a freight-facility SAC's 30-day response after receipt. Current mobile OTP and research-site statutory boundaries are included. The existing DEA-number paragraph is independently visually verified without changing it.
+- Chapter 13/A07 use Colorado's current compilation plus the November amendment and current statute, with testosterone exclusion and separate ordinary, zero, correction and hospital clocks. State-specific detail remains optional reference.
+- Exactly five public pages change. Final static QA passes 40 HTML pages, 1,652 internal links and 279 table wrappers; preserves 1,565 prior IDs, 189 MA disclosure blocks and 146 recall sections. No frozen question or original MA bank changes.
+- [F2 publication/mobile evidence](audits/2026-12-09-final/f2-publication-mobile.md) records the prior commit's successful deployment and 43-asset check, plus actual four-page 390×844 top-viewport captures. This is bounded mobile evidence, not all-page or interaction coverage. F3's post-commit deployment and CI require their own recorded observation.
+
+**Formal whole-guide acceptance remains HOLD.** Remaining: 227 objective HOLDs; unresolved state/legal scope; authorized complete current USP text and independent technical review; broader responsive/interaction and external-link checks; current applicable CI/publication evidence. Separate AI review is not external professional certification. Earlier checkpoints below preserve their historical evidence boundaries.
+
+## Historical F2 targeted adjudication — December 9, 2026
 
 [F2 follow-up and exact sources](audits/2026-12-09-final/f2-pdmp-followup.md) · [cumulative objective overlay](audits/2026-12-09-final/f2-objective-adjudication.json).
 
@@ -10,7 +23,7 @@
 - Four public pages change: Ch13, Ch24, A07 and index. Static QA covers 40 HTML pages, 1,648 internal links, 278 tables and preservation of existing IDs/MA disclosures/recall sections. No original MA content or frozen question drafts changed. Formal release and canonical verified-complete flags remain held.
 - Parent run [48355341739](https://github.com/woojunxnam/oddments/actions/runs/48355341739) passed the 43-asset UMPJE publication step at 17:01:58 UTC and the prior-failing MA random-quiz step. Other parent checks were running at the last pre-commit observation. New F2 deployment/CI and actual mobile coverage require their own observations.
 
-This section is the latest adjudication. Prior checkpoints below are historical, with their original evidence boundaries. Remaining acceptance gates: 229 objective HOLDs; authorized full USP text and technical adjudication; unresolved state-specific legal scope; actual mobile/interaction and applicable external-link checks; current publication/CI verification. Separate AI review is not external professional certification.
+This section preserves the F2 adjudication. The F3 section above supplies the latest cumulative result. Remaining acceptance gates: 229 objective HOLDs; authorized full USP text and technical adjudication; unresolved state-specific legal scope; actual mobile/interaction and applicable external-link checks; current publication/CI verification. Separate AI review is not external professional certification.
 
 ## Historical F1 author checkpoint — December 9, 2026
 
@@ -18,7 +31,7 @@ This section is the latest adjudication. Prior checkpoints below are historical,
 
 ## Historical 68/232 adjudicated checkpoint — December 9, 2026
 
-This preserved checkpoint superseded the still-earlier progress snapshots below; the F2 section above supplies the current cumulative result. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
+This preserved checkpoint superseded the still-earlier progress snapshots below; the F3 section above supplies the current cumulative result. See the [complete final review record](audits/2026-12-09-final/README.md) and [all 300 objective dispositions](audits/2026-12-09-final/objective_dispositions.json).
 
 - Three fresh independent AI review sessions inspected all 300 frozen objectives at public `1078840f63bc3aea2a7afcbfb76fb493bec8434d` / research `61aa3b90784a778e232a0c938b8da3739a9130bf`. Baseline: 64 PASS, 10 REVISE, 226 HOLD. Every ID is represented exactly once.
 - The ten revision-objective defects were corrected and independently rechecked. Current bounded dispositions: **68 PASS, 0 REVISE, 232 HOLD**. Six corrected objectives retain a wider source/teaching HOLD. This is not whole-guide approval or promotion of canonical `verified_complete` flags.
