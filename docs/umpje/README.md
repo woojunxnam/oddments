@@ -1,8 +1,10 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-08 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-09 | Language: English | Status: provisional Study Preview; formal question release pending.
 
 ## Current snapshot
+
+**December 9 final acceptance checkpoint:** [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) consolidates remaining work without a new phase. All 40 preview HTML files structurally inspected at 45baa91; prior Pages job verified 43 public assets byte-for-byte. A01/A02 CII requester/documentation recall clarified; orientation and navigation status corrected. Missing exam-study-entry anchor restored on existing focused-study link, regression assertion added. Final independent adjudication and licensed USP access outstanding; no new question or evidence-cell credit.
 
 Grouped F1/F2/F3 closeout: Florida CII upper bound and sterile USP incorporation advanced to bounded conditional; 685/1,274 conditional, 206 HOLD, 383 PENDING. Four held-only objective teaching locations checked; canonical and independent gates remain. [Evidence and finite completion gates](v2/batches/v4-1-f1f2-f3-closeout.md).
 
@@ -38,7 +40,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 
 | Chapter | Topic | Status |
 |---:|---|---|
-| 00 | Orientation and study guide | Planned |
+| 00 | [Orientation and study guide](https://woojunxnam.github.io/oddments/umpje/chapter-00.html) | Partial preview in source |
 | 01 | [Scope of Pharmacy Practice](https://woojunxnam.github.io/oddments/umpje/chapter-01.html) | Partial preview in source |
 | 02 | [Pharmacy Personnel](https://woojunxnam.github.io/oddments/umpje/chapter-02.html) | Partial preview in source |
 | 03 | [FDA and Drug Regulation](https://woojunxnam.github.io/oddments/umpje/chapter-03.html) | Partial preview |
@@ -69,7 +71,7 @@ The curriculum follows the NABP-aligned planning matrix, not the order in which 
 | 28 | [Pharmacy Technology and Automation](https://woojunxnam.github.io/oddments/umpje/chapter-28.html) | Partial preview |
 | 29 | [Storage, Handling and Security](https://woojunxnam.github.io/oddments/umpje/chapter-29.html) | Partial preview in source |
 
-**Memorization appendices (planned):** A01 Numbers and Deadlines; A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
+**Memorization appendices (8/8 partial previews):** A01 Numbers and Deadlines; A02 Required Elements; A03 Personnel Authority Matrix; A04 DEA Forms Master Table; A05 Drug Schedule Master List; A06 Compounding Master Tables; A07 Federal vs. State Principles; A08 Exceptions and Confusable Rules.
 
 ## Reusable authoring skills and workflow
 

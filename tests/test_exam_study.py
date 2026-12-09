@@ -118,6 +118,8 @@ def test_artifacts_are_deterministic_and_source_linked():
 def test_unified_hub_and_retired_return_route():
     main=(ROOT/'site/index.html').read_text()
     assert 'href="notes/#study"' in main and 'href="#learn"' in main
+    assert main.count('id="exam-study-entry"') == 1
+    assert 'id="exam-study-entry" href="notes/#study"' in main
     index=(ROOT/'site/notes/index.html').read_text()
     assert 'href="#study"' in index and 'href="#return"' not in index
     assert "link('./#learn','노트','om-study')" in (ROOT/'site/assets/learning-tools.js').read_text()
