@@ -4,6 +4,8 @@ Updated: 2026-12-09 | Language: English | Status: provisional Study Preview; for
 
 ## Current snapshot
 
+**December 9 remaining-gate check:** ordinary PDMP care-purpose access now has bounded author-source evidence across all 13 operational adopters; VA ordinary CII storage conditionally resolved. NC/WV mandatory-query triggers confirmed but outage rules held. Ledger 692 conditional, 207 HOLD, 375 PENDING. Latest prior production and publication QA green; new release separate. [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) is the sole remaining-work register; independent review and licensed USP remain open.
+
 **December 9 final correction pass:** Part 2 applicability and consent clarified from current §§2.11–.12, .31, .33; DSCSA dated exemption added to A01 (58 rows), Part 2 contrast to A08 (36 rows); marijuana partial-scheduling source rechecked. Restored three broken cross-chapter fragment destinations. [Single remaining-work register](FINAL_ACCEPTANCE.md) updated. No new state-cell or independent approval credit. New publication QA pending.
 
 **December 9 final acceptance checkpoint:** [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md) consolidates remaining work without a new phase. All 40 preview HTML files structurally inspected at 45baa91; prior Pages job verified 43 public assets byte-for-byte. A01/A02 CII requester/documentation recall clarified; orientation and navigation status corrected. Missing exam-study-entry anchor restored on existing focused-study link, regression assertion added. Final independent adjudication and licensed USP access outstanding; no new question or evidence-cell credit.
