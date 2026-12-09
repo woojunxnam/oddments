@@ -56,7 +56,35 @@ def check(site):
     assert "location.replace(location.href.split('#')[0]+'#refresh')" in (site / "notes/notes.js").read_text(encoding="utf-8")
     print(f"Study hub: {len(parser.links)} link references, 33 topics, A–H form routes, preserved legacy controls.")
 
+
+def check_umpje(site):
+    folder = site / "umpje"
+    pages = {p.name: p for p in folder.glob("*.html")}
+    expected = {"index.html", "ma-comparisons.html"} | {f"chapter-{i:02d}.html" for i in range(30)} | {f"appendix-a{i:02d}.html" for i in range(1, 9)}
+    assert expected <= pages.keys(), f"Missing UMPJE pages: {sorted(expected - pages.keys())}"
+    parsed = {}
+    for name, path in pages.items():
+        reader = HubParser()
+        reader.feed(path.read_text(encoding="utf-8"))
+        parsed[name] = reader
+    checked = 0
+    for name, reader in parsed.items():
+        for link in reader.links:
+            u = urlsplit(link)
+            if u.scheme or u.netloc:
+                continue
+            target = (folder / u.path).resolve() if u.path else pages[name].resolve()
+            if target.parent != folder.resolve() or target.suffix != ".html":
+                continue
+            assert target.name in parsed, f"{name}: missing UMPJE target {link}"
+            if u.fragment:
+                assert u.fragment in parsed[target.name].ids, f"{name}: missing UMPJE anchor {link}"
+            checked += 1
+    print(f"UMPJE: {len(parsed)} HTML pages, {checked} internal HTML references checked.")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path, default=Path(__file__).resolve().parents[1] / "site")
-    check(parser.parse_args().site)
+    args = parser.parse_args()
+    check(args.site)
+    check_umpje(args.site)
