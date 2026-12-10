@@ -1,6 +1,17 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current targeted adjudication — F4, December 9, 2026
+## Current author follow-up — F5, December 10, 2026
+
+[F5 source correction and decision traces](audits/2026-12-09-final/f5-arizona-pdmp-followup.md) · [F4 exact-head publication observation](audits/2026-12-09-final/f4-publication-final.json).
+
+- Corrected the Arizona ordinary CII query trigger, actor-specific exception scope, outage documentation and delegation under the September 12, 2026 amended law. The older Board FAQ is not used as the current statutory trigger. Synchronize Chapter 13/A07 Colorado reporting status references with F3.
+- **76 bounded PASS / 224 HOLD / 0 REVISE** remains the F4 independent disposition. No new independent reviewer session has occurred. CH13-U07–U10 retain HOLD; no canonical or question release changes.
+- Recounted the V4 adopter ledger: **698 conditional / 206 HOLD / 370 PENDING**. No cell status changes. The older source matrix is not the authoritative V4 count.
+- F4 Pages run 48374230258 completed successfully for its exact commit, including the UMPJE publication check. F5 needs its own post-commit observation. Licensed USP, full scope and broader QA remain held.
+
+**Formal acceptance remains HOLD.**
+
+## Historical targeted adjudication — F4, December 9, 2026
 
 [F4 source/draft review](audits/2026-12-09-final/f4-enforcement-followup.md) · [cumulative objective overlay](audits/2026-12-09-final/f4-objective-adjudication.json) · [post-commit publication](audits/2026-12-09-final/f4-publication.json).
 

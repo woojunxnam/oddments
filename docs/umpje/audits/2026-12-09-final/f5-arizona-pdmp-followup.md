@@ -1,0 +1,26 @@
+# F5 — Arizona PDMP current-law correction and publication checkpoint
+
+Reviewed December 10, 2026 (America/New_York). **Study Preview only; formal acceptance remains HOLD.** This is an author-level current-primary-source correction, not a fresh independent review. No objective PASS is promoted; the F4 cumulative overlay remains 76 bounded PASS / 224 HOLD / 0 REVISE out of 300. No questions, canonical completion flags, MA material or common-state approvals change.
+
+## Material correction
+
+The chaptered [HB 2434, 2026 chapter 94, §§4–6](https://www.azleg.gov/legtext/57leg/2R/laws/0094.htm) was approved June 4 and filed June 5, 2026. The legislature's [general effective date](https://www.azleg.gov/general-effective-dates/) is September 12, 2026. The current [§36-2606](https://www.azleg.gov/ars/36/02606.htm) matches the enacted revision. The older [Board dispensing-pharmacist FAQ](https://pharmacypmp.az.gov/dispensing-pharmacist-registration-faq) still describes a new-course-only trigger; the enacted law removed that limitation.
+
+- Ordinary human outpatient CII dispensing: subsection (F) now requires the preceding twelve-month report before dispensing; the old new-course-only wording does not survive. The statute also addresses technician/intern dispensing at a remote site. Do not treat delegate status as dispensing authority.
+- Subsection (E) separately requires the prescriber to obtain the report before issuing covered CII–IV opioid-analgesic/benzodiazepine prescriptions and subsequent prescribed refills. The exemptions in (G) and integrated-record provision in (I) expressly reference (E); do not silently extend them to the dispenser's (F) duty. The complete setting-specific and veterinary interaction and current Board implementation remain HOLD.
+- Subsection (L) covers unavailable, suspended or untimely central system access and requires recording attempted access date/time under the Board process. A PDMP outage is not a dispensing legitimacy waiver or a Florida three-day cap.
+- [§36-2604(C),(D),(H),(I)](https://www.azleg.gov/ars/36/02604.htm) distinguishes permissible purposes from unrelated access, identifies same-employer pharmacy technician trainee, licensed technician and intern pathways, and requires deactivation within five business days of employment-status change, delegate request or improper use. Under §36-2606(D) individuals use their own assigned identifier. No unrestricted sharing.
+- [§36-2608(A)–(D)](https://www.azleg.gov/ars/36/02608.htm) separates ordinary one-business-day-from-sale reporting and zero transactions from the 2027 field transition. Through June 30, 2027 the statutory date field is dispensing date; from July 1, 2027 filled and sold dates apply. The former statutory manual-report waiver text was removed; do not rely on the old waiver without separately resolving current implementing authority. Direct administration, samples, wholesale distribution and specified facility/OTP exclusions are separately scoped; the medical-practitioner facility supply exception is limited to 72 hours and at most two such cycles within 15 days.
+- The reporting paragraph in Ch13 and A07's old Colorado unresolved-version phrase contradicted F3's conditional reporting row. Align with the verified authoritative V4 adopter ledger: CS-PDMP-001 is 13 conditional (12 active + scheduled CO) and RI HOLD. Query/outage is 4 conditional / 4 HOLD / 6 pending. Access is 13 active conditional, scheduled CO pending.
+
+## Examiner-first decision traces (not new scored questions)
+
+Repeat CII prescription for established treatment, ordinary AZ community patient: the old course-start-only FAQ is not the operative statutory trigger. If the database is unavailable, distinguish (L)'s attempted-access record from reporting and prescription-validity duties. If a technician's employment changes, determine who deactivates the account and the five-business-day clock, rather than reusing credentials. If the question concerns a sale or submission, identify reporting instead of the pre-dispensing query. These named-state examples stay in the optional comparison; no national clock is inferred.
+
+## Scope and evidence controls
+
+CH13-U07 (access/privacy), U08 (reporting), U09 (mandatory query/delegation), U10 (interstate access) remain HOLD. AZ cells CS-PDMP-001/002/003 receive author detail only; no status change or independent credit. The current V4 ledger is `docs/umpje/v2/adopter-coverage-v4.json` on the research branch: 91 propositions x 14 jurisdictions, independently *recounted by this author* from cell status values, 698 conditional / 206 HOLD / 370 PENDING. The older common-state matrix has a different evidence population/version and must not be substituted for the V4 count. Preserve its historical evidence and correct the stale AZ query entry in research. No expansion into unverified state exemptions. Source links are official HTML, checked December 10; no new local original-file archive or independent professional review claimed.
+
+## Publication
+
+F4 exact-head Pages run 48374230258 completed successfully, including Verify published UMPJE Study Preview pages; see [F4 observed publication](f4-publication-final.json). F5 requires its own current deployment/CI check. Actual mobile and complete external link checks are not part of this author's targeted check.
