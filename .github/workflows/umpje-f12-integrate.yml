@@ -1,0 +1,71 @@
+name: UMPJE F12 exact integration staging
+on:
+  push:
+    branches: [umpje-v2-scope-reset]
+    paths: [.github/workflows/umpje-f12-integrate.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml
+      - name: Validate and create separate candidate commits
+        env:
+          EXPECTED_MAIN: 0ce1421bbf51c35b6ed0b6ba07cba39ca81285b4
+          PAYLOAD_SHA: 7207b174064a132e79e713afe809a3d50640e655fd5b3240f41aa5268bc99f0e
+        run: |
+          set -euo pipefail
+          git fetch origin main umpje-v2-scope-reset
+          test "$(git rev-parse origin/main)" = "$EXPECTED_MAIN"
+          test "$(git rev-parse origin/umpje-v2-scope-reset)" = "$GITHUB_SHA"
+          TOOLS="$GITHUB_WORKSPACE/docs/umpje/audits/2026-12-09-final/f12-integration-tools"
+          cat "$TOOLS/payload.xz.1" "$TOOLS/payload.xz.2" "$TOOLS/payload.xz.3" > /tmp/f12-payload.xz
+          printf '%s  %s\n' "$PAYLOAD_SHA" /tmp/f12-payload.xz | sha256sum -c -
+          mkdir -p /tmp/f12-evidence
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git worktree add --detach /tmp/f12-main "$EXPECTED_MAIN"
+          git worktree add --detach /tmp/f12-research "$GITHUB_SHA"
+          STATE=/tmp/f12-research/docs/umpje/v2/adopter-coverage-v4.json
+          python "$TOOLS/integrate.py" /tmp/f12-main main /tmp/f12-payload.xz --state-file "$STATE" --payload-sha256 "$PAYLOAD_SHA" | tee /tmp/f12-evidence/main-integration.txt
+          python "$TOOLS/integrate.py" /tmp/f12-research research /tmp/f12-payload.xz --state-file "$STATE" --payload-sha256 "$PAYLOAD_SHA" | tee /tmp/f12-evidence/research-integration.txt
+          for side in main research; do
+            git -C /tmp/f12-$side add docs/umpje site/umpje
+            git -C /tmp/f12-$side diff --cached --check
+            git -C /tmp/f12-$side commit -m 'UMPJE F12: integrate verified federal decisions, preserve correction HOLDs'
+          done
+          python - <<'PY'
+          import json,pathlib,subprocess,os
+          def git(root,*args): return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()
+          result={}
+          audit='docs/umpje/audits/2026-12-09-final/'
+          for side in ['main','research']:
+            root=pathlib.Path('/tmp/f12-'+side)
+            qa=json.loads((root/audit/'f12-integration-qa.json').read_text())
+            expected=set(qa['changed_files'])|{audit+'f12-integration-qa.json'}
+            changed=set(git(root,'diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())
+            assert changed==expected,(side,changed^expected)
+            result[side]={'parent':git(root,'rev-parse','HEAD^'),'commit':git(root,'rev-parse','HEAD'),'branch':'audit/umpje-f12-'+side+'-'+os.environ['GITHUB_RUN_ID'],'changed_files':sorted(changed),'full_tree_outside_allowlist_unchanged':True,'counts':qa['counts']}
+            pathlib.Path('/tmp/f12-evidence/'+side+'-qa.json').write_text(json.dumps(qa,indent=2))
+          pathlib.Path('/tmp/f12-evidence/candidate-commits.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+          git -C /tmp/f12-main push origin HEAD:refs/heads/audit/umpje-f12-main-$GITHUB_RUN_ID
+          git -C /tmp/f12-research push origin HEAD:refs/heads/audit/umpje-f12-research-$GITHUB_RUN_ID
+          git -C /tmp/f12-main archive --format=zip --output=/tmp/f12-evidence/main-reviewed-source.zip HEAD docs/umpje site/umpje
+          git -C /tmp/f12-research archive --format=zip --output=/tmp/f12-evidence/research-reviewed-source.zip HEAD docs/umpje site/umpje
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umpje-f12-integration-evidence
+          path: /tmp/f12-evidence/
+          retention-days: 7
+          if-no-files-found: warn
