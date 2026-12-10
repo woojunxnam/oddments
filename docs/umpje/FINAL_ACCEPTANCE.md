@@ -1,6 +1,14 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F12 federal continuation — December 10, 2026
+## Current F13 independent closure — December 10, 2026
+
+**127 bounded PASS / 173 HOLD / 0 REVISE out of 300.** F13 adds 16 accepted federal objectives to F12's 111 PASS. The fourteen already-corrected F11/F12 objectives now have separate exact-text review; they are no longer waiting merely for an independent reviewer. Telemedicine required one finite EPCS exception correction, independently checked after the reviewer proposed it. The latest marijuana court order and separate hemp effective-date transition were incorporated and independently accepted. The existing A05 catalogue received row-level product/formulation/schedule review; no new catalogue entries were added.
+
+Remaining HOLD by original scope: federal 1, common-state principles 22, state-specific 53, mixed 67 and professional standards 30. The state evidence ledger remains **706 conditional / 210 HOLD / 358 PENDING out of 1,274**. The 300 original objective IDs/scopes, prior PASS decisions, 272 frozen question drafts and original Massachusetts materials are preserved. **Formal whole-guide approval remains HOLD; Study Preview continues.** These counts are legal-review dispositions, not an exam-readiness percentage.
+
+[Independent review](audits/2026-12-09-final/f13-independent-closure.md) · [All 300 dispositions](audits/2026-12-09-final/f13-objective-adjudication.json) · [Integration checks](audits/2026-12-09-final/f13-integration-qa.json). Current-commit CI and live publication are tracked separately; a source commit alone is not deployment evidence.
+
+## Historical F12 federal continuation — December 10, 2026
 
 **111 bounded PASS / 189 HOLD / 0 REVISE out of 300.** Actual full-register reconciliation integrates F11's fourteen earlier acceptances and five additional federal acceptances. All 300 original IDs/scopes and prior decisions are preserved; 43 unique cumulative overrides are applied once. Twelve F11 author corrections and two new F12 teaching additions remain HOLD for genuinely separate exact-text review. This continuation is not independent approval of its own edits.
 
