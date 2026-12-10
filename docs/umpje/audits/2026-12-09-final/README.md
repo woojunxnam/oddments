@@ -1,6 +1,15 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Current F7 follow-up — December 10, 2026
+## Current F8 independent closure — December 10, 2026
+
+**90 bounded PASS / 210 HOLD / 0 REVISE out of 300.** Fourteen existing FEDERAL objectives in Chapters 22–24 pass after current-source and final exact-draft independent review. Their original scope is unchanged; separate state/mixed obligations remain open. R-0063 version 2 corrects the immediate-administration residue exception; no formal release flags or question data change.
+
+State evidence remains **706 conditional / 210 HOLD / 358 PENDING out of 1,274**. F7's five AZ/KS/MD improvements are independently rechecked without being counted again. MD/NC/WV query-outage gaps remain explicitly unresolved; no applicable pharmacist waiver was established. Current USP authorized text and whole-guide approval remain open.
+
+[Closure evidence and corrections](f8-independent-closure.md) · [Cumulative objective decisions](f8-objective-adjudication.json) · [Exact-content/static checks](f8-static-qa.json) · [Publication observation](f8-publication.json).
+
+
+## Historical F7 author follow-up — December 10, 2026
 
 Fourteen frozen FEDERAL objectives (CH22-U02/U03/U04/U05/U08/U09/U10; CH23-U06/U07/U08; CH24-U02/U06/U07/U09) received targeted author-source and teaching-boundary review. Five pending AZ/KS/MD inventory cells now have conditional primary-source evidence. Independent objective disposition remains 76 PASS / 224 HOLD / 0 REVISE. State ledger: 706 conditional / 210 HOLD / 358 PENDING (1,274 total). No formal release or question changes.
 
@@ -107,3 +116,4 @@ The state-evidence ledger remains **696 conditional / 207 HOLD / 371 PENDING = 1
 | Practice and privacy | [Report](practice_review.md) · [Complete JSON, gzip](practice_review.json.gz) | [Report](practice_delta_review.md) · [JSON](practice_delta_review.json) |
 
 The original baseline JSON files are gzip-compressed without changing their contents; the readable Markdown reports retain the individual objective reasoning. A publication link was adjusted to the compressed JSON filename without changing its findings. The consolidated [300-objective JSON](objective_dispositions.json) and [TSV](objective_dispositions.tsv) separate baseline disposition, correction outcome and residual boundary. Final asset hashes are in [public_asset_manifest.json](public_asset_manifest.json). Index progress wording was updated after the reviewer's hash snapshot; this administrative status-only delta is separately author-checked.
+
