@@ -1,0 +1,19 @@
+# F9 — Federal HOLD review: FDA, PPPA and HIPAA
+
+Reviewed 2026-12-10 ET. **92 bounded PASS / 208 HOLD / 0 REVISE**. State ledger unchanged: 706 conditional / 210 HOLD / 358 PENDING. This fresh session reviews existing teaching independently of its original authorship; it is not external professional certification.
+
+## Two existing-content acceptances
+
+- CH03-U06: Chapter 03 R-0379/R-0380, gap-c2-03 and product summary; Chapter 19 R-0121. [21 CFR 7.40](https://www.ecfr.gov/current/title-21/section-7.40) and [7.3(g),(j),(k)](https://www.ecfr.gov/current/title-21/section-7.3) establish voluntary firm recalls, urgent FDA requests and possible court action, recall versus withdrawal versus unreleased stock recovery. [21 USC 360bbb-8d](https://uscode.house.gov/us/usc/t21/s360bbb-8d/) confirms consultation opportunity, immediate stop order, hearing opportunity within 10 days, subsequent vacating/continuing/recall, risk assessment and notification. [42 USC 262(d)](https://uscode.house.gov/us/usc/t42/s262/) confirms immediate recall order for licensed biologic presenting an imminent or substantial hazard. Existing text distinguishes these authorities; no universal compulsory drug recall rule.
+- CH15-U02: Chapter 15 R-0176/R-0177. [15 USC 1473(b)](https://uscode.house.gov/us/usc/t15/s1473/) and [16 CFR 1701.1(b)–(d)](https://www.ecfr.gov/current/title-16/chapter-II/subchapter-E/part-1701/section-1701.1) establish purchaser request or prescriber direction. [CPSC staff guide January 2023 p.12](https://www.cpsc.gov/s3fs-public/PoisonPreventionPackagingAGuideforHealthcareProfessionals.pdf) confirms purchaser's explicit all-prescriptions request, no inference from a single prescription, recommended reconfirmation, and prescriber direction limited to that prescription/refills. Writing and reconfirmation are not universal federal mandates. State overlays remain separate.
+
+Pinned main: fc3bd8047b6f7bb40bc3a54a2bfb3026e7ad0eb9; Chapter 03 5ef057667c212df246f2b7628bab7138a7a426e0, Chapter 15 9b44fdb7b5764cfea7c01eeb4b5e30701e2f3577, Chapter 19 9792ffbed9d745615e462d200716c5326d707190. Research input head 7f2f1ab11d1c8c8fcd625c17c02946177a084e10; same Chapter 03/15 blobs, Chapter 19 0c24ea6d848128a1f3694efb7e241b818490e259. Reviewed anchors preserved.
+
+## Four revised objectives remain HOLD
+
+- CH03-U07: [21 USC 360bbb-3(e)–(h), (l)](https://uscode.house.gov/us/usc/t21/s360bbb-3/) — add information conditions, waiver limits, end of authorization and narrow already-treated continuation exception. Product letters and current status remain separate.
+- CH03-U13: [21 USC 353(c),(d)](https://uscode.house.gov/us/usc/t21/s353/) — clarify authorized recipient, written request, receipt, 3-year records, annual inventory and loss reporting. Part 203 detail and donation branches remain held.
+- CH08-U08: [45 CFR 164.402–414](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D) — add unsecured PHI, substitute notices, oral/written law-enforcement delay and proof duty. State breach law remains separate.
+- CH15-U03: [16 CFR 1700.14(a)(16),(30)](https://www.ecfr.gov/current/title-16/chapter-II/subchapter-E/part-1700/section-1700.14) — clarify acetaminophen exceptions and Rx-to-OTC grandfather condition. CPSC staff guide p.11 confirms no blanket institutional-use exemption. Full product coverage remains held.
+
+OLRC currency displayed Dec 2, 2026 except 360bbb-8d Nov 23 (also retrieved in Dec 2 Part E). eCFR titles 16, 21 and 45 displayed Dec 7–8, 2026. CPSC pp.11–12 visually checked. No independent exact-draft review of new teaching is claimed. No change to frozen curriculum, canonical release flags, questions, state ledger, USP or formal approval. Recount: 300 IDs, 24 cumulative overrides, 36 federal HOLDs. Targeted checks preserve IDs and accepted rule text; full browser and CI verification not performed in this review.
