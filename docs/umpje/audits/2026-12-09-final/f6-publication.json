@@ -1,8 +1,134 @@
 {
-  "as_of": "2026-12-10",
   "phase": "F6",
-  "status": "PENDING_NEW_CONTENT_COMMIT",
-  "parent_main_commit": "bd19f0b467f40b612c1ff9bcd2b25bcf4495e751",
-  "parent_research_commit": "c59d7477715756bf2359d5fb2d43a049c4ccacee",
-  "note": "The content commit has not yet been published when this placeholder is written. Follow-up observation will identify the exact content commit and run; no success inferred from earlier runs."
+  "as_of": "2026-12-10",
+  "content_commits": {
+    "main": "6f440d21cce7bdd7d2d935b9efb2671c87c80c65",
+    "research": "c055ce4b8bf840053470db016821f62612057d18"
+  },
+  "content_trees": {
+    "main": "ffee312be1d5f175a5b8c3fea0970ff888508de2",
+    "research": "aefe02fe3d54db8ccb630de647d056c769ba730e"
+  },
+  "saved_content_verification": {
+    "method": "GitHub commit-file Git blob SHAs matched the prepared exact content for every path.",
+    "main_files": 13,
+    "research_files": 14,
+    "result": "PASS"
+  },
+  "learner_files": [
+    {
+      "path": "site/umpje/appendix-a07.html",
+      "git_blob_sha": "b7d92d53e05f18e30e0843ea12c4c97204c8c5ba",
+      "sha256": "8b9fe6b0582d7bf0bf5cd24b583cede9a7f2ce53ee8a7b2cb5f51ba343ab1f96"
+    },
+    {
+      "path": "site/umpje/chapter-13.html",
+      "git_blob_sha": "f992cc6afab12274b9626bb87644e6269136bb74",
+      "sha256": "d28fc63b687f5ac8dfd57c5121acbe8fadfdda9d5c0389189ddf36bbb3bb1192"
+    },
+    {
+      "path": "site/umpje/index.html",
+      "git_blob_sha": "2b10a363c20d885fec0a61d629ecdf01c04c4001",
+      "sha256": "4ef30bc6266618f4f256dd5ca3248598c7047b4544d7ee338327405e1d3668ea"
+    }
+  ],
+  "objective_dispositions": {
+    "PASS": 76,
+    "HOLD": 224,
+    "REVISE": 0,
+    "source": "f4-objective-adjudication.json",
+    "changed_by_F6": false
+  },
+  "state_evidence": {
+    "conditional": 701,
+    "HOLD": 210,
+    "PENDING": 363,
+    "total": 1274
+  },
+  "pdmp_state_evidence": {
+    "conditional": 33,
+    "HOLD": 9,
+    "PENDING": 0,
+    "total": 42,
+    "scope": "Cumulative initial assessment; not all 42 freshly reverified in F6"
+  },
+  "static_checks": {
+    "record": "f6-static-qa.json",
+    "result": "PASS"
+  },
+  "exact_draft_reviews": [
+    "f6-review-az-co-nc.md",
+    "f6-review-five-states.md",
+    "f6-review-wv-ri-scope.md"
+  ],
+  "limits": [
+    "Study Preview remains the release tier; whole-guide formal acceptance remains HOLD.",
+    "Static preservation checks and source review are not a new full mobile or interactive-browser audit.",
+    "Original MA material and frozen 272 UMPJE question drafts were outside the F6 write set."
+  ],
+  "observed_at_utc": "2026-12-10 13:16:32 UTC",
+  "status": "CONTENT_SAVED_PAGES_QUEUED_AT_OBSERVATION",
+  "pages": {
+    "run_id": 48552524396,
+    "run_url": "https://github.com/woojunxnam/oddments/actions/runs/48552524396",
+    "head_sha": "6f440d21cce7bdd7d2d935b9efb2671c87c80c65",
+    "status": "pending",
+    "conclusion": null,
+    "new_content_publication_verified": false,
+    "new_content_public_byte_verification": "NOT_YET_RUN",
+    "committed_verifier_asset_scope": 43,
+    "live_verified_asset_count": null,
+    "queue": {
+      "workflow": "pages.yml",
+      "concurrency_group": "pages",
+      "cancel_in_progress": false,
+      "preceding_run_id": 48548952346,
+      "preceding_head_sha": "bd19f0b467f40b612c1ff9bcd2b25bcf4495e751",
+      "preceding_job_status": "in_progress",
+      "preceding_active_steps": [
+        {
+          "number": 27,
+          "name": "Verify published Form H assets and isolated exam behavior"
+        }
+      ],
+      "preceding_failed_steps": [],
+      "note": "Earlier-run publication success is not substituted for this F6 content commit. No workflow was cancelled or altered."
+    }
+  },
+  "ci_at_observation": [
+    {
+      "id": 48552524781,
+      "name": "QA",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48552524396,
+      "name": "Deploy MPJE preview to Pages",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 48552524556,
+      "name": "Refresh cards and site navigation QA",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 48552524281,
+      "name": "Online practice release QA",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "direct_public_read": {
+    "method": "Web search reader, main index and cache-busted Chapter 13 URL",
+    "result": "Unavailable through this tool; no live content conclusion inferred."
+  },
+  "documentation_followup": {
+    "scope": "This observation record only",
+    "learner_assets_changed": false,
+    "pages_trigger": "The existing Pages workflow filters site and specified build paths; this docs-only record does not alter learner bytes or require a new learner-content release."
+  },
+  "next_verification": "Observe run48552524396 for the exact head SHA, successful Deploy to GitHub Pages and Verify published UMPJE Study Preview pages steps. Record later CI conclusions separately; do not retroactively label this snapshot as completed."
 }
