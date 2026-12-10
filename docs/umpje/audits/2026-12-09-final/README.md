@@ -1,6 +1,12 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Current F13 independent closure — December 10, 2026
+## Current F14-A1 personnel, scope and vaccination source continuation — December 10, 2026
+
+**127 bounded PASS / 173 HOLD / 0 REVISE out of 300 — unchanged.** Five separate state evidence cells move to conditional: MT CPA; IA continuity; MD, NC and RI immunization records. The state ledger is **711 conditional / 209 HOLD / 354 PENDING out of 1,274**. Eight open objective rows have more precise follow-up actions. This is author-source verification of new material, not independent adjudication; no existing PASS or frozen scope has changed. Formal whole-guide acceptance remains HOLD.
+
+[F14 source review](f14-personnel-scope-source-review.md) · [State delta](f14-state-evidence-delta.json)
+
+## Historical F13 independent closure — December 10, 2026
 
 **127 bounded PASS / 173 HOLD / 0 REVISE out of 300.** F13 adds 16 accepted federal objectives to F12's 111 PASS. The fourteen already-corrected F11/F12 objectives now have separate exact-text review; they are no longer waiting merely for an independent reviewer. Telemedicine required one finite EPCS exception correction, independently checked after the reviewer proposed it. The latest marijuana court order and separate hemp effective-date transition were incorporated and independently accepted. The existing A05 catalogue received row-level product/formulation/schedule review; no new catalogue entries were added.
 
