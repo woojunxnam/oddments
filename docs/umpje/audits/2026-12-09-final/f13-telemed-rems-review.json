@@ -1,0 +1,465 @@
+{
+  "report_id": "F13-telemed-rems-independent",
+  "reviewer": "/root/f13_telemed_rems_review",
+  "review_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "repository": "woojunxnam/oddments",
+  "pins": {
+    "main": "d8d5a4e38b7306378de11712a1823ee100804bac",
+    "research": "d39e8180d4f391e816fd81b41c57352a7e6034c4"
+  },
+  "method": "Separate reviewer reopened official primary texts, read frozen and F12 evidence and exact pinned learner fragments; no shared learner file, cumulative ledger, question bank or remote branch edited.",
+  "standards_read": [
+    "docs/umpje/FINAL_CLOSURE_PROTOCOL_V2.md",
+    "docs/umpje/VERIFICATION_STANDARD_V1_2.md",
+    "docs/umpje/VERIFICATION_STANDARD_V1_1.md",
+    "docs/umpje/AUTHORING_AND_VERIFICATION.md"
+  ],
+  "evidence_read": [
+    "docs/umpje/audits/2026-12-09-final/controlled_review.json.gz",
+    "docs/umpje/audits/2026-12-09-final/objective_dispositions.json",
+    "docs/umpje/audits/2026-12-09-final/f12-federal-continuation.md",
+    "docs/umpje/audits/2026-12-09-final/f12-source-register.json",
+    "docs/umpje/audits/2026-12-09-final/f12-objective-adjudication.json",
+    "docs/umpje/closure-worklist-v2.json"
+  ],
+  "exact_text_evidence_file": "/workspace/scratch/bf03e8faa286/reviews/f13-sources/pinned-fragments.json",
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH11-U07",
+      "frozen_scope": "FEDERAL",
+      "objective": "Telemedicine, in-person evaluation and current temporary or permanent exceptions",
+      "original_hold_reason": "Retain held-only R-0069 and date-sensitive limits; do not grant blanket telemedicine or audio-only approval.",
+      "official_disposition_before_integration": "HOLD",
+      "decision": "REVISE",
+      "secondary_status": "REVIEW_READY",
+      "decision_rationale": "Independently accept unchanged current OUD/VA teaching and bounded future notice. One finite future EPCS sentence should expressly preserve the applicable LTC/hospice state exception. This reviewer authored that correction and cannot independently approve it. Root subsequently reported direct independent source verification of the proposed delta; integrator may adjudicate PASS after exact integration.",
+      "scope_preserved": "Original federal objective remains intact. The future table expressly identifies a bounded change notice, not a complete operational manual. Its unspecified detailed eligibility procedures are not being falsely approved. Canonical R-0069 and formal question release are separate gates.",
+      "pinned_text": [
+        {
+          "branch": "main",
+          "commit": "d8d5a4e38b7306378de11712a1823ee100804bac",
+          "path": "site/umpje/chapter-11.html",
+          "blob_sha": "c6bb20f4654349a790bba4f03c83083723f3e631",
+          "file_sha256": "2306028cfc687922d62be40fc2a9bd02a835f173427185aaca8293bdb679dfd7",
+          "anchor": "v2-telemedicine-watch-11",
+          "fragment_sha256": "0eff2ae76cb81d8b263060953c121f9d19a302357daf56dcc6076a68ea1022dc",
+          "start_line": 156,
+          "end_line": 166
+        },
+        {
+          "branch": "research",
+          "commit": "d39e8180d4f391e816fd81b41c57352a7e6034c4",
+          "path": "site/umpje/chapter-11.html",
+          "blob_sha": "816f60f818bc208ea28e783bfb3c3d9365029a0d",
+          "file_sha256": "78c5febfab9e77ce20b88168449c0aef0c28ae18a07c56cdecf32334b5aa5f6f",
+          "anchor": "v2-telemedicine-watch-11",
+          "fragment_sha256": "0eff2ae76cb81d8b263060953c121f9d19a302357daf56dcc6076a68ea1022dc",
+          "start_line": 156,
+          "end_line": 166
+        }
+      ],
+      "material_claims": [
+        {
+          "claim_id": "T-current-41",
+          "status": "PASS",
+          "claim": "2026 temporary authority; authorized registration/exemption; legitimate medical purpose/usual practice; specified telecommunications; Part1306 and other law; December31 expiration.",
+          "sources": [
+            "T01",
+            "T04"
+          ]
+        },
+        {
+          "claim_id": "T-current-51",
+          "status": "PASS",
+          "claim": "OUD-specific III-V route; authorized patient-state PDMP access and prior-prescription review; preceding year/available period; six calendar months from first prescription; seven-day unavailable-data branch with repeated attempt/documentation; alternate identity evidence and qualifying ultimate user.",
+          "sources": [
+            "T02"
+          ],
+          "pinpoint": "1306.51(b)(1)-(7)"
+        },
+        {
+          "claim_id": "T-current-52",
+          "status": "PASS",
+          "claim": "VA-role/registration and prior qualifying VA examination; both-record 12-month/available-period review; seven-day outage; absent-state-PDMP alternative; attempt documentation; excluded outside community/disability roles.",
+          "sources": [
+            "T03"
+          ],
+          "pinpoint": "1306.52(a)-(c)"
+        },
+        {
+          "claim_id": "T-future-boundaries",
+          "status": "PASS",
+          "claim": "Future publication/effectiveness distinction, 1307.42 interval, timely-applicant route/endpoints, schedules, PDMP geography, narrow audio-only OUD conditions and staged compliance dates.",
+          "sources": [
+            "T05"
+          ]
+        },
+        {
+          "claim_id": "T-future-EPCS",
+          "status": "REVISE",
+          "claim": "Patient-state limits, identity verification, EPCS and applicable law remain necessary.",
+          "sources": [
+            "T05"
+          ],
+          "pinpoint": "p77730 1306.42; p77732 1307.43(c)(4)",
+          "finding": "Name the express state LTC/hospice exception alongside the general EPCS requirement."
+        }
+      ],
+      "future_exception_review": {
+        "status": "READ_AND_COMPARED_TO_BOUNDED_NOTICE",
+        "pinpoints": [
+          "1301.11(e)(1)-(4): ordinary/advanced eligibility and midlevel agreement",
+          "1301.11(f): state-registration exemptions",
+          "1304.04(i)(1)-(2): alternate identity documents and storage transition",
+          "1306.43(b): OUD-specific unavailable-PDMP exception",
+          "1306.44(b): audio-only OUD exception",
+          "1306.45(a): specialty/use, LTC-presence, pediatric-parent and midlevel restrictions",
+          "1306.46: applicable-state law"
+        ]
+      },
+      "nonblocking_source_defect": {
+        "authority": "T05",
+        "pinpoint": "1307.43(c)(3), p77731; 1304.04 amendatory text p77729",
+        "finding": "Published pending-applicant photographic-record clause references 1304.04(l), although no paragraph(l) text is supplied, and 1311.13(l)(1). Targeted official searches located no correcting authority. Existing learner notice does not assign the disputed detailed requirement; do not silently repair these references in a future operational guide.",
+        "owner": "Future telemedicine maintainer",
+        "dependency": "Official correction or express agency clarification before teaching disputed cross-reference details.",
+        "blocks_current_objective": false
+      },
+      "precise_residual_blocker": {
+        "gap": "Independent acceptance and exact integration of one author-proposed EPCS exception clarification.",
+        "owner": "root integrator",
+        "dependency": "Root direct verification plus preservation/integration checks; no further source search needed."
+      },
+      "proposed_patch": {
+        "path": "site/umpje/chapter-11.html",
+        "anchor": "v2-telemedicine-watch-11",
+        "expected_matches_per_branch": 1,
+        "old": "Patient-state limits, identity verification, EPCS and applicable law remain necessary.",
+        "new": "Patient-state limits, identity verification and applicable law remain necessary. EPCS is required, but §1307.43(c)(4) incorporates §1306.42's exception for prescribing to long-term-care or hospice patients when the patient's state permits an applicable EPCS exception.",
+        "author": "/root/f13_telemed_rems_review",
+        "author_independent_approval": false,
+        "authority": "T05",
+        "pinpoint": "91 FR77730, 1306.42; 91 FR77732, 1307.43(c)(4)",
+        "effective_date": "2027-01-01",
+        "root_review_reported": true,
+        "root_review_note": "Parent message reports reopening exact p77730 and p77732 and accepting this precise EPCS delta. Root owns applied-hash adjudication."
+      },
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH14-U07",
+      "frozen_scope": "FEDERAL",
+      "objective": "REMS certification, dispensing checks, records and product-specific evidence",
+      "original_hold_reason": "Retain product-specific evidence HOLD until current program material is audited; do not revive removed clozapine enrollment/ANC reporting duties.",
+      "official_disposition_before_integration": "HOLD",
+      "decision": "PASS",
+      "secondary_status": "INDEPENDENT_EXACT_TEXT_ACCEPTED",
+      "decision_rationale": "Actual current product materials resolve the prior source-version blocker and substantiate the unchanged F12 dispensing paragraph; existing framework, implementation examples and clozapine distinction also pass. No exhaustive unrelated product catalogue is needed.",
+      "pinned_text": [
+        {
+          "branch": "main",
+          "commit": "d8d5a4e38b7306378de11712a1823ee100804bac",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "v41-quick-14",
+          "fragment_sha256": "2c8cdaed7c2f71c0ddf5e70f12951dd2f41aa9e44c271a10917032cce8b4f769",
+          "start_line": 30,
+          "end_line": 30
+        },
+        {
+          "branch": "main",
+          "commit": "d8d5a4e38b7306378de11712a1823ee100804bac",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "f12-ipledge-dispensing-14",
+          "fragment_sha256": "515ce4ed496a6fbed0ac99e6a53475fa533a583284e711cbe7680b3bc377670c",
+          "start_line": 30,
+          "end_line": 30
+        },
+        {
+          "branch": "main",
+          "commit": "d8d5a4e38b7306378de11712a1823ee100804bac",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "UMPJE-R-0131",
+          "fragment_sha256": "3accc34ae579296710399029ace0b7d7fff12409489218afa3889d412eadadaa",
+          "start_line": 131,
+          "end_line": 135
+        },
+        {
+          "branch": "main",
+          "commit": "d8d5a4e38b7306378de11712a1823ee100804bac",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "UMPJE-R-0132",
+          "fragment_sha256": "7ee058c3f5a9493aa453bc01d63ef7b573b76195b7bb45d4f4b1aa93a9a26b27",
+          "start_line": 135,
+          "end_line": 145
+        },
+        {
+          "branch": "research",
+          "commit": "d39e8180d4f391e816fd81b41c57352a7e6034c4",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "v41-quick-14",
+          "fragment_sha256": "2c8cdaed7c2f71c0ddf5e70f12951dd2f41aa9e44c271a10917032cce8b4f769",
+          "start_line": 30,
+          "end_line": 30
+        },
+        {
+          "branch": "research",
+          "commit": "d39e8180d4f391e816fd81b41c57352a7e6034c4",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "f12-ipledge-dispensing-14",
+          "fragment_sha256": "515ce4ed496a6fbed0ac99e6a53475fa533a583284e711cbe7680b3bc377670c",
+          "start_line": 30,
+          "end_line": 30
+        },
+        {
+          "branch": "research",
+          "commit": "d39e8180d4f391e816fd81b41c57352a7e6034c4",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "UMPJE-R-0131",
+          "fragment_sha256": "3accc34ae579296710399029ace0b7d7fff12409489218afa3889d412eadadaa",
+          "start_line": 131,
+          "end_line": 135
+        },
+        {
+          "branch": "research",
+          "commit": "d39e8180d4f391e816fd81b41c57352a7e6034c4",
+          "path": "site/umpje/chapter-14.html",
+          "blob_sha": "62e704e338ae7b769ab970aba3a610d9c05f2a23",
+          "file_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+          "anchor": "UMPJE-R-0132",
+          "fragment_sha256": "7ee058c3f5a9493aa453bc01d63ef7b573b76195b7bb45d4f4b1aa93a9a26b27",
+          "start_line": 135,
+          "end_line": 145
+        }
+      ],
+      "scope_preserved": "REMS-specific rows and paragraphs within v41-quick-14, f12-ipledge-dispensing-14, R0131 and R0132 (including R0133-0135 anchors). Compounding/USP rows in the same container are outside this federal REMS objective and receive no approval.",
+      "material_claims": [
+        {
+          "claim_id": "R-framework",
+          "status": "PASS",
+          "claim": "CMI/Medication Guide/IFU distinction; optional ETASU types; active product-specific certification, safe-use evidence, authorization, documentation and patient materials; no invented universal interval or retention period.",
+          "sources": [
+            "R04",
+            "R05",
+            "R06",
+            "R07",
+            "R08"
+          ]
+        },
+        {
+          "claim_id": "R-ipledge-current",
+          "status": "PASS",
+          "claim": "Implementation November15; retained seven-day window for pregnancy-capable category; pretreatment medical-setting tests and permitted later testing; no additional missed-window waiting period; other-category window/monthly-documentation removal; existing enrollment and annual training/recertification distinction.",
+          "sources": [
+            "R02"
+          ]
+        },
+        {
+          "claim_id": "R-ipledge-dispensing",
+          "status": "PASS",
+          "claim": "Activated pharmacy/pharmacist representative/training records; RMA before each dispensing with number documented; no more than30days and no refills; category-specific reversal/return-to-stock conditions.",
+          "sources": [
+            "R01"
+          ],
+          "pinpoint": "Printed pp5-8, especially p7; p9 confirms no-window category workflow"
+        },
+        {
+          "claim_id": "R-clozapine",
+          "status": "PASS",
+          "claim": "REMS removed effective June13,2025; program enrollment/ANC reporting no longer dispensing conditions; clinical risk and label-based ANC recommendations remain.",
+          "sources": [
+            "R03"
+          ]
+        }
+      ],
+      "precise_residual_blocker": null,
+      "proposed_patch": null,
+      "formal_release_approval": false
+    }
+  ],
+  "source_register": [
+    {
+      "id": "T01",
+      "url": "https://www.ecfr.gov/current/title-21/section-1307.41",
+      "pinpoint": "21 CFR 1307.41(a)-(c)",
+      "version": "eCFR current through 2026-12-08; revision effective 2026-01-01 through 2026-12-31",
+      "web_refs": [
+        "turn779979481view0"
+      ]
+    },
+    {
+      "id": "T02",
+      "url": "https://www.ecfr.gov/current/title-21/section-1306.51",
+      "pinpoint": "21 CFR 1306.51(b)(1)-(7)",
+      "version": "Operative 2025-12-31; eCFR current through 2026-12-08",
+      "web_refs": [
+        "turn779979481view1",
+        "turn366709847view6"
+      ]
+    },
+    {
+      "id": "T03",
+      "url": "https://www.ecfr.gov/current/title-21/section-1306.52",
+      "pinpoint": "21 CFR 1306.52(a)(1)-(4), (b)(1)-(3), (c)",
+      "version": "Operative 2025-12-31; eCFR current through 2026-12-08",
+      "web_refs": [
+        "turn779979481view2",
+        "turn998007272view5"
+      ]
+    },
+    {
+      "id": "T04",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-31/html/2025-24123.htm",
+      "pinpoint": "90 FR 61301, section V (printed p61304), amendment p61306",
+      "version": "Fourth temporary rule effective 2026-01-01; confirms 1306.51/.52 effective 2025-12-31 and alternative-route interaction",
+      "web_refs": [
+        "turn998007272view0"
+      ]
+    },
+    {
+      "id": "T05",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/html/2026-24421.htm",
+      "pinpoint": "91 FR 77660; p77667-68 implementation; pp77727-32 operative provisions: 1301.11(e)-(f), 1304.04(i)-(k), 1304.60(c), 1304.61(b), 1306.41-.47, 1307.42-.43",
+      "version": "Published 2026-12-02; effective 2027-01-01, with specified 2028/2032 compliance dates",
+      "web_refs": [
+        "turn981938695view3",
+        "turn701603335view0",
+        "turn701603335view1",
+        "turn701603335view2",
+        "turn701603335view3",
+        "turn451828595view0",
+        "turn451828595view1",
+        "turn451828595view2",
+        "turn998007272view4"
+      ]
+    },
+    {
+      "id": "T06",
+      "url": "https://uscode.house.gov/us/usc/t21/s829/",
+      "pinpoint": "21 USC 829(e)(1)-(3)",
+      "version": "OLRC through PL119-154, 2026-12-02",
+      "web_refs": [
+        "turn129702951view3"
+      ]
+    },
+    {
+      "id": "R01",
+      "url": "https://ipledgeprogram.com/ResourceDownloadRaw/PharmacyGuide/attachment",
+      "pinpoint": "Pharmacist Guide, February 9 2026; printed pp5-9, especially p7 Pharmacy Requirements for Dispensing and p8 authorization/date",
+      "version": "February2026 guide, implemented 2026-11-15; original bytes visually inspected",
+      "web_refs": [
+        "turn779979481view3",
+        "turn367051205view6",
+        "turn366709847view5"
+      ],
+      "sha256": "18e9951989de5fb5560ff4b36ea38884468a54df0cfdfb60edc768c467800fc9",
+      "local_file": "/workspace/scratch/bf03e8faa286/reviews/f13-sources/ipledge-pharmacy.pdf"
+    },
+    {
+      "id": "R02",
+      "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/ipledge-risk-evaluation-and-mitigation-strategy-rems",
+      "pinpoint": "Current implemented notice, patient/prescriber/pharmacy bullets; June16 delay and February9 approval distinguished",
+      "version": "Changes implemented 2026-11-15",
+      "web_refs": [
+        "turn129702951view2"
+      ]
+    },
+    {
+      "id": "R03",
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-removes-risk-evaluation-and-mitigation-strategy-rems-program-antipsychotic-drug-clozapine",
+      "pinpoint": "What Is FDA Announcing? and What Is FDA Doing?",
+      "version": "Communication 2025-08-27; removal effective 2025-06-13",
+      "web_refs": [
+        "turn779979481view4"
+      ]
+    },
+    {
+      "id": "R04",
+      "url": "https://uscode.house.gov/us/usc/t21/s355-1/",
+      "pinpoint": "21 USC 355-1(e)(2), (f)(3)(A)-(F), (g)(4)",
+      "version": "OLRC through PL119-154, 2026-12-02",
+      "web_refs": [
+        "turn366709847view0",
+        "turn536232544view0",
+        "turn536232544view1"
+      ]
+    },
+    {
+      "id": "R05",
+      "url": "https://www.fda.gov/drugs/risk-evaluation-and-mitigation-strategies-rems/roles-different-participants-rems",
+      "pinpoint": "What Pharmacies and/or Health Care Settings that Dispense Medications with REMS Need to Know",
+      "version": "Current official page reopened 2026-12-10",
+      "web_refs": [
+        "turn366709847view2",
+        "turn536232544view3"
+      ]
+    },
+    {
+      "id": "R06",
+      "url": "https://www.fda.gov/drugs/risk-evaluation-and-mitigation-strategies-rems/whats-rems",
+      "pinpoint": "Types of REMS Requirements; Required Activities or Clinical Interventions",
+      "version": "Current official page reopened 2026-12-10",
+      "web_refs": [
+        "turn366709847view3",
+        "turn536232544view4"
+      ]
+    },
+    {
+      "id": "R07",
+      "url": "https://www.fda.gov/drugs/fdas-labeling-resources-human-prescription-drugs/patient-labeling-resources",
+      "pinpoint": "CMI definition; Medication Guides; Instructions for Use",
+      "version": "Current official page reopened 2026-12-10",
+      "web_refs": [
+        "turn129702951view1"
+      ]
+    },
+    {
+      "id": "R08",
+      "url": "https://www.ecfr.gov/current/title-21/section-208.24",
+      "pinpoint": "21 CFR 208.24(a), (b)(2), (e)",
+      "version": "eCFR current through 2026-12-08",
+      "web_refs": [
+        "turn129702951view0"
+      ]
+    }
+  ],
+  "pdf_evidence": {
+    "artifact": {
+      "run_id": 48610072866,
+      "artifact_id": 16435951270,
+      "archive_sha256": "34657c8ec7ad03ba3b715fd310f3c8e3a6c67b1fdce06036cbc71d6f75d56277",
+      "retrieval": "Downloaded read-only during this independent review; hash matches F12."
+    },
+    "pharmacy_guide_sha256": "18e9951989de5fb5560ff4b36ea38884468a54df0cfdfb60edc768c467800fc9",
+    "pages": 14,
+    "visuals_checked": [
+      "cover: February2026",
+      "printed page7: 09-Feb-2026 and actual dispensing requirements"
+    ],
+    "local_visuals": [
+      "/workspace/scratch/bf03e8faa286/reviews/f13-sources/ipledge-pharmacy-page-1.png",
+      "/workspace/scratch/bf03e8faa286/reviews/f13-sources/ipledge-pharmacy-page-7.png"
+    ],
+    "web_current_text_match": true,
+    "cached_older_screenshot_used": false
+  },
+  "integration_notes": [
+    "Both branches have identical reviewed telemedicine fragments despite different chapter11 blobs; chapter14 blobs are identical.",
+    "Administrative pending-review labels may be updated only after root records adjudication. Any substantive additional wording requires separate changed-claim review.",
+    "No learner page, ledger, remote branch or original questions were modified by this reviewer."
+  ]
+}
