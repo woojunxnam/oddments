@@ -1,6 +1,15 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Current F9 federal follow-up — December 10, 2026
+## Current F12 federal continuation — December 10, 2026
+
+**111 bounded PASS / 189 HOLD / 0 REVISE out of 300.** Actual full-register reconciliation integrates F11's fourteen earlier acceptances and five additional federal acceptances. All 300 original IDs/scopes and prior decisions are preserved; 43 unique cumulative overrides are applied once. Twelve F11 author corrections and two new F12 teaching additions remain HOLD for genuinely separate exact-text review. This continuation is not independent approval of its own edits.
+
+State evidence was separately recounted: **706 conditional / 210 HOLD / 358 PENDING out of 1,274**, unchanged. All 272 frozen question drafts and original Massachusetts materials are preserved. Formal whole-guide approval remains HOLD; Study Preview continues.
+
+[Review](f12-federal-continuation.md) · [All 300 dispositions](f12-objective-adjudication.json) · [Exact sources](f12-source-register.json) · [Integration checks](f12-integration-qa.json). CI and live publication require observation for the exact resulting main commit; a source commit alone is not deployment evidence.
+
+
+## Historical F9 federal follow-up — December 10, 2026
 
 **92 bounded PASS / 208 HOLD / 0 REVISE.** Two existing federal objectives accepted (CH03-U06, CH15-U02); four edited objectives remain HOLD pending separate exact-draft review. State and USP gates unchanged. [Review](f9-federal-source-review.md) · [Cumulative adjudication](f9-objective-adjudication.json).
 
