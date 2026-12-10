@@ -1,8 +1,17 @@
 # Uniform MPJE — Curriculum and Study Preview
 
+## Current F8 independent closure — December 10, 2026
+
+**90 bounded PASS / 210 HOLD / 0 REVISE out of 300.** Fourteen existing FEDERAL objectives in Chapters 22–24 pass after current-source and final exact-draft independent review. Their original scope is unchanged; separate state/mixed obligations remain open. R-0063 version 2 corrects the immediate-administration residue exception; no formal release flags or question data change.
+
+State evidence remains **706 conditional / 210 HOLD / 358 PENDING out of 1,274**. F7's five AZ/KS/MD improvements are independently rechecked without being counted again. MD/NC/WV query-outage gaps remain explicitly unresolved; no applicable pharmacist waiver was established. Current USP authorized text and whole-guide approval remain open.
+
+[Closure evidence and corrections](audits/2026-12-09-final/f8-independent-closure.md) · [Cumulative objective decisions](audits/2026-12-09-final/f8-objective-adjudication.json) · [Exact-content/static checks](audits/2026-12-09-final/f8-static-qa.json) · [Publication observation](audits/2026-12-09-final/f8-publication.json).
+
+
 Updated: 2026-12-10 | Language: English | Status: provisional Study Preview; formal question release pending.
 
-## Current targeted PDMP review — F6, December 10, 2026
+## Historical targeted PDMP review — F6, December 10, 2026
 
 [Source and exact-draft review](audits/2026-12-09-final/f6-pdmp-followup.md) · [state-cell delta and reconciliation](audits/2026-12-09-final/f6-state-evidence-delta.json) · [current cumulative objective overlay](audits/2026-12-09-final/f4-objective-adjudication.json).
 
@@ -396,4 +405,5 @@ This is an independent personal study project based on public legal authorities.
 **V4.1-E5-01 — December 8, 2026:** [Federal gate recheck and USP access](v2/batches/v4-1-e5-01-federal-gates.md). A01 50 → 57 rows; rechecked three held-rule families covering four held-only objectives, expanded future telemedicine implementation timeline, documented licensed USP access. No canonical HOLD lifted, new questions or state credits. 29/29 chapters, 8/8 appendix previews, 300/300 partial; independent review, high-impact state scope, USP and exact deployment remain open.
 
 **V4.1-E5-02 — December 8, 2026:** [State decision gates](v2/batches/v4-1-e5-02-state-decision-gates.md). PDMP-001 MT/WV HOLD resolved conditionally; RI rule/guidance difference and CO operative version remain HOLD. 670/1,274 conditional (667 active + 3 scheduled), 221 HOLD, 383 PENDING; 12/13 active PDMP reporting comparisons. WV narrower requested partial-fill statute linked separately. No national numeric promotion, new questions or independent approval; CII initial-fill and personnel unresolved cells remain. Next: targeted CII initial-fill/actor/verification gaps and E5 independent adjudication; USP access and CI/public deployment separate.
+
 

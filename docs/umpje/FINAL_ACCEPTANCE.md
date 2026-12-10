@@ -1,6 +1,15 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current targeted PDMP review — F6, December 10, 2026
+## Current F8 independent closure — December 10, 2026
+
+**90 bounded PASS / 210 HOLD / 0 REVISE out of 300.** Fourteen existing FEDERAL objectives in Chapters 22–24 pass after current-source and final exact-draft independent review. Their original scope is unchanged; separate state/mixed obligations remain open. R-0063 version 2 corrects the immediate-administration residue exception; no formal release flags or question data change.
+
+State evidence remains **706 conditional / 210 HOLD / 358 PENDING out of 1,274**. F7's five AZ/KS/MD improvements are independently rechecked without being counted again. MD/NC/WV query-outage gaps remain explicitly unresolved; no applicable pharmacist waiver was established. Current USP authorized text and whole-guide approval remain open.
+
+[Closure evidence and corrections](audits/2026-12-09-final/f8-independent-closure.md) · [Cumulative objective decisions](audits/2026-12-09-final/f8-objective-adjudication.json) · [Exact-content/static checks](audits/2026-12-09-final/f8-static-qa.json) · [Publication observation](audits/2026-12-09-final/f8-publication.json).
+
+
+## Historical targeted PDMP review — F6, December 10, 2026
 
 [Source and exact-draft review](audits/2026-12-09-final/f6-pdmp-followup.md) · [state-cell delta and reconciliation](audits/2026-12-09-final/f6-state-evidence-delta.json) · [current cumulative objective overlay](audits/2026-12-09-final/f4-objective-adjudication.json).
 
@@ -171,4 +180,5 @@ Baselines: public `dc1717491337fc59e705b3b0d6a524eab8bf93eb`; research `5bc8aecb
 - **KEEP, bounded** — §1306.07(b),(f) three-day emergency direct dispensing (no prescribing, renewal or extension) and 45-day named-patient injection/implant route; §1306.26 eligible nonprescription controlled-product conditions; §1307.11 controlled dosage-unit denominator and registered LTCF ADS exclusion. Checked current eCFR against A01/Ch10/Ch11/Ch23. §1305.29 CSOS and §1311.215 EPCS audit clocks corroborated by official 2025 CFR and current secondary text; direct current eCFR retrieval failed, so no new current-source approval for these two.
 - **REPAIR — evidence navigation:** four relative references in this register resolve to absent files on main. Confirmed all four exist at the pinned research commit; switched to exact GitHub research URLs. No copying research JSON onto main and no alteration of MA content or question drafts.
 - **HOLD — acceptance:** USP licensed full text remains unavailable; A06's conditional public-source framework is not complete current technical approval. Independent review of frozen objectives and full responsive/live-browser verification remain pending. Direct public site retrieval and local git network access were unavailable; previous Pages/CI status is not evidence for this delta. New source validation and publication status must be separately recorded. No new phase or percentage-of-readiness claim.
+
 
