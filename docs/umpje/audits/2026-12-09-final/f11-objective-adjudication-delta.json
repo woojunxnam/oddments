@@ -1,0 +1,728 @@
+{
+  "schema_version": "1.0",
+  "review_batch": "F11 offline independent F9/F10/HIPAA verification",
+  "review_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "base_heads": {
+    "main": "0ce1421bbf51c35b6ed0b6ba07cba39ca81285b4",
+    "umpje-v2-scope-reset": "633c785b45e52ad43e13d7ef897e2091b68177f1"
+  },
+  "reviewer": "The AI assistant in this conversation; no external professional certification and no invented second session.",
+  "integration_status": "NOT_COMMITTED; remote repository unchanged",
+  "prior_ledger_counts_observed": {
+    "PASS": 92,
+    "HOLD": 208,
+    "REVISE": 0,
+    "total": 300
+  },
+  "batch_counts": {
+    "reviewed": 26,
+    "new_bounded_PASS": 14,
+    "author_corrected_HOLD": 12,
+    "prior_PASS_overturned": 0
+  },
+  "expected_counts_after_exact_300_row_reconciliation": {
+    "PASS": 106,
+    "HOLD": 194,
+    "REVISE": 0,
+    "total": 300
+  },
+  "full_300_row_reconciliation_executed": false,
+  "remaining_hold_counts_if_integrated": {
+    "FEDERAL": 22,
+    "STATE_PRINCIPLE_CANDIDATE": 22,
+    "STATE_VARIABLE": 53,
+    "MIXED_REQUIRES_SEPARATE_CLAIMS": 67,
+    "PROFESSIONAL_STANDARD": 30
+  },
+  "state_evidence_ledger": {
+    "conditional": 706,
+    "HOLD": 210,
+    "PENDING": 358,
+    "total": 1274,
+    "status_changes": 0,
+    "full_cell_recount_executed": false
+  },
+  "historical_baseline_unchanged": true,
+  "cumulative_merge_rule": "Apply latest F9 cumulative overrides ONCE to original objective_dispositions.json, then these 26 decisions once. Never add all historical cumulative overlays together. Guarded apply script performs exact 300-row reconciliation before any file write.",
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH03-U01",
+      "objective": "FDCA prohibited acts and distinction between adulteration and misbranding",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0091",
+        "UMPJE-R-0092",
+        "UMPJE-R-0093",
+        "v4-fda-product-03"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Prior reviewer had not clause-checked 331/351/352.",
+      "evidence_source_ids": [
+        "FDCA-ACTS",
+        "ADULTERATION",
+        "MISBRANDING",
+        "RX-SAMPLES"
+      ],
+      "finding": "Existing text separates prohibited transactions, adulteration and misbranding; conditional labeling exemptions are not blanket immunity.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U02",
+      "objective": "Prescription, nonprescription, unapproved and investigational product status",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0094",
+        "UMPJE-R-0096",
+        "UMPJE-R-0098",
+        "v4-fda-product-03"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Approval/OTC/ACNU/IND sources not independently completed.",
+      "evidence_source_ids": [
+        "RX-SAMPLES",
+        "OTC",
+        "IND",
+        "NDC",
+        "ACNU"
+      ],
+      "finding": "Rx status is not a DEA schedule; monograph eligibility is separate from individual approval; NDC is not approval; IND 30-day/earlier authorization and hold conditions are correctly bounded.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U03",
+      "objective": "Drug approval pathways and approved versus off-label use",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0095",
+        "UMPJE-R-0097",
+        "v4-fda-product-03"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "NDA/ANDA/BLA and off-label sources incomplete.",
+      "evidence_source_ids": [
+        "APPROVAL",
+        "BIOLOGICS",
+        "OFFLABEL"
+      ],
+      "finding": "NDA 505(b)(1)/(2), ANDA and BLA pathways are distinguished; approved product/unapproved use is not unapproved product; generic/biologic routes not conflated.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U04",
+      "objective": "Counterfeit, suspect and illegitimate products",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0115",
+        "UMPJE-R-0116",
+        "UMPJE-R-0117"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Definitions and response branches had not been fully clause-checked.",
+      "evidence_source_ids": [
+        "DSCSA-DEFS",
+        "DSCSA-DISP",
+        "DSCSA-RELIEF"
+      ],
+      "finding": "Added the credible-evidence threshold for illegitimate product, contrasted with reason-to-believe suspicion; preserved prompt quarantine and clock trigger.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U07",
+      "objective": "Emergency use authorization scope and restrictions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0099",
+        "v4-fda-product-03"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "F9 additions awaited independent exact-text review.",
+      "evidence_source_ids": [
+        "EUA"
+      ],
+      "finding": "F9 authorization versus approval, letter-specific conditions, information requirements, waiver limits, termination/revocation and narrow already-treated continuation are supported. No claim about a live product EUA.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U08",
+      "objective": "Importation, personal import policy and approved importation programs",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0364",
+        "v4-fda-product-03"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Current Florida/Colorado authorization and import-policy claims not verified.",
+      "evidence_source_ids": [
+        "IMPORT",
+        "IMPORT-POLICY",
+        "IMPORT-PROGRAM"
+      ],
+      "finding": "Personal enforcement discretion is not entitlement; 804 exclusions and safeguards retained; current FDA authorization/extension claims verified without inferring shipments.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U11",
+      "objective": "Suspect product investigation, verification and notification",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0115",
+        "UMPJE-R-0116",
+        "UMPJE-R-0117",
+        "UMPJE-R-0118"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Sampling, notification and termination branches needed verification.",
+      "evidence_source_ids": [
+        "DSCSA-DEFS",
+        "DSCSA-DISP",
+        "DSCSA-RELIEF"
+      ],
+      "finding": "Sampling/records/termination and actual 2026 relief checked. Shared new credible-evidence/24-hour trigger supplement must receive separate review before objective closure.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH03-U13",
+      "objective": "Drug samples, lawful acquisition and diversion restrictions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-03.html",
+      "reviewed_locations": [
+        "UMPJE-R-0100"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "F9 Part 203 recipient, donation and anti-diversion branches remained incomplete.",
+      "evidence_source_ids": [
+        "RX-SAMPLES",
+        "SAMPLES"
+      ],
+      "finding": "Added request/receipt verification, limited six-month request distinction, 3-year records, 5-working-day notice/30-day follow-up, and charitable receipt/inspection/annual reconciliation/disposition.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U02",
+      "objective": "Patient-specific prescriptions and anticipatory compounding conditions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Full prescription policy and state interaction had not been checked.",
+      "evidence_source_ids": [
+        "503A",
+        "RX-GUIDANCE"
+      ],
+      "finding": "Complete federal target checked: limited historical anticipation, nonbinding 30-day inventory policy, replenishment, excluded test stock, valid identified-patient order before distribution. Unrelated state authority does not block frozen FEDERAL scope.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U03",
+      "objective": "Outsourcing facility registration, supervision and office-use distribution",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0136",
+        "UMPJE-R-0146",
+        "UMPJE-R-0147",
+        "UMPJE-R-0148",
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Registration/supervision/distribution and state conditions previously not completed.",
+      "evidence_source_ids": [
+        "503B"
+      ],
+      "finding": "One-site sterile-compounding qualification, pharmacist/direct supervision, annual registration, eligible office stock and wholesaling exceptions/direct patient Rx boundary verified. New adjacent reporting detail is outside this accepted objective.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U04",
+      "objective": "Commercial copy restrictions under 503A and 503B",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0143",
+        "UMPJE-R-0144",
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Four-prescription guidance and current copy interpretations incomplete.",
+      "evidence_source_ids": [
+        "503A",
+        "503B",
+        "COPY-A",
+        "COPY-B"
+      ],
+      "finding": "Added FDA ingredient/strength/route versus five-characteristic comparisons and unknown-excipient qualification; F10 refill and anticipatory distribution explanations preserved.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U05",
+      "objective": "Shortage-list and clinical-difference exceptions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0143",
+        "UMPJE-R-0144",
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Transition/court/product status not independently resolved.",
+      "evidence_source_ids": [
+        "503A",
+        "503B",
+        "COPY-A",
+        "COPY-B",
+        "POLICY-INDEX"
+      ],
+      "finding": "Added exact general 60-day existing-order enforcement boundary and separated statutory all-three-stage requirement, two copy branches and independent bulk eligibility. No named GLP-1 eligibility decision.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U06",
+      "objective": "Bulk substance, ingredient source and certificate eligibility",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0139",
+        "UMPJE-R-0140",
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "List entries, interim categories and GLP-1 proposal/final status unchecked.",
+      "evidence_source_ids": [
+        "503A",
+        "503B",
+        "BULKS-A",
+        "BULKS-B",
+        "POLICY-INDEX"
+      ],
+      "finding": "503A monograph/approved-component/list sequence and 503B clinical-need-list/shortage route, registered manufacturer/COA, nomination versus final list and proposed status correctly taught. Objective does not require an exhaustive product catalogue.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U07",
+      "objective": "Withdrawn or removed drugs and difficult-to-compound limitations",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0145",
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Current withdrawn-product list and difficult-to-compound proposal status unchecked.",
+      "evidence_source_ids": [
+        "503A",
+        "503B",
+        "WITHDRAWN",
+        "POLICY-INDEX"
+      ],
+      "finding": "Safety/effectiveness withdrawal versus discontinuation, exact bromfenac ophthalmic exclusion, proposed DDC status and 503B conditional-list route versus 503A prohibition verified.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U08",
+      "objective": "Interstate distribution, memorandum of understanding and current enforcement status",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "v4-federal-compounding-04"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Current MOU litigation/enforcement status not directly checked.",
+      "evidence_source_ids": [
+        "503A",
+        "MOU"
+      ],
+      "finding": "Statutory 5% and total-prescription-order denominator remain distinct from suspended 2020 MOU and current nonenforcement until both stated rule/MOU events; no repeal claim.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH04-U09",
+      "objective": "503B CGMP, labeling, adverse event and product reporting responsibilities",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-04.html",
+      "reviewed_locations": [
+        "UMPJE-R-0146",
+        "UMPJE-R-0147",
+        "UMPJE-R-0148",
+        "UMPJE-R-0149"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Complete AE timing/follow-up, reporting and registration review missing.",
+      "evidence_source_ids": [
+        "503B",
+        "AE",
+        "AE-GUIDE"
+      ],
+      "finding": "Existing 15-day reports/follow-ups, annual registration and June/December reporting checked; added ingredient quantities, report fields and required 10-year adverse-event records.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U01",
+      "objective": "Covered entities, business associates and identifiable health information",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0160",
+        "UMPJE-R-0161",
+        "v4-hipaa-privacy-08"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Current definitions and exclusions not clause-checked.",
+      "evidence_source_ids": [
+        "HIPAA-DEFS"
+      ],
+      "finding": "Covered transactions/provider trigger, BA functions/subcontractors versus workforce/treatment providers, PHI forms and FERPA/employment/over-50-year-deceased exclusions checked.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U02",
+      "objective": "Treatment, payment, operations and minimum-necessary exceptions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0162",
+        "UMPJE-R-0163"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Full federal conditions and state overlays not independently checked.",
+      "evidence_source_ids": [
+        "HIPAA-PRIVACY"
+      ],
+      "finding": "Added recipient-entity conditions for payment/operations and both-entity relationship/limited operations purposes; treatment minimum-necessary exception does not authorize browsing. State overlay not used as separate federal blocker.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U03",
+      "objective": "Authorization, consent, revocation and permitted disclosure",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0164"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Detailed federal exceptions not fully reviewed.",
+      "evidence_source_ids": [
+        "HIPAA-PRIVACY"
+      ],
+      "finding": "Added marketing/refill-remuneration, psychotherapy-note and sale distinctions, defective authorization/revocation and treatment-conditioning boundaries.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U04",
+      "objective": "Patient access, amendments, restrictions, accounting and notice rights",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0166",
+        "UMPJE-R-0167",
+        "UMPJE-R-0168",
+        "v4-hipaa-privacy-08"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Access/amendment/accounting/notice exceptions incomplete.",
+      "evidence_source_ids": [
+        "HIPAA-PRIVACY",
+        "HIPAA-FUTURE",
+        "ACCESS-FEE"
+      ],
+      "finding": "Added access format/fee/denial review, unpaid-service-bill distinction, amendment grounds/disagreement, confidential communications and preserved present versus future clocks.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U05",
+      "objective": "Family members, personal representatives, minors and emergency disclosures",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0165"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Family pickup example did not teach representative/minor/emergency branches.",
+      "evidence_source_ids": [
+        "HIPAA-PRIVACY",
+        "HIPAA-VACATUR"
+      ],
+      "finding": "Added limited representative authority, three minor branches, applicable-law access backstop and abuse/endangerment; no universal state age invented.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U06",
+      "objective": "Public health, law enforcement, subpoenas and required-by-law disclosure",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0366",
+        "gap-c1-08"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Full 164.512 branches and required-by-law limitations incomplete.",
+      "evidence_source_ids": [
+        "HIPAA-PRIVACY",
+        "HIPAA-VACATUR",
+        "HIPAA-FUTURE"
+      ],
+      "finding": "Added grand-jury/judicial versus civil subpoena routes, restricted identification/victim/crime/emergency grounds and current serious-and-imminent standard; not unrestricted officer access. Qualified the existing administrative-process sentence to avoid treating the continued eCFR display of vacated 2024 wording as proof of enforceability; law, agency interpretation and compulsion are distinguished.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE: incomplete teaching and insufficient enforceability qualification",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U07",
+      "objective": "Administrative, physical and technical safeguards",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "HOLD",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0169"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Incidental-disclosure example too narrow; ePHI controls absent.",
+      "evidence_source_ids": [
+        "HIPAA-SECURITY",
+        "HIPAA-PRIVACY"
+      ],
+      "finding": "Added actual administrative/physical/technical requirements, practical examples, required/addressable distinction, BA duties and six-year security-document retention.",
+      "formal_release_approval": false,
+      "review_type": "author-side source verification of correction; no separate review claimed",
+      "material_edit_required": true,
+      "identified_disposition": "REVISE for material teaching omission",
+      "post_correction_disposition": "HOLD",
+      "blocker_category": "independent_review",
+      "remaining_blocker": "New learner text listed in the correction manifest has not been read and adjudicated by a separate reviewer.",
+      "resolution_action": "A separate reviewer must read the exact final corrected article(s), verify the listed authority pinpoints and the stated legal distinctions, then accept or identify a concrete defect. Do not reopen unrelated state/USP scope."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U08",
+      "objective": "Breach assessment, notification recipients and deadlines",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "UMPJE-R-0170",
+        "UMPJE-R-0171",
+        "UMPJE-R-0172",
+        "v4-hipaa-privacy-08"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "F9 unsecured PHI, substitute notice, delay and proof additions awaited independent review.",
+      "evidence_source_ids": [
+        "BREACH"
+      ],
+      "finding": "Reviewed definition/exceptions/four-factor assessment; individual/BA notice, HHS >=500 versus local-media >500 residents, substitute notice and written/oral law-enforcement delay; final F9 text adequate.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH08-U11",
+      "objective": "New privacy-rule effective versus compliance dates",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-08.html",
+      "reviewed_locations": [
+        "v4-hipaa-privacy-08"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "Corrected future-rule notice still awaited full independent date/scope check.",
+      "evidence_source_ids": [
+        "HIPAA-FUTURE",
+        "HIPAA-PRIVACY",
+        "HIPAA-VACATUR"
+      ],
+      "finding": "Nov 19, 2026 publication, Jan 19, 2027 effective and Jul 19, 2027 compliance dates verified; future 15+30 access and NPP acknowledgment removal kept separate from currently operative requirements and vacatur.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    },
+    {
+      "objective_id": "UMPJE-CH15-U03",
+      "objective": "Specific product, quantity, package and institutional exceptions",
+      "frozen_scope": "FEDERAL",
+      "previous_disposition": "HOLD",
+      "current_disposition": "PASS",
+      "reviewed_chapter": "site/umpje/chapter-15.html",
+      "reviewed_locations": [
+        "UMPJE-R-0178",
+        "UMPJE-R-0179",
+        "UMPJE-R-0181"
+      ],
+      "reviewed_extent": "Complete relevant learner text, tables, exceptions, examples, summaries and material cross-references in pinned F10 artifact. Scope is the frozen objective, not every claim in the chapter.",
+      "original_hold_reason": "F9 acetaminophen/Rx-to-OTC changes and institutional guidance awaited review.",
+      "evidence_source_ids": [
+        "PPPA",
+        "PPPA-GUIDE"
+      ],
+      "finding": "Selected pharmacy-relevant thresholds and formulation/package exceptions checked, including acetaminophen and Jan 29, 2002 grandfather condition. Institutional label not blanket exemption. No irrelevant exhaustive catalogue required.",
+      "formal_release_approval": false,
+      "review_type": "independent review of pre-existing text",
+      "material_edit_required": false,
+      "remaining_limitations": "Bounded objective acceptance only; no chapter/whole-guide/canonical question release, live product eligibility or unrelated state-law certification."
+    }
+  ]
+}

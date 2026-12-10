@@ -1,6 +1,15 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F8 independent closure — December 10, 2026
+## Current F12 federal continuation — December 10, 2026
+
+**111 bounded PASS / 189 HOLD / 0 REVISE out of 300.** Actual full-register reconciliation integrates F11's fourteen earlier acceptances and five additional federal acceptances. All 300 original IDs/scopes and prior decisions are preserved; 43 unique cumulative overrides are applied once. Twelve F11 author corrections and two new F12 teaching additions remain HOLD for genuinely separate exact-text review. This continuation is not independent approval of its own edits.
+
+State evidence was separately recounted: **706 conditional / 210 HOLD / 358 PENDING out of 1,274**, unchanged. All 272 frozen question drafts and original Massachusetts materials are preserved. Formal whole-guide approval remains HOLD; Study Preview continues.
+
+[Review](audits/2026-12-09-final/f12-federal-continuation.md) · [All 300 dispositions](audits/2026-12-09-final/f12-objective-adjudication.json) · [Exact sources](audits/2026-12-09-final/f12-source-register.json) · [Integration checks](audits/2026-12-09-final/f12-integration-qa.json). CI and live publication require observation for the exact resulting main commit; a source commit alone is not deployment evidence.
+
+
+## Historical F8 independent closure — December 10, 2026
 
 **90 bounded PASS / 210 HOLD / 0 REVISE out of 300.** Fourteen existing FEDERAL objectives in Chapters 22–24 pass after current-source and final exact-draft independent review. Their original scope is unchanged; separate state/mixed obligations remain open. R-0063 version 2 corrects the immediate-administration residue exception; no formal release flags or question data change.
 
