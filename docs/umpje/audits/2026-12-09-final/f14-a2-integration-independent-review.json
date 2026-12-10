@@ -1,0 +1,931 @@
+{
+  "schema_version": "1.0",
+  "review_batch": "F14-A2",
+  "review_date": "2026-12-10",
+  "reviewer": "/root/audit_readiness",
+  "decision": "PASS_FOR_REVIEWED_INTEGRATION",
+  "material_findings": [],
+  "scope": "Independent check of the integrator-authored F14-A2 objective overlay, work allocation, state evidence count reconciliation and exact main/research learner fragments. This is an integration acceptance, not a second award of objective credit or a complete textbook release.",
+  "independence": {
+    "integrator": "/root",
+    "reviewer_authored_shared_integration_edits": false,
+    "reviewer_authored_underlying_learner_text_or_PDMP_exercise": false,
+    "reviewer_previously_independently_reviewed_PDMP": true,
+    "personnel_and_operations_decisions_supplied_by_separate_reviewers": true,
+    "new_legal_source_research_in_this_integration_pass": false,
+    "method": "Reused completed source reviews; independently compared their exact approved text to both working branches and recomputed the ledgers. Did not treat source-cell counts as objective approval. Only standalone review reports are written by this reviewer."
+  },
+  "pinned_base_commits": {
+    "main": "e843d8c47dbf79e3abc5e607f05b4ab94333a1bf",
+    "research": "bd498141c5bc340fb6b13e4d8af0616ac0f878e1"
+  },
+  "observed_artifact_state": "Final five-objective pre-commit integration working trees, after the separate CH20-U06 decision. Hashes identify reviewed bytes. Publication remains a separate later observation.",
+  "objective_adjudication": {
+    "original_ids": 300,
+    "current_counts": {
+      "PASS": 132,
+      "HOLD": 168,
+      "REVISE": 0,
+      "total": 300
+    },
+    "changed_dispositions": [
+      {
+        "id": "UMPJE-CH02-U02",
+        "before": "HOLD",
+        "after": "PASS",
+        "original_objective": "Delegation of technical tasks versus professional judgment",
+        "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+        "independent_evidence": [
+          "f14-a2-personnel-review.json"
+        ]
+      },
+      {
+        "id": "UMPJE-CH13-U07",
+        "before": "HOLD",
+        "after": "PASS",
+        "original_objective": "PDMP purpose, authorized users, privacy and misuse",
+        "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+        "independent_evidence": [
+          "f14-a2-pdmp-review.json"
+        ]
+      },
+      {
+        "id": "UMPJE-CH20-U06",
+        "before": "HOLD",
+        "after": "PASS",
+        "original_objective": "Board of pharmacy versus department of health authority",
+        "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+        "independent_evidence": [
+          "f14-a2-agency-authority-review.json"
+        ]
+      },
+      {
+        "id": "UMPJE-CH20-U07",
+        "before": "HOLD",
+        "after": "PASS",
+        "original_objective": "Complaints, investigations, inspection and disciplinary jurisdiction",
+        "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+        "independent_evidence": [
+          "f14-a2-operations-review.json"
+        ]
+      },
+      {
+        "id": "UMPJE-CH26-U01",
+        "before": "HOLD",
+        "after": "PASS",
+        "original_objective": "Pharmacist license prerequisites and authority to practice",
+        "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+        "independent_evidence": [
+          "f14-a2-operations-review.json"
+        ]
+      }
+    ],
+    "objective_ids_titles_and_frozen_scopes_preserved": true,
+    "prior_127_PASS_preserved": true,
+    "prior_cumulative_overrides_preserved": 59,
+    "previous_overrides_unchanged": true,
+    "remaining_hold_by_scope": {
+      "STATE_PRINCIPLE_CANDIDATE": 17,
+      "STATE_VARIABLE": 53,
+      "MIXED_REQUIRES_SEPARATE_CLAIMS": 67,
+      "PROFESSIONAL_STANDARD": 30,
+      "FEDERAL": 1
+    },
+    "formal_guide_approval": "HOLD",
+    "question_change_flag": false,
+    "canonical_verified_complete_flags_changed": false
+  },
+  "worklist": {
+    "retained_original_rows": 189,
+    "closed_original_rows": 21,
+    "remaining_original_rows": 168,
+    "all_worklist_statuses_match_adjudication": true,
+    "material_hold_actions_preserved_for": [
+      "UMPJE-CH02-U06",
+      "UMPJE-CH02-U07",
+      "UMPJE-CH02-U08",
+      "UMPJE-CH20-U08"
+    ],
+    "substatus_counts": {
+      "TRIAGE_REQUIRED": 158,
+      "SCOPE_INCOMPLETE": 9,
+      "CLOSED_PASS": 21,
+      "SOURCE_BLOCKED": 1
+    },
+    "finding": "Five original objectives are explicitly closed. Four independently reviewed residual HOLD objectives carry concrete material blockers and finite next actions. No objective is removed or silently narrowed; Colorado scheduling is separated from December 10 operational scope.",
+    "five_new_closures_CLOSED_PASS": true
+  },
+  "state_evidence": {
+    "cells": 1274,
+    "propositions": 91,
+    "jurisdictions_per_proposition": 14,
+    "counts": {
+      "AUTHOR_SOURCE_REVIEW_CONDITIONAL": 712,
+      "HOLD": 208,
+      "PENDING": 354
+    },
+    "status_changes": [
+      {
+        "proposition_id": "CS-SCOPE-001",
+        "state": "CO",
+        "before": "HOLD",
+        "after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL"
+      }
+    ],
+    "all_operational_13_conditional_propositions": [
+      "CS-PDMP-002",
+      "CS-SCOPE-001",
+      "CS-PERSONNEL-001",
+      "CS-LICENSE-001",
+      "CS-PERSONNEL-003",
+      "CS-TRANSFER-002",
+      "CS-VERIFY-001",
+      "CS-VAX-001",
+      "CS-ENFORCEMENT-INVESTIGATION-001",
+      "CS-ENFORCEMENT-DISCIPLINE-001"
+    ],
+    "all_14_conditional_propositions": [
+      "CS-PDMP-002",
+      "CS-SCOPE-001",
+      "CS-PERSONNEL-001",
+      "CS-VERIFY-001"
+    ],
+    "core_approval_flags_true": 0,
+    "Iowa_edition_reconciliation_additional_status_credit": 0,
+    "finding": "One CO CPA source cell advances from HOLD to conditional. The active-13 proposition count remains 10; all-14 increases from 3 to 4. The five objective decisions are independently supported and do not mutate the separate formal canonical core-approval gate."
+  },
+  "approved_PDMP_fragments": [
+    {
+      "anchor": "v41-pdmp-core-13",
+      "approved_sha256": "ec8cfb960f18d02e437da9809fd2a20fd303adaa1e67bd23f50faca860b44afb",
+      "main": {
+        "sha256": "56bc184aece47e06ca1c74155e2428e0e0c3a31c510f8e30b11eafd0b3204d9b",
+        "matches_approved": false,
+        "approved_hash_after_exact_status_only_reversion": "ec8cfb960f18d02e437da9809fd2a20fd303adaa1e67bd23f50faca860b44afb",
+        "decision": "ACCEPT_METADATA_ONLY_DIFFERENCE"
+      },
+      "research": {
+        "sha256": "56bc184aece47e06ca1c74155e2428e0e0c3a31c510f8e30b11eafd0b3204d9b",
+        "matches_approved": false,
+        "approved_hash_after_exact_status_only_reversion": "ec8cfb960f18d02e437da9809fd2a20fd303adaa1e67bd23f50faca860b44afb",
+        "decision": "ACCEPT_METADATA_ONLY_DIFFERENCE"
+      }
+    },
+    {
+      "anchor": "UMPJE-R-0352",
+      "approved_sha256": "f212e450f70e95d3d196f454b4096d33d13b2825c17766997c9b949a078c8cf8",
+      "main": {
+        "sha256": "f212e450f70e95d3d196f454b4096d33d13b2825c17766997c9b949a078c8cf8",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      },
+      "research": {
+        "sha256": "f212e450f70e95d3d196f454b4096d33d13b2825c17766997c9b949a078c8cf8",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      }
+    },
+    {
+      "anchor": "UMPJE-R-0362",
+      "approved_sha256": "099117a0c83069fdc2abd731ca060d6fee2b6d28a9ffe01077ffac4e33819d6e",
+      "main": {
+        "sha256": "099117a0c83069fdc2abd731ca060d6fee2b6d28a9ffe01077ffac4e33819d6e",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      },
+      "research": {
+        "sha256": "099117a0c83069fdc2abd731ca060d6fee2b6d28a9ffe01077ffac4e33819d6e",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      }
+    },
+    {
+      "anchor": "UMPJE-R-0363",
+      "approved_sha256": "4be13785273e69bcfcf06e24480f775ed8d1e3380fac9cf4ed9476a11b7d8775",
+      "main": {
+        "sha256": "4be13785273e69bcfcf06e24480f775ed8d1e3380fac9cf4ed9476a11b7d8775",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      },
+      "research": {
+        "sha256": "4be13785273e69bcfcf06e24480f775ed8d1e3380fac9cf4ed9476a11b7d8775",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      }
+    },
+    {
+      "anchor": "v4-pdmp-reporting-13",
+      "approved_sha256": "4ad4a413ef5bc928245d6fa9b3fe2555a00987cdb6591bb1dbcb769c16164a59",
+      "main": {
+        "sha256": "4ad4a413ef5bc928245d6fa9b3fe2555a00987cdb6591bb1dbcb769c16164a59",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      },
+      "research": {
+        "sha256": "4ad4a413ef5bc928245d6fa9b3fe2555a00987cdb6591bb1dbcb769c16164a59",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      }
+    },
+    {
+      "anchor": "pdmp-apply-13-3",
+      "approved_sha256": "3a6c66949ab70df77d7e8f5e89009bb54fca975fac1243fdd3c981f0feef6414",
+      "main": {
+        "sha256": "3a6c66949ab70df77d7e8f5e89009bb54fca975fac1243fdd3c981f0feef6414",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      },
+      "research": {
+        "sha256": "3a6c66949ab70df77d7e8f5e89009bb54fca975fac1243fdd3c981f0feef6414",
+        "matches_approved": true,
+        "decision": "MATCHES_INDEPENDENTLY_APPROVED_FRAGMENT"
+      }
+    }
+  ],
+  "PDMP_status_only_change": {
+    "old": "the four whole PDMP objectives remain HOLD.",
+    "new": "the purpose, authorized-access, privacy and misuse objective received independent acceptance on December 10, 2026. The separate reporting, mandatory-query and interstate-disclosure objectives remain HOLD.",
+    "finding": "This sentence reports accepted U07 and remaining U08/U09/U10 accurately. Exact reversion of this one sentence recreates the approved legal-fragment hash on each branch."
+  },
+  "research_alignment": {
+    "legal_fragments_match_main": true,
+    "research_reuses_independently_approved_main_fragment_text": true,
+    "research_WA_patient_request_text_corrected_to_approved_department_designated_process": true,
+    "only_new_chapter13_anchor_on_research": "v41-pdmp-core-13",
+    "main_existing_ids_preserved": true,
+    "research_existing_ids_preserved": true,
+    "MA_block_contents_preserved_in_each_branch": true,
+    "finding": "The research-only alignment does not create an author-approved legal variant. Each scoped fragment now equals its approved main counterpart; distinct MA block placement and exact MA content are retained."
+  },
+  "personnel_anchor_preservation": {
+    "checks": 44,
+    "all_match": true,
+    "rows": [
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v41-delegation-02",
+        "matches_reviewed_text": true,
+        "sha256": "468abf15bfc681bd4a413e7ef681aac1acd11c82dc8c19197a1120581ddd8870"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v2-overview-02",
+        "matches_reviewed_text": true,
+        "sha256": "ab843902998895b20f1d29807ddc4f6c61e75f3b4775d445b2733259856d5e1b"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-verification-decision-02",
+        "matches_reviewed_text": true,
+        "sha256": "b69b8aad70d0e446333a5a4254b6f48f99699dd71686af737b36a097019345a8"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-credential-decision-02",
+        "matches_reviewed_text": true,
+        "sha256": "0aa2d7441c7aeca864f63495f789cbc401816029adbb31099b9a87c61c39aee2"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-delegation-02",
+        "matches_reviewed_text": true,
+        "sha256": "99d336f7587b213b98a08869d1e9c9fe724369a8a82319ad6f2dff7853d955df"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-verification-02",
+        "matches_reviewed_text": true,
+        "sha256": "301c295066e866f167f179ac0a2a178132849c2e2e1b04e44b268c0ec5dc0290"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-oral-refill-02",
+        "matches_reviewed_text": true,
+        "sha256": "31099a0c9a8c8aa0c861cf6f4de1eeb12a4bdd35420aba7b63614c7886e43414"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0284",
+        "matches_reviewed_text": true,
+        "sha256": "4ae0935d55a0bb9fbd276d49ccc72c5cd9da9e7ac2f9ea3335a391b60a1f9ed9"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0286",
+        "matches_reviewed_text": true,
+        "sha256": "6477ab090f679b9fdec4675075c50ca8b3cdfbed3cf00a55aba7a34808b04f48"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0287",
+        "matches_reviewed_text": true,
+        "sha256": "aeddc45257aeb2a52edcfc21ee3e5812775018e40ee73ced9a78c8df4b846fdd"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0288",
+        "matches_reviewed_text": true,
+        "sha256": "28179bc8a77c369001b2b3f24fc2ccdeaae4b92ba4b7aec10e5de175a8198633"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0289",
+        "matches_reviewed_text": true,
+        "sha256": "b63ca560fcb834209fda2211e8afa7cbf5277a12004f74c533256d619d3e8e1a"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0291",
+        "matches_reviewed_text": true,
+        "sha256": "854ef47a9d0e07794b43fc7afa0c52d3e87e0add0f99e04f30b29e4ca0f16f08"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0292",
+        "matches_reviewed_text": true,
+        "sha256": "c4b782b7a0789c2abdc78bcd4de8d0e8b329878512ac4353bb8a43738b7328e0"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0294",
+        "matches_reviewed_text": true,
+        "sha256": "f30132dccbdbb6d2e992780409f60c592490bc3b9919c68ae7bcaa8fbd315f3a"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-02",
+        "matches_reviewed_text": true,
+        "sha256": "cedf6a5666900d5aeaf5e1405c7e44a5bbbd6640c6a969402f0d546ee32578cb"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-03",
+        "matches_reviewed_text": true,
+        "sha256": "3f69483ee2617fce55dbb102c7dbe227c3f4b85baf2757a4f358691cbf7f960e"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-04",
+        "matches_reviewed_text": true,
+        "sha256": "2f362d7660b6769863788af3f9ee78f10a2273823df710615459de0205ce2d52"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "decisions",
+        "matches_reviewed_text": true,
+        "sha256": "f00eac8c0ae667eed486e7d13f8e0d789954a81ebb39818be360c4a4d76f0c5c"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "v4-verification-a03",
+        "matches_reviewed_text": true,
+        "sha256": "d441556e416dfb4dc7fd3df0272461cb15669ddcf7cffdd83d395c2d2f1de7d8"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "comparison-table",
+        "matches_reviewed_text": true,
+        "sha256": "24a94dc86031e20588b8137e5a750e8d6054cac30581e3458185fe1896aadd50"
+      },
+      {
+        "branch": "main",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "v41-role-update",
+        "matches_reviewed_text": true,
+        "sha256": "f66ca18b05e06ea8e9e462e452ab4e8909bf03301054dfa308cbc613fa2516a6"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v41-delegation-02",
+        "matches_reviewed_text": true,
+        "sha256": "468abf15bfc681bd4a413e7ef681aac1acd11c82dc8c19197a1120581ddd8870"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v2-overview-02",
+        "matches_reviewed_text": true,
+        "sha256": "ab843902998895b20f1d29807ddc4f6c61e75f3b4775d445b2733259856d5e1b"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-verification-decision-02",
+        "matches_reviewed_text": true,
+        "sha256": "b69b8aad70d0e446333a5a4254b6f48f99699dd71686af737b36a097019345a8"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-credential-decision-02",
+        "matches_reviewed_text": true,
+        "sha256": "0aa2d7441c7aeca864f63495f789cbc401816029adbb31099b9a87c61c39aee2"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-delegation-02",
+        "matches_reviewed_text": true,
+        "sha256": "99d336f7587b213b98a08869d1e9c9fe724369a8a82319ad6f2dff7853d955df"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-verification-02",
+        "matches_reviewed_text": true,
+        "sha256": "301c295066e866f167f179ac0a2a178132849c2e2e1b04e44b268c0ec5dc0290"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "v4-adopter-oral-refill-02",
+        "matches_reviewed_text": true,
+        "sha256": "31099a0c9a8c8aa0c861cf6f4de1eeb12a4bdd35420aba7b63614c7886e43414"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0284",
+        "matches_reviewed_text": true,
+        "sha256": "4ae0935d55a0bb9fbd276d49ccc72c5cd9da9e7ac2f9ea3335a391b60a1f9ed9"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0286",
+        "matches_reviewed_text": true,
+        "sha256": "6477ab090f679b9fdec4675075c50ca8b3cdfbed3cf00a55aba7a34808b04f48"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0287",
+        "matches_reviewed_text": true,
+        "sha256": "aeddc45257aeb2a52edcfc21ee3e5812775018e40ee73ced9a78c8df4b846fdd"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0288",
+        "matches_reviewed_text": true,
+        "sha256": "28179bc8a77c369001b2b3f24fc2ccdeaae4b92ba4b7aec10e5de175a8198633"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0289",
+        "matches_reviewed_text": true,
+        "sha256": "b63ca560fcb834209fda2211e8afa7cbf5277a12004f74c533256d619d3e8e1a"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0291",
+        "matches_reviewed_text": true,
+        "sha256": "854ef47a9d0e07794b43fc7afa0c52d3e87e0add0f99e04f30b29e4ca0f16f08"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0292",
+        "matches_reviewed_text": true,
+        "sha256": "c4b782b7a0789c2abdc78bcd4de8d0e8b329878512ac4353bb8a43738b7328e0"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "UMPJE-R-0294",
+        "matches_reviewed_text": true,
+        "sha256": "f30132dccbdbb6d2e992780409f60c592490bc3b9919c68ae7bcaa8fbd315f3a"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-02",
+        "matches_reviewed_text": true,
+        "sha256": "cedf6a5666900d5aeaf5e1405c7e44a5bbbd6640c6a969402f0d546ee32578cb"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-03",
+        "matches_reviewed_text": true,
+        "sha256": "3f69483ee2617fce55dbb102c7dbe227c3f4b85baf2757a4f358691cbf7f960e"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/chapter-02.html",
+        "anchor": "V2-PERSONNEL-RECALL-04",
+        "matches_reviewed_text": true,
+        "sha256": "2f362d7660b6769863788af3f9ee78f10a2273823df710615459de0205ce2d52"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "decisions",
+        "matches_reviewed_text": true,
+        "sha256": "f00eac8c0ae667eed486e7d13f8e0d789954a81ebb39818be360c4a4d76f0c5c"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "v4-verification-a03",
+        "matches_reviewed_text": true,
+        "sha256": "d441556e416dfb4dc7fd3df0272461cb15669ddcf7cffdd83d395c2d2f1de7d8"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "comparison-table",
+        "matches_reviewed_text": true,
+        "sha256": "24a94dc86031e20588b8137e5a750e8d6054cac30581e3458185fe1896aadd50"
+      },
+      {
+        "branch": "research",
+        "path": "site/umpje/appendix-a03.html",
+        "anchor": "v41-role-update",
+        "matches_reviewed_text": true,
+        "sha256": "f66ca18b05e06ea8e9e462e452ab4e8909bf03301054dfa308cbc613fa2516a6"
+      }
+    ]
+  },
+  "operations_file_preservation": [
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-20.html",
+      "sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890",
+      "matches_approved_complete_file": true
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-26.html",
+      "sha256": "320b763e3e5b67f6b493ed3793ecd67f54c11909a4b0b02588163b7ba154b4b9",
+      "matches_approved_complete_file": true
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-20.html",
+      "sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890",
+      "matches_approved_complete_file": true
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-26.html",
+      "sha256": "320b763e3e5b67f6b493ed3793ecd67f54c11909a4b0b02588163b7ba154b4b9",
+      "matches_approved_complete_file": true
+    }
+  ],
+  "branch_preservation": [
+    {
+      "branch": "main",
+      "base_commit": "e843d8c47dbf79e3abc5e607f05b4ab94333a1bf",
+      "frozen_objective_register_unchanged": true,
+      "worklist_ids_objective_names_and_scopes_preserved": true,
+      "ma_blocks_preserved": [
+        {
+          "path": "site/umpje/chapter-01.html",
+          "count": 3,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0069": "4c5205a03199ba355898996895522164c67e58fa8ed378ed8a659a706d9c8433",
+            "UMPJE-MA-0070": "c4fe58659451ab1ac40129cc8b825a2c52daa83d7a1c8a59d56af103a6cf5f6f",
+            "UMPJE-MA-0071": "fbfcb316327ab1dcbeb2e82cced3c821bc5f3bc0480781d4615ed04edaf41e51"
+          }
+        },
+        {
+          "path": "site/umpje/chapter-02.html",
+          "count": 6,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0072": "af7ca355e6df2bd18bbc9912cb4ce5c37bfb62c69e9500d56b43116f2ea16326",
+            "UMPJE-MA-0073": "ac41b8ca5b1976618506172bbf98765f990b26a24f0b6b92693e59211a4a9cfc",
+            "UMPJE-MA-0074": "5a15c57676245b5d424da294987915476b977842af1627665160ac3f714e15f7",
+            "UMPJE-MA-0077": "318b6761938d33e10393bcb8fafaa5ab01580f614d5568e56a3ea838f3bd02a8",
+            "UMPJE-MA-0076": "fc647d745955a036571a73a6f6be6b3a3109faaffcc68d1b11ff87dd49c567eb",
+            "UMPJE-MA-0075": "01bef2c893f35de647cdcab3a39e4339cdb491c6345f6acf45bfc21a3335735f"
+          }
+        },
+        {
+          "path": "site/umpje/chapter-13.html",
+          "count": 6,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0011": "264c925dce0d286870dfae72e897151859c1e552a1afcf20cef1fe3394fa4ff5",
+            "UMPJE-MA-0012": "ed0559951643ecf73fc329f70a5724c200afcf9aa679f48ca0628bcc1d5eb6ae",
+            "UMPJE-MA-0094": "3667654e1ca1ffa139a64ebf5a10ad5ef61994b82b760186f62b96851a64d995",
+            "UMPJE-MA-0093": "a1c4bad0de62ff47d4ca87249fb3af740e25266508ab014c0fcda43f45129e57",
+            "UMPJE-MA-0095": "9eaa6d505337f23a868bfd9289a7bafc2a67df390b7c1e1bfe02725022ab567b",
+            "UMPJE-MA-0096": "acec8249dac47db08e54e956c41d608afed6add782b3885239fdeba6da94602a"
+          }
+        }
+      ],
+      "chapter13_ids_removed": [],
+      "chapter13_ids_added": [],
+      "chapter13_duplicate_ids": [],
+      "changed_tracked_paths": [
+        "docs/umpje/FINAL_ACCEPTANCE.md",
+        "docs/umpje/README.md",
+        "docs/umpje/closure-worklist-v2.json",
+        "site/umpje/chapter-01.html",
+        "site/umpje/chapter-02.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/index.html"
+      ]
+    },
+    {
+      "branch": "research",
+      "base_commit": "bd498141c5bc340fb6b13e4d8af0616ac0f878e1",
+      "frozen_objective_register_unchanged": true,
+      "worklist_ids_objective_names_and_scopes_preserved": true,
+      "ma_blocks_preserved": [
+        {
+          "path": "site/umpje/chapter-01.html",
+          "count": 3,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0069": "4c5205a03199ba355898996895522164c67e58fa8ed378ed8a659a706d9c8433",
+            "UMPJE-MA-0070": "c4fe58659451ab1ac40129cc8b825a2c52daa83d7a1c8a59d56af103a6cf5f6f",
+            "UMPJE-MA-0071": "fbfcb316327ab1dcbeb2e82cced3c821bc5f3bc0480781d4615ed04edaf41e51"
+          }
+        },
+        {
+          "path": "site/umpje/chapter-02.html",
+          "count": 6,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0072": "af7ca355e6df2bd18bbc9912cb4ce5c37bfb62c69e9500d56b43116f2ea16326",
+            "UMPJE-MA-0073": "ac41b8ca5b1976618506172bbf98765f990b26a24f0b6b92693e59211a4a9cfc",
+            "UMPJE-MA-0074": "5a15c57676245b5d424da294987915476b977842af1627665160ac3f714e15f7",
+            "UMPJE-MA-0077": "318b6761938d33e10393bcb8fafaa5ab01580f614d5568e56a3ea838f3bd02a8",
+            "UMPJE-MA-0076": "fc647d745955a036571a73a6f6be6b3a3109faaffcc68d1b11ff87dd49c567eb",
+            "UMPJE-MA-0075": "01bef2c893f35de647cdcab3a39e4339cdb491c6345f6acf45bfc21a3335735f"
+          }
+        },
+        {
+          "path": "site/umpje/chapter-13.html",
+          "count": 6,
+          "sha256_by_anchor": {
+            "UMPJE-MA-0011": "264c925dce0d286870dfae72e897151859c1e552a1afcf20cef1fe3394fa4ff5",
+            "UMPJE-MA-0012": "ed0559951643ecf73fc329f70a5724c200afcf9aa679f48ca0628bcc1d5eb6ae",
+            "UMPJE-MA-0094": "3667654e1ca1ffa139a64ebf5a10ad5ef61994b82b760186f62b96851a64d995",
+            "UMPJE-MA-0093": "a1c4bad0de62ff47d4ca87249fb3af740e25266508ab014c0fcda43f45129e57",
+            "UMPJE-MA-0095": "9eaa6d505337f23a868bfd9289a7bafc2a67df390b7c1e1bfe02725022ab567b",
+            "UMPJE-MA-0096": "acec8249dac47db08e54e956c41d608afed6add782b3885239fdeba6da94602a"
+          }
+        }
+      ],
+      "chapter13_ids_removed": [],
+      "chapter13_ids_added": [
+        "v41-pdmp-core-13"
+      ],
+      "chapter13_duplicate_ids": [],
+      "changed_tracked_paths": [
+        "docs/umpje/FINAL_ACCEPTANCE.md",
+        "docs/umpje/README.md",
+        "docs/umpje/closure-worklist-v2.json",
+        "docs/umpje/v2/adopter-coverage-v4.json",
+        "docs/umpje/v2/common-state-law-matrix.json",
+        "site/umpje/chapter-01.html",
+        "site/umpje/chapter-02.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/index.html"
+      ]
+    }
+  ],
+  "cross_branch_shared_registers_byte_identical": [
+    "docs/umpje/audits/2026-12-09-final/f14-a2-objective-adjudication.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-objective-delta.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-state-evidence-delta.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-pdmp-review.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-operations-review.json",
+    "docs/umpje/closure-worklist-v2.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-agency-authority-review.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-independent-closure.md"
+  ],
+  "reviewed_input_hashes": [
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-objective-adjudication.json",
+      "sha256": "395dd7711640a4e9928a904ac4ac85c8c9eb4650ef6798a8f30554901230e135"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-objective-delta.json",
+      "sha256": "a620f5d6970e2f13ebf740f831f35f6ae3ee7bdbac5634a501d1e9bcc8b7d559"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-state-evidence-delta.json",
+      "sha256": "ca9db2cff944e23dd1833a6184d7fd83281908ae97902815433dc6ceadadcfa2"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-pdmp-review.json",
+      "sha256": "07b596158ce533bf1e44c63256b99c1ae52b27f64c97abf93c5cb3abcedaa18c"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+      "sha256": "dd3897e85f082b1e0079ba23d6356c300439e60daba4dfd0d23b3324ab218177"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-operations-review.json",
+      "sha256": "b0cd8fbcf5a68e00ef72d4ff8324a0e3042215df7d91f2829621ecdcc3a941c0"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/closure-worklist-v2.json",
+      "sha256": "c2276be399b6fede1ae399e3bcf147637084dec697b2049bdb3fbfd3df144e43"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-01.html",
+      "sha256": "af51bc3e8ded259518899828ff60337bfa23b4d3212a702612d3522fd11052e7"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-02.html",
+      "sha256": "78abe729794f02a2cb4b0da1cf322e6de535c0e7ae8a673a7e3fc64bcdf8ad97"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-13.html",
+      "sha256": "2f1332622f9d1ee6b9859c017d39b68a372f415da1e24b3c7dcec64a4dfd11a5"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-20.html",
+      "sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-26.html",
+      "sha256": "320b763e3e5b67f6b493ed3793ecd67f54c11909a4b0b02588163b7ba154b4b9"
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/index.html",
+      "sha256": "79d6d74232c747507870bfae5a265c1bea732115b37901a51c3c5fe5006c564d"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/README.md",
+      "sha256": "a0505bdbd48f5520b0c5c9f6cc281fc4c378064aa6e54c13926334b36503090f"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/FINAL_ACCEPTANCE.md",
+      "sha256": "06d9b709acfb5c4d79ee61260323847a6a38e5f1982eff2dc6741d4a2c5407fe"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-objective-adjudication.json",
+      "sha256": "395dd7711640a4e9928a904ac4ac85c8c9eb4650ef6798a8f30554901230e135"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-objective-delta.json",
+      "sha256": "a620f5d6970e2f13ebf740f831f35f6ae3ee7bdbac5634a501d1e9bcc8b7d559"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-state-evidence-delta.json",
+      "sha256": "ca9db2cff944e23dd1833a6184d7fd83281908ae97902815433dc6ceadadcfa2"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-pdmp-review.json",
+      "sha256": "07b596158ce533bf1e44c63256b99c1ae52b27f64c97abf93c5cb3abcedaa18c"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+      "sha256": "dd3897e85f082b1e0079ba23d6356c300439e60daba4dfd0d23b3324ab218177"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-operations-review.json",
+      "sha256": "b0cd8fbcf5a68e00ef72d4ff8324a0e3042215df7d91f2829621ecdcc3a941c0"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/closure-worklist-v2.json",
+      "sha256": "c2276be399b6fede1ae399e3bcf147637084dec697b2049bdb3fbfd3df144e43"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-01.html",
+      "sha256": "af51bc3e8ded259518899828ff60337bfa23b4d3212a702612d3522fd11052e7"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-02.html",
+      "sha256": "78abe729794f02a2cb4b0da1cf322e6de535c0e7ae8a673a7e3fc64bcdf8ad97"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-13.html",
+      "sha256": "e6ef99f4bf2f2d5add0b4210126efd57d782d3e8779c1bca62a5da40b5ace33a"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-20.html",
+      "sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-26.html",
+      "sha256": "320b763e3e5b67f6b493ed3793ecd67f54c11909a4b0b02588163b7ba154b4b9"
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/index.html",
+      "sha256": "ff24835462bf9b23c025e0471f6fff1d539c2346b21fd701eaba5c18ae348a8c"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/README.md",
+      "sha256": "67ded33c98dc0d4da8dce23dded11e49e89a59acde45f29f337db848527c69fd"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/FINAL_ACCEPTANCE.md",
+      "sha256": "f9289cb2871c0a66bf107840fd19eb8dc9d012ecf937103dd9b559b703922e9e"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/v2/adopter-coverage-v4.json",
+      "sha256": "a5141867dd120bb57f53c5b529c5f71dd25cb0b5f7a88255fb9f6c8d1f1ed94c"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/v2/common-state-law-matrix.json",
+      "sha256": "b0a499ee41bb9bf9f9d098caf95190f0a9896a58a3eac499d676cf9a2b341ad0"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-agency-authority-review.json",
+      "sha256": "16a428324d99f33d80cbf1bf780443c7012cf159c901a818d848b8a1ffb5e2e7"
+    },
+    {
+      "branch": "main",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-independent-closure.md",
+      "sha256": "8023c917a896af58e1b418aeee2b7ca227781c19e3197dcb3f0a224aad5341c8"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-agency-authority-review.json",
+      "sha256": "16a428324d99f33d80cbf1bf780443c7012cf159c901a818d848b8a1ffb5e2e7"
+    },
+    {
+      "branch": "research",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-independent-closure.md",
+      "sha256": "8023c917a896af58e1b418aeee2b7ca227781c19e3197dcb3f0a224aad5341c8"
+    }
+  ],
+  "limits": [
+    "Independent integration review is not external professional certification.",
+    "No commit, CI, GitHub Pages deployment or live-page outcome is established here.",
+    "Chapter 13 source-note boilerplate outside the central status sentence may still describe prior author-review history; the objective register and new central decision explicitly provide the current U07 status.",
+    "Whole-guide approval, question-bank release, USP technical closure and the remaining 168 objectives retain their existing gates."
+  ],
+  "reviewer_shared_files_edited": false,
+  "reviewer_report_files": [
+    "docs/umpje/audits/2026-12-09-final/f14-a2-integration-independent-review.json",
+    "docs/umpje/audits/2026-12-09-final/f14-a2-integration-independent-review.md"
+  ],
+  "fifth_objective_separate_review": {
+    "objective_id": "UMPJE-CH20-U06",
+    "original_objective": "Board of pharmacy versus department of health authority",
+    "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+    "decision": "PASS",
+    "evidence": "f14-a2-agency-authority-review.json",
+    "reviewer": "/root/operations_review",
+    "frozen_decisive_actor_action_conditions": "Licensee: identify the actual board, department, commission or director with authority.",
+    "new_source_cell_credits": 0,
+    "unchanged_reviewed_chapter_sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890",
+    "source_reuse_report_hash_matches": true,
+    "independent_current_sources_for_unique_active_states": 13,
+    "assessment": "The separate review maps the original agency-authority objective to actual statutory actors and functions. It addresses material board/department/director/commission distinctions and explains why U07 approval is not automatically inherited. It preserves the full original common-principle scope, identifies no residual blocker, and requires no legal-text edit. Applying this fifth acceptance once is justified."
+  },
+  "supersedes_intermediate_count_observation": "An earlier unpublished integration draft observed 131/169 with four new decisions. This finalized report replaces that count observation with five individually evidenced decisions and 132/168."
+}

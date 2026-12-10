@@ -1,6 +1,16 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F14-A1 personnel, scope and vaccination source continuation — December 10, 2026
+## Current F14-A2 independent common-principle closure — December 10, 2026
+
+**132 bounded PASS / 168 HOLD / 0 REVISE out of 300.** Five full original objectives now pass separate primary-source and exact-text review: CH02-U02 (technical-task delegation), CH13-U07 (PDMP purpose, access, privacy and misuse), CH20-U06 (authorized regulatory agency), CH20-U07 (complaints, investigation and disciplinary jurisdiction), and CH26-U01 (license prerequisites and practice authority). The original 300 IDs and scopes, prior 127 PASS decisions, 272 frozen question drafts and Massachusetts materials are preserved. One existing unscored PDMP application exercise was improved and independently accepted.
+
+The separate source ledger is **712 conditional / 208 HOLD / 354 PENDING out of 1,274**. Colorado's current CPA statutory framework supplies one bounded conditional cell; current implementing rules remain open. Iowa's rendered 9/30/26 compilation resolves a version discrepancy without new cell credit. Ten propositions still have conditional rows in all 13 current adopters; four now also have conditional Colorado rows. These source counts are distinct from objective acceptance.
+
+Remaining HOLD by original scope: federal 1, common-state principles 17, state-specific 53, mixed 67 and professional standards 30. Technician renewal, prescription receipt, full checking-program permissions, CPA formation details, transfer scope, vaccination authority and hearing/appeal procedures retain specific material follow-up tasks. **Whole-guide approval remains HOLD; Study Preview continues.** Review counts are not an exam-readiness percentage or external professional certification.
+
+[Independent closure and next actions](audits/2026-12-09-final/f14-a2-independent-closure.md) · [All 300 current decisions](audits/2026-12-09-final/f14-a2-objective-adjudication.json) · [Integration checks](audits/2026-12-09-final/f14-a2-integration-qa.json). Exact-current-commit deployment is documented separately in the publication record when observed.
+
+## Historical F14-A1 personnel, scope and vaccination source continuation — December 10, 2026
 
 **127 bounded PASS / 173 HOLD / 0 REVISE out of 300 — unchanged.** Five separate state evidence cells move to conditional: MT CPA; IA continuity; MD, NC and RI immunization records. The state ledger is **711 conditional / 209 HOLD / 354 PENDING out of 1,274**. Eight open objective rows have more precise follow-up actions. This is author-source verification of new material, not independent adjudication; no existing PASS or frozen scope has changed. Formal whole-guide acceptance remains HOLD.
 
