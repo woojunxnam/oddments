@@ -1,6 +1,10 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Current F8 independent closure — December 10, 2026
+## Current F9 federal follow-up — December 10, 2026
+
+**92 bounded PASS / 208 HOLD / 0 REVISE.** Two existing federal objectives accepted (CH03-U06, CH15-U02); four edited objectives remain HOLD pending separate exact-draft review. State and USP gates unchanged. [Review](f9-federal-source-review.md) · [Cumulative adjudication](f9-objective-adjudication.json).
+
+## Historical F8 independent closure — December 10, 2026
 
 **90 bounded PASS / 210 HOLD / 0 REVISE out of 300.** Fourteen existing FEDERAL objectives in Chapters 22–24 pass after current-source and final exact-draft independent review. Their original scope is unchanged; separate state/mixed obligations remain open. R-0063 version 2 corrects the immediate-administration residue exception; no formal release flags or question data change.
 
