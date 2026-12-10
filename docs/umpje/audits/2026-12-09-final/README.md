@@ -1,6 +1,12 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Latest targeted continuation — F6 (December 10, 2026)
+## Current F7 follow-up — December 10, 2026
+
+Fourteen frozen FEDERAL objectives (CH22-U02/U03/U04/U05/U08/U09/U10; CH23-U06/U07/U08; CH24-U02/U06/U07/U09) received targeted author-source and teaching-boundary review. Five pending AZ/KS/MD inventory cells now have conditional primary-source evidence. Independent objective disposition remains 76 PASS / 224 HOLD / 0 REVISE. State ledger: 706 conditional / 210 HOLD / 358 PENDING (1,274 total). No formal release or question changes.
+
+[Source review and remaining gates](f7-inventory-distribution-disposal.md).
+
+## Historical targeted continuation — F6 (December 10, 2026)
 
 [PDMP follow-up and source boundaries](f6-pdmp-followup.md) · [state-cell delta](f6-state-evidence-delta.json) · [static checks](f6-static-qa.json) · [publication record](f6-publication.json). Independent objective dispositions remain **76 bounded PASS / 224 HOLD / 0 REVISE**. Seven pending PDMP cells receive initial assessment: three conditional and four researched HOLD. Cumulative state evidence is **701 conditional / 210 HOLD / 363 PENDING**; cumulative PDMP evidence **33 conditional / 9 HOLD / 0 PENDING**. Separate exact-draft review retains all four PDMP objective HOLDs; no question or formal release change.
 
