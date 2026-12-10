@@ -1,0 +1,29 @@
+name: UMPJE F11 pinned review snapshot
+on:
+  push:
+    branches: [umpje-v2-scope-reset]
+    paths: [.github/workflows/umpje-f11-review-snapshot.yml]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export the two pinned pre-review trees
+        run: |
+          set -eu
+          mkdir -p /tmp/umpje-f11
+          git archive --format=zip --output=/tmp/umpje-f11/main-source.zip 0ce1421bbf51c35b6ed0b6ba07cba39ca81285b4
+          git archive --format=zip --output=/tmp/umpje-f11/research-source.zip 633c785b45e52ad43e13d7ef897e2091b68177f1
+          printf '%s\n' 'main 0ce1421bbf51c35b6ed0b6ba07cba39ca81285b4' 'research 633c785b45e52ad43e13d7ef897e2091b68177f1' > /tmp/umpje-f11/commits.txt
+          cd /tmp/umpje-f11 && sha256sum *-source.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: umpje-f11-pinned-source
+          path: /tmp/umpje-f11/
+          retention-days: 3
+          if-no-files-found: error
