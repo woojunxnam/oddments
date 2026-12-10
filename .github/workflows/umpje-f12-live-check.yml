@@ -1,0 +1,98 @@
+name: UMPJE F12 live verification
+on:
+  push:
+    branches: [umpje-v2-scope-reset]
+    paths: [.github/workflows/umpje-f12-live-check.yml]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf2bd93c601f911ce48e1eda571ebeb2fb78b53c
+          persist-credentials: false
+          sparse-checkout: site/umpje
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Verify delivered bytes and actual browser behavior
+        shell: python
+        run: |
+          import concurrent.futures, datetime, hashlib, json, pathlib, time, urllib.request
+          from playwright.sync_api import sync_playwright
+          SHA='bf2bd93c601f911ce48e1eda571ebeb2fb78b53c'
+          BASE='https://woojunxnam.github.io/oddments/umpje/'
+          OUT=pathlib.Path('/tmp/f12-live');OUT.mkdir()
+          assets=sorted(p for p in pathlib.Path('site/umpje').iterdir() if p.is_file())
+          result={'source_commit':SHA,'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'assets':[],'browser':[],'limitations':['Nine selected pages at two viewports, not every page or interaction.','Not an external-link crawl, full accessibility audit or legal certification.']}
+          def check(p):
+            r={'file':p.name,'expected_sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+            try:
+              req=urllib.request.Request(BASE+p.name+'?f12='+SHA,headers={'Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                data=response.read();r.update(status=response.status,observed_sha256=hashlib.sha256(data).hexdigest())
+              r['match']=r['observed_sha256']==r['expected_sha256']
+            except Exception as e:r.update(match=False,error=str(e))
+            return r
+          try:
+            for attempt in range(12):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:result['assets']=list(pool.map(check,assets))
+              result['asset_attempt']=attempt+1
+              if all(x['match'] for x in result['assets']):break
+              time.sleep(15)
+            assert len(assets)==43 and all(x['match'] for x in result['assets']), 'Public files do not match the exact source commit'
+            pages=['index.html','chapter-03.html','chapter-04.html','chapter-08.html','chapter-10.html','chapter-11.html','chapter-14.html','chapter-15.html','appendix-a05.html']
+            with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width,height in [(390,844),(1365,900)]:
+                context=browser.new_context(viewport={'width':width,'height':height})
+                page=context.new_page()
+                for name in pages:
+                  errors=[]
+                  handler=lambda e:errors.append(str(e))
+                  page.on('pageerror',handler)
+                  response=page.goto(BASE+name+'?f12='+SHA,wait_until='domcontentloaded')
+                  row={'page':name,'viewport':[width,height],'status':response.status,'javascript_errors':errors}
+                  page.wait_for_timeout(150)
+                  row.update(page.evaluate('''() => ({documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,h1Count:document.querySelectorAll('h1').length,mainCount:document.querySelectorAll('main').length,tableCount:document.querySelectorAll('table').length})'''))
+                  assert row['status']==200 and row['documentWidth']<=width+1 and row['h1Count']==row['mainCount']==1,row
+                  if name=='index.html':assert '111 bounded PASS, 189 HOLD' in page.locator('body').inner_text()
+                  summary=page.locator('details > summary').filter(visible=True).first
+                  if summary.count():
+                    summary.focus();before=summary.evaluate('(e)=>e.parentElement.open');page.keyboard.press('Enter')
+                    assert summary.evaluate('(e)=>e.parentElement.open')!=before
+                    page.keyboard.press('Enter');assert summary.evaluate('(e)=>e.parentElement.open')==before
+                    row['keyboard_disclosure']='PASS'
+                  anchor={'chapter-11.html':'f12-current-telemedicine-11','chapter-14.html':'f12-ipledge-dispensing-14'}.get(name)
+                  if anchor:
+                    target=page.locator('#'+anchor);assert target.count()==1
+                    target.scroll_into_view_if_needed();assert target.is_visible();row['new_anchor_visible']=anchor
+                  if name in ['index.html','chapter-11.html','chapter-14.html']:
+                    page.screenshot(path=str(OUT/(str(width)+'-'+name+'.png')))
+                  assert not errors,errors
+                  page.remove_listener('pageerror',handler);result['browser'].append(row)
+                page.goto(BASE+'chapter-03.html?f12='+SHA,wait_until='domcontentloaded')
+                page.locator('nav a[href="index.html"]').first.click();page.wait_for_url('**/umpje/index.html')
+                assert '111 bounded PASS, 189 HOLD' in page.locator('body').inner_text()
+                context.close()
+              browser.close()
+            result['result']='PASS'
+          except Exception as e:
+            result.update(result='FAIL',error=str(e));raise
+          finally:
+            result['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+            (OUT/'live-verification.json').write_text(json.dumps(result,indent=2))
+            print(json.dumps(result,indent=2))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: umpje-f12-live-verification
+          path: /tmp/f12-live/
+          retention-days: 7
+          if-no-files-found: warn
