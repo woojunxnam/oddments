@@ -24,7 +24,7 @@ jobs:
       - name: Verify delivered bytes and actual browser behavior
         shell: python
         run: |
-          import concurrent.futures, datetime, hashlib, json, pathlib, time, urllib.request
+          import concurrent.futures, datetime, hashlib, json, pathlib, time, traceback, urllib.request
           from playwright.sync_api import sync_playwright
           SHA='bf2bd93c601f911ce48e1eda571ebeb2fb78b53c'
           BASE='https://woojunxnam.github.io/oddments/umpje/'
@@ -40,6 +40,17 @@ jobs:
               r['match']=r['observed_sha256']==r['expected_sha256']
             except Exception as e:r.update(match=False,error=str(e))
             return r
+          def check_status(page, screenshot=None):
+            details=page.locator('details.development-details')
+            assert details.count()==1, 'Expected existing development-status disclosure'
+            opened=details.evaluate('(e)=>e.open')
+            summary=details.locator(':scope > summary')
+            if not opened:summary.click()
+            visible=details.locator('strong').filter(has_text='111 bounded PASS, 189 HOLD, 0 unresolved REVISE findings')
+            assert visible.count()==1 and visible.is_visible(), 'Current ledger counts must be visible after opening status'
+            if screenshot:
+              visible.scroll_into_view_if_needed();page.screenshot(path=str(OUT/screenshot))
+            if not opened:summary.click()
           try:
             for attempt in range(12):
               with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:result['assets']=list(pool.map(check,assets))
@@ -62,29 +73,31 @@ jobs:
                   page.wait_for_timeout(150)
                   row.update(page.evaluate('''() => ({documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,h1Count:document.querySelectorAll('h1').length,mainCount:document.querySelectorAll('main').length,tableCount:document.querySelectorAll('table').length})'''))
                   assert row['status']==200 and row['documentWidth']<=width+1 and row['h1Count']==row['mainCount']==1,row
-                  if name=='index.html':assert '111 bounded PASS, 189 HOLD' in page.locator('body').inner_text()
+                  if name=='index.html':
+                    check_status(page,str(width)+'-status.png');row['visible_status_after_disclosure']='111 PASS / 189 HOLD / 0 REVISE'
                   summary=page.locator('details > summary').filter(visible=True).first
                   if summary.count():
                     summary.focus();before=summary.evaluate('(e)=>e.parentElement.open');page.keyboard.press('Enter')
-                    assert summary.evaluate('(e)=>e.parentElement.open')!=before
-                    page.keyboard.press('Enter');assert summary.evaluate('(e)=>e.parentElement.open')==before
+                    assert summary.evaluate('(e)=>e.parentElement.open')!=before, 'Keyboard disclosure did not toggle'
+                    page.keyboard.press('Enter');assert summary.evaluate('(e)=>e.parentElement.open')==before, 'Keyboard disclosure did not restore'
                     row['keyboard_disclosure']='PASS'
                   anchor={'chapter-11.html':'f12-current-telemedicine-11','chapter-14.html':'f12-ipledge-dispensing-14'}.get(name)
                   if anchor:
                     target=page.locator('#'+anchor);assert target.count()==1
                     target.scroll_into_view_if_needed();assert target.is_visible();row['new_anchor_visible']=anchor
+                  if name=='index.html':page.evaluate('scrollTo(0,0)')
                   if name in ['index.html','chapter-11.html','chapter-14.html']:
                     page.screenshot(path=str(OUT/(str(width)+'-'+name+'.png')))
                   assert not errors,errors
                   page.remove_listener('pageerror',handler);result['browser'].append(row)
                 page.goto(BASE+'chapter-03.html?f12='+SHA,wait_until='domcontentloaded')
                 page.locator('nav a[href="index.html"]').first.click();page.wait_for_url('**/umpje/index.html')
-                assert '111 bounded PASS, 189 HOLD' in page.locator('body').inner_text()
+                check_status(page)
                 context.close()
               browser.close()
             result['result']='PASS'
           except Exception as e:
-            result.update(result='FAIL',error=str(e));raise
+            result.update(result='FAIL',error=type(e).__name__+': '+str(e),traceback=traceback.format_exc());raise
           finally:
             result['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
             (OUT/'live-verification.json').write_text(json.dumps(result,indent=2))
