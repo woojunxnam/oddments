@@ -1,8 +1,22 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-Updated: 2026-12-09 | Language: English | Status: provisional Study Preview; formal question release pending.
+Updated: 2026-12-10 | Language: English | Status: provisional Study Preview; formal question release pending.
 
-## Current snapshot
+## Current targeted PDMP review — F6, December 10, 2026
+
+[Source and exact-draft review](audits/2026-12-09-final/f6-pdmp-followup.md) · [state-cell delta and reconciliation](audits/2026-12-09-final/f6-state-evidence-delta.json) · [current cumulative objective overlay](audits/2026-12-09-final/f4-objective-adjudication.json).
+
+- **76 bounded PASS / 224 HOLD / 0 REVISE out of 300**, unchanged. CH13-U07–U10 remain HOLD; no frozen objective was silently narrowed or promoted.
+- **701 conditional / 210 HOLD / 363 PENDING out of 1,274 state-evidence cells.** IA/KS bounded query findings and CO ordinary access move from PENDING to conditional. MT/NE/VA/CO query cells move from PENDING to researched HOLD with exact gaps. The increase in HOLD is reclassification of previously unreviewed evidence, not four newly proven errors.
+- All **42 PDMP cells** have initial evidence assessments: reporting 13 conditional / 1 HOLD; ordinary access 14 conditional; query/outage 6 conditional / 8 HOLD. These totals do not establish complete fields, delegates, exceptions, interstate scope or a common national rule.
+- Arizona F5 corrections are preserved and separately rechecked on both branches. NC's cash/insurance trigger and prescriber verification endpoint are tightened. WV connectivity and RI SUD cross-references retain their exact scope. Current Iowa/Kansas delegate rules and Colorado registration/access are added without duplicate completion credit.
+- Three learner pages are updated. Original MA material, the 272 frozen question drafts, canonical approvals and original 68/232 disposition register are preserved. Separate AI review is bounded draft/source verification, not external professional certification.
+
+**Formal whole-guide acceptance remains HOLD.** Remaining PDMP issues are explicitly listed in the F6 record. Current-commit publication and QA results are recorded separately; an earlier successful run is not proof of the new commit's deployment.
+
+---
+
+## Historical snapshots through F5
 
 **December 10 F5 author correction:** [Arizona PDMP statutory change and F4 publication](audits/2026-12-09-final/f5-arizona-pdmp-followup.md). The 2026 enacted CII pre-dispensing query no longer has a new-course-only limit; statutory outage, delegate, reporting and old-FAQ boundaries are clarified. Chapter 13/A07 F3 reporting references synchronized. Four PDMP objectives remain HOLD; current independent adjudication remains **76 PASS / 224 HOLD / 0 REVISE**; authoritative V4 state counts **698 conditional / 206 HOLD / 370 PENDING** unchanged. F4 exact-head deployment succeeded; F5 independent and post-commit publication checks remain separate.
 

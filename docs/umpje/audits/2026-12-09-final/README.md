@@ -1,6 +1,10 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Latest author continuation — F5 (December 10, 2026)
+## Latest targeted continuation — F6 (December 10, 2026)
+
+[PDMP follow-up and source boundaries](f6-pdmp-followup.md) · [state-cell delta](f6-state-evidence-delta.json) · [static checks](f6-static-qa.json) · [publication record](f6-publication.json). Independent objective dispositions remain **76 bounded PASS / 224 HOLD / 0 REVISE**. Seven pending PDMP cells receive initial assessment: three conditional and four researched HOLD. Cumulative state evidence is **701 conditional / 210 HOLD / 363 PENDING**; cumulative PDMP evidence **33 conditional / 9 HOLD / 0 PENDING**. Separate exact-draft review retains all four PDMP objective HOLDs; no question or formal release change.
+
+## Historical author continuation — F5 (December 10, 2026)
 
 [Arizona PDMP current-law correction](f5-arizona-pdmp-followup.md) · [F4 observed publication](f4-publication-final.json). F4's independent totals remain **76 bounded PASS / 224 HOLD / 0 REVISE**. V4 adopter ledger counts 698 conditional / 206 HOLD / 370 PENDING; no new approvals. F5 corrects the stale AZ CII trigger, clarifies delegate/access/reporting/outage boundaries and synchronizes F3 reporting status wording. Fresh independent exact-draft review and F5 publication remain open.
 
