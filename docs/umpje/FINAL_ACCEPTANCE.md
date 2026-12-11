@@ -1,6 +1,16 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F14-A3 personnel closure — December 10, 2026
+## Current F14-A4 collaborative-practice review — December 10, 2026
+
+**134 PASS / 166 HOLD / 0 REVISE out of the original 300 objectives.** The full original CH01-U03 formation, parties and written-terms objective was reviewed across all 13 operational adopters plus scheduled Colorado. Twelve optional comparison rows were corrected and separately checked; Ohio, Washington and the central CPA framework are retained. The answer-changing operational gap is now specific: Maryland's prescriber-own-board filing transition after Chapter 54, while COMAR .04D remains posted and its deletion is still a proposal. U03 remains HOLD; no narrower objective is substituted.
+
+The separate state-evidence ledger remains **728 conditional / 192 HOLD / 354 PENDING out of 1,274**. All 14 CPA rows receive current metadata and exact source boundaries, with **zero new status credit**. Thirteen propositions still have conditional evidence in every operational adopter; four also have conditional Colorado rows. Colorado's PA/statutory route overlap remains separately bounded before its December 16 exam start.
+
+All prior 134 PASS decisions, original 300 objective IDs/scopes, 272 frozen question drafts, Chapter 02 and Massachusetts material are preserved. **Whole-guide approval remains HOLD; Study Preview continues.** These are review dispositions, not an exam-readiness score or external professional certification.
+
+[CPA outcome and finite next actions](audits/2026-12-09-final/f14-a4-independent-closure.md) · [All 300 current decisions](audits/2026-12-09-final/f14-a4-objective-adjudication.json) · [Metadata-only source delta](audits/2026-12-09-final/f14-a4-state-evidence-delta.json) · [Independent integration check](audits/2026-12-09-final/f14-a4-integration-independent-review.json). The exact resulting live deployment is recorded separately after observation.
+
+## Historical F14-A3 personnel closure — December 10, 2026
 
 **134 PASS / 166 HOLD / 0 REVISE out of the original 300 objectives.** CH02-U06 (technician certification, state authorization and renewal) and CH02-U08 (final verification, product checking and authorized programs) now pass full-scope review and a separate review of the substantive corrections. CH02-U07 retains specific Maryland additional-refill and North Carolina ordinary-receipt-context questions. Original objective IDs/scopes, prior 132 PASS decisions, 272 frozen UMPJE question drafts and Massachusetts materials are preserved.
 
