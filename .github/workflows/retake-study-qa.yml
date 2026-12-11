@@ -9,6 +9,7 @@ on:
       - 'scripts/test_retake_diagnostic.mjs'
       - 'scripts/test_retake_mastery.mjs'
       - 'scripts/test_retake_mock.mjs'
+      - 'scripts/test_retake_v3.mjs'
       - 'scripts/verify_retake_diagnostic.py'
       - '.github/workflows/retake-study-qa.yml'
   pull_request:
@@ -20,6 +21,7 @@ on:
       - 'scripts/test_retake_diagnostic.mjs'
       - 'scripts/test_retake_mastery.mjs'
       - 'scripts/test_retake_mock.mjs'
+      - 'scripts/test_retake_v3.mjs'
       - 'scripts/verify_retake_diagnostic.py'
       - '.github/workflows/retake-study-qa.yml'
 permissions:
@@ -48,6 +50,8 @@ jobs:
           node --test scripts/test_retake_mastery.mjs
           node --check site/retake/mock.js
           node --test scripts/test_retake_mock.mjs
+          node --check site/retake/advanced-practice.js
+          node --test scripts/test_retake_v3.mjs
       - name: Install isolated browser
         run: |
           python -m pip install playwright==1.57.0

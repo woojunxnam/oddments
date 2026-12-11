@@ -175,9 +175,58 @@ def verify(site, evidence):
             expect(page.locator('#mock-explanations details')).to_have_count(120)
             assert page.evaluate(f"localStorage.getItem('{KEY}')")==before
             report.append('Mock timer, confidence gate, reload, timeout and source-linked feedback')
+            # V3 distinction practice: disposable state, exact-match grading, confidence, local isolation.
+            v3=json.loads((site/'retake/v3-content.json').read_text())
+            page.goto(url+'advanced-practice.html?session=S25')
+            expect(page.locator('#v3-session')).to_have_value('S25')
+            expect(page.locator('#v3-start')).to_be_enabled()
+            page.locator('#v3-start').click()
+            expect(page.locator('#v3-feedback')).to_be_hidden()
+            expect(page.locator('#v3-submit')).to_be_disabled()
+            first=next(q for q in v3['questions'] if q['session']=='S25')
+            wrong=next(o['id'] for o in first['options'] if o['id'] not in first['answer'])
+            page.locator('input[name="v3-answer"][value="'+wrong+'"]').check()
+            expect(page.locator('#v3-submit')).to_be_disabled()
+            page.locator('input[name="v3-confidence"][value="sure"]').check()
+            page.locator('#v3-submit').click()
+            expect(page.locator('#v3-result')).to_have_text('Review this distinction')
+            expect(page.locator('#v3-rationales .v3-rationale')).to_have_count(len(first['options']))
+            expect(page.locator('#v3-answer')).to_contain_text('Missing:')
+            page.locator('#v3-retry').click()
+            for answer in first['answer']:
+                page.locator('input[name="v3-answer"][value="'+answer+'"]').check()
+            page.locator('input[name="v3-confidence"][value="unsure"]').check()
+            page.locator('#v3-submit').click()
+            expect(page.locator('#v3-result')).to_have_text('Correct — review uncertainty')
+            page.reload()
+            expect(page.locator('#v3-stats')).to_contain_text('First-attempt correct 0 / 1')
+            page.locator('#v3-mode').select_option('review')
+            page.locator('#v3-start').click()
+            expect(page.locator('#v3-position')).to_have_text('Question 1 of 1')
+            for answer in first['answer']:
+                page.locator('input[name="v3-answer"][value="'+answer+'"]').check()
+            page.locator('input[name="v3-confidence"][value="sure"]').check()
+            page.locator('#v3-submit').click()
+            expect(page.locator('#v3-result')).to_have_text('Correct')
+            page.locator('#v3-next').click()
+            expect(page.locator('#v3-complete')).to_be_visible()
+            expect(page.locator('#v3-start')).to_be_disabled()
+            assert page.evaluate(f"localStorage.getItem('{KEY}')")==before
+            assert page.evaluate("localStorage.getItem('oddments.mpje.retake.v1')")=='preserved-sentinel'
+            with page.expect_download() as dl:
+                page.locator('#v3-export').click()
+            dl.value.save_as(evidence/'v3-practice.json')
+            record=next(iter(json.loads((evidence/'v3-practice.json').read_text())['records'].values()))
+            assert record['first']['correct'] is False and record['latest']['correct'] is True and record['count']==3
+            page.goto(url+'recall.html?session=S29')
+            expect(page.locator('#recall-filter')).to_have_value('S29')
+            expect(page.locator('#start-recall')).to_be_enabled()
+            page.locator('#start-recall').click()
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF 7')
+            report.append('V3 linked session, exact match/confidence, review filter, first/latest records, export and isolated storage')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
-                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','legal-audit.html','final-gap-review.html'):
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','legal-audit.html','final-gap-review.html','advanced-practice.html','source-coverage.html','document-inspection-lab.html','drug-classification.html','registration-stock-orders.html','nuclear-pharmacy.html','product-law-restricted.html'):
                     page.goto(url+route)
                     page.wait_for_load_state('networkidle')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
