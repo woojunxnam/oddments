@@ -12,7 +12,7 @@
       "total": 300
     }
   },
-  "status": "F14-A2 independent adjudication overlay; original 189-row work allocation retained with explicit closures",
+  "status": "F14-A3 independent personnel closure; original 189-row allocation preserved",
   "rows": [
     {
       "id": "UMPJE-CH01-U01",
@@ -264,28 +264,21 @@
       "scope": "STATE_VARIABLE",
       "reviewer": "C",
       "objective": "Technician certification versus state authorization and renewal",
-      "substatus": "SCOPE_INCOMPLETE",
+      "substatus": "CLOSED_PASS",
       "prior_reason": "Certification-versus-authorization principle is sound teaching. Actual state registration/licensure and certification-dependent permissions are still held.",
-      "next_action": "Independently verify OAC 4729:3-2-01, -2-03, -2-08 and -5-02 against the exact R-0288/R-0289 numbers and exceptions. Resolve the material state-specific credential/renewal issues already listed in the existing credential comparison, including the RI wording conflict; document any unavailable portion as unresolved. Recheck the full frozen objective after evidence closure. CO current-source reconciliation remains a scheduled-adopter reference task and is not, by itself, a new operational-13 gate.",
+      "next_action": "Full original objective accepted after separate source and changed-text review. Reopen only for material changes.",
       "anchors": [
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v4-credential-decision-02",
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0288",
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0289"
       ],
       "prior_substatus": "TRIAGE_REQUIRED",
-      "current_disposition": "HOLD",
-      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+      "current_disposition": "PASS",
+      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a3-credentials-independent-delta.json",
       "latest_review_date": "2026-12-10",
-      "current_blockers": [
-        {
-          "gap": "Exact credential and renewal claims in R-0288 and R-0289 remain outside this independent source review, including the May 15, 2026 applicant/CE rules.",
-          "materiality": "The objective expressly includes renewal; credential expiry can change whether the worker may legally act."
-        },
-        {
-          "gap": "The original state-variable authorization/renewal coverage must resolve material exceptions rather than substitute the all-13 certification distinction. RI §1.13.1 uses both biennial-license and annual-CE-renewal language.",
-          "materiality": "A learner should not infer a uniform renewal/CE period."
-        }
-      ]
+      "current_blockers": [],
+      "closure_batch": "F14-A3",
+      "closure_basis": "The full frozen credential, state-authorization and renewal objective is supported by current13 source review, exact Ohio application/renewal examples and the separately approved maintenance/IA/KS/MT/RI/WV delta. National examination, active certification, state renewal, CE and trainee/provisional end dates are distinguished; named material exceptions are retained."
     },
     {
       "id": "UMPJE-CH02-U07",
@@ -294,7 +287,7 @@
       "objective": "Who may accept, enter, transcribe and clarify prescription orders",
       "substatus": "SCOPE_INCOMPLETE",
       "prior_reason": "Federal EPCS transfer actor boundary corroborated. Receiving a new oral order, unchanged refill authorization and clinical clarification require distinct current state checks.",
-      "next_action": "Resolve Florida unchanged additional refill acceptance under the current exact rule/statute, preserving the new/changed-order prohibition. Resolve the finite held actor cells already in v4-adopter-oral-refill-02, using exact actor and drug-class clauses rather than general delegation language. Independently review the complete frozen receipt/entry/transcription/clarification objective after those material cells are resolved.",
+      "next_action": "Verify the exact adopted response or a current equivalent primary clarification; keep the existing source-weight label until then. Resolve that finite context/credential boundary through an operative Board primary source or obtain independent concurrence on a transparently labeled construction; do not start a new all-state census.",
       "anchors": [
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v4-adopter-oral-refill-02",
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0284",
@@ -304,16 +297,27 @@
       "prior_substatus": "TRIAGE_REQUIRED",
       "current_disposition": "HOLD",
       "latest_source_review": "docs/umpje/audits/2026-12-09-final/f14-personnel-scope-source-review.md",
-      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a3-receipt-independent-delta.json",
       "latest_review_date": "2026-12-10",
       "current_blockers": [
         {
-          "gap": "Florida unchanged additional refill acceptance remains distinct from the statutory permission to communicate refill requests.",
-          "materiality": "The legal receiving actor changes the answer."
+          "id": "MD-ADDITIONAL-REFILL",
+          "cells": [
+            "CS-PERSONNEL-005/MD"
+          ],
+          "question": "Does an adopted Board interpretation or another operative primary authority establish that an unchanged additional telephone refill authorization is a new prescription for the technician acceptance/transcription ban?",
+          "existing_evidence": "November 19, 2025 agenda answers yes; adoption of that exact response not verified. 21-220(h) pharmacist recording is not itself an actor rule.",
+          "closure_action": "Verify the exact adopted response or a current equivalent primary clarification; keep the existing source-weight label until then."
         },
         {
-          "gap": "The published comparison retains exact new-oral/refill actor limits for Iowa, Arizona, Maryland and North Carolina; the generic delegation clause is insufficient to infer those actors.",
-          "materiality": "Nonclinical delegation does not prove every oral-order acceptance permission."
+          "id": "NC-ORDINARY-RECEIPT",
+          "cells": [
+            "CS-PERSONNEL-004/NC",
+            "CS-PERSONNEL-005/NC"
+          ],
+          "question": "How does the PTCB telephone-order policy apply outside its stated pharmacist-break context and to the credential-specific ordinary additional-refill scenario?",
+          "existing_evidence": ".1804 permits bona fide employees generally; current Board break policy provides a concrete PTCB/manager-policy route, but no across-credential or non-break expansion.",
+          "closure_action": "Resolve that finite context/credential boundary through an operative Board primary source or obtain independent concurrence on a transparently labeled construction; do not start a new all-state census."
         }
       ]
     },
@@ -322,9 +326,9 @@
       "scope": "STATE_PRINCIPLE_CANDIDATE",
       "reviewer": "B",
       "objective": "Final verification, product checking and authorized checking programs",
-      "substatus": "SCOPE_INCOMPLETE",
+      "substatus": "CLOSED_PASS",
       "prior_reason": "Correctly separates clinical review from technical product checks. Tech-check-tech, remote verification and institutional exceptions remain conditional state evidence.",
-      "next_action": "Reconcile the AZ repealed R4-23-1104.01 references against the operative current checking provisions; a generic clinical-boundary clause is insufficient. Independently verify exact R-0294 under the April 6, 2026 Ohio rule, then close only the already identified comparison cells that materially govern ordinary versus authorized special checking. Retain setting, medication exclusions, prior clinical review, QA and pharmacist-final-check conditions when correcting any program entry. Send substantive legal corrections to a different reviewer; do not award objective PASS merely from CS-VERIFY-001 coverage.",
+      "next_action": "Full original objective accepted after separate source and changed-text review. Reopen only for material changes.",
       "anchors": [
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v4-adopter-verification-02",
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0291",
@@ -332,20 +336,13 @@
         "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0294"
       ],
       "prior_substatus": "TRIAGE_REQUIRED",
-      "current_disposition": "HOLD",
+      "current_disposition": "PASS",
       "latest_source_review": "docs/umpje/audits/2026-12-09-final/f14-personnel-scope-source-review.md",
-      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a2-personnel-review.json",
+      "latest_independent_review": "docs/umpje/audits/2026-12-09-final/f14-a3-verification-independent-delta.json",
       "latest_review_date": "2026-12-10",
-      "current_blockers": [
-        {
-          "gap": "The existing comparison has unresolved ordinary-checker/program scope and safeguards cells, including AZ repealed-rule cross-references, FL/RI special-program pathways, NE waiver/QA and ordinary retail applicability of NC/WA institutional authorities.",
-          "materiality": "The lawful final checker and whether an exception applies change a dispensing answer."
-        },
-        {
-          "gap": "Current Ohio remote-dispensing R-0294 facts and the remaining dated program-specific sources were not independently completed in this review.",
-          "materiality": "Remote license, location, staffing and verification rules are express parts of the published objective material."
-        }
-      ]
+      "current_blockers": [],
+      "closure_batch": "F14-A3",
+      "closure_basis": "The full-scope author review supplies unchanged-core and scenario verification; this distinct reviewer independently approved the corrective delta against actual primary authorities and inspected its integrated text. No answer-changing original-scope blocker remains. Clinical-boundary support alone was not used to approve checking programs."
     },
     {
       "id": "UMPJE-CH02-U09",
@@ -3002,18 +2999,18 @@
     }
   ],
   "current_adjudication": {
-    "path": "docs/umpje/audits/2026-12-09-final/f14-a2-objective-adjudication.json",
+    "path": "docs/umpje/audits/2026-12-09-final/f14-a3-objective-adjudication.json",
     "counts": {
-      "PASS": 132,
-      "HOLD": 168,
+      "PASS": 134,
+      "HOLD": 166,
       "REVISE": 0,
       "total": 300
     },
-    "closed_from_original_189": 21,
-    "remaining_from_original_189": 168,
+    "closed_from_original_189": 23,
+    "remaining_from_original_189": 166,
     "remaining_hold_by_scope": {
-      "STATE_PRINCIPLE_CANDIDATE": 17,
-      "STATE_VARIABLE": 53,
+      "STATE_PRINCIPLE_CANDIDATE": 16,
+      "STATE_VARIABLE": 52,
       "MIXED_REQUIRES_SEPARATE_CLAIMS": 67,
       "PROFESSIONAL_STANDARD": 30,
       "FEDERAL": 1
@@ -3021,11 +3018,11 @@
   },
   "current_state_evidence": {
     "date": "2026-12-10",
-    "conditional": 712,
-    "HOLD": 208,
+    "conditional": 728,
+    "HOLD": 192,
     "PENDING": 354,
     "total": 1274,
-    "delta": "docs/umpje/audits/2026-12-09-final/f14-a2-state-evidence-delta.json",
-    "review": "docs/umpje/audits/2026-12-09-final/f14-a2-independent-closure.md"
+    "delta": "docs/umpje/audits/2026-12-09-final/f14-a3-state-evidence-delta.json",
+    "review": "docs/umpje/audits/2026-12-09-final/f14-a3-independent-closure.md"
   }
 }

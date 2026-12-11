@@ -1,6 +1,16 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F14-A2 independent common-principle closure — December 10, 2026
+## Current F14-A3 personnel closure — December 10, 2026
+
+**134 PASS / 166 HOLD / 0 REVISE out of the original 300 objectives.** CH02-U06 (technician certification, state authorization and renewal) and CH02-U08 (final verification, product checking and authorized programs) now pass full-scope review and a separate review of the substantive corrections. CH02-U07 retains specific Maryland additional-refill and North Carolina ordinary-receipt-context questions. Original objective IDs/scopes, prior 132 PASS decisions, 272 frozen UMPJE question drafts and Massachusetts materials are preserved.
+
+The separate state-evidence ledger is **728 conditional / 192 HOLD / 354 PENDING out of 1,274**: 12 verification cells and four explicitly labeled receipt interpretations moved from HOLD to conditional. Credential maintenance and the corrected Maryland/Nebraska exception rows add no repeat status credit. Thirteen propositions now have conditional evidence in all 13 operational adopters; four also have conditional scheduled-Colorado rows. Colorado's December 16 exam start and its remaining program questions are tracked separately.
+
+Remaining HOLD by frozen scope: federal 1, common-state principles 16, state-specific 52, mixed 67 and professional standards 30. **Whole-guide approval remains HOLD; Study Preview continues.** These are review dispositions, not an exam-readiness score or external professional certification.
+
+[Independent closure and concrete next actions](audits/2026-12-09-final/f14-a3-independent-closure.md) · [All 300 current decisions](audits/2026-12-09-final/f14-a3-objective-adjudication.json) · [Source-cell changes](audits/2026-12-09-final/f14-a3-state-evidence-delta.json) · [Integration checks](audits/2026-12-09-final/f14-a3-integration-qa.json). The exact resulting live deployment is recorded separately after observation.
+
+## Historical F14-A2 independent common-principle closure — December 10, 2026
 
 **132 bounded PASS / 168 HOLD / 0 REVISE out of 300.** Five full original objectives now pass separate primary-source and exact-text review: CH02-U02 (technical-task delegation), CH13-U07 (PDMP purpose, access, privacy and misuse), CH20-U06 (authorized regulatory agency), CH20-U07 (complaints, investigation and disciplinary jurisdiction), and CH26-U01 (license prerequisites and practice authority). The original 300 IDs and scopes, prior 127 PASS decisions, 272 frozen question drafts and Massachusetts materials are preserved. One existing unscored PDMP application exercise was improved and independently accepted.
 

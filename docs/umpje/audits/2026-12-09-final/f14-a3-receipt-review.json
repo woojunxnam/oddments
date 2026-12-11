@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0",
+  "review_id": "F14-A3-RECEIPT",
+  "reviewed_at": "2026-12-10",
+  "timezone": "America/New_York",
+  "reviewer": "Independent subagent /root/f14a3_receipt",
+  "baseline_main_commit": "e15420da041c0d660f786e9a6ea3625b55a28c01",
+  "baseline_research_commit": "d1b79241255f7568c53a07eeb064c61ce3276880",
+  "objective": {
+    "id": "UMPJE-CH02-U07",
+    "text": "Who may accept, enter, transcribe and clarify prescription orders",
+    "frozen_scope": "STATE_VARIABLE",
+    "baseline": "HOLD",
+    "independent_decision": "HOLD",
+    "reason": "The full original objective retains material MD additional-authorization and NC ordinary-context/credential gaps. Proposed corrections also need an independent exact-wording review. No narrower substitute objective is approved."
+  },
+  "reviewed_content": {
+    "file": "site/umpje/chapter-02.html",
+    "pinned_file_sha256": "78abe729794f02a2cb4b0da1cf322e6de535c0e7ae8a673a7e3fc64bcdf8ad97",
+    "anchor_sha256": {
+      "v4-adopter-oral-refill-02": "a6abaecb9e340803c84125146e2945f092d9300f712824d888c6fb8f8e38b367",
+      "UMPJE-R-0284": "7ad19676a74e2e2ea858b818cf09e8fdd728df2023d731c88afc5e339caa9f1f",
+      "UMPJE-R-0286": "6e3ff1167779ae39dcd749ce34eaf2ffef06938de400b5522aa703b5ad0d4794",
+      "UMPJE-R-0287": "162d6c36381e95f95a3f86a4a73f356f726c8b0d6e91a50eb6dd83db2c9366fb",
+      "V2-PERSONNEL-RECALL-02": "f8e1d83c0efef09701db9460befb94f2ae0419af525aa5940f9d96af69581c0d",
+      "recall-02-1": "399b5339d9142a62bd8bf8dde13d2a61c2fbd86580c28b9de661ab039b817dd8"
+    },
+    "scope": "Task framework, adopter comparison, three listed Ohio claim blocks, and the two existing retrieval items; 13 currently effective adopter states. Colorado December 16 scheduled version work is separate."
+  },
+  "independence": {
+    "substantive_corrections_authored": true,
+    "own_corrections_independently_approved": false,
+    "formal_release_approval": false,
+    "approval_needed_from": "A different reviewer of the precise integrated text and proposed cell changes",
+    "shared_pages_or_ledgers_modified": false,
+    "commit_push_or_deployment_performed": false
+  },
+  "state_findings": [
+    {
+      "state": "AZ",
+      "before": {
+        "new_oral": "HOLD",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "AZ-current",
+        "AZ-rulemaking"
+      ],
+      "finding": "New oral changed by a reasoned current-rule interpretation; broad delegation is for licensed technicians, not trainees.",
+      "proposed_english_patch": {
+        "new_oral": "C — A licensed pharmacy technician may receive and record a new noncontrolled oral order as a delegated nonjudgment task when the pharmacist on duty determines the technician is trained and the permittee documents that training. This is an interpretation of R4-23-1104(B)(4) and (C), read with the specific exclusions in (B)(5); the rule does not list this task by name. Do not extend this route to a technician trainee or a new controlled-substance order.",
+        "refill": "C — A registered technician trainee or licensed technician may initiate or accept verbal/electronic refill authorization under R4-23-1104(A)(2) and (B)(1), recording the required practitioner, patient, medication, quantity, refill, and agent information.",
+        "boundary": "Current Supp. 26-3 resolves the source-version question. R4-23-402(A)(1)-(2) supplies the oral-order recording framework; its pharmacist/intern responsibilities and clinical/final checks remain. General delegation does not authorize clinical judgment. Explain the broad-grant/reserved-function interaction rather than presenting this as express new-oral permission."
+      }
+    },
+    {
+      "state": "FL",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "FL-statute",
+        "FL-rules-text",
+        "FL-current-420",
+        "FL-current-4001"
+      ],
+      "finding": "Specific unchanged-refill communications route reconciled with general oral-order reservation; no old policy list relied on.",
+      "proposed_english_patch": {
+        "new_oral": "C — A pharmacist or supervised registered intern may accept a new oral prescription. A technician may not receive a new nonwritten prescription or a change in the medication, strength, or directions under 64B16-27.420(2)(a).",
+        "refill": "C — A registered technician acting under pharmacist supervision may receive a prescriber/agent’s authorization for additional refills of an existing noncontrolled order when the drug, strength, directions, and quantity remain unchanged and no professional judgment is required. This is a bounded reading of the specific refill-communication permission in 465.014(1) together with 64B16-27.420(1)-(2), not authority to accept a new or changed oral prescription.",
+        "boundary": "Read the general oral-prescription reservation in .103 alongside the specific statutory refill route. The 2020 removal of an enumerated task list does not itself prohibit refills. .4001 changed January 18, 2026, and .410 was repealed January 19, 2026; do not teach the old policy/training list as current."
+      }
+    },
+    {
+      "state": "IA",
+      "before": {
+        "new_oral": "HOLD",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "IA-statute-definitions",
+        "IA-statute-receipt",
+        "IA-registration",
+        "IA-delegation",
+        "IA-adoption",
+        "IA-counterread"
+      ],
+      "finding": "Current recipient-neutral statute plus general nonclinical grant resolves the actors without demanding an obsolete enumerated task list.",
+      "proposed_english_patch": {
+        "new_oral": "C — Under Iowa’s current general delegation framework, a pharmacist may assign factual receipt and transcription of an otherwise lawful noncontrolled oral order to a registered technician whose training and education cover the task, when no clinical decision is delegated. Section 155A.27 requires the recipient to promptly record the required information and the prescriber-agent identity; 481 IAC 552.9(1) supplies the nonclinical delegation authority.",
+        "refill": "C — The same qualified nonclinical route covers an unchanged additional refill authorization transmitted under 155A.27(10). It does not authorize the technician to decide whether to change treatment or renew without the prescriber’s authorization.",
+        "boundary": "This applies the current general grant; it is not an express task list. Technician registration and training remain necessary. A nontechnical support person is a different category. Intern practice follows 552.9(2), with preceptor oversight. Preserve pharmacist clinical review and existing electronic-prescribing and controlled-substance limits."
+      }
+    },
+    {
+      "state": "KS",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "KS"
+      ],
+      "finding": "Retain pharmacist/intern new oral versus qualified registered-technician unchanged refill.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "MD",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "source_ids": [
+        "MD-new",
+        "MD-tech",
+        "MD-refill",
+        "MD-agenda",
+        "MD-minutes"
+      ],
+      "finding": "New oral rule confirmed; exact additional-refill agenda interpretation remains unverified as adopted guidance.",
+      "proposed_english_patch": {
+        "new_oral": "C — A pharmacist receives an original telephone or voicemail prescription under COMAR 10.34.20.02(A)(2)(c), with applicable read-back and prompt recording. COMAR 10.34.34.03(A)(11) prohibits a technician from accepting or transcribing a new prescription.",
+        "refill": "HOLD — Distinguish using refills already authorized on the original order from receiving additional prescriber authorization. Section 21-220(h) requires pharmacist recording but does not alone identify the initial recipient. The Board’s November 19, 2025 agenda contains an exact negative answer for technician acceptance of additional unchanged telephone refills; adoption of that answer has not been verified.",
+        "boundary": "Do not label the agenda response an adopted Board opinion or infer a technician permission from a pharmacist documentation duty. Refer this unresolved additional-authorization scenario to the pharmacist in the learning example. HOLD records a research gap; it is not itself a statutory prohibition."
+      }
+    },
+    {
+      "state": "MT",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "MT"
+      ],
+      "finding": "Retain policy-defined telephone route and role/training/supervision safeguards; repealed .705 cannot control.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "NE",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "NE"
+      ],
+      "finding": "Retain new oral pharmacist/intern rule, technician refill exception, and clinical-versus-clerical clarification distinction.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "NC",
+      "before": {
+        "new_oral": "HOLD",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "recommended": {
+        "new_oral": "HOLD",
+        "unchanged_additional_refill": "HOLD"
+      },
+      "source_ids": [
+        "NC-rule",
+        "NC-definition",
+        "NC-policy",
+        "NC-current-link"
+      ],
+      "finding": "Verified PTCB policy route is expressly presented during pharmacist breaks; no silent expansion to the frozen ordinary comparison.",
+      "proposed_english_patch": {
+        "new_oral": "HOLD for the frozen ordinary comparison — Rule .1804’s bona fide employee wording does not alone identify the qualified oral recipient. A currently linked Board policy expressly allows pharmacist-managers to establish a policy for PTCB-certified technicians to receive telephone prescription orders in its pharmacist-break context.",
+        "refill": "HOLD for the frozen ordinary comparison — The same limited Board policy is relevant, but it does not expressly settle additional unchanged refill receipt for every technician credential outside that context.",
+        "boundary": "Teach the verified PTCB/policy route with its source context. Do not convert it into permission for all technicians, ExCPT certification alone, or practice without the pharmacist-manager’s policy. A pharmacist must check the order and product before release under the policy."
+      }
+    },
+    {
+      "state": "OH",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "OH-tech",
+        "OH-intern"
+      ],
+      "finding": "Retain distinct trainee, registered, certified, and intern scopes plus immediate transcription, review, identity, and availability conditions.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "RI",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "RI"
+      ],
+      "finding": "Retain Level I unchanged-refill versus trained/proficient Level II permission and on-duty approval; clinical therapy change remains excluded.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "VA",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "VA"
+      ],
+      "finding": "Retain ordinary pharmacist/monitored-intern route; technician refill and limited clarification only; nuclear exception and state schedules separate.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "WA",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "WA"
+      ],
+      "finding": "Retain ancillary refill exception, competence, immediate supervision, and separate intern provision.",
+      "proposed_english_patch": null
+    },
+    {
+      "state": "WV",
+      "before": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "recommended": {
+        "new_oral": "C",
+        "unchanged_additional_refill": "C"
+      },
+      "source_ids": [
+        "WV"
+      ],
+      "finding": "Retain technician new-oral prohibition, unchanged-refill information requirements, and referral of other prescriber inquiries.",
+      "proposed_english_patch": null
+    }
+  ],
+  "proposed_ledger_deltas": [
+    {
+      "proposition": "CS-PERSONNEL-004",
+      "state": "AZ",
+      "before": "HOLD",
+      "proposed": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "basis": "Current 1104(B)(4)/(C) interpretation, with 402 reservation analyzed and controlled/trainee limits retained",
+      "is_inference": true
+    },
+    {
+      "proposition": "CS-PERSONNEL-004",
+      "state": "IA",
+      "before": "HOLD",
+      "proposed": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "basis": "155A.27 recipient rule plus 481 IAC 552.9 nonclinical delegation and registration limits",
+      "is_inference": true
+    },
+    {
+      "proposition": "CS-PERSONNEL-005",
+      "state": "IA",
+      "before": "HOLD",
+      "proposed": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "basis": "155A.27(10) applies receipt framework to additional refills; trained nonclinical task",
+      "is_inference": true
+    },
+    {
+      "proposition": "CS-PERSONNEL-005",
+      "state": "FL",
+      "before": "HOLD",
+      "proposed": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "basis": "Specific 465.014(1) receiving-refill-communication authority plus .420, narrowly reconciled with .103",
+      "is_inference": true
+    }
+  ],
+  "delta_summary": {
+    "conditional_plus": 4,
+    "hold_minus": 4,
+    "pending_change": 0,
+    "objective_pass_change": 0,
+    "applied": false,
+    "note": "Only after a different reviewer accepts the exact proposed interpretations. Recompute actual ledger totals during integration; this report does not certify a new global total."
+  },
+  "finite_remaining_blockers": [
+    {
+      "id": "MD-ADDITIONAL-REFILL",
+      "cells": [
+        "CS-PERSONNEL-005/MD"
+      ],
+      "question": "Does an adopted Board interpretation or another operative primary authority establish that an unchanged additional telephone refill authorization is a new prescription for the technician acceptance/transcription ban?",
+      "existing_evidence": "November 19, 2025 agenda answers yes; adoption of that exact response not verified. 21-220(h) pharmacist recording is not itself an actor rule.",
+      "closure_action": "Verify the exact adopted response or a current equivalent primary clarification; keep the existing source-weight label until then."
+    },
+    {
+      "id": "NC-ORDINARY-RECEIPT",
+      "cells": [
+        "CS-PERSONNEL-004/NC",
+        "CS-PERSONNEL-005/NC"
+      ],
+      "question": "How does the PTCB telephone-order policy apply outside its stated pharmacist-break context and to the credential-specific ordinary additional-refill scenario?",
+      "existing_evidence": ".1804 permits bona fide employees generally; current Board break policy provides a concrete PTCB/manager-policy route, but no across-credential or non-break expansion.",
+      "closure_action": "Resolve that finite context/credential boundary through an operative Board primary source or obtain independent concurrence on a transparently labeled construction; do not start a new all-state census."
+    }
+  ],
+  "counterevidence_and_interpretations": {
+    "AZ": "The restrictive reading relies on 402(A)(1) and 1104(C). It is incomplete unless it gives effect to the express rule exception in (C), the broad trained nonjudgment grant in (B)(4), the new-controlled-only exclusion in (B)(5)(f), and the 2022 expansion. The proposed positive result is an interpretation, not a claim that new noncontrolled oral receipt is expressly enumerated.",
+    "IA": "Dispensing remains a pharmacist function, but factual nonclinical receiving/recording is not independent dispensing. 155A.27 describes the recipient without a pharmacist-only reservation, and 552.9 uses a general grant. Technical receipt must not be delegated to a nontechnical support person merely because both personnel groups appear in 552.9.",
+    "FL": "The phrase covering an oral prescription of any nature in .103 is a material counterread. The proposed result gives the specific statutory refill communications permission operative effect and reads .420’s new-order/changed-order exclusion narrowly. It covers only unchanged existing-order authorization, not clinical interpretation or new oral orders. The deleted former list is historical context, not the source of permission.",
+    "MD": "The agenda is unusually relevant because it asks the same question and rejects technician acceptance even without drug/strength/quantity changes. Relevance does not establish formal adoption. The source is retained visibly rather than being discarded or promoted to binding law.",
+    "NC": "A source-supported PTCB policy route is more informative than saying only that employee wording is broad. Nevertheless, a guidance document titled and framed around pharmacist breaks cannot silently decide every ordinary non-break or ExCPT scenario."
+  },
+  "instructional_checks": [
+    {
+      "anchor": "V2-PERSONNEL-RECALL-02",
+      "result": "RETAIN",
+      "reason": "Explicit hypothetical permission for unchanged refills does not authorize a strength change; refer changed order to the legally authorized recipient."
+    },
+    {
+      "anchor": "recall-02-1",
+      "result": "RETAIN",
+      "reason": "Ohio certified-technician amoxicillin scenario includes safeguards; substitution of a Schedule IV drug removes this route. An authorized agent and computer transcription do not independently defeat it."
+    },
+    {
+      "anchor": "UMPJE-R-0284",
+      "result": "RETAIN",
+      "reason": "Written/fax/electronic receipt and data entry remain separate from new oral acceptance. Registered refill request is not trainee permission or certified oral acceptance."
+    },
+    {
+      "anchor": "UMPJE-R-0286",
+      "result": "RETAIN",
+      "reason": "Certified technician noncontrolled route retains training, immediate written record, pharmacist review/availability, identity, and agent-name conditions."
+    },
+    {
+      "anchor": "UMPJE-R-0287",
+      "result": "RETAIN",
+      "reason": "Intern route and responsibility/recording safeguards retained; federal emergency Schedule II and controlled transfer/EPCS distinctions not reapproved by this review."
+    },
+    {
+      "changed_fact": "AZ licensed technician replaced with trainee",
+      "expected": "New-oral general delegation route is not inherited; enumerated trainee refill/data-entry authority remains.",
+      "type": "Source-based reasoning check, not a learner pilot"
+    },
+    {
+      "changed_fact": "IA trained technical task becomes clinical dose selection",
+      "expected": "Nonclinical delegation no longer supplies authority; pharmacist must exercise clinical judgment.",
+      "type": "Source-based reasoning check, not a learner pilot"
+    },
+    {
+      "changed_fact": "FL unchanged refill becomes different strength",
+      "expected": "Technician receipt is prohibited by .420(2)(a); specific refill communication route does not cover the changed prescription.",
+      "type": "Source-based reasoning check, not a learner pilot"
+    },
+    {
+      "changed_fact": "MD patient uses an already authorized refill instead of prescriber issuing additional authorization",
+      "expected": "Different scenario; do not apply the unresolved additional-prescriber-authorization issue as though every refill request were a new prescription.",
+      "type": "Source-based reasoning check, not a learner pilot"
+    },
+    {
+      "changed_fact": "NC PTCB/manager-policy context replaced with certification alone or ExCPT",
+      "expected": "The inspected policy does not establish the substituted permission.",
+      "type": "Source-based reasoning check, not a learner pilot"
+    }
+  ],
+  "sources": {
+    "AZ-current": {
+      "url": "https://apps.azsos.gov/public_services/Title_04/4-23.pdf",
+      "pinpoint": "R4-23-402(A)(1)-(2), (7), (10)-(15); R4-23-1104(A)(2)-(4), (B)(1), (B)(4)-(5), (C), (E); R4-23-1105(D)",
+      "version": "Supp. 26-3, September 30, 2026; 1104 last amended November 30, 2024; 402 history last amendment January 8, 2018",
+      "sha256": "5b2fd5ddfbce2d87169647b2d3f4cd9a65ee64758ad3d319494cccb63b1755c8",
+      "weight": "Current codified rule; downloaded raw PDF and independently inspected local render",
+      "finding": "402(A)(1), not the rejected A(7) transcription, addresses oral receipt. Licensed technicians have a trained, documented nonjudgment delegation route. Trainees have enumerated refill and data-entry authority. Controlled new oral receipt is excluded."
+    },
+    "AZ-rulemaking": {
+      "url": "https://apps.azsos.gov/public_services/register/2022/19/contents.pdf",
+      "pinpoint": "28 A.A.R. 994, final rulemaking preamble items 6 and 10 and amended R4-23-1104",
+      "version": "Effective July 2, 2022",
+      "weight": "Final rulemaking history, read with current codification",
+      "finding": "Explains the expansion of technician duties and the pharmacist-on-duty delegation mechanism; supports the purpose of the present general grant rather than an enumeration-only reading."
+    },
+    "IA-statute-definitions": {
+      "url": "https://www.legis.iowa.gov/docs/code/2026/155A.3.pdf",
+      "pinpoint": "155A.3(2), (36)-(38), (42)",
+      "version": "2026 Code",
+      "weight": "Statute",
+      "finding": "Distinguishes registered technical personnel from nontechnical support persons and defines oral prescription orders from a practitioner or authorized agent."
+    },
+    "IA-statute-receipt": {
+      "url": "https://www.legis.iowa.gov/docs/code/2026/155A.27.pdf",
+      "pinpoint": "155A.27(3), (4)(d)-(e), (5), (10)",
+      "version": "2026 Code",
+      "weight": "Statute",
+      "finding": "Oral-order recipient must promptly record required information; the provision does not name only pharmacists. Refill authorization follows this section. Electronic-prescribing exceptions and controlled-substance law remain separate."
+    },
+    "IA-registration": {
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/481.551.pdf",
+      "pinpoint": "551.2(1), 551.6, 551.7(1)-(2), 551.8",
+      "version": "IAC September 30, 2026",
+      "weight": "Current codified rule",
+      "finding": "Registration is required before the corresponding activity; technician trainee, certified technician, intern, and support person are separate categories."
+    },
+    "IA-delegation": {
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+      "pinpoint": "552.4(1), 552.5, 552.8, 552.9(1)-(2), 552.15(1), 552.30",
+      "version": "Current 481 chapter; 2025 adoption originally stated July 16 but delayed and delay lifted August 11, 2025",
+      "weight": "Current codified rule",
+      "finding": "Permits nonclinical delegation consistent with registration, training, and education; intern scope follows training and preceptor oversight. Pharmacist clinical review remains distinct."
+    },
+    "IA-adoption": {
+      "url": "https://rules.iowa.gov/Notice/Details/9338C",
+      "pinpoint": "ARC 9338C, adopted chapter 552",
+      "version": "Adopted May 8, 2025; delay history checked against current chapter",
+      "weight": "Final rulemaking",
+      "finding": "The rewrite uses a general delegation framework. An obsolete 657 task list is not the controlling test."
+    },
+    "IA-counterread": {
+      "url": "https://www.legis.iowa.gov/docs/code/2026/155A.4.pdf",
+      "pinpoint": "155A.4",
+      "version": "2026 Code",
+      "weight": "Statute",
+      "finding": "License requirement for pharmacist dispensing does not itself turn factual receipt or transcription into independent dispensing."
+    },
+    "FL-statute": {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/465.014",
+      "pinpoint": "465.014(1)",
+      "version": "2026 Statutes",
+      "weight": "Statute",
+      "finding": "Affirmatively permits registered technicians to initiate or receive communications concerning refill authorization requests, under pharmacist supervision and responsibility."
+    },
+    "FL-rules-text": {
+      "url": "https://floridaspharmacy.gov/Forms/laws-and-rules-booklet.pdf",
+      "pinpoint": "64B16-27.1001; .103(1); .420(1), (2)(a)-(k)",
+      "version": "Board booklet labeled revised January 2020; only clauses individually checked against current FAC version metadata are used",
+      "weight": "Official Board reproduction; not a current source for .4001 or .410",
+      "finding": "General nonjudgment delegation coexists with a ban on technician receipt of new nonwritten prescriptions and changes in drug, strength, or directions. The oral-order reservation in .103 must be reconciled with the specific statutory refill-communication route.",
+      "current_version_metadata": {
+        ".103": {
+          "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=64B16-27.103",
+          "effective_date": "2007-11-18"
+        },
+        ".1001": {
+          "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=64B16-27.1001",
+          "effective_date": "2010-01-01"
+        }
+      }
+    },
+    "FL-current-420": {
+      "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=64B16-27.420",
+      "pinpoint": "Latest final version 22852441",
+      "version": "Effective February 2, 2020",
+      "weight": "Official current rule history",
+      "finding": "Confirms the current .420 version. Removing the former positive task list did not create a refill prohibition."
+    },
+    "FL-current-4001": {
+      "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=64B16-27.4001",
+      "pinpoint": "Latest final version 30370232",
+      "version": "Effective January 18, 2026",
+      "weight": "Official current rule history",
+      "finding": "The 2020 .4001 text must not be called current. Full current rule body was not obtained from the official endpoint during this review; no old policy or training list is relied upon."
+    },
+    "MD-new": {
+      "url": "https://regs.maryland.gov/us/md/exec/comar/10.34.20.02",
+      "pinpoint": "10.34.20.02(A)(2)(c)",
+      "version": "Current COMAR retrieved December 10, 2026",
+      "weight": "Current codified rule",
+      "finding": "Original telephone or voicemail prescription receipt is by a pharmacist, with applicable read-back and prompt recording."
+    },
+    "MD-tech": {
+      "url": "https://regs.maryland.gov/us/md/exec/comar/10.34.34/index.full.html",
+      "pinpoint": "10.34.34.03(A)(11)",
+      "version": ".03 amendment effective November 11, 2024",
+      "weight": "Current codified rule",
+      "finding": "A technician may not accept or transcribe a new prescription. Nonclinical data entry must not be used to bypass this rule."
+    },
+    "MD-refill": {
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&enactments=false&section=21-220",
+      "pinpoint": "Health-General 21-220(h)(1)-(2)",
+      "version": "Current statute retrieved December 10, 2026",
+      "weight": "Statute",
+      "finding": "Distinguishes originally authorized refills from an oral practitioner refill order, with pharmacist recording. Recording duty alone does not settle who may receive additional authorization."
+    },
+    "MD-agenda": {
+      "url": "https://health.maryland.gov/pharmacy/docs/Board%20Meeting%20Agendas/FY2025/Nov%2019%20-%202025%20Public%20Agenda%20%281%29.pdf",
+      "pinpoint": "November 19, 2025 public agenda, Practice Committee Question Two / Response Two, printed pages 6-7",
+      "version": "November 19, 2025 document; folder year does not change its date",
+      "weight": "Official agenda response; adoption of this response not verified",
+      "finding": "Addresses the exact unchanged additional telephone refill question and treats it as a new prescription that a technician cannot accept or transcribe. It is material negative evidence, not verified adopted law or a formal opinion."
+    },
+    "MD-minutes": {
+      "url": "https://health.maryland.gov/pharmacy/docs/minutes/FY2026/Dec%2017%20-%202025%20Public%20Agenda%20Minutes.pdf",
+      "pinpoint": "Approval of November public minutes",
+      "version": "December 17, 2025",
+      "weight": "Official minutes",
+      "finding": "Approves prior minutes without reproducing or independently confirming the exact refill response. No Board email was sent."
+    },
+    "NC-rule": {
+      "url": "https://reports.oah.state.nc.us/ncac/title%2021%20-%20occupational%20licensing%20boards%20and%20commissions/chapter%2046%20-%20pharmacy/21%20ncac%2046%20.1804.pdf",
+      "pinpoint": "21 NCAC 46 .1804(a)",
+      "version": "Amended April 1, 2004; current official rule",
+      "weight": "Codified rule",
+      "finding": "Receipt/filling/refilling refers to a pharmacist or bona fide employee and preserves pharmacist-manager responsibility; it is not a credential-specific permission by itself."
+    },
+    "NC-definition": {
+      "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.3.html",
+      "pinpoint": "90-85.3(b1), (q2)",
+      "version": "Current statute",
+      "weight": "Statute",
+      "finding": "Defines certified technician and technical work under pharmacist supervision."
+    },
+    "NC-policy": {
+      "url": "https://www.ncbop.org/downloads/UseofTechniciansDuringPharmacistBreaks%20%281%29.pdf",
+      "pinpoint": "Use of Pharmacy Technicians During Pharmacist Breaks, final paragraph",
+      "version": "Undated document currently linked by Board General Pharmacy FAQs",
+      "weight": "Current-linked Board policy/opinion, explicitly in pharmacist-break context",
+      "finding": "Allows pharmacist-managers to establish a policy for PTCB-certified technicians to receive telephone prescription orders. Does not itself verify all credentials or ordinary non-break receipt."
+    },
+    "NC-current-link": {
+      "url": "https://www.ncbop.org/faqs/general-pharmacy-faqs/",
+      "pinpoint": "FAQ concerning technician dispensing tasks during a pharmacist break",
+      "version": "Current FAQ retrieved December 10, 2026",
+      "weight": "Official Board guidance",
+      "finding": "Confirms that the break policy remains linked as current guidance."
+    },
+    "KS": {
+      "url": "https://www.kslegislature.gov/b2025_26/laws/065_000_0000_chapter/065_016_0000_article/065_016_0037_section/065_016_0037_k/",
+      "pinpoint": "65-1637(a), (d), (e), (j), (k)",
+      "version": "2025-26 official statute",
+      "weight": "Statute",
+      "finding": "Pharmacist/intern original oral route; authorized registered technician may receive unchanged refill/renewal continuation. Documentation and agent identity are separate requirements."
+    },
+    "MT": {
+      "url": "https://boards.bsd.dli.mt.gov/_docs/pha/2025-206.2adopted-arm-PHA.pdf",
+      "additional_url": "https://boards.bsd.dli.mt.gov/_docs/pha/2025-174pro-arm-PHA.pdf",
+      "pinpoint": "24.174.703(8), adoption of proposed amendment; repeal of 24.174.705",
+      "version": "Effective December 6, 2025",
+      "weight": "Final adoption read with adopted proposed text",
+      "finding": "Policy-defined new/refill telephone activity requires role identification, training, and supervision. Do not rely on repealed .705."
+    },
+    "NE": {
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2870",
+      "additional_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2891",
+      "pinpoint": "38-2870(4); 38-2891(1), (3)",
+      "version": "Current statutes",
+      "weight": "Statute",
+      "finding": "New oral pharmacist/intern; technician authorized-refill exception; clerical clarification must remain separate from evaluation of therapy."
+    },
+    "OH-tech": {
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:3-3-04",
+      "additional_urls": [
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:3-3-01",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:3-3-03"
+      ],
+      "pinpoint": ".04(C)(12)-(15); .01(B); .03(B)",
+      "version": ".04 effective April 1, 2022; .03 March 7, 2024; .01 November 20, 2017",
+      "weight": "Current codified rules",
+      "finding": "Certified technician noncontrolled oral route has competence, immediate recording, pharmacist review/availability, identity, and agent-name safeguards. Registered technician unchanged renewal request is not acceptance; trainee route is narrower."
+    },
+    "OH-intern": {
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-10",
+      "additional_url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:2-3-01",
+      "pinpoint": "4729:5-5-10(D)(1)-(4)",
+      "version": "Effective December 1, 2020; current page",
+      "weight": "Current codified rule",
+      "finding": "Intern receipt requires competence, immediate writing, pharmacist review/responsibility/availability, positive identification, and full prescriber/agent names."
+    },
+    "RI": {
+      "url": "https://rules.sos.ri.gov/regulations/part/216-40-15-1",
+      "pinpoint": "Technician duties, F(1)(a)(1)-(2), F(2)(a)(1), F(2)(c)",
+      "version": "Current active regulation",
+      "weight": "Current codified rule",
+      "finding": "Level I unchanged refill versus trained/proficient Level II new-order information with on-duty pharmacist approval. Neither may independently make clinical therapy changes."
+    },
+    "VA": {
+      "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter33/section54.1-3320/",
+      "additional_url": "https://law.lis.virginia.gov/vacode/title54.1/chapter33/section54.1-3321/",
+      "pinpoint": "54.1-3320(A)(2), (B), (C); 54.1-3321(A)(1), (7)",
+      "version": "Current statute December 10, 2026",
+      "weight": "Statute",
+      "finding": "Pharmacist/monitored intern new oral; technician unchanged refill and specified quantity/refill clarification. Nuclear non-patient-specific exception remains separate; Virginia Schedule VI is not federal Schedule VI."
+    },
+    "WA": {
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-320",
+      "additional_url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-315",
+      "pinpoint": "246-945-320(1)(a), (c), (2); 246-945-315(1)-(2)",
+      "version": "Effective July 1, 2020; current rules",
+      "weight": "Current codified rules",
+      "finding": "Ancillary personnel verbal-order prohibition has a refill exception; competence and immediate supervision remain required. Intern practice is separately addressed."
+    },
+    "WV": {
+      "url": "https://code.wvlegislature.gov/30-5-12/",
+      "additional_url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58931&Format=PDF",
+      "pinpoint": "30-5-12(a)(2), (c)(3), (7); 15 CSR 7 sections 5.2.13.b, 5.2.15, 5.4",
+      "version": "15 CSR 7 effective July 1, 2026",
+      "weight": "Current statute and legislative rule",
+      "finding": "No technician new oral or clinical clarification. Unchanged refill office communication requires specified patient/drug/dose/prior-fill information; other inquiries go to pharmacist."
+    }
+  },
+  "source_version_corrections": [
+    "Arizona raw PDF and actual local page image agree on current 402(A)(1). Reject the preliminary A(7)/A(15) oral-receipt transcription. No persistent raw-versus-extracted mismatch is established.",
+    "Arizona 1104(B)(3) currently concerns vaccination; 1104.01 was repealed November 30, 2024. These are not operative receipt authorities.",
+    "Florida .4001 changed January 18, 2026 and .410 was repealed January 19, 2026. The 2020 booklet is not relied upon for their current duties.",
+    "Iowa current 481 chapters control; do not reimpose an old 657 task list or ignore the 2025 effective-date delay history.",
+    "Maryland agenda label and North Carolina break-policy context remain visible in the source weighting."
+  ],
+  "limits": [
+    "Existing federal controlled-substance, emergency Schedule II, transfer, and EPCS distinctions are preserved, not broadly reapproved.",
+    "No changes to original objectives, original notes, or question banks.",
+    "No all-50-state expansion; scheduled Colorado work is not an automatic blocker for the 13-state review.",
+    "No external Board messages sent.",
+    "This independent AI review is not external legal certification."
+  ],
+  "validation": {
+    "json_parse": "PASS on generation",
+    "frozen_anchor_presence": "PASS, all six anchors found at pinned main commit",
+    "legal_changed_fact_checks": "PASS for the bounded source-based cases listed; not learner performance testing",
+    "final_integrated_text_review": "NOT PERFORMED by this author",
+    "deployment": "NOT PERFORMED"
+  }
+}
