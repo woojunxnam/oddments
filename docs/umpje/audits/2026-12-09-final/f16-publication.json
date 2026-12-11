@@ -1,16 +1,690 @@
 {
-  "date": "2026-12-11",
+  "schema_version": "1.0",
   "batch": "F16",
-  "status": "PENDING_EXACT_CONTENT_COMMIT_AND_LIVE_OBSERVATION",
+  "review_date": "2026-12-11",
+  "timezone": "America/New_York",
+  "status": "DEPLOYED_AND_UMPJE_PUBLIC_BYTES_VERIFIED",
+  "observed_at_utc": "2026-12-11T14:10:17.568092+00:00",
+  "content_commits": {
+    "main": "18b591369e4f5fe3f59acfab63ae2cf73426de1a",
+    "research": "bf0b5fec3dad7546153e8d31f5a64100670433c2"
+  },
   "public_url": "https://woojunxnam.github.io/oddments/umpje/",
-  "expected_UMPJE_assets": 43,
   "objective_counts": {
     "PASS": 162,
     "HOLD": 138,
     "REVISE": 0,
     "total": 300
   },
-  "content_commit": null,
-  "observed_live_matches": null,
-  "whole_guide_approval": "HOLD"
+  "new_PASS_this_batch": 15,
+  "selected_original_HOLDs": 20,
+  "selected_remaining_HOLDs": 5,
+  "state_evidence": {
+    "conditional": 759,
+    "HOLD": 168,
+    "PENDING": 347,
+    "total": 1274,
+    "status_changes": 11,
+    "metadata_only": 3
+  },
+  "preservation": {
+    "original_objectives": 300,
+    "previous_PASS": 147,
+    "UMPJE_question_drafts": 272,
+    "branch_specific_site_differences": 13,
+    "concurrent_F16_author_checkpoint_preserved": true,
+    "concurrent_F17_author_checkpoint_preserved": true,
+    "concurrent_resume_checkpoint_preserved": true
+  },
+  "checks": {
+    "local_integration": {
+      "passed": 119,
+      "failed": 0,
+      "record": "f16-integration-qa.json"
+    },
+    "distinct_integration_review": {
+      "passed": 56,
+      "failed": 0,
+      "record": "f16-integration-independent-review.json"
+    },
+    "production_build": {
+      "status": "PASS",
+      "record": "f16-build-validation.json",
+      "UMPJE_HTML_pages": 40,
+      "UMPJE_internal_HTML_references": 1699
+    },
+    "live_public_files": {
+      "status": "PASS",
+      "matched": 43,
+      "total": 43,
+      "method": "Independent HTTPS GET for each public HTML/CSS/JS file with the content commit cache key; SHA-256 compared with the exact committed source and validated production build."
+    }
+  },
+  "workflow": {
+    "id": 48797978291,
+    "url": "https://github.com/woojunxnam/oddments/actions/runs/48797978291",
+    "head_sha": "18b591369e4f5fe3f59acfab63ae2cf73426de1a",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-11T14:01:50Z",
+    "updated_at": "2026-12-11T14:01:58Z"
+  },
+  "workflow_jobs": [
+    {
+      "id": 150028092997,
+      "name": "deploy",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 48797978291,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Validate Chapter 30 topic inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build enabled practice collections",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Validate unified hub links and routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Configure Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Upload built site",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Allow uploaded Pages artifact to become visible",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Deploy to GitHub Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify published UMPJE Study Preview pages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Verify actual public practice payload and main-page entry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Verify actual public refresh assets and shared navigation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Verify published draft33 assets match merged source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Exercise actual published draft33 browser behavior",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Verify the published study hub and preserved routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Verify unified blue design tokens and responsive study surfaces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Exercise published Chapter 30 question review and random quiz",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Exercise published Chapter 30 full-length mock exam behavior",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 19
+        },
+        {
+          "name": "Verify the published Form C assets and isolated exam behavior",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20
+        },
+        {
+          "name": "Verify published Form D, mixed exams and revision archives match this release",
+          "status": "pending",
+          "conclusion": null,
+          "number": 21
+        },
+        {
+          "name": "Exercise published Form D exam behavior",
+          "status": "pending",
+          "conclusion": null,
+          "number": 22
+        },
+        {
+          "name": "Exercise published mixed exams and focused review",
+          "status": "pending",
+          "conclusion": null,
+          "number": 23
+        },
+        {
+          "name": "Verify historical exam preservation on the published site",
+          "status": "pending",
+          "conclusion": null,
+          "number": 24
+        },
+        {
+          "name": "Verify published Form G assets and isolated exam behavior",
+          "status": "pending",
+          "conclusion": null,
+          "number": 25
+        },
+        {
+          "name": "Verify published Form F assets and isolated exam behavior",
+          "status": "pending",
+          "conclusion": null,
+          "number": 26
+        },
+        {
+          "name": "Verify published Form H assets and isolated exam behavior",
+          "status": "pending",
+          "conclusion": null,
+          "number": 27
+        },
+        {
+          "name": "Retain published Chapter 30 verification evidence",
+          "status": "pending",
+          "conclusion": null,
+          "number": 28
+        },
+        {
+          "name": "Retain published draft33 verification screenshots",
+          "status": "pending",
+          "conclusion": null,
+          "number": 29
+        },
+        {
+          "name": "Retain study theme visual QA",
+          "status": "pending",
+          "conclusion": null,
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "pending",
+          "conclusion": null,
+          "number": 59
+        },
+        {
+          "name": "Post Checkout",
+          "status": "pending",
+          "conclusion": null,
+          "number": 60
+        }
+      ]
+    }
+  ],
+  "publication_required_steps": {
+    "Deploy to GitHub Pages": "success",
+    "Verify published UMPJE Study Preview pages": "success",
+    "Validate unified hub links and routes": "success"
+  },
+  "workflow_observation_note": "The deployment and UMPJE-specific public verification steps succeeded. The overall workflow was still running unrelated existing MA exam-browser checks at this observation; no overall-CI success claim is made.",
+  "public_files": [
+    {
+      "path": "appendix-a01.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a01.html",
+      "http_status": 200,
+      "expected_sha256": "6406be281493b0050d317bf777f25bf166cc192b80c9db0564a95fd438c9828c",
+      "observed_sha256": "6406be281493b0050d317bf777f25bf166cc192b80c9db0564a95fd438c9828c",
+      "match": true,
+      "bytes": 42330
+    },
+    {
+      "path": "appendix-a02.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a02.html",
+      "http_status": 200,
+      "expected_sha256": "cc8ec361120f1041feaca68024208ef6e83cb40a1132b9b47e81e5e782e7ad97",
+      "observed_sha256": "cc8ec361120f1041feaca68024208ef6e83cb40a1132b9b47e81e5e782e7ad97",
+      "match": true,
+      "bytes": 37114
+    },
+    {
+      "path": "appendix-a03.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a03.html",
+      "http_status": 200,
+      "expected_sha256": "0e45b744fa9b780a5535c243eeab8dc4a6cac39b20dc83bed5312de2f663ec74",
+      "observed_sha256": "0e45b744fa9b780a5535c243eeab8dc4a6cac39b20dc83bed5312de2f663ec74",
+      "match": true,
+      "bytes": 25467
+    },
+    {
+      "path": "appendix-a04.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a04.html",
+      "http_status": 200,
+      "expected_sha256": "1ba4e63e6527b646c78bc9f7a33da67ba6dad2150bb1fa39839e9a36547cda55",
+      "observed_sha256": "1ba4e63e6527b646c78bc9f7a33da67ba6dad2150bb1fa39839e9a36547cda55",
+      "match": true,
+      "bytes": 17355
+    },
+    {
+      "path": "appendix-a05.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a05.html",
+      "http_status": 200,
+      "expected_sha256": "6254d0b9d970b6d2b3593c49a8314c43a703b4f6c8a04bc7633a099d09c614a4",
+      "observed_sha256": "6254d0b9d970b6d2b3593c49a8314c43a703b4f6c8a04bc7633a099d09c614a4",
+      "match": true,
+      "bytes": 52944
+    },
+    {
+      "path": "appendix-a06.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a06.html",
+      "http_status": 200,
+      "expected_sha256": "a46242bd53500cd989d36fd8a132cb9285005ac366bc50cbdeae6bda89ab1d63",
+      "observed_sha256": "a46242bd53500cd989d36fd8a132cb9285005ac366bc50cbdeae6bda89ab1d63",
+      "match": true,
+      "bytes": 37540
+    },
+    {
+      "path": "appendix-a07.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a07.html",
+      "http_status": 200,
+      "expected_sha256": "8b9fe6b0582d7bf0bf5cd24b583cede9a7f2ce53ee8a7b2cb5f51ba343ab1f96",
+      "observed_sha256": "8b9fe6b0582d7bf0bf5cd24b583cede9a7f2ce53ee8a7b2cb5f51ba343ab1f96",
+      "match": true,
+      "bytes": 28390
+    },
+    {
+      "path": "appendix-a08.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/appendix-a08.html",
+      "http_status": 200,
+      "expected_sha256": "c77e9e63e515899d55b595a81af2eff5fb716b97e2dbaccb1d926445b88fb228",
+      "observed_sha256": "c77e9e63e515899d55b595a81af2eff5fb716b97e2dbaccb1d926445b88fb228",
+      "match": true,
+      "bytes": 23885
+    },
+    {
+      "path": "chapter-00.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-00.html",
+      "http_status": 200,
+      "expected_sha256": "eaa87d8a4c9a7144ae76877a127a02d57ecbe0a070a9900aaaff71e5e3658a9b",
+      "observed_sha256": "eaa87d8a4c9a7144ae76877a127a02d57ecbe0a070a9900aaaff71e5e3658a9b",
+      "match": true,
+      "bytes": 12232
+    },
+    {
+      "path": "chapter-01.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-01.html",
+      "http_status": 200,
+      "expected_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84",
+      "observed_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84",
+      "match": true,
+      "bytes": 93554
+    },
+    {
+      "path": "chapter-02.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-02.html",
+      "http_status": 200,
+      "expected_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48",
+      "observed_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48",
+      "match": true,
+      "bytes": 177563
+    },
+    {
+      "path": "chapter-03.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-03.html",
+      "http_status": 200,
+      "expected_sha256": "56c2953b7b6f7732d6c32b6c26f51a1feb9ab746ecbee246f29c9f3aeab719e2",
+      "observed_sha256": "56c2953b7b6f7732d6c32b6c26f51a1feb9ab746ecbee246f29c9f3aeab719e2",
+      "match": true,
+      "bytes": 71672
+    },
+    {
+      "path": "chapter-04.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-04.html",
+      "http_status": 200,
+      "expected_sha256": "dcac1d0daabe913345c5c71ea64215b6f38dcdcdc1d722a2501ff9761cc7d0d9",
+      "observed_sha256": "dcac1d0daabe913345c5c71ea64215b6f38dcdcdc1d722a2501ff9761cc7d0d9",
+      "match": true,
+      "bytes": 55046
+    },
+    {
+      "path": "chapter-05.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-05.html",
+      "http_status": 200,
+      "expected_sha256": "4c468b6e70cc0eec775127b63c657e0fa702a6cdcf61a8c7ff254ff060356339",
+      "observed_sha256": "4c468b6e70cc0eec775127b63c657e0fa702a6cdcf61a8c7ff254ff060356339",
+      "match": true,
+      "bytes": 31409
+    },
+    {
+      "path": "chapter-06.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-06.html",
+      "http_status": 200,
+      "expected_sha256": "dbe0703f3a3edbc08c851f0e87f7cdbd31965799e4b0b6990358c67d6b7aa86a",
+      "observed_sha256": "dbe0703f3a3edbc08c851f0e87f7cdbd31965799e4b0b6990358c67d6b7aa86a",
+      "match": true,
+      "bytes": 52447
+    },
+    {
+      "path": "chapter-07.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-07.html",
+      "http_status": 200,
+      "expected_sha256": "53c7e0e7a2d6f1a86c271e8f6e6af88dceae8673b2f61db9788c191c5741e479",
+      "observed_sha256": "53c7e0e7a2d6f1a86c271e8f6e6af88dceae8673b2f61db9788c191c5741e479",
+      "match": true,
+      "bytes": 44454
+    },
+    {
+      "path": "chapter-08.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-08.html",
+      "http_status": 200,
+      "expected_sha256": "080025d844b9d033102182e60ab6319cd5406b7e5f744ce61d6b1c44eac69465",
+      "observed_sha256": "080025d844b9d033102182e60ab6319cd5406b7e5f744ce61d6b1c44eac69465",
+      "match": true,
+      "bytes": 67697
+    },
+    {
+      "path": "chapter-09.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-09.html",
+      "http_status": 200,
+      "expected_sha256": "01344f26036289f821a9b4c506d006e16a23a98e071ee3633b2725b8e7f9fb56",
+      "observed_sha256": "01344f26036289f821a9b4c506d006e16a23a98e071ee3633b2725b8e7f9fb56",
+      "match": true,
+      "bytes": 71504
+    },
+    {
+      "path": "chapter-10.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-10.html",
+      "http_status": 200,
+      "expected_sha256": "c745187383effc772d2f6e43b440375d2176e1b717581e12f6f7adf7746db197",
+      "observed_sha256": "c745187383effc772d2f6e43b440375d2176e1b717581e12f6f7adf7746db197",
+      "match": true,
+      "bytes": 45193
+    },
+    {
+      "path": "chapter-11.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-11.html",
+      "http_status": 200,
+      "expected_sha256": "6fa0af9733bb485701014d6e4bf497474e3c0d85438c7f17600df84f9161d06f",
+      "observed_sha256": "6fa0af9733bb485701014d6e4bf497474e3c0d85438c7f17600df84f9161d06f",
+      "match": true,
+      "bytes": 87163
+    },
+    {
+      "path": "chapter-12.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-12.html",
+      "http_status": 200,
+      "expected_sha256": "e67265e7dda5905dc618c10573e82528cabbcb915ace283bfa4d4a1d7944fa2d",
+      "observed_sha256": "e67265e7dda5905dc618c10573e82528cabbcb915ace283bfa4d4a1d7944fa2d",
+      "match": true,
+      "bytes": 67135
+    },
+    {
+      "path": "chapter-13.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-13.html",
+      "http_status": 200,
+      "expected_sha256": "5c70140e1c98c34d9e9c6d8e27e66fc862ab283755bc192e6a57e799c5270de3",
+      "observed_sha256": "5c70140e1c98c34d9e9c6d8e27e66fc862ab283755bc192e6a57e799c5270de3",
+      "match": true,
+      "bytes": 132608
+    },
+    {
+      "path": "chapter-14.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-14.html",
+      "http_status": 200,
+      "expected_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+      "observed_sha256": "afe1253e5034d592d22c31e8500cd2c3fb43f9d5a82902605e947e70cf4a125a",
+      "match": true,
+      "bytes": 78798
+    },
+    {
+      "path": "chapter-15.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-15.html",
+      "http_status": 200,
+      "expected_sha256": "91f7eb022b4b548cfd4f977affdc5fc8217136d1861c9c60aac905d1c6fd00e5",
+      "observed_sha256": "91f7eb022b4b548cfd4f977affdc5fc8217136d1861c9c60aac905d1c6fd00e5",
+      "match": true,
+      "bytes": 41769
+    },
+    {
+      "path": "chapter-16.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-16.html",
+      "http_status": 200,
+      "expected_sha256": "27b5024a05d22045fd944b3715d809185d367621f91c450d2697c628b9e5a133",
+      "observed_sha256": "27b5024a05d22045fd944b3715d809185d367621f91c450d2697c628b9e5a133",
+      "match": true,
+      "bytes": 42666
+    },
+    {
+      "path": "chapter-17.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-17.html",
+      "http_status": 200,
+      "expected_sha256": "98f4d4b5a0d8123308b2f9a26bb1373a1459f53aad56e3df4fcd8eced06a57e3",
+      "observed_sha256": "98f4d4b5a0d8123308b2f9a26bb1373a1459f53aad56e3df4fcd8eced06a57e3",
+      "match": true,
+      "bytes": 45041
+    },
+    {
+      "path": "chapter-18.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-18.html",
+      "http_status": 200,
+      "expected_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115",
+      "observed_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115",
+      "match": true,
+      "bytes": 107375
+    },
+    {
+      "path": "chapter-19.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-19.html",
+      "http_status": 200,
+      "expected_sha256": "eb56cb40eace05fa4999b8f6cf8045ce7a81e7c128975756a2e361d26c1cfa8a",
+      "observed_sha256": "eb56cb40eace05fa4999b8f6cf8045ce7a81e7c128975756a2e361d26c1cfa8a",
+      "match": true,
+      "bytes": 41277
+    },
+    {
+      "path": "chapter-20.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-20.html",
+      "http_status": 200,
+      "expected_sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890",
+      "observed_sha256": "ded3c28456023ac9231945d00a2d451ff0a994461ca582bd80fccb8452687890",
+      "match": true,
+      "bytes": 92194
+    },
+    {
+      "path": "chapter-21.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-21.html",
+      "http_status": 200,
+      "expected_sha256": "43062891e8839d808a76fb770e8dbaa1d0825f058606974708eb388dc4e100bc",
+      "observed_sha256": "43062891e8839d808a76fb770e8dbaa1d0825f058606974708eb388dc4e100bc",
+      "match": true,
+      "bytes": 51230
+    },
+    {
+      "path": "chapter-22.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-22.html",
+      "http_status": 200,
+      "expected_sha256": "aac7a495369b9f7af0c61da97746de5166a31f6fbe8424af7bede102b4b0bad8",
+      "observed_sha256": "aac7a495369b9f7af0c61da97746de5166a31f6fbe8424af7bede102b4b0bad8",
+      "match": true,
+      "bytes": 62605
+    },
+    {
+      "path": "chapter-23.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-23.html",
+      "http_status": 200,
+      "expected_sha256": "94e9d6aa11e4129209683b1a1bad533a1c830ee1723fe50d91e81745a0ee6b21",
+      "observed_sha256": "94e9d6aa11e4129209683b1a1bad533a1c830ee1723fe50d91e81745a0ee6b21",
+      "match": true,
+      "bytes": 48764
+    },
+    {
+      "path": "chapter-24.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-24.html",
+      "http_status": 200,
+      "expected_sha256": "2b7af59b488dd0821fc79f965047a1e9976e9070936ed9dad789556e803e38f0",
+      "observed_sha256": "2b7af59b488dd0821fc79f965047a1e9976e9070936ed9dad789556e803e38f0",
+      "match": true,
+      "bytes": 67088
+    },
+    {
+      "path": "chapter-25.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-25.html",
+      "http_status": 200,
+      "expected_sha256": "d9bebca11b4fa2e01f3471398f0e4d2552372bd26c524cafde1bc204bd881808",
+      "observed_sha256": "d9bebca11b4fa2e01f3471398f0e4d2552372bd26c524cafde1bc204bd881808",
+      "match": true,
+      "bytes": 41148
+    },
+    {
+      "path": "chapter-26.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-26.html",
+      "http_status": 200,
+      "expected_sha256": "388cf924beba158010c3a8db88266aac2c965b08e1e8c87b5f195b256739b528",
+      "observed_sha256": "388cf924beba158010c3a8db88266aac2c965b08e1e8c87b5f195b256739b528",
+      "match": true,
+      "bytes": 79937
+    },
+    {
+      "path": "chapter-27.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-27.html",
+      "http_status": 200,
+      "expected_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a",
+      "observed_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a",
+      "match": true,
+      "bytes": 107245
+    },
+    {
+      "path": "chapter-28.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-28.html",
+      "http_status": 200,
+      "expected_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209",
+      "observed_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209",
+      "match": true,
+      "bytes": 65975
+    },
+    {
+      "path": "chapter-29.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/chapter-29.html",
+      "http_status": 200,
+      "expected_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb",
+      "observed_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb",
+      "match": true,
+      "bytes": 86328
+    },
+    {
+      "path": "contents.css",
+      "url": "https://woojunxnam.github.io/oddments/umpje/contents.css",
+      "http_status": 200,
+      "expected_sha256": "c222cb672e884b4b82a2653a45501b5b6cefc0d7605395d641cbddb375e43eae",
+      "observed_sha256": "c222cb672e884b4b82a2653a45501b5b6cefc0d7605395d641cbddb375e43eae",
+      "match": true,
+      "bytes": 2595
+    },
+    {
+      "path": "index.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/index.html",
+      "http_status": 200,
+      "expected_sha256": "55f843d992bcdc4299abfd01c621fa55c2215073f60ad38b806441010eab898d",
+      "observed_sha256": "55f843d992bcdc4299abfd01c621fa55c2215073f60ad38b806441010eab898d",
+      "match": true,
+      "bytes": 16359
+    },
+    {
+      "path": "ma-comparisons.html",
+      "url": "https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html",
+      "http_status": 200,
+      "expected_sha256": "1030e6b4f2c6227a8897f835be1cd0e0ae37f26565ffc57470a26ba4483ea7b5",
+      "observed_sha256": "1030e6b4f2c6227a8897f835be1cd0e0ae37f26565ffc57470a26ba4483ea7b5",
+      "match": true,
+      "bytes": 155570
+    },
+    {
+      "path": "preview.css",
+      "url": "https://woojunxnam.github.io/oddments/umpje/preview.css",
+      "http_status": 200,
+      "expected_sha256": "2540a49f74e0642e1487fc1f896958f6ecd7eba9827635fd2204ce072a64c1a2",
+      "observed_sha256": "2540a49f74e0642e1487fc1f896958f6ecd7eba9827635fd2204ce072a64c1a2",
+      "match": true,
+      "bytes": 11427
+    },
+    {
+      "path": "preview.js",
+      "url": "https://woojunxnam.github.io/oddments/umpje/preview.js",
+      "http_status": 200,
+      "expected_sha256": "a6e7a434eaadd126adf9f61df80d9a8bcdfe5930cb76f2097fc35eac9b19ad47",
+      "observed_sha256": "a6e7a434eaadd126adf9f61df80d9a8bcdfe5930cb76f2097fc35eac9b19ad47",
+      "match": true,
+      "bytes": 866
+    }
+  ],
+  "publication_record_parent_heads": {
+    "main": "f7aa89c799386df1fda5d5d6ab62d378648a1c87",
+    "research": "0d59ec0d19f084f6091ac22e5b9255b16b80e06c"
+  },
+  "record_commit_scope": "Documentation only: this record and cumulative-register publication metadata. No learner HTML or source decisions change.",
+  "formal_guide_approval": "HOLD",
+  "public_release_channel": "Study Preview",
+  "preserved_resume_files": {
+    "main": [
+      "docs/umpje/README.md",
+      "docs/umpje/RESUME.md",
+      "docs/umpje/resume-plan.json"
+    ],
+    "research": [
+      "docs/umpje/README.md",
+      "docs/umpje/RESUME.md",
+      "docs/umpje/resume-plan.json"
+    ]
+  }
 }
