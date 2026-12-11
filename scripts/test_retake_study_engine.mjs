@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {dayNY,dayPlus,validDay,key,rating,empty,clean,merge,queue,nextSession} from '../site/retake/study-engine.mjs';
+const data=JSON.parse(fs.readFileSync(new URL('../site/retake/study-data.json',import.meta.url)));
+const day='2026-12-11',at=day+'T14:00:00Z';
+test('calendar and Eastern date',()=>{assert.equal(dayPlus('2026-12-31',2),'2027-01-02');assert.equal(dayNY(new Date('2026-12-12T02:00Z')),day);assert.equal(validDay('2026-02-30'),false)});
+test('eligible catalog and held prompts',()=>{const s=empty();assert.equal(new Set(data.cards.map(c=>c.id)).size,data.cards.length);assert.equal(queue(data,s,'all','due',day).length,0);assert.equal(queue(data,s,'all','new',day).length,data.cards.filter(c=>c.status==='study').length);assert.ok(queue(data,s,'all','all',day).every(c=>c.status==='study'));assert.equal(queue(data,s,'S01','all',day).length,10)});
+test('rating intervals and early repeats',()=>{let r=rating(null,'again',day,at);assert.equal(r.due,day);r=rating(r,'good',day,at);assert.equal(r.due,'2026-12-13');assert.equal(rating(r,'good',day,at).due,'2026-12-13');assert.equal(rating(r,'good','2026-12-12','2026-12-12T14:00Z').due,'2026-12-13');assert.equal(rating(r,'good','2026-12-13','2026-12-13T14:00Z').due,'2026-12-20');assert.equal(rating(r,'hard',day,at).due,'2026-12-12')});
+test('revision-sensitive due review and filtering',()=>{const s=empty(),c=data.cards.find(c=>c.status==='study');s.ratings[key(c)]=rating(null,'again',day,at);assert.equal(queue(data,s,'all','due',day)[0].id,c.id);const changed={...c,revision:'00000000'};assert.equal(queue({...data,cards:[changed]},s,'all','new',day).length,1)});
+test('resume, undo merge and malformed backup',()=>{const a=empty(),b=empty();assert.equal(nextSession(data,a).id,'S01');a.sessions.S01={reviewed:true,at};assert.equal(nextSession(data,a).id,'S02');b.sessions.S01={reviewed:false,at:'2026-12-12T14:00Z'};assert.equal(nextSession(data,merge(a,b)).id,'S01');assert.throws(()=>clean({schema:0}));assert.throws(()=>clean({...empty(),ratings:{bad:{value:'good'}}}));assert.deepEqual(clean(a),a)});

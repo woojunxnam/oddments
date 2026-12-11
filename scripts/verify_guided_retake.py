@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Focused retake guided-study checks with disposable browser histories."""
+import argparse
+import functools
+import http.server
+import json
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+KEY='oddments.mpje.retake.study.v1'
+
+def verify(site, evidence):
+    evidence.mkdir(parents=True,exist_ok=True)
+    data=json.loads((site/'retake/study-data.json').read_text())
+    eligible=[c for c in data['cards'] if c['status']=='study']
+    assert len({c['id'] for c in data['cards']})==len(data['cards'])
+    for c in data['cards']:
+        path,anchor=c['guide'].split('#')
+        assert f'id="{anchor}"' in (site/'retake'/path).read_text(), c['id']
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self,*args): pass
+    server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(site)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/retake/'
+    report=[]
+    errors=[]
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            context=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
+            page=context.new_page()
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.goto(url+'index.html')
+            expect(page.get_by_role('link',name='Start guided study')).to_be_visible()
+            page.get_by_role('link',name='Start guided study').click()
+            expect(page.locator('#next-title')).to_contain_text('01')
+            expect(page.locator('[data-reviewed="S01"]')).to_be_visible()
+            expect(page.locator('#session-progress')).to_have_text('0 / '+str(len(data['sessions']))+' sessions reviewed')
+            page.evaluate("localStorage.setItem('oddments.mpje.retake.v1','preserved-sentinel')")
+            page.locator('[data-reviewed="S01"]').click()
+            expect(page.locator('#next-title')).to_contain_text('02')
+            page.reload()
+            expect(page.locator('#next-title')).to_contain_text('02')
+            page.locator('[data-reviewed="S01"]').click()
+            expect(page.locator('#next-title')).to_contain_text('01')
+            report.append('Start, manual completion, resume, undo')
+            page.locator('#next-recall').click()
+            expect(page.locator('#start-recall')).to_be_enabled()
+            expect(page.locator('#recall-filter')).to_have_value('S01')
+            page.locator('#start-recall').click()
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF 10')
+            expect(page.locator('#recall-feedback')).to_be_hidden()
+            page.locator('#reveal-answer').click()
+            expect(page.locator('#recall-feedback')).to_be_visible()
+            expect(page.locator('#recall-answer-title')).to_be_focused()
+            page.locator('[data-rate="again"]').click()
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 2 OF 10')
+            page.locator('#skip-recall').click()
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 3 OF 10')
+            expect(page.locator('#recall-feedback')).to_be_hidden()
+            assert page.evaluate(f"Object.keys(JSON.parse(localStorage.getItem('{KEY}')).ratings).length")==1
+            assert page.evaluate("localStorage.getItem('oddments.mpje.retake.v1')")=='preserved-sentinel'
+            report.append('Recall reveal, keyboard focus, again, skip, isolated quiz state')
+            page.goto(url+'recall.html?mode=due')
+            expect(page.locator('#recall-overview')).to_contain_text('1 eligible')
+            page.locator('#start-recall').click()
+            page.locator('#reveal-answer').click()
+            page.locator('[data-rate="good"]').click()
+            expect(page.locator('#recall-question')).to_have_text('Review round complete')
+            expect(page.locator('#start-recall')).to_be_disabled()
+            report.append('Due review and completed-round state')
+            page.goto(url+'study.html')
+            expect(page.locator('#rating-progress')).to_have_text('1 / '+str(len(eligible))+' prompts rated at least once')
+            page.locator('[data-reviewed="S01"]').click()
+            with page.expect_download() as download:
+                page.locator('#export-study').click()
+            backup=evidence/'backup.json';download.value.save_as(backup)
+            restored=browser.new_context(viewport={'width':768,'height':1024})
+            rp=restored.new_page();rp.goto(url+'study.html')
+            expect(rp.locator('#import-study')).to_be_visible()
+            rp.locator('#study-import-file').set_input_files(str(backup))
+            expect(rp.locator('#study-backup-status')).to_contain_text('Backup merged')
+            expect(rp.locator('#next-title')).to_contain_text('02')
+            expect(rp.locator('#rating-progress')).to_have_text('1 / '+str(len(eligible))+' prompts rated at least once')
+            bad=evidence/'invalid.json';bad.write_text('{"schema":0}')
+            rp.locator('#study-import-file').set_input_files(str(bad))
+            expect(rp.locator('#study-backup-status')).to_contain_text('Backup not imported')
+            expect(rp.locator('#next-title')).to_contain_text('02')
+            report.append('Backup export/restore and malformed input rejection')
+            blocked=browser.new_context(accept_downloads=True)
+            blocked.add_init_script("Storage.prototype.getItem=function(){throw new Error('blocked')};Storage.prototype.setItem=function(){throw new Error('blocked')};")
+            bp=blocked.new_page();bp.goto(url+'recall.html?session=S01')
+            expect(bp.locator('#study-storage-warning')).to_be_visible()
+            expect(bp.locator('#start-recall')).to_be_enabled()
+            bp.locator('#start-recall').click();bp.locator('#reveal-answer').click();bp.locator('[data-rate="hard"]').click()
+            expect(bp.locator('#recall-status')).to_contain_text('Rating saved')
+            with bp.expect_download() as download:
+                bp.locator('#export-study').click()
+            temp=evidence/'blocked-backup.json';download.value.save_as(temp)
+            assert len(json.loads(temp.read_text())['ratings'])==1
+            report.append('Storage denied: in-memory recall and export')
+            nojs=browser.new_context(java_script_enabled=False);np=nojs.new_page();np.goto(url+'study.html')
+            expect(np.get_by_role('heading',name='Available sessions')).to_be_visible()
+            assert np.locator('.path-step').count()==len(data['sessions'])
+            expect(np.locator('[data-reviewed="S01"]')).to_be_hidden()
+            report.append('No-JavaScript reading route')
+            for width in (390,768,1440):
+                page.set_viewport_size({'width':width,'height':900})
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html'):
+                    page.goto(url+route)
+                    page.wait_for_load_state('networkidle')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
+                page.goto(url+'study.html');page.wait_for_load_state('networkidle');page.screenshot(path=str(evidence/f'study-{width}.png'),full_page=True)
+                page.goto(url+'recall.html?session=S01');expect(page.locator('#start-recall')).to_be_enabled();page.locator('#start-recall').click();page.screenshot(path=str(evidence/f'recall-{width}.png'))
+            report.append('Phone/tablet/desktop reflow; screenshots')
+            assert not errors,errors
+            report.append('No observed page errors in primary flow')
+            browser.close()
+    finally:
+        server.shutdown();server.server_close()
+    result={'status':'PASS','observed_checks':report,'eligible':len(eligible),'reference_only':len(data['cards'])-len(eligible)}
+    (evidence/'guided-study-report.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result,indent=2))
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--site',type=Path,default=ROOT/'site');ap.add_argument('--evidence',type=Path,default=ROOT/'test-results/retake-guided');args=ap.parse_args();verify(args.site.resolve(),args.evidence.resolve())

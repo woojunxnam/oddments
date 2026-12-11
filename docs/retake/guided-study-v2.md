@@ -27,3 +27,7 @@ State key oddments.mpje.retake.study.v1 is isolated. Session and recall records 
 1. Run isolated browser tests: study next/undo, recall reveal/rating/skip, persistence and backup restore, blocked storage, no-JS path, tablet and phone reflow. Verify actual deployment and fix concrete failures.
 2. Complete 60-item diagnostic and canonical legal decision ledger, alongside remaining PPPA thresholds, Medication Guides/REMS, product selection, inspection and reporting requirements. Use source-checked materials and reserve unseen assessments.
 3. Build self-contained remaining sessions for all 22 competencies; continue current legal verification, special settings, personnel and practice, before final exam. Keep individual scores private and separate learning from assessment.
+
+## Follow-up QA hardening
+
+Recall and study pages now both expose a backup export/restore, including blocked-storage in-memory visits. Saving merges latest records already in the study namespace to avoid overwriting unrelated progress from another tab. A dedicated focused workflow, engine tests and disposable browser checks were added. The tests cover actual interactions, state isolation, backup, bad import, denied storage, no-JS path and three viewport widths. Workflow results must be inspected before claiming a pass. No learner data is used.

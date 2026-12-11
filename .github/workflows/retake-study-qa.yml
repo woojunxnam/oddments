@@ -1,0 +1,49 @@
+name: Retake guided study QA
+on:
+  push:
+    paths:
+      - 'site/retake/**'
+      - 'scripts/build_retake.py'
+      - 'scripts/verify_guided_retake.py'
+      - 'scripts/test_retake_study_engine.mjs'
+      - '.github/workflows/retake-study-qa.yml'
+  pull_request:
+    paths:
+      - 'site/retake/**'
+      - 'scripts/build_retake.py'
+      - 'scripts/verify_guided_retake.py'
+      - 'scripts/test_retake_study_engine.mjs'
+      - '.github/workflows/retake-study-qa.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check generated pages and study logic
+        run: |
+          python scripts/build_retake.py --check
+          python scripts/verify_retake.py
+          node --check site/retake/study.js
+          node --test scripts/test_retake_study_engine.mjs
+      - name: Install isolated browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise guided study with disposable state
+        run: python scripts/verify_guided_retake.py
+      - name: Retain observed browser report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retake-guided-study-evidence
+          path: test-results/retake-guided/
+          retention-days: 7
