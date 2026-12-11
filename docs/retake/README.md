@@ -10,7 +10,7 @@ The owner’s general post-exam style feedback was that questions felt direct, e
 
 Follow the existing `docs/STUDY_EDITORIAL_GUIDE.md`: approximately 70% direct knowledge, 25% short application and 5% integrated application across personal practice. This does not override the fixed specifications of prior forms. English lessons/questions; Korean explanation can be supplied in conversation or linked original notes.
 
-## Available now
+## Initial labeling foundation (historical)
 
 - Standalone responsive blue study hub, four-week plan and status of planned modules.
 - Labeling lesson: statutory baseline, broader Board checklist, document distinctions, selected required additions, precise exceptions, citations and official source dates.
@@ -20,7 +20,7 @@ Follow the existing `docs/STUDY_EDITORIAL_GUIDE.md`: approximately 70% direct kn
 - Incorrect and uncertain-correct review; personal reason/takeaway.
 - Local progress, JSON backup/restore and CSV export. New namespace: `oddments.mpje.retake.v1`.
 
-The 60-question broad diagnostic and new unseen full-length assessments are **planned, not built**. The first labeling set is focused educational practice, not a substitute for either.
+At the initial labeling release, the 60-question diagnostic and full-length assessments were still planned. The later R1 and R7 sections below record the implemented baseline and Mock A. The first labeling set remains focused educational practice and does not replace those broader assessments. For current acceptance limits, see [FINAL_AUDIT.md](FINAL_AUDIT.md).
 
 ## Source and publication boundary
 
