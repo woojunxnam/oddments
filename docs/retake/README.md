@@ -50,6 +50,10 @@ Four new English reading guides and a competency map: `prescription.html`, `pack
 
 Study emphasis is 35% dispensing, 35% operations, 20% pharmacist practice and 10% personnel/licensure. Do not publish the learner's actual performance report or numeric competency levels. Source review and learner mastery remain separate. See `focus-expansion-evidence.md` for review scope and pending items.
 
+## Retake V2 mastery plan
+
+[MASTER_PLAN.md](MASTER_PLAN.md) records the comprehensive January 2027 coverage, source-family checklist, rule-level learning standard, priorities, readiness criteria and batch sequence. It supersedes the earlier proposed execution ordering where different; the implemented-content and verification records above remain historical facts. The plan is not a completed site upgrade.
+
 ## Next execution
 
 1. Use the first labeling set to collect actual errors/uncertainty; a read checkbox is not mastery.
