@@ -241,7 +241,7 @@ def verify(site, evidence):
             expect(page.locator('#recall-filter')).to_have_value('S29')
             expect(page.locator('#start-recall')).to_be_enabled()
             page.locator('#start-recall').click()
-            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF 7')
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF '+str(sum(c['session']=='S29' for c in eligible)))
             report.append('V3 linked session, exact match/confidence, review filter, first/latest records, export and isolated storage')
             # Verify a real versioned recall card survives a reload, plus exported/imported history.
             with browser.new_context(viewport={'width':768,'height':900},accept_downloads=True) as backup_ctx:
