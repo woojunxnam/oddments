@@ -1,0 +1,792 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "F15-COMBINED-CLOSURE",
+  "date": "2026-12-10",
+  "timezone": "America/New_York",
+  "status": "PLANNED_NOT_LEGALLY_ADJUDICATED",
+  "purpose": "Combine 20 original HOLD objectives by shared evidence into three parallel workstreams, with distinct full-scope review and one integrated content release checkpoint.",
+  "baseline_heads": {
+    "main": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+    "umpje-v2-scope-reset": "6607992dd6924e6f08a754e820b8c447a9ca52b8"
+  },
+  "objective_counts_unchanged": {
+    "PASS": 134,
+    "HOLD": 166,
+    "REVISE": 0,
+    "total": 300
+  },
+  "state_evidence_counts_unchanged": {
+    "Conditional": 728,
+    "HOLD": 192,
+    "PENDING": 354,
+    "total": 1274
+  },
+  "selected_objective_count": 20,
+  "unselected_original_HOLD_count": 146,
+  "expected_PASS_yield": null,
+  "planning_observation": {
+    "generic_next_actions_before": 158,
+    "selected_generic_actions_replaced": 17,
+    "generic_next_actions_after": 141,
+    "meaning": "A count of generic work instructions, not a count of objectives never reviewed or lacking all evidence. Substatus and legal dispositions are unchanged; the full remaining 166 have not been newly triaged."
+  },
+  "workstreams": [
+    {
+      "id": "F15-A",
+      "name": "Personnel and credentials",
+      "chapters": [
+        2,
+        26
+      ],
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "objective_ids": [
+        "UMPJE-CH26-U10",
+        "UMPJE-CH26-U07",
+        "UMPJE-CH02-U05",
+        "UMPJE-CH26-U06",
+        "UMPJE-CH02-U01",
+        "UMPJE-CH02-U09"
+      ],
+      "shared_packet": "Role, state credential, national certification, status, assigned task, intern supervision and setting matrix."
+    },
+    {
+      "id": "F15-B",
+      "name": "Prescription transfer and vaccination",
+      "chapters": [
+        13,
+        18
+      ],
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "objective_ids": [
+        "UMPJE-CH13-U05",
+        "UMPJE-CH13-U06",
+        "UMPJE-CH18-U01",
+        "UMPJE-CH18-U02",
+        "UMPJE-CH18-U03",
+        "UMPJE-CH18-U05",
+        "UMPJE-CH18-U07",
+        "UMPJE-CH18-U10"
+      ],
+      "shared_packet": "Transfer transactions and actors; vaccine authority/qualifications; consent, records and postadministration duties. Use three subgroups within this lane and redistribute unstarted work when another author finishes."
+    },
+    {
+      "id": "F15-C",
+      "name": "Delegated care, facility authorization and PIC",
+      "chapters": [
+        1,
+        27
+      ],
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "objective_ids": [
+        "UMPJE-CH01-U04",
+        "UMPJE-CH01-U07",
+        "UMPJE-CH27-U01",
+        "UMPJE-CH27-U03",
+        "UMPJE-CH27-U04",
+        "UMPJE-CH27-U08"
+      ],
+      "shared_packet": "A4 CPA source packets for delegated acts/follow-through, and one facility/PIC package per jurisdiction for authorization, appointment, renewal, inspection and display."
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH26-U10",
+      "original_objective": "Verification of current credentials before assigned duties",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-26.html#v2-credentials-26"
+      ],
+      "prior_HOLD_reason": "Good decision framework, but current credential-status, role and temporary exceptions across all adopters were not independently completed.",
+      "reuse": [
+        "F14-A2 accepted CH26-U01 licensing/status/temporary-exception analysis",
+        "F14-A3 CH02-U06 state credential/maintenance and CH02-U08 task-specific checking eligibility",
+        "Current v2-credentials-26 and v4-license-lifecycle-26 were context anchors in accepted A2 review"
+      ],
+      "missing_components": [
+        "Perform an original-scope independent decision on the unchanged credential-before-duty workflow using the combined accepted record.",
+        "Confirm that every material role/status exception actually invoked by the Ch26 text is mapped: FL student/intern exception, RI temporary pharmacist route, WA inactive return, and restricted versus inactive authority. Fresh research only where the existing record cannot support an actual claim."
+      ],
+      "next_action": "Perform an original-scope independent decision on the unchanged credential-before-duty workflow using the combined accepted record. Confirm that every material role/status exception actually invoked by the Ch26 text is mapped: FL student/intern exception, RI temporary pharmacist route, WA inactive return, and restricted versus inactive authority. Fresh research only where the existing record cannot support an actual claim.",
+      "reuse_and_acceptance_boundary": "Pharmacist issuance evidence alone does not close assigned-duty eligibility for interns, trainees or specialty tasks; passing one exam or completing CE is not the whole objective."
+    },
+    {
+      "objective_id": "UMPJE-CH26-U07",
+      "original_objective": "National certification versus board credential and maintenance",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-26.html#UMPJE-R-0233"
+      ],
+      "prior_HOLD_reason": "Florida statute supports the distinction. Current national certifier maintenance and state certification exceptions were not fully independently verified; CO remains held.",
+      "reuse": [
+        "F14-A3 full CH02-U06 and its independent maintenance delta across all 13 current adopters",
+        "A3 exact related review of Chapter26/A03 certificate versus state credential teaching",
+        "Existing Florida R-0233 training/student/intern/legacy exception evidence"
+      ],
+      "missing_components": [
+        "Map the A3 current-certification versus passed-examination distinctions to the full Chapter26 objective and R-0233.",
+        "Check current official PTCB/ExCPT maintenance policy only to the extent required by the original maintenance claim; A3 contains state rules requiring current national status but no independent national-certifier maintenance source. Do not invent a universal national renewal clock or add unrelated certification products."
+      ],
+      "next_action": "Map the A3 current-certification versus passed-examination distinctions to the full Chapter26 objective and R-0233. Check current official PTCB/ExCPT maintenance policy only to the extent required by the original maintenance claim; A3 contains state rules requiring current national status but no independent national-certifier maintenance source. Do not invent a universal national renewal clock or add unrelated certification products.",
+      "reuse_and_acceptance_boundary": "This title includes maintenance. The already-supported statement that a national certificate is not a state credential is not sufficient by itself. Colorado remains a separate scheduled-adopter item."
+    },
+    {
+      "objective_id": "UMPJE-CH02-U05",
+      "original_objective": "Intern and technician qualifications, registration and training prerequisites",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v4-credential-decision-02",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0288",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0289",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0290",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0295"
+      ],
+      "prior_HOLD_reason": "Training and credential routes are distinct, but initial/ongoing training, registration and task-specific conditions are not independently complete across adopters.",
+      "reuse": [
+        "A3 CH02-U06 ordinary technician/trainee credential routes, active certification and maintenance exceptions",
+        "A3 verification review of OH 4729:5-18-05 with eligibility context (D)–(I)",
+        "A3 receipt review cites OH licensed-intern sources"
+      ],
+      "missing_components": [
+        "Add only unmapped intern/student/graduate-intern registration, qualifying enrollment/training, supervised-practice and termination/conversion conditions relevant to the original current-adopter teaching. Reuse accepted technician rows.",
+        "Independently check exact training claims not already accepted: Ohio R-0290 site-specific preparation training, 18-month registered-technician sterile permission and records; R-0295 intern/remote eligibility details rather than treating R-0294 verification acceptance as approval of every eligibility subparagraph."
+      ],
+      "next_action": "Add only unmapped intern/student/graduate-intern registration, qualifying enrollment/training, supervised-practice and termination/conversion conditions relevant to the original current-adopter teaching. Reuse accepted technician rows. Independently check exact training claims not already accepted: Ohio R-0290 site-specific preparation training, 18-month registered-technician sterile permission and records; R-0295 intern/remote eligibility details rather than treating R-0294 verification acceptance as approval of every eligibility subparagraph.",
+      "reuse_and_acceptance_boundary": "U06 technician certification/renewal PASS does not automatically cover intern prerequisites or preparation-specific training. Full USP competency remains separate; do not expand into full compounding chapter review."
+    },
+    {
+      "objective_id": "UMPJE-CH26-U06",
+      "original_objective": "Intern, technician and trainee registration or licensure",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-26.html#v2-credentials-26"
+      ],
+      "prior_HOLD_reason": "Florida technician training, age and student/intern statutory exceptions were verified. Full intern/trainee and all-adopter qualifications remain incomplete.",
+      "reuse": [
+        "Same A3 technician/trainee evidence and new intern delta as CH02-U05",
+        "Current v2-credentials-26 and R-0233 named Florida exceptions"
+      ],
+      "missing_components": [
+        "Use the same intern/student/trainee source matrix as CH02-U05, then independently match Ch26 registration/licensure and trainee exceptions to its exact teaching.",
+        "Retain distinctions among a registered trainee, practical-training student exception and state-licensed intern employed as a technician; verify any existing expiry or enrollment-dependent limitation actually invoked."
+      ],
+      "next_action": "Use the same intern/student/trainee source matrix as CH02-U05, then independently match Ch26 registration/licensure and trainee exceptions to its exact teaching. Retain distinctions among a registered trainee, practical-training student exception and state-licensed intern employed as a technician; verify any existing expiry or enrollment-dependent limitation actually invoked.",
+      "reuse_and_acceptance_boundary": "The original title expressly covers interns, technicians and trainees. Technician-only review cannot close it."
+    },
+    {
+      "objective_id": "UMPJE-CH02-U01",
+      "original_objective": "Pharmacist, intern, technician, trainee and support-staff roles",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v41-delegation-02",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0284",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0287",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0291"
+      ],
+      "prior_HOLD_reason": "Federal qualified-intern definition is corroborated; ordinary pharmacist/intern/technician roles and checking authority still require state and setting verification.",
+      "reuse": [
+        "Accepted CH02-U02 professional judgment versus technical delegation",
+        "Accepted CH02-U06 credential/trainee distinctions and CH02-U08 checking-program actor exceptions",
+        "Accepted CH26-U01 pharmacist status and temporary exceptions"
+      ],
+      "missing_components": [
+        "Map the original role framework to current-adopter pharmacist, licensed intern, technician, trainee and support-staff roles. Use existing sources; fill only material clerk/support versus registered-technician and supervised-intern scope gaps.",
+        "Check the named Ohio R-0287 intern scenario and Washington R-0291 intern supervision restriction, preserving the named Massachusetts contrast without extending it to the 13-adopter population."
+      ],
+      "next_action": "Map the original role framework to current-adopter pharmacist, licensed intern, technician, trainee and support-staff roles. Use existing sources; fill only material clerk/support versus registered-technician and supervised-intern scope gaps. Check the named Ohio R-0287 intern scenario and Washington R-0291 intern supervision restriction, preserving the named Massachusetts contrast without extending it to the 13-adopter population.",
+      "reuse_and_acceptance_boundary": "A technical-delegation principle does not fully establish intern privileges or unregistered support-staff permissions. Checking evidence can be reused but must not be generalized to all role activities."
+    },
+    {
+      "objective_id": "UMPJE-CH02-U09",
+      "original_objective": "Counseling restrictions and supervised intern services",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-A",
+      "author_role": "A",
+      "independent_reviewer_role": "B",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#v41-quick-02",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0287",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0291",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-02.html#UMPJE-R-0295"
+      ],
+      "prior_HOLD_reason": "Federal Medicaid counseling framework supports separating an offer from actual professional counseling. State-authorized personnel and training remain held.",
+      "reuse": [
+        "F14-A2 personnel source register already checks technician counseling restrictions and directly supervised intern boundaries in several states",
+        "A3 verification includes Washington R-0291 and Ohio remote-pharmacy rule",
+        "Accepted federal offer-versus-counseling/DUR components from original review"
+      ],
+      "missing_components": [
+        "From the same role matrix, confirm who may provide actual counseling and under what intern supervision; distinguish an administrative offer or clerical assistance. Fill missing material state mappings only.",
+        "Resolve exact ordinary-versus-remote Ohio contrast: R-0287 ordinary intern counseling under direct supervision versus R-0295 remote-site prohibition. A3 R-0294 pharmacist-counseling check does not automatically approve every R-0295 claim."
+      ],
+      "next_action": "From the same role matrix, confirm who may provide actual counseling and under what intern supervision; distinguish an administrative offer or clerical assistance. Fill missing material state mappings only. Resolve exact ordinary-versus-remote Ohio contrast: R-0287 ordinary intern counseling under direct supervision versus R-0295 remote-site prohibition. A3 R-0294 pharmacist-counseling check does not automatically approve every R-0295 claim.",
+      "reuse_and_acceptance_boundary": "Technician counseling prohibitions alone do not establish every supervised-intern permission or the special-site exception. This is original-scope role review, not a new all-topic counseling audit."
+    },
+    {
+      "objective_id": "UMPJE-CH13-U05",
+      "original_objective": "Noncontrolled transfers, electronic records and state-law constraints",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-13.html#v4-adopter-transfer-13",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-13.html#UMPJE-R-0374"
+      ],
+      "prior_HOLD_reason": "Verify each jurisdiction's original/refill, personnel, format, records and refusal/availability conditions.",
+      "reuse": [
+        "CS-TRANSFER-002 supports a narrow noncontrolled refill proposition only. It does not resolve first-fill scope, every actor/method or all record duties."
+      ],
+      "missing_components": [
+        "Review the current noncontrolled initial/refill actor, method, electronic-record and refusal/availability rules. Prioritize IA/NC/WA initial-transfer gaps, then unresolved details in the existing 13 refill cells."
+      ],
+      "next_action": "Review the current noncontrolled initial/refill actor, method, electronic-record and refusal/availability rules. Prioritize IA/NC/WA initial-transfer gaps, then unresolved details in the existing 13 refill cells.",
+      "reuse_and_acceptance_boundary": "CS-TRANSFER-002 supports a narrow noncontrolled refill proposition only. It does not resolve first-fill scope, every actor/method or all record duties. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH13-U06",
+      "original_objective": "Transfers versus forwarding, central fill and change of pharmacy",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-13.html#UMPJE-R-0028",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-13.html#v4-adopter-transfer-13",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-13.html#UMPJE-R-0375"
+      ],
+      "prior_HOLD_reason": "Complete state rules and exact actor/transaction definition before approving mixed scope.",
+      "reuse": [
+        "Reuse accepted federal transfer and central-fill teaching. The 13-state refill evidence does not establish state central-fill/forwarding prerequisites; unresolved controlled state overlays matter only when the selected transaction invokes them."
+      ],
+      "missing_components": [
+        "Resolve the actual taught state boundaries between transfer, forwarding, central fill and change of dispensing pharmacy, including who acts, what prescription authority moves and what each pharmacy records."
+      ],
+      "next_action": "Resolve the actual taught state boundaries between transfer, forwarding, central fill and change of dispensing pharmacy, including who acts, what prescription authority moves and what each pharmacy records.",
+      "reuse_and_acceptance_boundary": "Reuse accepted federal transfer and central-fill teaching. The 13-state refill evidence does not establish state central-fill/forwarding prerequisites; unresolved controlled state overlays matter only when the selected transaction invokes them. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U01",
+      "original_objective": "Authority to administer drugs and vaccines by professional role",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#ems-administration-18",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0214"
+      ],
+      "prior_HOLD_reason": "EMS g/h direct-administration pathway independently corroborated; it is not prescribing authority. Full ordinary role-based state vaccine/drug administration remains held.",
+      "reuse": [
+        "CS-VAX-001 covers ordinary adult seasonal-influenza pharmacist authority; CS-VAX-002 covers a narrower supervised-technician scenario. Neither proves every role, drug, age or product, and PREP remains a separate route."
+      ],
+      "missing_components": [
+        "Complete ordinary role-specific administration authority within the original taught scope, including the non-vaccine drug examples. Start with the IA technician successor-rule/protocol gap; distinguish administration from ordering."
+      ],
+      "next_action": "Complete ordinary role-specific administration authority within the original taught scope, including the non-vaccine drug examples. Start with the IA technician successor-rule/protocol gap; distinguish administration from ordering.",
+      "reuse_and_acceptance_boundary": "CS-VAX-001 covers ordinary adult seasonal-influenza pharmacist authority; CS-VAX-002 covers a narrower supervised-technician scenario. Neither proves every role, drug, age or product, and PREP remains a separate route. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U02",
+      "original_objective": "Training, certification, CPR, supervision and renewal",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#v41-quick-18",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0216"
+      ],
+      "prior_HOLD_reason": "Bounded PREP training/CPR/supervision supported. State training, credential, renewal and role-specific exceptions not independently complete.",
+      "reuse": [
+        "Existing PREP training and CPR clauses are reusable only within that declaration route; do not replace ordinary state requirements with universal 20-hour or renewal rules."
+      ],
+      "missing_components": [
+        "Use the same state authority packet to finish training, certification/endorsement, CPR/BLS, supervision and renewal/CE by actual role and route. Resolve the listed IA/MT/NE implementation details and temporary VA route."
+      ],
+      "next_action": "Use the same state authority packet to finish training, certification/endorsement, CPR/BLS, supervision and renewal/CE by actual role and route. Resolve the listed IA/MT/NE implementation details and temporary VA route.",
+      "reuse_and_acceptance_boundary": "Existing PREP training and CPR clauses are reusable only within that declaration route; do not replace ordinary state requirements with universal 20-hour or renewal rules. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U03",
+      "original_objective": "Patient age, vaccine type, routes, orders and protocol restrictions",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#v4-vax-authority-18",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0214",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0215"
+      ],
+      "prior_HOLD_reason": "PREP product/age/order conditions checked. Ordinary state age, route, vaccine and protocol limits remain held.",
+      "reuse": [
+        "Adult-flu evidence does not prove pediatric or other-vaccine authority. Preserve the already accepted PREP and VIS objectives; do not shrink this original objective to the adult-flu scenario."
+      ],
+      "missing_components": [
+        "Resolve ordinary state age, vaccine/product, route, order and protocol conditions for the existing comparisons, including pharmacist-versus-technician differences and seasonal/temporary authority."
+      ],
+      "next_action": "Resolve ordinary state age, vaccine/product, route, order and protocol conditions for the existing comparisons, including pharmacist-versus-technician differences and seasonal/temporary authority.",
+      "reuse_and_acceptance_boundary": "Adult-flu evidence does not prove pediatric or other-vaccine authority. Preserve the already accepted PREP and VIS objectives; do not shrink this original objective to the adult-flu scenario. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U05",
+      "original_objective": "Patient screening, informed consent and emergency preparedness",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0218",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0220"
+      ],
+      "prior_HOLD_reason": "CDC screening and emergency readiness supported. Actual patient consent and legal representative requirements remain state/product-specific and unverified.",
+      "reuse": [
+        "CDC screening and VIS delivery are not substitutes for legal consent. Reuse consent/emergency clauses gathered for the authority lane without treating agency guidance as a universal statute."
+      ],
+      "missing_components": [
+        "Verify the actual state/product consent and legal-representative requirements, relevant series-consent/withdrawal conditions and binding emergency preparedness duties; integrate them with existing screening guidance."
+      ],
+      "next_action": "Verify the actual state/product consent and legal-representative requirements, relevant series-consent/withdrawal conditions and binding emergency preparedness duties; integrate them with existing screening guidance.",
+      "reuse_and_acceptance_boundary": "CDC screening and VIS delivery are not substitutes for legal consent. Reuse consent/emergency clauses gathered for the authority lane without treating agency guidance as a universal statute. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U07",
+      "original_objective": "Administration documentation and immunization registry reporting",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0221",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0217"
+      ],
+      "prior_HOLD_reason": "Federal administration and two VIS dates supported. State IIS reporting, recipients, clocks and retention still require independent completion.",
+      "reuse": [
+        "Federal permanent records and two VIS dates are already supported. A1 MD/NC/RI clauses are reusable but not full state-route approval; retain MD implementing-clock, OH notice-versus-IIS and RI reporting-scope limits."
+      ],
+      "missing_components": [
+        "Fill the seven active-state record/IIS gaps (AZ, IA, KS, MT, NE, WA, WV) and independently review the six existing Conditional examples (FL, MD, NC, OH, RI, VA). Distinguish registry query/submission, recipients, trigger/clock, exceptions, PCP notice and retention."
+      ],
+      "next_action": "Fill the seven active-state record/IIS gaps (AZ, IA, KS, MT, NE, WA, WV) and independently review the six existing Conditional examples (FL, MD, NC, OH, RI, VA). Distinguish registry query/submission, recipients, trigger/clock, exceptions, PCP notice and retention.",
+      "reuse_and_acceptance_boundary": "Federal permanent records and two VIS dates are already supported. A1 MD/NC/RI clauses are reusable but not full state-route approval; retain MD implementing-clock, OH notice-versus-IIS and RI reporting-scope limits. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH18-U10",
+      "original_objective": "Postadministration monitoring, adverse reactions, referral and records",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-B",
+      "author_role": "B",
+      "independent_reviewer_role": "C",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-18.html#UMPJE-R-0224"
+      ],
+      "prior_HOLD_reason": "CDC general observation recommendation and emergency response corroborated. Exact product/risk longer-observation groups, referral and state record requirements remain held.",
+      "reuse": [
+        "The general 15-minute CDC recommendation and accepted VAERS/MedWatch duties do not finish clinical monitoring or state referral/record obligations. Keep a surviving product-specific gap local to this objective."
+      ],
+      "missing_components": [
+        "Complete product/risk-specific observation, adverse-reaction response, referral/escalation and applicable state records within the original objective, using shared care/record sources."
+      ],
+      "next_action": "Complete product/risk-specific observation, adverse-reaction response, referral/escalation and applicable state records within the original objective, using shared care/record sources.",
+      "reuse_and_acceptance_boundary": "The general 15-minute CDC recommendation and accepted VAERS/MedWatch duties do not finish clinical monitoring or state referral/record obligations. Keep a surviving product-specific gap local to this objective. Full unchanged original objective; different reviewer checks final wording. No automatic PASS from Conditional source coverage."
+    },
+    {
+      "objective_id": "UMPJE-CH01-U04",
+      "original_objective": "Delegated authority, protocols, standing orders and limits",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#v4-scope-agreement-01",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0274",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0275",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0276",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0278"
+      ],
+      "prior_HOLD_reason": "Delegation, protocol and oversight are taught as conditional. No independent confirmation of all material actor/task restrictions across the participating jurisdictions.",
+      "reuse": [
+        "A4 CPA statute/rule/version packets and approved setting/party boundaries; existing accepted CH02-U02 delegation distinction."
+      ],
+      "missing_components": [
+        "Build the actual actor/task matrix for the existing CPA, protocol and standing-order claims. For all thirteen current adopters, locate the permitted actions and explicit exclusions, required supervision/oversight and any material setting exception. Distinguish independently granted authority from an agreement’s delegated authority. Reopen only missing or conflicting branches; preserve the scheduled Colorado actor boundary."
+      ],
+      "next_action": "Build the actual actor/task matrix for the existing CPA, protocol and standing-order claims. For all thirteen current adopters, locate the permitted actions and explicit exclusions, required supervision/oversight and any material setting exception. Distinguish independently granted authority from an agreement’s delegated authority. Reopen only missing or conflicting branches; preserve the scheduled Colorado actor boundary.",
+      "reuse_and_acceptance_boundary": "Full delegated authority, protocols, standing orders and limits objective; CPA formation or technician technical-task evidence alone is insufficient."
+    },
+    {
+      "objective_id": "UMPJE-CH01-U07",
+      "original_objective": "Required communication, documentation and follow-up after delegated care",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#v4-scope-agreement-01",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0276",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0277",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0278",
+        "https://woojunxnam.github.io/oddments/umpje/chapter-01.html#UMPJE-R-0279"
+      ],
+      "prior_HOLD_reason": "Records and communication are explained as agreement-specific, but required contents, recipients, deadlines and retention across the state routes remain unverified.",
+      "reuse": [
+        "A4 communication, documentation, agreement-review, patient-notice and emergency-plan sources, including route/setting limitations."
+      ],
+      "missing_components": [
+        "For each material delegated-care route, map who must communicate, what information, to whom, the triggering event and deadline, documentation/retention, follow-up and discontinuation/referral duties. Reuse A4 pinpoints and add only missing operative requirements. Keep protocol-specific shorter duties and separate record/renewal clocks visible."
+      ],
+      "next_action": "For each material delegated-care route, map who must communicate, what information, to whom, the triggering event and deadline, documentation/retention, follow-up and discontinuation/referral duties. Reuse A4 pinpoints and add only missing operative requirements. Keep protocol-specific shorter duties and separate record/renewal clocks visible.",
+      "reuse_and_acceptance_boundary": "Full required communication, documentation and follow-up objective; a few supported reporting periods do not complete the objective."
+    },
+    {
+      "objective_id": "UMPJE-CH27-U01",
+      "original_objective": "Pharmacy facility authorization and permit responsibility",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-27.html#v4-facility-decision-27"
+      ],
+      "prior_HOLD_reason": "Washington manager designation/security text supported; all-adopter permit and accountable-pharmacist evidence remains incomplete, especially MT/CO.",
+      "reuse": [
+        "CS-FACILITY-001 has twelve conditional cells in the fourteen-state research pool; current missing operational cell is Montana, with Colorado separately scheduled."
+      ],
+      "missing_components": [
+        "Resolve Montana’s operative facility-authorization/accountable-pharmacist source and check the existing thirteen-state material claims against their recorded current versions. Confirm facility authorization is separate from personal pharmacist licensure for the facility types already taught. Use the actual accountable role instead of assuming every jurisdiction uses the same title."
+      ],
+      "next_action": "Resolve Montana’s operative facility-authorization/accountable-pharmacist source and check the existing thirteen-state material claims against their recorded current versions. Confirm facility authorization is separate from personal pharmacist licensure for the facility types already taught. Use the actual accountable role instead of assuming every jurisdiction uses the same title.",
+      "reuse_and_acceptance_boundary": "Full facility authorization and permit responsibility objective; no approval merely because its shared proposition becomes 13/13."
+    },
+    {
+      "objective_id": "UMPJE-CH27-U03",
+      "original_objective": "Pharmacist-in-charge or equivalent designation and accountability",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-27.html#v4-facility-decision-27"
+      ],
+      "prior_HOLD_reason": "WA designation by opening/within 30 calendar days verified. All-adopter PIC scope and shared owner/on-duty duties remain partial.",
+      "reuse": [
+        "Existing facility/PIC state packets and verified Washington designation, security and responsibility text."
+      ],
+      "missing_components": [
+        "Map who designates the accountable pharmacist, when designation must exist, which duties are assigned to that pharmacist, and which owner/on-duty-pharmacist duties remain shared or separate. Check material institutional or permit-type exceptions within the original teaching. Keep designation separate from change-notification deadlines."
+      ],
+      "next_action": "Map who designates the accountable pharmacist, when designation must exist, which duties are assigned to that pharmacist, and which owner/on-duty-pharmacist duties remain shared or separate. Check material institutional or permit-type exceptions within the original teaching. Keep designation separate from change-notification deadlines.",
+      "reuse_and_acceptance_boundary": "Full PIC-or-equivalent designation and accountability objective, not just the existence of a PIC title."
+    },
+    {
+      "objective_id": "UMPJE-CH27-U04",
+      "original_objective": "PIC qualifications, appointment, replacement and notice",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-27.html#v4-adopter-facility-27"
+      ],
+      "prior_HOLD_reason": "WA designation and ten-business-day reporting are different duties. MD/MT/NE/CO transitions remain held; qualifications and inventory exceptions not completed.",
+      "reuse": [
+        "CS-FACILITY-002 has ten conditional cells; unresolved operational cells are Maryland, Montana and Nebraska, plus scheduled Colorado."
+      ],
+      "missing_components": [
+        "Close MD/MT/NE qualification, appointment/replacement, notification, interim-operation and inventory-trigger gaps using the same facility sources. Record actor, event, recipient and clock separately; preserve the Washington designation-versus-reporting distinction and material inventory/setting exceptions."
+      ],
+      "next_action": "Close MD/MT/NE qualification, appointment/replacement, notification, interim-operation and inventory-trigger gaps using the same facility sources. Record actor, event, recipient and clock separately; preserve the Washington designation-versus-reporting distinction and material inventory/setting exceptions.",
+      "reuse_and_acceptance_boundary": "Full qualifications, appointment, replacement and notice objective; an inventory exception or operating-status gap remains a full-objective HOLD until resolved."
+    },
+    {
+      "objective_id": "UMPJE-CH27-U08",
+      "original_objective": "Permit renewal, inspection prerequisites and required display",
+      "frozen_scope": "STATE_VARIABLE",
+      "current_disposition": "HOLD",
+      "planning_status": "QUEUED_NO_NEW_LEGAL_ADJUDICATION",
+      "workstream": "F15-C",
+      "author_role": "C",
+      "independent_reviewer_role": "A",
+      "learner_anchors": [
+        "https://woojunxnam.github.io/oddments/umpje/chapter-27.html#v4-adopter-facility-27"
+      ],
+      "prior_HOLD_reason": "Facility types and state renewal/display/inspection exceptions were not independently checked across adopters; personal-license renewal does not substitute.",
+      "reuse": [
+        "The same official facility rule/permit sources being read for U01/U03/U04. This objective remains untriaged rather than pre-approved."
+      ],
+      "missing_components": [
+        "Extract facility-specific renewal cycles and prerequisites, inspection conditions and display/public-access requirements for each materially taught facility category. Identify exceptions and match dates to operative rules. Reuse the facility packet instead of substituting Chapter26 personal-license renewal evidence."
+      ],
+      "next_action": "Extract facility-specific renewal cycles and prerequisites, inspection conditions and display/public-access requirements for each materially taught facility category. Identify exceptions and match dates to operative rules. Reuse the facility packet instead of substituting Chapter26 personal-license renewal evidence.",
+      "reuse_and_acceptance_boundary": "Full permit renewal, inspection prerequisites and required display objective. Retain HOLD if a material facility-type branch remains unsupported."
+    }
+  ],
+  "finite_exception_queue": [
+    {
+      "objective_id": "UMPJE-CH01-U03",
+      "issue": "MD-PRESCRIBER-BOARD-FILING-2026",
+      "owner_role": "C",
+      "status": "EXISTING_HOLD_TARGETED_FOLLOWUP_ONLY",
+      "next_action": "Locate a final adopted action and effective date, a current authoritative Board transition instruction, or an authoritative applicability determination addressing COMAR .04D. Then review the exact filing answer and original U03 independently. Do not reopen already-supported formation rows without material new evidence."
+    },
+    {
+      "objective_id": "UMPJE-CH02-U07",
+      "issue": "MD-ADDITIONAL-REFILL",
+      "owner_role": "A",
+      "status": "EXISTING_HOLD_TARGETED_FOLLOWUP_ONLY",
+      "next_action": "Seek the adopted November 19, 2025 response or an equivalent current authoritative clarification addressing additional telephone refill authorization. Distinguish unchanged additional authorization from an already-authorized refill; agenda publication alone is not adoption."
+    },
+    {
+      "objective_id": "UMPJE-CH02-U07",
+      "issue": "NC-ORDINARY-RECEIPT",
+      "owner_role": "A",
+      "status": "EXISTING_HOLD_TARGETED_FOLLOWUP_ONLY",
+      "next_action": "Resolve the ordinary-setting and credential boundaries of the telephone-order guidance previously found in a pharmacist-break context. Do not extend that guidance to every technician or credential by implication."
+    },
+    {
+      "objective_id": "UMPJE-CH01-U03",
+      "issue": "CO-CPA-ACTOR-OVERLAP",
+      "owner_role": "C",
+      "status": "SCHEDULED_ROUTE_RESIDUAL",
+      "next_action": "Reconcile PA eligibility and the statutory physician-route overlap using an authoritative current source before expanding the scheduled-state teaching beyond the explicit physician/RXN pathways."
+    }
+  ],
+  "exception_rule": "The four issues concern two other original objectives and are not added to the 20 target count. Link a residual only to an actually dependent claim. Do not restart completed state censuses or hold unrelated corrections for a blocked issue.",
+  "first_reuse_checks": [
+    "UMPJE-CH26-U10",
+    "UMPJE-CH26-U07",
+    "UMPJE-CH13-U05",
+    "UMPJE-CH27-U01",
+    "UMPJE-CH27-U03"
+  ],
+  "source_reuse_rules": [
+    "Reuse accepted unchanged claims and official source packets, including version reconciliation and exact pinpoints. Refresh for changed law, changed text, credible contradiction or a genuine missing material branch.",
+    "A Conditional proposition is a research result; all-13 coverage does not pass a broader original objective. No new status credit for reusing a source.",
+    "Pin each shared primary source once with official URL, pinpoint, source hash, acquisition/operative dates and applicable setting. Independent reviewers read relevant primary text and assess exceptions and contrary evidence.",
+    "Retain the original 300 titles, scopes and IDs. Review the material branches within the official scope; do not add every conceivable provision or omit an existing material branch.",
+    "At the current review cutoff the ledger uses 13 operational adopters and scheduled Colorado. If execution crosses December 16, 2026, verify the operative exam population and effective law before retaining that denominator."
+  ],
+  "execution_and_release": [
+    "Use A, B and C as planned author workstreams, not a claim that the new legal audits have already run. Acquire shared sources once and use task-owned report paths. Only the integrator edits shared learner pages, cumulative decisions and ledgers.",
+    "Each target produces its original-scope decision, exact learner anchors, accepted reuse, genuinely new source or proposed correction, and either PASS evidence or a finite material blocker. A researcher cannot independently approve their own substantive correction.",
+    "Cross-review A by B, B by C and C by A. For already accepted unchanged claims reuse the recorded decision. Separately review newly authored material claims once; obtain another focused review only for unresolved disagreement or a further substantive edit.",
+    "Redistribute unstarted research as a workstream finishes, retaining authorship/provenance and a different final reviewer. Do not add optional targets just to increase bundle size.",
+    "Integrate completed decisions and reviewed corrections at one coherent checkpoint; an unresolved target retains HOLD and does not prevent publishing unrelated accepted work.",
+    "Perform one required preservation, count, link and build pass on the integrated change; inspect actual publication for the content commit. A new material defect or mandatory gate can require additional work.",
+    "Use one qualifying site push for the combined content checkpoint. Persist research/docs checkpoints without gratuitous repeated site pushes; after observing publication, a docs-only publication record does not require another site build. Leave the existing CI workflow and required gates intact."
+  ],
+  "canonical_readiness_note": {
+    "proposition": "CS-VAX-RECORD-001",
+    "canonical_Conditional_current_states": [
+      "FL",
+      "MD",
+      "NC",
+      "OH",
+      "RI",
+      "VA"
+    ],
+    "canonical_PENDING_current_states": [
+      "AZ",
+      "IA",
+      "KS",
+      "MT",
+      "NE",
+      "WA",
+      "WV"
+    ],
+    "action": "Use current adopter-coverage cells for readiness. The common-state matrix has an older three-state summary; preserve it as history and reconcile current summary metadata during substantive integration, without counting new evidence or changing status here."
+  },
+  "deferred_shared_families": [
+    {
+      "family": "Supervision, ratios, absence and access",
+      "examples": [
+        "UMPJE-CH02-U03",
+        "UMPJE-CH02-U04",
+        "UMPJE-CH29-U01",
+        "UMPJE-CH29-U02",
+        "UMPJE-CH29-U04",
+        "UMPJE-CH29-U11"
+      ],
+      "reason": "Use one later setting/actor matrix. Present sparse access and emergency-kit coverage requires new work and should not enlarge this first reuse-focused batch."
+    },
+    {
+      "family": "Facility transitions, file custody and special services",
+      "examples": [
+        "UMPJE-CH27-U02",
+        "UMPJE-CH27-U05",
+        "UMPJE-CH27-U06",
+        "UMPJE-CH27-U07",
+        "UMPJE-CH27-U09",
+        "UMPJE-CH27-U10"
+      ],
+      "reason": "Reuse the F15 facility and transfer packet later; retain original setting, custody, privacy and service-specific branches."
+    },
+    {
+      "family": "Other clinical authority, licensing lifecycle and reporting",
+      "reason": "Coordinate with F15 role/vaccine outputs, then scope exact original objectives. This plan does not claim detailed triage of every remaining HOLD."
+    },
+    {
+      "family": "Product storage and professional standards",
+      "reason": "Group by actual product/standard and state adoption. Obtain authorized USP text when the material original claim requires it; do not classify every professional-standard HOLD as the same access problem."
+    },
+    {
+      "family": "Existing MATE source conflict",
+      "examples": [
+        "UMPJE-CH21-U09"
+      ],
+      "reason": "Retain the existing finite authoritative-source blocker. Do not repeat failed generic searches without a new source or strategy; it is not a gate on unrelated objectives."
+    }
+  ],
+  "preservation": {
+    "new_PASS": 0,
+    "new_source_credit": 0,
+    "original_objectives_changed": false,
+    "learner_pages_changed": false,
+    "questions_changed": false,
+    "Massachusetts_material_changed": false,
+    "workflow_changed": false,
+    "new_deployment_claimed": false
+  },
+  "input_pins": [
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a4-objective-adjudication.json",
+      "git_blob": "600fbbe39192dbdca0eb268bc86521d3ae457195",
+      "sha256": "8ec0a9ae29d987923e806f7e63a345debca12b2cfc7e625a80c6645289172d1d"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/closure-worklist-v2.json",
+      "git_blob": "0dbb597650ceef4681b46f99dff3579ce2dbf71f",
+      "sha256": "54a9ee5ce86b3d56d7559ad7463c76da26184d058341988520a04589a0d4e937"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/coverage-matrix.json",
+      "git_blob": "fd5059978f21179d211ad0218b6dd463f18944c3",
+      "sha256": "78f1f98e44376a2c92cf836b4965cd0315c216b03147eda3a2f55e964772c44f"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/FINAL_CLOSURE_PROTOCOL_V2.md",
+      "git_blob": "edb18baca087d86e9f95ac6b49c73f87480f1e7f",
+      "sha256": "f5fc6d19883320acf6045e415729c30b68467bf11bf4c252cc5c63e2c5f3e514"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a2-independent-closure.md",
+      "git_blob": "7d3251c517378f564f283288fc56aab04b7f14f9",
+      "sha256": "8023c917a896af58e1b418aeee2b7ca227781c19e3197dcb3f0a224aad5341c8"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a3-independent-closure.md",
+      "git_blob": "d8aa9b0d1c11d069603298b89fc75bd6e930778a",
+      "sha256": "075acbedaee1670fb9aa4b442d5e8f1e79f96aae72900867cdeb7416d2ed52d8"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": "docs/umpje/audits/2026-12-09-final/f14-a4-independent-closure.md",
+      "git_blob": "91a59e9137d680633c534d3140bb7b1656096a25",
+      "sha256": "b03d22dad3d486b1fcb90f454460430b0717bdc9b14a22a7e888d0e1a75dd92f"
+    },
+    {
+      "branch": "main",
+      "commit": "fd743101ea69d7cb46dbba61fcae5856acbd5977",
+      "path": ".github/workflows/pages.yml",
+      "git_blob": "960ccd52680ea2d517b3cb2ca002d4c8d5226287",
+      "sha256": "f76d89348bee2e8fe480746c6d6348ecbba68fe17c7b4c544dcff60bac7d780d"
+    },
+    {
+      "branch": "umpje-v2-scope-reset",
+      "commit": "6607992dd6924e6f08a754e820b8c447a9ca52b8",
+      "path": "docs/umpje/v2/adopter-coverage-v4.json",
+      "git_blob": "f7318b2accd74151daf52e95ecf30da7faab1a26",
+      "sha256": "d4952a0d394e66c0e2ee7422975d00f26361799f285563a33de69c21d6e4c61a"
+    },
+    {
+      "branch": "umpje-v2-scope-reset",
+      "commit": "6607992dd6924e6f08a754e820b8c447a9ca52b8",
+      "path": "docs/umpje/v2/common-state-law-matrix.json",
+      "git_blob": "7b01d10df5f5d758a29605be3e1fe4619d86d0a7",
+      "sha256": "6501df1a34b7a659ae703fc3b3e67aaf40c2487266946fdaffca095074a591a0"
+    }
+  ],
+  "planning_contributions": [
+    {
+      "name": "personnel-readiness.json",
+      "sha256": "6686c21fb820b561ee04a70aa5a74861cb41d234cc9861b19d596bd5bb418573"
+    },
+    {
+      "name": "transfer-vaccine-readiness.json",
+      "sha256": "59ab8f57bc497d00282a977634f74d2d95699f8d0b6e71a337503b7c6bc91783"
+    },
+    {
+      "name": "operations-process-readiness.json",
+      "sha256": "0dcfb3745c627e60186e89003955328f6216fd9e872b8bf85f1ce26d5f60bd19"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # UMPJE final acceptance — single remaining-work register
 
+## Next execution — F15 combined closure plan
+
+[F15 assigns 20 original HOLD objectives to three parallel workstreams](F15_COMBINED_CLOSURE_PLAN.md): personnel/credentials (6), transfers/vaccination (8), and delegated care/facility/PIC (6). Each selected worklist row now has a concrete source-reuse and gap-resolution action. The plan uses distinct author/reviewer roles and one integrated content release checkpoint. Existing Maryland/North Carolina exceptions remain finite, separate follow-ups. **Planning only: no legal or source status change; the current counts below remain authoritative.**
+
 ## Current F14-A4 collaborative-practice review — December 10, 2026
 
 **134 PASS / 166 HOLD / 0 REVISE out of the original 300 objectives.** The full original CH01-U03 formation, parties and written-terms objective was reviewed across all 13 operational adopters plus scheduled Colorado. Twelve optional comparison rows were corrected and separately checked; Ohio, Washington and the central CPA framework are retained. The answer-changing operational gap is now specific: Maryland's prescriber-own-board filing transition after Chapter 54, while COMAR .04D remains posted and its deletion is still a proposal. U03 remains HOLD; no narrower objective is substituted.
