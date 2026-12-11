@@ -27,3 +27,7 @@ Excluded disputed continuity and CII/III multidrug packaging combined applicatio
 `site/retake/diagnostic-data.json` contains 60 stable decision IDs, exact source/subsection and scope, actor, rule, trap, review status and one assessment item each. `master-tables.html` is the generated initial rule reference from this packet, plus a document-comparison introduction. Do not change a rule ID to fix wording; update the affected packet version and preserve historical attempts. Existing 10-question labeling set and 82 recall prompts are untouched.
 
 Assessment UI and independent readiness evidence remain separate from content authoring. Build and browser tests, public deployment and independent legal audit must be recorded based on actual observations.
+
+## Interface and in-memory validation
+
+Baseline route uses a separate storage key oddments.mpje.retake.diagnostic.v1, version-specific packet fingerprint, append-only submitted answers, three blocks with pause/resume, exact-match SATA, confidence rating and post-completion review links. 11 pure-function assertions passed in the authoring environment (incomplete/invalid input, restore, conflict/revision rejection, full score, confidence review, denominators and immutable completion). The set has 34 direct and 26 short application items, rather than claiming an official ratio. Actual browser/public QA is separate. Navigation integration follows in next commit.
