@@ -37,3 +37,7 @@ Read 247 CMR 6, 9, 15 and 20 PDF text. Successful screenshots: 6 pp.3 and 9; 9 p
 
 ## Implementation
 Four R3 guides and two initial R4 guides generated from the packet. Unique rule/card IDs, source keys and anchors validated before commit. Next integration retains existing cards/revisions and stable sessions; actual QA and Pages publication tracked separately.
+
+## Study Path integration
+
+17 sessions and 227 recall prompts, 222 eligible and 5 source-comparison only. Existing first 137 card objects checked for exact preservation. New guide links, separate operational clocks and home counters added. The first 60 master-table rule rows remain unchanged. The 60-item baseline and ten labeling questions were not edited. Actual CI and Pages results require observation.

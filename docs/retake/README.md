@@ -84,3 +84,9 @@ Progress must distinguish drafted/published/source-checked material from the lea
 - Four focused English guides: [prescription changes](../../site/retake/prescription-changes.html), [controlled pathways](../../site/retake/controlled-pathways.html), [patient information and selection](../../site/retake/patient-information.html), [restricted sales](../../site/retake/restricted-sales.html).
 - 55 additional scoped rule cards, including 54 study and one unresolved source-comparison card. Eleven guided sessions; 137 recall prompts (133 eligible, four reference-only). Stable original session and recall IDs/revisions retained. Baseline remains 60 items and ten scored labeling items remain unchanged.
 - [R2 evidence and open questions](r2-dispensing-evidence.md). Author source-checked preview only; not independently audited and not a complete dispensing-law inventory. Remaining dispensing gaps carry forward alongside R3–R8.
+
+## R3/R4 — grouped expansion (2026-12-11)
+
+- Six English guides and 90 scoped cards: [facility lifecycle](../../site/retake/facility-lifecycle.html), [inspection and quality](../../site/retake/inspection-quality.html), [stock and disposal](../../site/retake/stock-and-disposal.html), [shared/institutional](../../site/retake/shared-and-institutional.html), [compounding legal requirements](../../site/retake/compounding-law.html), [FDA/DSCSA/REMS](../../site/retake/fda-supply-safety.html).
+- Study Path: 17 sessions; Recall Lab: 227 prompts (222 eligible, 5 source-comparison only). Existing 137 cards retained exactly; 60-item diagnostic and ten labeling questions unchanged. See [evidence and limitations](r3-r4-evidence.md).
+- R3 and R4 initial expansions implemented, with remaining legal/USP specifics explicitly deferred; independent review and effective-date check still pending. Next major stages R5–R8. Do not interpret a stage count as law coverage or readiness. QA and public deployment require observed results.
