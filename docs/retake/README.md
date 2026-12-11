@@ -44,10 +44,16 @@ python scripts/check_study_hub.py --site /tmp/mpje-retake-public-site
 
 The existing publisher copies `site/retake/` without a builder or navigation change. The existing Pages workflow triggers on `site/**`. Meaningful checks cover keys/rationales, static links and anchors, unchanged homepage, scoring, confidence, reload, backup, blocked storage, no-JavaScript reading and mobile overflow. See `verification.md` for observations, not assumed outcomes.
 
+## Focused expansion — December 11, 2026
+
+Four new English reading guides and a competency map: `prescription.html`, `packaging.html`, `dispensing.html`, `operations.html`, `focus.html`. All 15 Area 3/4 codes have a reading route with explicit coverage limitations; this is not full verified coverage. Added 56 original unscored answer-reveal prompts, separate from the existing ten interactive questions. These five added pages are authored static source files, not generated outputs of build_retake.py. The generated homepage links were updated in the builder and rendered HTML together. No changes to the quiz code, existing content.json, answer keys, browser storage, root homepage or UMPJE.
+
+Study emphasis is 35% dispensing, 35% operations, 20% pharmacist practice and 10% personnel/licensure. Do not publish the learner's actual performance report or numeric competency levels. Source review and learner mastery remain separate. See `focus-expansion-evidence.md` for review scope and pending items.
+
 ## Next execution
 
 1. Use the first labeling set to collect actual errors/uncertainty; a read checkbox is not mastery.
-2. Expand the labeling track to compliance packages, unit-dose/removable cells, patient information and the relevant exact BUD/USP boundaries.
+2. The first packaging and removable-cell extension is now available. Complete PPPA, OTC/manufacturer labels, patient information, product-selection specifics, facility lifecycle clocks and current USP-specific BUD boundaries. Resolve policy/regulation issues before scoring them.
 3. Build the broad diagnostic (10 Licensure/Personnel, 10 Pharmacist Practice, 20 Dispensing, 20 Operations), using fresh legal decisions and reserving genuinely unseen cases for later assessment.
 4. Improve only the relevant existing MA guide when a gap or error is demonstrated; retain source history and Korean original links.
 5. Group subsequent work into dispensing, operations, compounding, and personnel/practice maintenance. Check January effective-date changes before the exam.
