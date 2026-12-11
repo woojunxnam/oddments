@@ -1,6 +1,16 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Current F15 combined closure — December 10, 2026
+## Current F16 compact combined closure — December 11, 2026
+
+**162 PASS / 138 HOLD / 0 REVISE of the original 300 objectives.** F16 reviewed twenty original HOLD objectives together: **15 newly PASS; 5 retain finite material blockers**. Different AI reviewers checked the exact authored changes and complete original scopes. The prior 147 PASS decisions and 272 frozen question drafts remain intact.
+
+The separate source ledger is **759 conditional / 168 HOLD / 347 PENDING of 1,274**: 11 status changes and 3 metadata-only updates. 20 propositions have conditional evidence for all thirteen current adopters; 6 also cover scheduled Colorado. These are source-review units, not objective approvals or exam scores.
+
+This batch resolves supervision and ratio distinctions, ordinary access/security controls, facility changes and closure, noncontrolled transfer actors, delegated-care records, and administration/qualification boundaries. Whole-guide approval remains **HOLD / Study Preview**; the remaining objectives and technical USP gates are unchanged except for the explicitly recorded decisions.
+
+[Independent decisions and remaining actions](audits/2026-12-09-final/f16-independent-closure.md) · [All 300 decisions](audits/2026-12-09-final/f16-objective-adjudication.json) · [Source delta](audits/2026-12-09-final/f16-state-evidence-delta.json) · [Integration checks](audits/2026-12-09-final/f16-integration-qa.json) · [Publication observation](audits/2026-12-09-final/f16-publication.json).
+
+## Historical F15 combined closure — December 10, 2026
 
 **147 PASS / 153 HOLD / 0 REVISE of the original 300 objectives.** All 20 planned original HOLD targets received full-scope decisions: **13 newly PASS; 7 retain exact material blockers**. Three shared-source workstreams were authored in parallel and substantive corrections were checked by different reviewers. No original objective was narrowed and all prior 134 PASS decisions remain.
 

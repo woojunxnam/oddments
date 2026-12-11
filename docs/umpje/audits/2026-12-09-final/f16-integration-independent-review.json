@@ -1,0 +1,513 @@
+{
+  "date": "2026-12-11",
+  "timezone": "America/New_York",
+  "reviewer": "/root/facility_lifecycle",
+  "review_scope": "Independent integration and preservation gate; no repeat legal sweep or source-cell approval inferred from objective decisions.",
+  "baseline_heads": {
+    "main": "b290be7213062a7160ea5934f5de1671c50bf1a7",
+    "research": "c188c932a9d00016fe2ce137a603f3b516ab723a"
+  },
+  "patch_hashes": {
+    "personnel-access-patches.json": "3312f33bb72e138421895f57041910449f8602f7313e9c547140406a1afbb5b8",
+    "facility-patches.json": "d5c91e50ef8f60a878b87261ea931e0b47cab523c3881c3f77e099b1678ba4aa",
+    "vaccination-patches.json": "f7e2606e5f568a009e26904413de3ff4340fc82ab5079eadee31cd0ace54d94a",
+    "transfer-records-patches.json": "2606b13a5d30badbc637109bbe2dc1c6ef72fa3f5897ebc8ca4449ec1f252223"
+  },
+  "objective_counts": {
+    "HOLD": 138,
+    "PASS": 162,
+    "REVISE": 0,
+    "total": 300
+  },
+  "state_counts": {
+    "conditional": 759,
+    "HOLD": 168,
+    "PENDING": 347,
+    "total": 1274
+  },
+  "new_pass": [
+    "UMPJE-CH01-U07",
+    "UMPJE-CH02-U03",
+    "UMPJE-CH02-U04",
+    "UMPJE-CH13-U05",
+    "UMPJE-CH18-U01",
+    "UMPJE-CH18-U02",
+    "UMPJE-CH27-U02",
+    "UMPJE-CH27-U05",
+    "UMPJE-CH27-U06",
+    "UMPJE-CH27-U07",
+    "UMPJE-CH27-U08",
+    "UMPJE-CH27-U09",
+    "UMPJE-CH27-U10",
+    "UMPJE-CH29-U01",
+    "UMPJE-CH29-U04"
+  ],
+  "selected_holds": [
+    "UMPJE-CH02-U07",
+    "UMPJE-CH18-U03",
+    "UMPJE-CH27-U04",
+    "UMPJE-CH28-U06",
+    "UMPJE-CH29-U02"
+  ],
+  "checks": [
+    {
+      "check": "all_300_original_ids_retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_original_titles_chapters_and_frozen_scopes_retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_147_previous_pass_preserved",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "canonical_counts_recomputed",
+      "result": "PASS",
+      "details": {
+        "HOLD": 138,
+        "PASS": 162,
+        "REVISE": 0,
+        "total": 300
+      }
+    },
+    {
+      "check": "exactly_20_prior_hold_objectives_decided",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "only_reviewed_15_promotions",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_unselected_dispositions_unchanged",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "whole_guide_and_individual_release_flags_preserved",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_selected_original_scopes_and_finite_holds",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_20_decisions_match_distinct_exact_hash_reviews",
+      "result": "PASS",
+      "details": {
+        "decision_count": 20,
+        "author_reviewer_pairs": [
+          [
+            "/root",
+            "/root/facility_lifecycle"
+          ],
+          [
+            "/root/facility_lifecycle",
+            "/root"
+          ],
+          [
+            "/root/immunization_research",
+            "/root/personnel_access"
+          ],
+          [
+            "/root/personnel_access",
+            "/root/immunization_research"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-02.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48",
+        "actual_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-28.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209",
+        "actual_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-29.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb",
+        "actual_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-27.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a",
+        "actual_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-18.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115",
+        "actual_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-13.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "5c70140e1c98c34d9e9c6d8e27e66fc862ab283755bc192e6a57e799c5270de3",
+        "actual_sha256": "5c70140e1c98c34d9e9c6d8e27e66fc862ab283755bc192e6a57e799c5270de3"
+      }
+    },
+    {
+      "check": "main:exact_reviewed_chapter_application:site/umpje/chapter-01.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84",
+        "actual_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-02.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48",
+        "actual_sha256": "a6e5287afad979d2c3db19092b87301e83aad9b0bb7c60e038cd089e27556d48"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-28.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209",
+        "actual_sha256": "0a82453b9d316de42566b14ef493c42ecb1fb481d6a6e760737943ee4cfbd209"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-29.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb",
+        "actual_sha256": "65d2f25843b051fc851b371b22a9c80d0e89d5c5757c94717caf7aa4cc5ccedb"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-27.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a",
+        "actual_sha256": "f920a95e5b2587690875469f16afa65172fca876eb6942a7ddc60dc9c70fae3a"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-18.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115",
+        "actual_sha256": "4bcb391718a493619bdbc6f3e96c996a0b73d86013c64957f5bcdf955df14115"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-13.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "31cf82acc05abbb784d495d51f826aa7a5e0257ea6e43ecd88748b4c6b63322c",
+        "actual_sha256": "31cf82acc05abbb784d495d51f826aa7a5e0257ea6e43ecd88748b4c6b63322c"
+      }
+    },
+    {
+      "check": "research:exact_reviewed_chapter_application:site/umpje/chapter-01.html",
+      "result": "PASS",
+      "details": {
+        "expected_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84",
+        "actual_sha256": "2f1555025e0bc19ceb358ac6828959863a38c94d34b013bc43cf9b86afed0d84"
+      }
+    },
+    {
+      "check": "all_reviewed_replacements_unique_on_each_branch",
+      "result": "PASS",
+      "details": {
+        "patch_count_per_branch": 23,
+        "branch_count": 2
+      }
+    },
+    {
+      "check": "all_13_branch_specific_asset_differences_retained",
+      "result": "PASS",
+      "details": [
+        "site/umpje/chapter-04.html",
+        "site/umpje/chapter-05.html",
+        "site/umpje/chapter-07.html",
+        "site/umpje/chapter-10.html",
+        "site/umpje/chapter-11.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/chapter-16.html",
+        "site/umpje/chapter-17.html",
+        "site/umpje/chapter-19.html",
+        "site/umpje/chapter-22.html",
+        "site/umpje/chapter-23.html",
+        "site/umpje/chapter-24.html",
+        "site/umpje/index.html"
+      ]
+    },
+    {
+      "check": "unmodified_assets_unchanged_on_own_branch",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "all_43_assets_preserved_on_both_branches",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:272_question_drafts_byte_preserved",
+      "result": "PASS",
+      "details": {
+        "packets": 26,
+        "questions": 272
+      }
+    },
+    {
+      "check": "main:frozen_original_audit_byte_preserved",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:189_original_closure_allocation_retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:closure_worklist_current_counts_and_dispositions",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:current_summary_agrees:docs/umpje/FINAL_ACCEPTANCE.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:current_summary_agrees:docs/umpje/README.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:current_summary_agrees:docs/umpje/audits/2026-12-09-final/README.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:public_index_current_counts_and_release_boundary",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:272_question_drafts_byte_preserved",
+      "result": "PASS",
+      "details": {
+        "packets": 26,
+        "questions": 272
+      }
+    },
+    {
+      "check": "research:frozen_original_audit_byte_preserved",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:189_original_closure_allocation_retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:closure_worklist_current_counts_and_dispositions",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:current_summary_agrees:docs/umpje/FINAL_ACCEPTANCE.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:current_summary_agrees:docs/umpje/README.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:current_summary_agrees:docs/umpje/audits/2026-12-09-final/README.md",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "research:public_index_current_counts_and_release_boundary",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "state_all_1274_identifiers_retained",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "state_before_after_independently_recounted",
+      "result": "PASS",
+      "details": {
+        "before": {
+          "conditional": 748,
+          "HOLD": 179,
+          "PENDING": 347,
+          "total": 1274
+        },
+        "after": {
+          "conditional": 759,
+          "HOLD": 168,
+          "PENDING": 347,
+          "total": 1274
+        }
+      }
+    },
+    {
+      "check": "exact_14_record_deltas_11_status_3_metadata",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "every_delta_matches_actual_before_and_after",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "state_core_approvals_not_promoted",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "conditional_propositions_count_separate_from_objective_pass",
+      "result": "PASS",
+      "details": {
+        "all_current_13": 20,
+        "all_pool_14": 6,
+        "objective_PASS": 162
+      }
+    },
+    {
+      "check": "colorado_scheduled_not_current_adopter",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "repaired_metadata_final_and_historical_labels",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "state_and_objective_units_match_reported_not_conflated",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "both_branches_current_shared_records_equal",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "check": "main:no_unrelated_tracked_modifications",
+      "result": "PASS",
+      "details": [
+        "docs/umpje/FINAL_ACCEPTANCE.md",
+        "docs/umpje/README.md",
+        "docs/umpje/audits/2026-12-09-final/README.md",
+        "docs/umpje/closure-worklist-v2.json",
+        "site/umpje/chapter-01.html",
+        "site/umpje/chapter-02.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/chapter-18.html",
+        "site/umpje/chapter-27.html",
+        "site/umpje/chapter-28.html",
+        "site/umpje/chapter-29.html",
+        "site/umpje/index.html"
+      ]
+    },
+    {
+      "check": "research:no_unrelated_tracked_modifications",
+      "result": "PASS",
+      "details": [
+        "docs/umpje/FINAL_ACCEPTANCE.md",
+        "docs/umpje/README.md",
+        "docs/umpje/audits/2026-12-09-final/README.md",
+        "docs/umpje/closure-worklist-v2.json",
+        "docs/umpje/v2/adopter-coverage-v4.json",
+        "site/umpje/chapter-01.html",
+        "site/umpje/chapter-02.html",
+        "site/umpje/chapter-13.html",
+        "site/umpje/chapter-18.html",
+        "site/umpje/chapter-27.html",
+        "site/umpje/chapter-28.html",
+        "site/umpje/chapter-29.html",
+        "site/umpje/index.html"
+      ]
+    }
+  ],
+  "passed": 56,
+  "failed": 0,
+  "schema_version": 1,
+  "report_id": "F16-INTEGRATION-INDEPENDENT-REVIEW",
+  "result": "PASS",
+  "independence": {
+    "integrator": "/root",
+    "integration_reviewer": "/root/facility_lifecycle",
+    "integration_reviewer_changed_site_ledgers_or_canonical_decisions": false,
+    "legal_review_boundary": "The reviewer authored the facility proposal; its substantive approval is the separate /root facility review. This gate verifies that all four distinct author/reviewer packets were faithfully integrated. It does not self-approve facility law or repeat legal adjudication."
+  },
+  "input_snapshots": {
+    "docs/umpje/audits/2026-12-09-final/f16-objective-adjudication.json": "2d66ba2cb94898aaff914f99be8fe6fa74b40a2eab99f116ebd39ad91bd69259",
+    "docs/umpje/audits/2026-12-09-final/f16-state-evidence-delta.json": "984ccb364c2f51d9da646231ecf4ef951bc0a979f85ed1c87111fa5ddb086761",
+    "docs/umpje/audits/2026-12-09-final/f16/decisions.json": "af65429880d9c434cede1104e2caf4c8d6eaace71cb408acb5c6050813fff9aa",
+    "docs/umpje/closure-worklist-v2.json": "b22d43691a9925db07fc5138997c1542560c7e54a3f4fbec7bb00817066a77dd"
+  },
+  "research_source_ledger_sha256": "5e35ced7042eccc595890cab918136dce3c6775cd2537dd2ee6e242ac0a7cafa",
+  "resolved_integration_findings": [
+    {
+      "finding": "Three upgraded North Carolina source records still used preliminary-review wording; two retained current-looking prior HOLD findings. The Rhode Island vaccination-record cell retained older age wording alongside its updated current explanation.",
+      "repair": "The integrator replaced current findings with the accepted F16 explanations and moved inherited findings under historical_findings_before_f16. The actual research ledger and both delta.after copies were synchronized.",
+      "reviewer_recheck": "Confirmed exact before/after reconciliation, current final-review wording, explicit historical labels, unchanged status counts and preservation of the Rhode Island current statute/rule distinction."
+    }
+  ],
+  "validation_scope": {
+    "independent_check_count": 56,
+    "independent_passed": 56,
+    "independent_failed": 0,
+    "exact_patch_count_per_branch": 23,
+    "question_packets_per_branch": 26,
+    "question_drafts_per_branch": 272,
+    "original_objectives": 300,
+    "previous_PASS_preserved": 147,
+    "site_assets_per_branch": 43,
+    "existing_branch_specific_site_differences_preserved": 13
+  },
+  "source_unit_boundary": "Fourteen proposition × jurisdiction records changed: eleven HOLD-to-conditional changes and three metadata-only updates. These are distinct from fifteen full-objective PASS promotions; no source core-approval or whole-guide release flag was promoted.",
+  "publication_boundary": {
+    "content_integration_approved": true,
+    "whole_guide_approval": "HOLD",
+    "site_status": "Study Preview",
+    "git_commit_push_pages_or_live_publication_verified_by_this_gate": false,
+    "next_action": "Integrator may commit and publish the reviewed content, then separately observe resulting commits, Pages jobs and live files."
+  }
+}
