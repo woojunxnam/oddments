@@ -1,5 +1,7 @@
 # Uniform MPJE — Curriculum and Study Preview
 
+> **Resume UMPJE from here:** [Current checkpoint and next-step roadmap](RESUME.md) · [Exact remaining-objective assignments](resume-plan.json). Read the latest adjudication before using the dated plan; F17 is author evidence only, and F18 is next.
+
 ## Current F16 compact combined closure — December 11, 2026
 
 **162 PASS / 138 HOLD / 0 REVISE of the original 300 objectives.** F16 reviewed twenty original HOLD objectives together: **15 newly PASS; 5 retain finite material blockers**. Different AI reviewers checked the exact authored changes and complete original scopes. The prior 147 PASS decisions and 272 frozen question drafts remain intact.
