@@ -1,6 +1,16 @@
 # UMPJE final review and correction record — December 9, 2026
 
-## Current F14-A1 personnel, scope and vaccination source continuation — December 10, 2026
+## Current F16 compact combined closure — December 11, 2026
+
+**162 PASS / 138 HOLD / 0 REVISE of the original 300 objectives.** F16 reviewed twenty original HOLD objectives together: **15 newly PASS; 5 retain finite material blockers**. Different AI reviewers checked the exact authored changes and complete original scopes. The prior 147 PASS decisions and 272 frozen question drafts remain intact.
+
+The separate source ledger is **759 conditional / 168 HOLD / 347 PENDING of 1,274**: 11 status changes and 3 metadata-only updates. 20 propositions have conditional evidence for all thirteen current adopters; 6 also cover scheduled Colorado. These are source-review units, not objective approvals or exam scores.
+
+This batch resolves supervision and ratio distinctions, ordinary access/security controls, facility changes and closure, noncontrolled transfer actors, delegated-care records, and administration/qualification boundaries. Whole-guide approval remains **HOLD / Study Preview**; the remaining objectives and technical USP gates are unchanged except for the explicitly recorded decisions.
+
+[Independent decisions and remaining actions](f16-independent-closure.md) · [All 300 decisions](f16-objective-adjudication.json) · [Source delta](f16-state-evidence-delta.json) · [Integration checks](f16-integration-qa.json) · [Publication observation](f16-publication.json).
+
+## Historical F14-A1 personnel, scope and vaccination source continuation — December 10, 2026
 
 **127 bounded PASS / 173 HOLD / 0 REVISE out of 300 — unchanged.** Five separate state evidence cells move to conditional: MT CPA; IA continuity; MD, NC and RI immunization records. The state ledger is **711 conditional / 209 HOLD / 354 PENDING out of 1,274**. Eight open objective rows have more precise follow-up actions. This is author-source verification of new material, not independent adjudication; no existing PASS or frozen scope has changed. Formal whole-guide acceptance remains HOLD.
 
