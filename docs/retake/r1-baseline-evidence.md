@@ -35,3 +35,6 @@ Baseline route uses a separate storage key oddments.mpje.retake.diagnostic.v1, v
 ## Focused QA added
 
 Dedicated existing retake workflow now also validates the 60-item packet and source-table consistency; tests delayed grading, exact SATA, confidence, conflicts, version mismatch, completion, 20-item block pauses, reload/restore, blocked storage, isolated namespaces, and three viewport widths using synthetic answers. No learner answers used. Do not record PASS before inspecting actual workflow results.
+
+## Later workflow observation (December 11, 2026)
+The R1 dedicated retake QA run [48822247418](https://github.com/woojunxnam/oddments/actions/runs/48822247418) returned completed/success. This is workflow evidence only, not an independent legal audit or proof of public deployment.

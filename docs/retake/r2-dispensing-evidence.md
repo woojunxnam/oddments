@@ -38,3 +38,8 @@ Current Board resource list confirmed the Jan. 11, 2024 version of 2018-01; all 
 ## Publication and QC
 Rule-source linkage, unique stable IDs, guide anchors checked in authoring. Data packet plus four rendered guides; study-path and recall integration follow in separate atomic update. Retain old card IDs/revisions and all learner state. Verify structural consistency, browser behavior and public deployment separately. Do not claim all R2 legal objectives completed.
 
+
+## Integration and targeted checks
+- Content commit d9b876cd590e76e2ea102400495af478b51990b2; study-path integration cce6c52af339a8f51612092ad7b08087220f450c. 11 sessions, 137 recall prompts (133 eligible and 4 reference-only). Original 82 recall objects unchanged at integration. R1 table remains 60 baseline-linked decisions; four extension guides linked separately.
+- Rechecked 105 CMR 721.070(A)(9)/(C) on the official PDF page 5 (zero-index 4 screenshot now successful). Clarified Schedule VI exception and receiving pharmacist's exception-verification rule on the original prescription guide.
+- Added R2-specific automated data/anchor/queue tests and expanded disposable browser reflow checks. CI and public deployment results must be checked separately; this record does not claim the new browser job passed.

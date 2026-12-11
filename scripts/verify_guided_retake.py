@@ -106,9 +106,19 @@ def verify(site, evidence):
             assert np.locator('.path-step').count()==len(data['sessions'])
             expect(np.locator('[data-reviewed="S01"]')).to_be_hidden()
             report.append('No-JavaScript reading route')
+            page.goto(url+'recall.html?session=S13')
+            expect(page.locator('#recall-filter')).to_have_value('S13')
+            expect(page.locator('#start-recall')).to_be_enabled()
+            page.locator('#start-recall').click()
+            expected=sum(c['session']=='S13' and c['status']=='study' for c in data['cards'])
+            expect(page.locator('#recall-counter')).to_contain_text(f'PROMPT 1 OF {expected}')
+            page.locator('#reveal-answer').click()
+            expect(page.locator('#recall-source')).to_have_attribute('href','prescription-changes.html#MA-RT-R2-EDIT-01')
+            page.locator('[data-rate="hard"]').click()
+            report.append('New R2 session recall, source link and rating')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
-                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html'):
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html'):
                     page.goto(url+route)
                     page.wait_for_load_state('networkidle')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
