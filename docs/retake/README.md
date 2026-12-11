@@ -78,3 +78,9 @@ Study emphasis is 35% dispensing, 35% operations, 20% pharmacist practice and 10
 5. Group subsequent work into dispensing, operations, compounding, and personnel/practice maintenance. Check January effective-date changes before the exam.
 
 Progress must distinguish drafted/published/source-checked material from the learner’s demonstrated recall. Do not make UMPJE HOLD closure or a full audit of every archived MA item a prerequisite for the next focused lesson.
+
+## R2 — dispensing requirements expansion (2026-12-11)
+
+- Four focused English guides: [prescription changes](../../site/retake/prescription-changes.html), [controlled pathways](../../site/retake/controlled-pathways.html), [patient information and selection](../../site/retake/patient-information.html), [restricted sales](../../site/retake/restricted-sales.html).
+- 55 additional scoped rule cards, including 54 study and one unresolved source-comparison card. Eleven guided sessions; 137 recall prompts (133 eligible, four reference-only). Stable original session and recall IDs/revisions retained. Baseline remains 60 items and ten scored labeling items remain unchanged.
+- [R2 evidence and open questions](r2-dispensing-evidence.md). Author source-checked preview only; not independently audited and not a complete dispensing-law inventory. Remaining dispensing gaps carry forward alongside R3–R8.
