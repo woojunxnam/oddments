@@ -152,9 +152,32 @@ def verify(site, evidence):
             expect(page.locator('#mastery-warning')).to_be_visible()
             assert page.evaluate("localStorage.getItem('oddments.mpje.retake.diagnostic.v1')")=='invalid'
             report.append('Read-only tracker and incompatible baseline record handling')
+            # A disposable mock first attempt; no learner state is accessed.
+            page.goto(url+'mock.html')
+            expect(page.locator('#mock-start')).to_be_enabled()
+            page.locator('#mock-start').click()
+            expect(page.locator('#mock-position')).to_have_text('Question 1 of 120')
+            expect(page.locator('#mock-results')).to_be_hidden()
+            page.locator('input[name="answer"]').first.check()
+            expect(page.locator('#mock-submit')).to_be_disabled()
+            page.locator('input[name="confidence"][value="sure"]').check()
+            page.locator('#mock-submit').click()
+            expect(page.locator('#mock-position')).to_have_text('Question 2 of 120')
+            page.reload()
+            expect(page.locator('#mock-position')).to_have_text('Question 2 of 120')
+            expect(page.locator('#mock-results')).to_be_hidden()
+            # Exercise timeout from the original start time, rather than waiting.
+            page.evaluate("""() => {const k='oddments.mpje.retake.mock-a.v1';const s=JSON.parse(localStorage.getItem(k));const shift=Date.now()-s.startedAt-9001000;s.startedAt+=shift;s.answers=s.answers.map(a=>({...a,at:a.at+shift}));localStorage.setItem(k,JSON.stringify(s));}""")
+            page.reload()
+            expect(page.locator('#mock-results')).to_be_visible()
+            expect(page.locator('#mock-summary')).to_contain_text('119 unanswered')
+            expect(page.locator('#mock-summary')).to_contain_text('timeout')
+            expect(page.locator('#mock-explanations details')).to_have_count(120)
+            assert page.evaluate(f"localStorage.getItem('{KEY}')")==before
+            report.append('Mock timer, confidence gate, reload, timeout and source-linked feedback')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
-                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html'):
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','legal-audit.html','final-gap-review.html'):
                     page.goto(url+route)
                     page.wait_for_load_state('networkidle')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
