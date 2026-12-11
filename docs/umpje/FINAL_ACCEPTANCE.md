@@ -1,10 +1,16 @@
 # UMPJE final acceptance — single remaining-work register
 
-## Next execution — F15 combined closure plan
+## Current F15 combined closure — December 10, 2026
 
-[F15 assigns 20 original HOLD objectives to three parallel workstreams](F15_COMBINED_CLOSURE_PLAN.md): personnel/credentials (6), transfers/vaccination (8), and delegated care/facility/PIC (6). Each selected worklist row now has a concrete source-reuse and gap-resolution action. The plan uses distinct author/reviewer roles and one integrated content release checkpoint. Existing Maryland/North Carolina exceptions remain finite, separate follow-ups. **Planning only: no legal or source status change; the current counts below remain authoritative.**
+**147 PASS / 153 HOLD / 0 REVISE of the original 300 objectives.** All 20 planned original HOLD targets received full-scope decisions: **13 newly PASS; 7 retain exact material blockers**. Three shared-source workstreams were authored in parallel and substantive corrections were checked by different reviewers. No original objective was narrowed and all prior 134 PASS decisions remain.
 
-## Current F14-A4 collaborative-practice review — December 10, 2026
+The separate state-source ledger is **748 conditional / 179 HOLD / 347 PENDING of 1,274**, reflecting 20 upgrades and 10 metadata-only updates. 18 propositions have conditional evidence in all thirteen operational adopters; 6 also include scheduled Colorado. These are source-review units, not objective approval or an exam score.
+
+Personnel, transfers, vaccination, delegated care and facility/PIC lessons now include exact current source-version corrections. The original 272 question drafts and Massachusetts materials are preserved. **Whole-guide approval remains HOLD; Study Preview continues.**
+
+[Combined decisions and remaining actions](audits/2026-12-09-final/f15-independent-closure.md) · [All 300 decisions](audits/2026-12-09-final/f15-objective-adjudication.json) · [Source delta](audits/2026-12-09-final/f15-state-evidence-delta.json) · [Integration checks](audits/2026-12-09-final/f15-integration-qa.json) · [Observed publication](audits/2026-12-09-final/f15-publication.json).
+
+## Historical F14-A4 collaborative-practice review — December 10, 2026
 
 **134 PASS / 166 HOLD / 0 REVISE out of the original 300 objectives.** The full original CH01-U03 formation, parties and written-terms objective was reviewed across all 13 operational adopters plus scheduled Colorado. Twelve optional comparison rows were corrected and separately checked; Ohio, Washington and the central CPA framework are retained. The answer-changing operational gap is now specific: Maryland's prescriber-own-board filing transition after Chapter 54, while COMAR .04D remains posted and its deletion is still a proposal. U03 remains HOLD; no narrower objective is substituted.
 

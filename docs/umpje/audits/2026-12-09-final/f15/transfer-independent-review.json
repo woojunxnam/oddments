@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "report_id": "F15-B-TRANSFER-INDEPENDENT",
+  "reviewer": "/root/f14a3_verification",
+  "author_reviewed": "/root",
+  "review_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "independence": "Reviewer did not author or edit the reviewed F15 transfer learner text or source-cell proposals. No shared repo/ledger edits made.",
+  "inputs": {
+    "author_report": "/workspace/scratch/f2e1c97aeebe/f15-execution/transfer-review.json",
+    "author_report_sha256": "e5929ed52fa098b17a2042607fd96980d0ad9fefdcb2f95800e77b4da1deaa54",
+    "patches": "/workspace/scratch/f2e1c97aeebe/f15-execution/transfer-patches.json",
+    "patches_sha256": "160dc75eb18718065a478c5cb72a1a50b4c49100803e692c457fbc01195965c2",
+    "baseline_heads": {
+      "main": "8b37d134263c35f307961a6fe72b60bfa4e657ae",
+      "research": "f4ae08db06e2480cb3726642a053ac54f7a0d475"
+    }
+  },
+  "result": "ACCEPT_CHANGED_TEXT_AND_NINE_STATE_TRANSITIONS",
+  "material_text_findings": [
+    {
+      "id": "TR-NONCONTROLLED-DECISION",
+      "decision": "ACCEPT",
+      "claims": "Patient choice, separate send/receive actors, cancellation/validation, lawful refills and records; no universal controlled one-transfer cap applied to noncontrolled orders.",
+      "sources": [
+        "KS-TRANSFER",
+        "WA-RULE",
+        "WV-TRANSFER",
+        "Florida465.026(1)–(5)",
+        "OAC4729:5-5-11(D)",
+        "Va.Code54.1-3321(A)(8)"
+      ],
+      "reason": "Each named example is anchored to a rule. Florida return/revalidation and Ohio/WV prompt transfer language were read; technician software versus original-order distinction matches Kansas; VA electronic receiving-only limit retained."
+    },
+    {
+      "id": "TR-IA-ROWS",
+      "decision": "ACCEPT",
+      "claims": "IA general noncontrolled initial/refill and controlled documentation paths; contract services; adjacent Chapter28 successor-rule correction.",
+      "sources": [
+        "IA-552",
+        "IA-STATUTE"
+      ],
+      "reason": "Exact raw552.16/.17 read. Original chapter’s current compilation hash matches prior A3; original effective-date delay history remains correctly distinguished from publication."
+    },
+    {
+      "id": "TR-KS-ROW",
+      "decision": "ACCEPT",
+      "claims": "Current authenticated68-7-19 recordkeeping/electronic alternative,five-year retrieval,patient authorization and national-exam wording.",
+      "sources": [
+        "KS-TRANSFER"
+      ],
+      "reason": "Read full authenticated current rule including (c)(1)(B),(c)(2)(B),(i)–(m). Passing an approved national examination is not equivalent to mandatory current certification."
+    },
+    {
+      "id": "TR-NC-ROW",
+      "decision": "ACCEPT",
+      "claims": "Final approved general transfer rule and ordinary pharmacist initial-EPCS route.",
+      "sources": [
+        "NC-APPROVED",
+        "NC Board General Pharmacy FAQs",
+        "NC Board October2023 newsletter p3"
+      ],
+      "reason": "Read actual clean final PDFp83 and current FAQ. Final rule supersedes old refill-only quote. Current Board FAQ governs ordinary actor teaching; no extrapolation to controlled technicians or a universal method."
+    },
+    {
+      "id": "TR-WA-ROW",
+      "decision": "ACCEPT",
+      "claims": "General first-fill applicability,electronic/fax method,emergent exception,technician delegation,intern competency/supervision,three-business-day-or-earlier deadline.",
+      "sources": [
+        "WA-RULE",
+        "WA-DELEGATION",
+        "WA-BOUNDARY",
+        "WA-FAQ"
+      ],
+      "reason": "All operative clauses and current agency interpretation read. Emergency does not permit a technician’s verbal transfer. Minor source pin correction below is citation only."
+    },
+    {
+      "id": "TR-WV-ROW",
+      "decision": "ACCEPT",
+      "claims": "Original/noncontrolled/refill workflow,no refusal,prompt transfer,five-year-last-refill retention,direct/fax/shared-file alternatives,controlled intern prohibition.",
+      "sources": [
+        "WV-TRANSFER"
+      ],
+      "reason": "Read current July1,2026 §8 pp14–15; initial EPCS exact application remains held rather than using negative technician evidence as affirmative coverage."
+    },
+    {
+      "id": "TR-CO-ROW",
+      "decision": "ACCEPT",
+      "claims": "Scheduled Colorado three bounded routes,zero-refill initial unresolved,November amendment distinction and shared-database limits.",
+      "sources": [
+        "CO-COMPILATION",
+        "CO-AMENDMENT",
+        "CO official tracking docket2026-00396"
+      ],
+      "reason": "Read actual adopted DOCX .50(d)–(f), August raw pages9–12 and official docket with Nov30 effective date. Did not rely on the August compilation alone."
+    },
+    {
+      "id": "TR-MD-OUTSOURCING",
+      "decision": "ACCEPT",
+      "claims": "Permanent transfer differs from outsourcing;primary retains original/transmission/receipt;secondary personnel/preparation records;required licensing/federal-operated status and written disclosure.",
+      "sources": [
+        "MD-OUTSOURCING"
+      ],
+      "reason": "Read current .03–.08 and .10. Primary/secondary records and dispensing options match the exact text; neither blanket controlled direct delivery nor ordinary transfer authority is inferred."
+    },
+    {
+      "id": "TR-OH-CENTRAL",
+      "decision": "ACCEPT",
+      "claims": "Same real-time database in a licensed central-fill operation lies outside the prescription-copy rule.",
+      "sources": [
+        "OAC4729:5-5-11(F)"
+      ],
+      "reason": "Exact (F) read; limited to licensed central-fill facts, no wholesale shared-record exemption."
+    },
+    {
+      "id": "TR-NE-CENTRAL",
+      "decision": "ACCEPT",
+      "claims": "Different preparation/dispensing pharmacy,excluding compounding;common-owner direct delivery on dispensing pharmacy behalf,with dispensing pharmacy responsible.",
+      "sources": [
+        "NE-CENTRAL"
+      ],
+      "reason": "§71-2461.01(1)–(2) expressly supplies each proposition. The learner does not claim a complete Nebraska record-allocation policy or federal controlled direct-delivery authorization."
+    },
+    {
+      "id": "TR-WV-CENTRAL",
+      "decision": "ACCEPT",
+      "claims": "Active15CSR14 excludes ScheduleII central filling and defines central filling separately from transfer/wholesale distribution.",
+      "sources": [
+        "WV-CENTRAL",
+        "WV official active-rule index"
+      ],
+      "reason": "Independently viewed raw scanned PDF pages2–3: §3.1 excludes ScheduleII; §3.3 distinguishes transaction. Current index shows May3,2024 active and replacement InProgress; no proposed rule credited."
+    }
+  ],
+  "state_cell_findings": [
+    {
+      "proposition_id": "CS-TRANSFER-001",
+      "state": "IA",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "552.16 authorizes prescriptions generally, expressly separates controlled initial/refill documentation, and omits refill-only limitation for noncontrolled prescriptions. The narrowed noncontrolled documentation omissions reinforce rather than defeat first-fill applicability. This is a qualified textual interpretation, not an absence-of-law assumption.",
+      "approved_after_sha256": "ef78e9ff28442f1c057cee8a658054f120d6d6eab6ef51e53b36c17baf731195"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-001",
+      "state": "NC",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Final approved .1806(a) uses prescriptions rather than former refill-only scope, and last fill/refill if any. Direct actor, cancellation, record and common-owner/contract conditions are retained.",
+      "approved_after_sha256": "67f234607a5f3bc50cab673b6bce8f54e612714f2b9a03ee65c83ef0551c8dc1"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-003",
+      "state": "NC",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Final general state permission is paired with the Board’s EPCS guidance. Ordinary licensed-pharmacist, electronic-form, patient-request and federal-condition boundaries are retained; no technician/intern expansion.",
+      "approved_after_sha256": "3688313e03ca0353f11f7bde56a7c27647d5168d4e14a59bccc02730bc4a5070"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-001",
+      "state": "WA",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Current .345(1) uses noncontrolled prescription generally; .345(5) sets electronic/fax method and emergent exception. Official FAQ affirmatively interprets electronic/fax technician delegation under immediate supervision. No initial-only wording is required to read the general rule.",
+      "approved_after_sha256": "0d5de1c8e9a4f533b75f619e28eef98e6778262a08324160be5b111dc6eeba7f"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-004",
+      "state": "WV",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Active July1,2026 §8 permits pharmacist transfer and expressly excludes interns for controlled substances. It supplies direct/fax/common-file and invalidation/record duties, including five years from last refill. Federal refill constraints remain.",
+      "approved_after_sha256": "4dcc2295140e260f42b7924939d2e3f94e56300fecfce0e2aa377a0da1b7cd51"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-002",
+      "state": "CO",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Current .50(b)–(c), .52–.56 and .60 provide the noncontrolled refill actors/method/record conditions. The author does not evade .60 remaining-refill requirement to approve zero-refill initial orders.",
+      "approved_after_sha256": "661eb63b986631e0985236f3898c272c358dac58cc594538086f624570a1b860"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-003",
+      "state": "CO",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "November30,2026 final .50(e) expressly adds transfer or forwarding of one-time initial electronic II–V between licensed pharmacists, retaining electronic form/unaltered information and federal-law qualification.",
+      "approved_after_sha256": "c89deb512bb5e5790685da761451ea5d5f2947e348dc814ccfc413e90cb0f667"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-004",
+      "state": "CO",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "November30 final .50(d) expressly preserves one-time ordinary III–V refill transfer and real-time shared database distinction; learner still requires reading .59 and federal actors/limits. No unlimited general transfer claim.",
+      "approved_after_sha256": "f1ab907d72e24b108d902f043cfd7173b37ebf3ea41b8e69d0e4f9011a8bcb15"
+    },
+    {
+      "proposition_id": "CS-CENTRAL-FILL-001",
+      "state": "IA",
+      "old_status": "HOLD",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": true,
+      "decision": "ACCEPT",
+      "rationale": "Current 552.17 directly establishes executed agreement/common ownership, Iowa-licensed partner, secure real-time access, each-step person identification, private counseling and original-record pharmacy ultimate compliance. Controlled federal requirements remain separate.",
+      "approved_after_sha256": "2e96f5b9e718204b3b1941562c32a6705fc2efc91eae800ef27c8f4ec284dfad"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-001",
+      "state": "WV",
+      "old_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": false,
+      "decision": "ACCEPT",
+      "rationale": "Current final operative text supports the refreshed actor, method, record and source-version metadata. Existing Conditional status receives no additional numerical credit.",
+      "approved_after_sha256": "16280bda23ccdf1315f7bc96e81cdf4bdc5ac26d0a776af38f70ef49e3b91a55"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-002",
+      "state": "WV",
+      "old_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": false,
+      "decision": "ACCEPT",
+      "rationale": "Current final operative text supports the refreshed actor, method, record and source-version metadata. Existing Conditional status receives no additional numerical credit.",
+      "approved_after_sha256": "16280bda23ccdf1315f7bc96e81cdf4bdc5ac26d0a776af38f70ef49e3b91a55"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-002",
+      "state": "NC",
+      "old_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": false,
+      "decision": "ACCEPT",
+      "rationale": "Current final operative text supports the refreshed actor, method, record and source-version metadata. Existing Conditional status receives no additional numerical credit.",
+      "approved_after_sha256": "824f1649f98e8c70edf743347b67c24b252ae51dca25d58b2df8819bff7519e6"
+    },
+    {
+      "proposition_id": "CS-TRANSFER-004",
+      "state": "NC",
+      "old_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "proposed_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_changed": false,
+      "decision": "ACCEPT",
+      "rationale": "Current final operative text supports the refreshed actor, method, record and source-version metadata. Existing Conditional status receives no additional numerical credit.",
+      "approved_after_sha256": "824f1649f98e8c70edf743347b67c24b252ae51dca25d58b2df8819bff7519e6"
+    }
+  ],
+  "state_status_credits_approved": 9,
+  "metadata_only_updates_approved": 4,
+  "source_checks": [
+    {
+      "source_id": "IA-552",
+      "official_url": "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+      "pinpoint": "552.16 pp.4–5;552.17 p.5",
+      "sha256": "23a83eef38d32b6fc64d34009e07ad5b1d0d64ff3a3211e00552ada14ba4a05a",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "IA-STATUTE",
+      "official_url": "https://www.legis.iowa.gov/docs/code/2026/155A.34.pdf",
+      "pinpoint": "§155A.34",
+      "sha256": "2cd544755a802bbd5ac282da99a849a40621dc53d6adb6fa19402ea434c4d828",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "NC-APPROVED",
+      "official_url": "https://www.oah.nc.gov/documents/rules/nc-register/volume-41-issue-07/open#page=83",
+      "pinpoint": "Register41:07 p.618/PDFp.83,21NCAC46.1806",
+      "sha256": "00d3b379e08f39018b257185bd2cab3ffac67e0cf4bc074ee32ba45ea605b108",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "KS-TRANSFER",
+      "official_url": "https://rules.ks.gov/browse/collections/0ae1e448-f5a1-4e09-9d6d-a488ac7c284a/policies/434da8cc-8b98-4250-aaa6-dc756957bc12",
+      "pinpoint": "68-7-19(a)-(m)",
+      "sha256": "c40e383d73600e64a670d047871539a3d7851b7967d621f496e2fb599faebb1d",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WA-RULE",
+      "official_url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-345",
+      "pinpoint": "WAC 246-945-345(1)–(5)",
+      "sha256": "3079c3e4d85cfce99be0ee3fbc724b567112c22d313f14ebcaf4c6ff8d5dc36e",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WA-DELEGATION",
+      "official_url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-315",
+      "pinpoint": "(1)-(2)",
+      "sha256": "455ac82d9256bc9b73d6e1df53cb203fbdb27bea79c62d099c5cd25c957f0223",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WA-BOUNDARY",
+      "official_url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-320",
+      "pinpoint": "(1)(a),(2)",
+      "sha256": "18c290d165a66e9f633c26f71c6a03cd07f2f8ab5b3b90c95cfb1c64bd03e072",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WA-FAQ",
+      "official_url": "https://doh.wa.gov/licenses-permits-and-certificates/facilities-z/pharmacies-and-pharmaceutical-firms/frequently-asked-questions/pharmacy-practice",
+      "pinpoint": "Noncontrolled electronic/fax transfer and emergency/delegation answers",
+      "sha256": "e23dc88fefeaeca1a8cf5699abf5303ebb9c8a645f9d241a95381ea77789432b",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WV-TRANSFER",
+      "official_url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58920&Format=PDF",
+      "pinpoint": "§8,PDFpp.14–15",
+      "sha256": "345318ee9d8f8a2d34e40dff5592fb2c11ee61d441b2363024427eb295d6f19b",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "WV-CENTRAL",
+      "official_url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57192&Format=PDF",
+      "pinpoint": "15CSR14§§3.1,3.3,3.7–3.9,PDFpp.2–3",
+      "sha256": "273c1af600a32eb5061842d21f368989b98cc3faa21be80ed7590472b411c556",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "CO-COMPILATION",
+      "official_url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=3+CCR+719-1&ruleVersionId=12670#page=9",
+      "pinpoint": "Rules2.01.50–.60,11.04.10,pp.8–12,79",
+      "sha256": "d389d0eee734c3ef678e2df1dc511ec7e16cb89558c59aef8973e8ce4a57c97d",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "CO-AMENDMENT",
+      "official_url": "https://www.coloradosos.gov/CCR/Upload/AGORequest/AdoptedRules02026-00396.docx",
+      "pinpoint": "Rule2.01.50(d)-(f)",
+      "sha256": "8f783533c9c710148700067dfd7bbcc6cad2752919eda4ccfe9a9714838c51b7",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "NE-CENTRAL",
+      "official_url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=71-2461.01",
+      "pinpoint": "(1)-(2)",
+      "sha256": "818e33777f5af4703d89339ac026136373818563d6cb1422a36c0caa79b449a1",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    },
+    {
+      "source_id": "MD-OUTSOURCING",
+      "official_url": "https://regs.maryland.gov/us/md/exec/comar/10.34.04/index.full.html",
+      "pinpoint": ".03–.08,.10",
+      "sha256": "513dd427391aa37dc41358d3c114cce165d7e1f23a6d27a1b88f5c715f870200",
+      "hash_match": true,
+      "independently_read_relevant_portion": true
+    }
+  ],
+  "citation_only_errata": [
+    {
+      "source_id": "WA-RULE",
+      "old": "246-945-345(1)-(6)",
+      "correct": "WAC246-945-345(1)–(5)",
+      "reason": "Current rule has five subsections. Author corrected the source register before final hash e5929ed5; exact learner claim unchanged and no pending blocker.",
+      "status": "CORRECTED_BY_AUTHOR_BEFORE_FINAL_REVIEW_PIN"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "UMPJE-CH13-U05",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "original_objective": "Noncontrolled transfers, electronic records and state-law constraints",
+      "disposition": "HOLD",
+      "author_recommendation": "HOLD",
+      "agreement_with_author": true,
+      "reviewed_full_original_scope": true,
+      "reason": "The ordinary pharmacist pathways, actual new first-fill interpretations, methods, sender/receiver records, electronic/shared-record boundaries and named refusal/availability duties are supported. The present thirteen-state teaching nevertheless expressly reserves actual supervised-intern transfer scope in FL/MD/RI; the task-specific pharmacist/supportive-personnel provisions and the general intern-practice provisions have not yet been reconciled into an accurate complete actor explanation. This is a bounded actor issue, not a requirement for a duplicate explicit transfer grant in every general intern statute.",
+      "finite_next_action": "Reconcile FL465.026 and64B16-26.400(4), MD12-301(c)/COMAR10.34.38.03 with10.34.04, and RI1.5.9/1.6.15/supportive-personnel definitions. Determine whether general supervised authority actually supplies the route or a specific restriction overrides it; do not infer prohibition from silence. The other source-cell improvements are independently accepted now."
+    },
+    {
+      "id": "UMPJE-CH13-U06",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "original_objective": "Transfers versus forwarding, central fill and change of pharmacy",
+      "disposition": "PASS",
+      "author_recommendation": "HOLD",
+      "agreement_with_author": false,
+      "reviewed_full_original_scope": true,
+      "reason": "The full original objective concerns the legal distinction among transactions, who acts, whether prescription authority moves, and the corresponding records. The unchanged federal initial-transfer/refill/central-fill record teaching is retained with its exact retail-to-authorized-central-fill facts. The new material state examples are all supported: IA contractual/common-owner services and ultimate responsibility, MD permanent transfer versus outsourcing with both record sets, OH licensed central-fill same-database exclusion, NE definition and common-owner delivery responsibility, WV express ScheduleII exclusion/nontransfer classification, and CO current forwarding/transfer distinctions. No learner claim asserts that ordinary Kansas central fill is authorized or that the Nebraska comparison exhausts its record rules. Requiring a full new Kansas central-fill census or unclaimed Nebraska allocation policy would add a gate beyond these original material claims rather than protect their accuracy.",
+      "claim_components": [
+        {
+          "component": "Initial transfer/refill versus central-fill federal transaction and record duties",
+          "status": "PASS",
+          "basis": "Existing accepted federal text, R0028/R0375 and fact-change example preserved; state-authorized central-fill prerequisite explicit."
+        },
+        {
+          "component": "Forwarding versus information-only copy and change of dispensing pharmacy",
+          "status": "PASS",
+          "basis": "Current KS/NE forwarding authority and CO amendment are bounded by valid-order/actor/federal conditions; forwarding is not an exemption."
+        },
+        {
+          "component": "Material named-state central-fill scope and exceptions",
+          "status": "PASS",
+          "basis": "Each new named comparison independently verified; WV state ScheduleII exclusion expressly prevents automatic extension of federal permission."
+        }
+      ],
+      "limits_preserved": [
+        "No unrestricted central-fill authorization for Kansas or another unexamined setting.",
+        "NE direct delivery statement is state-specific and expressly does not authorize federal controlled direct delivery.",
+        "FL/VA/WV controlled-initial cells and CO zero-refill initial cell remain unresolved; no example invokes those routes as authorized.",
+        "This full-objective PASS does not promote any additional state evidence cell."
+      ]
+    }
+  ],
+  "fresh_changed_fact_checks": [
+    {
+      "scenario": "IA unfilled valid noncontrolled order,patient request,CPhT instead of pharmacist.",
+      "result": "Supported under general552.16 subject to credential/supervision/record conditions; first-fill-specific repeated sentence not necessary."
+    },
+    {
+      "scenario": "WA emergent transfer by technician on telephone.",
+      "result": "Not justified by emergent method exception; verbal delegation prohibition remains."
+    },
+    {
+      "scenario": "NC zero prior fill after final September2026 amendment.",
+      "result": "General prescriptions text and last-fill-if-any field support first-fill scope; former refill-only clause is superseded."
+    },
+    {
+      "scenario": "WV technician performs controlled refill transfer.",
+      "result": "Unsupported: ordinary pharmacist route and federal rules, with interns also expressly excluded."
+    },
+    {
+      "scenario": "CO controlled initial EPCS converted to fax.",
+      "result": "Invalid under current .50(e) electronic-form condition and federal overlay."
+    },
+    {
+      "scenario": "CII sent to a WV central-fill pharmacy.",
+      "result": "Active state rule excludes ScheduleII, despite federal central-fill pathway."
+    },
+    {
+      "scenario": "NE same-owner central fill sends controlled medication directly to patient.",
+      "result": "State permission does not itself satisfy federal controlled central-fill delivery requirements."
+    }
+  ],
+  "integration_bindings": [
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-13.html",
+      "anchor": "v4-adopter-transfer-13",
+      "approved_patch_new_text_sha256": "e34bfe3aecb6ea13cbffec43fd5cb0424d1d91bd4199156e893721803c0e66b6",
+      "current_file_sha256": "75a329e0d3b70debb34e7a92ce51fbc716f06c66f757c4f70ab299a6ab4dcd3a",
+      "new_text_matches_once": true
+    },
+    {
+      "branch": "main",
+      "path": "site/umpje/chapter-28.html",
+      "anchor": "v4-adopter-central-automation-28/IA",
+      "approved_patch_new_text_sha256": "386d715451627a5ad403d40ae5706e3d05e348cba60a679ef4eed6ae5fa34fb2",
+      "current_file_sha256": "1aa5257cd5281f6bf8cae42c418965459ad1403fe08f922d04d9f5fd4c9b4dff",
+      "new_text_matches_once": true
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-13.html",
+      "anchor": "v4-adopter-transfer-13",
+      "approved_patch_new_text_sha256": "e34bfe3aecb6ea13cbffec43fd5cb0424d1d91bd4199156e893721803c0e66b6",
+      "current_file_sha256": "e9a2f892d18ad996088c842d63251acadf54f812e7dde8f893f92fc98d1eb415",
+      "new_text_matches_once": true
+    },
+    {
+      "branch": "research",
+      "path": "site/umpje/chapter-28.html",
+      "anchor": "v4-adopter-central-automation-28/IA",
+      "approved_patch_new_text_sha256": "386d715451627a5ad403d40ae5706e3d05e348cba60a679ef4eed6ae5fa34fb2",
+      "current_file_sha256": "1aa5257cd5281f6bf8cae42c418965459ad1403fe08f922d04d9f5fd4c9b4dff",
+      "new_text_matches_once": true
+    }
+  ],
+  "validation": {
+    "exact_new_text_in_both_branches": "PASS",
+    "source_hashes": "PASS",
+    "original_objective_scope": "PRESERVED",
+    "question_bank_edits_by_reviewer": false,
+    "build_deployment_test": "NOT_RUN_BY_THIS_REVIEWER"
+  },
+  "next_action": "Parent may accept the nine individual transitions and exact learner text and adjudicate U06 PASS with the full-scope reasoning. Citation-only source-note correction is already present in the pinned final author report; U05 retains its bounded actor reconciliation."
+}

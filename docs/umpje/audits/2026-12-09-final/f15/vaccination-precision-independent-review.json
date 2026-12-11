@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "review_id": "F15-VACCINATION-PRECISION-INDEPENDENT",
+  "review_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "reviewer": "/root/f14a3_credentials",
+  "author": "/root/f14a3_receipt",
+  "prior_full_scope_reviewer": "/root/f14a3_verification",
+  "decision": "APPROVE_EXACT_PRECISION_DELTA",
+  "scope": "Only the R0224 non-severe immediate allergic-reaction onset wording and its same-type precaution/observation context; not a repeat of the completed full vaccination review.",
+  "before_phrase": "a non-severe immediate reaction within four hours after a previous dose",
+  "approved_after_phrase": "a non-severe immediate allergic reaction less than four hours after a previous dose",
+  "source": {
+    "official_url": "https://www.cdc.gov/covid/hcp/vaccine-considerations/contraindications-precautions.html",
+    "title": "Contraindications and Precautions",
+    "source_classification": "AGENCY_GUIDANCE",
+    "current_page_updated_and_reviewed": "2026-09-23",
+    "checked_on": "2026-12-10",
+    "retrieval_ref": "turn289538936view0",
+    "pinpoint": "Table3 non-severe immediate allergic-reaction row and Considerations for people with a history of allergies or allergic reactions"
+  },
+  "independent_findings": [
+    {
+      "claim": "Reaction is allergic and onset is less than four hours after the earlier dose.",
+      "verdict": "SUPPORTED",
+      "reason": "Table3 specifically identifies this allergic-reaction history; less than is a strict bound and is more precise than within."
+    },
+    {
+      "claim": "The stated history is a precaution associated with the prior COVID-19 vaccine type.",
+      "verdict": "SUPPORTED",
+      "reason": "The paragraph preserves precaution rather than treating the history as an automatic same-type contraindication."
+    },
+    {
+      "claim": "Same-type vaccination is individually assessed, with an appropriate setting/provider experienced in severe allergic reactions; consider30-minute observation and allergist referral.",
+      "verdict": "SUPPORTED",
+      "reason": "The unchanged surrounding paragraph matches CDC’s individual-consideration pathway and does not turn consider30minutes into a universal statutory rule. CDC specifies administration under supervision of a provider experienced in severe allergic reactions."
+    },
+    {
+      "claim": "A severe allergic reaction is a separate same-type contraindication, not cured by longer observation.",
+      "verdict": "SUPPORTED_CONTEXT",
+      "reason": "The adjoining paragraph retains Table3’s distinct severe-allergy pathway and possible alternate-type evaluation."
+    }
+  ],
+  "author_report": {
+    "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-review.json",
+    "sha256": "f2344f1b4da80adca71cd42cca389632a63ac110a3f5114764ca69d47c3963bd"
+  },
+  "final_patch_manifest": {
+    "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-patches.json",
+    "sha256": "4a5397ec7827a9f881984f1413c6b634bdf3a8a52778871a5ef67006e088ce35"
+  },
+  "integrated_checks": [
+    {
+      "branch": "main",
+      "file": {
+        "path": "/workspace/scratch/f2e1c97aeebe/oddments/site/umpje/chapter-18.html",
+        "sha256": "344a2f62208288719bdc819399e849194d119e04c1277397930df7237705708f"
+      },
+      "anchor": "UMPJE-R-0224",
+      "approved_fragment_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5",
+      "exact_corrected_phrase_once": true,
+      "old_phrase_absent": true
+    },
+    {
+      "branch": "research",
+      "file": {
+        "path": "/workspace/scratch/f2e1c97aeebe/oddments-research/site/umpje/chapter-18.html",
+        "sha256": "344a2f62208288719bdc819399e849194d119e04c1277397930df7237705708f"
+      },
+      "anchor": "UMPJE-R-0224",
+      "approved_fragment_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5",
+      "exact_corrected_phrase_once": true,
+      "old_phrase_absent": true
+    }
+  ],
+  "independence": {
+    "reviewer_authored_proposed_precision_sentence": false,
+    "reviewer_proposed_additional_learner_wording": false,
+    "shared_repository_edits": false
+  },
+  "limits": {
+    "no_additional_objective_status_changes": true,
+    "no_new_state_evidence_credit": true,
+    "other_vaccination_claims_reused_from_separate_full_review": true,
+    "commit_push_or_deployment_claimed": false
+  },
+  "remaining_corrections": []
+}
