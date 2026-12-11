@@ -118,7 +118,7 @@ def verify(site, evidence):
             report.append('New R2 session recall, source link and rating')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
-                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html'):
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html'):
                     page.goto(url+route)
                     page.wait_for_load_state('networkidle')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
