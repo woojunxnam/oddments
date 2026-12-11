@@ -31,3 +31,7 @@ Assessment UI and independent readiness evidence remain separate from content au
 ## Interface and in-memory validation
 
 Baseline route uses a separate storage key oddments.mpje.retake.diagnostic.v1, version-specific packet fingerprint, append-only submitted answers, three blocks with pause/resume, exact-match SATA, confidence rating and post-completion review links. 11 pure-function assertions passed in the authoring environment (incomplete/invalid input, restore, conflict/revision rejection, full score, confidence review, denominators and immutable completion). The set has 34 direct and 26 short application items, rather than claiming an official ratio. Actual browser/public QA is separate. Navigation integration follows in next commit.
+
+## Focused QA added
+
+Dedicated existing retake workflow now also validates the 60-item packet and source-table consistency; tests delayed grading, exact SATA, confidence, conflicts, version mismatch, completion, 20-item block pauses, reload/restore, blocked storage, isolated namespaces, and three viewport widths using synthetic answers. No learner answers used. Do not record PASS before inspecting actual workflow results.

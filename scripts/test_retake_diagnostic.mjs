@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {validatePacket,packetKey,empty,clean,merge,append,correct,result} from '../site/retake/diagnostic-engine.mjs';
+const p=JSON.parse(fs.readFileSync(new URL('../site/retake/diagnostic-data.json',import.meta.url)));
+const now='2026-12-11T16:00:00Z';
+test('packet has 60 linked rules and all 22 competencies',()=>{assert.equal(validatePacket(p),true);assert.equal(new Set(p.questions.map(q=>q.competency)).size,22);assert.equal(p.questions.filter(q=>q.type==='SATA').length,8);assert.equal(new Set(p.questions.map(q=>q.ruleId)).size,60);const revised={...p,version:'new'};assert.notEqual(packetKey(p),packetKey(revised))});
+test('reject premature grading, bad selection and confidence',()=>{const s=empty(p);assert.throws(()=>result(p,s));assert.throws(()=>append(p,s,[],'sure',now));assert.throws(()=>append(p,s,['Z'],'sure',now));assert.throws(()=>append(p,s,['A'],'unknown',now));assert.throws(()=>append(p,s,['A','A'],'sure',now))});
+test('exact-match SATA and first-attempt prefix',()=>{const q=p.questions[0];assert.equal(q.type,'SATA');const a=append(p,empty(p),q.answer.slice(0,-1),'sure',now);assert.equal(correct(q,a.answers[0]),false);const b=append(p,empty(p),q.answer,'sure',now);assert.equal(correct(q,b.answers[0]),true);assert.throws(()=>merge(p,a,b));assert.deepEqual(merge(p,empty(p),b),b);assert.throws(()=>clean(p,{...b,packet:'old'}))});
+test('complete score, confidence and denominators',()=>{let s=empty(p);for(const [i,q] of p.questions.entries()){const selected=i===0?[q.options.find(o=>!q.answer.includes(o.id)).id]:q.answer;s=append(p,s,selected,i===1?'guess':'sure',now)}const r=result(p,s);assert.equal(r.right,59);assert.equal(r.review.length,2);assert.equal(r.review[0].priority,0);assert.equal(r.review[1].priority,2);assert.deepEqual(r.areas.map(a=>a.total),[10,10,20,20]);assert.throws(()=>append(p,s,['A'],'sure',now))});

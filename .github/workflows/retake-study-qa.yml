@@ -6,6 +6,8 @@ on:
       - 'scripts/build_retake.py'
       - 'scripts/verify_guided_retake.py'
       - 'scripts/test_retake_study_engine.mjs'
+      - 'scripts/test_retake_diagnostic.mjs'
+      - 'scripts/verify_retake_diagnostic.py'
       - '.github/workflows/retake-study-qa.yml'
   pull_request:
     paths:
@@ -13,6 +15,8 @@ on:
       - 'scripts/build_retake.py'
       - 'scripts/verify_guided_retake.py'
       - 'scripts/test_retake_study_engine.mjs'
+      - 'scripts/test_retake_diagnostic.mjs'
+      - 'scripts/verify_retake_diagnostic.py'
       - '.github/workflows/retake-study-qa.yml'
 permissions:
   contents: read
@@ -34,12 +38,16 @@ jobs:
           python scripts/verify_retake.py
           node --check site/retake/study.js
           node --test scripts/test_retake_study_engine.mjs
+          node --check site/retake/diagnostic.js
+          node --test scripts/test_retake_diagnostic.mjs
       - name: Install isolated browser
         run: |
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium
       - name: Exercise guided study with disposable state
-        run: python scripts/verify_guided_retake.py
+        run: |
+          python scripts/verify_guided_retake.py
+          python scripts/verify_retake_diagnostic.py
       - name: Retain observed browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
