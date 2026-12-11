@@ -20,7 +20,7 @@ test('Mock B/C full packets, all source links, SATA, separate first attempts',()
  }
  for(const [index,form] of forms.entries()){
   assert.equal(validate(form),true);assert.equal(form.questions.length,120);
-  assert.equal(form.questions.filter(q=>q.type==='SATA').length,[9,11][index]);
+  assert.equal(form.questions.filter(q=>q.type==='SATA').length,[9,17][index]);
   for(const r of form.rules){const [file,id]=r.guide.split('#');const html=fs.readFileSync(new URL('../site/retake/'+file,import.meta.url),'utf8');if(id)assert.ok(html.includes('id="'+id+'"'),r.id);}
   for(const q of form.questions){const stem=q.stem.toLowerCase().replace(/[^a-z0-9]/g,'');assert.ok(!seen.has(stem),'duplicate '+q.id);seen.add(stem);}
   let state=start(form,t);assert.throws(()=>results(form,state));assert.throws(()=>clean(p,state));assert.throws(()=>clean(forms[1-index],state));
@@ -29,3 +29,5 @@ test('Mock B/C full packets, all source links, SATA, separate first attempts',()
   assert.throws(()=>merge(p,start(p,t),state));assert.equal(clean(form,JSON.parse(JSON.stringify(state))).reason,'completed');
  }
 });
+
+test('B/C timeout, wrong or incomplete SATA and balanced SBA positions',()=>{for(const form of forms){const counts=['A','B','C','D'].map(k=>form.questions.filter(q=>q.type==='SBA'&&q.answer[0]===k).length);assert.ok(Math.max(...counts)-Math.min(...counts)<=1);const idx=form.questions.findIndex(q=>q.type==='SATA');let s=start(form,t);for(const [i,q] of form.questions.entries())s=submit(form,s,i===idx?q.answer.slice(0,-1):q.answer,'sure',t+i+1);assert.equal(results(form,s).right,119);const timed=settle(form,submit(form,start(form,t),form.questions[0].answer,'sure',t+1),t+9000001);assert.equal(timed.reason,'timeout');assert.equal(results(form,timed).areas.reduce((n,a)=>n+a.unanswered,0),119)}});
