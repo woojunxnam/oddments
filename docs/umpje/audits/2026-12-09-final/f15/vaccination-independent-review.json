@@ -1,0 +1,976 @@
+{
+  "schema_version": "1.0",
+  "review_id": "F15-B-VACCINATION-INDEPENDENT",
+  "review_date": "2026-12-10",
+  "timezone": "America/New_York",
+  "reviewer": "/root/f14a3_verification",
+  "author": "/root/f14a3_receipt",
+  "decision": "ACCEPT_NINE_PATCHES_EIGHT_CELLS_AND_THREE_FULL_OBJECTIVE_PASSES",
+  "protocol": "docs/umpje/FINAL_CLOSURE_PROTOCOL_V2.md",
+  "author_report": {
+    "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-review.json",
+    "sha256": "f2344f1b4da80adca71cd42cca389632a63ac110a3f5114764ca69d47c3963bd"
+  },
+  "patch_manifest": {
+    "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-patches.json",
+    "sha256": "4a5397ec7827a9f881984f1413c6b634bdf3a8a52778871a5ef67006e088ce35"
+  },
+  "precision_independent_review": {
+    "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-precision-independent-review.json",
+    "sha256": "425aa241fd7c89f87b4eca59d319085bb1fc90374fcbee4c82fd03ded48ed179"
+  },
+  "precision_approval": {
+    "reviewer": "/root/f14a3_credentials",
+    "decision": "APPROVE_EXACT_PRECISION_DELTA",
+    "exact_phrase": "a non-severe immediate allergic reaction less than four hours after a previous dose",
+    "approved_fragment_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5",
+    "reason": "This reviewer proposed the stricter onset bound; a different reviewer independently accepted the final onset/allergic wording and surrounding CDC context."
+  },
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH18-U01",
+      "original_objective": "Authority to administer drugs and vaccines by professional role",
+      "frozen_scope": "STATE_VARIABLE",
+      "prior_status": "HOLD",
+      "author_proposal": "HOLD",
+      "independent_disposition": "HOLD",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "v4-vax-authority-18",
+        "UMPJE-R-0214",
+        "UMPJE-R-0216"
+      ],
+      "reason": "Retain the full drugs-and-vaccines scope. New examples resolve actual vaccine/acute-reaction routes, but do not complete the ordinary non-vaccine medication-administration actor/route component already included in this original objective.",
+      "remaining_material_blockers": [
+        "Ordinary non-vaccine administration still lacks a completed actor/route comparison for the original general drug-administration component. The new AZ/WV emergency examples and NC long-acting-injectable example cannot approve unrestricted pharmacist/intern/technician medication administration."
+      ],
+      "next_actions": [
+        "Complete the actual ordinary non-vaccine actor/route branch using the relevant enacted/rule pathways; preserve MA-only holds separately. Do not reopen IA technician permission or the accepted federal routes."
+      ],
+      "separate_state_evidence_gate": false
+    },
+    {
+      "objective_id": "UMPJE-CH18-U02",
+      "original_objective": "Training, certification, CPR, supervision and renewal",
+      "frozen_scope": "STATE_VARIABLE",
+      "prior_status": "HOLD",
+      "author_proposal": "HOLD",
+      "independent_disposition": "HOLD",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "UMPJE-R-0216"
+      ],
+      "reason": "Actual qualification and renewal are part of the original objective. MD has a concrete current two-versus-four-hour discrepancy after emergency expiry, and MT current endorsement/renewal implementation is not yet resolved. These are finite answer-changing branches; accepted consent and record clauses are not reopened.",
+      "remaining_material_blockers": [
+        "Maryland has a concrete operative renewal discrepancy: statute and Board guidance2h versus currently displayed COMAR4h after emergencyexpiryNov28,2026. Pendingextensioncannotbeusedaslaw.",
+        "Montana current24.174.503 endorsement/renewal implementation has not been reconciled through its2024amendment; .504 is repealed."
+      ],
+      "next_actions": [
+        "Resolve only MD current adopted/extended rule or official reconciliation and MT.503 operativequalificationtext. Preserve the alreadyverified consent,recordsandobservationclauses."
+      ],
+      "separate_state_evidence_gate": false
+    },
+    {
+      "objective_id": "UMPJE-CH18-U03",
+      "original_objective": "Patient age, vaccine type, routes, orders and protocol restrictions",
+      "frozen_scope": "STATE_VARIABLE",
+      "prior_status": "HOLD",
+      "author_proposal": "HOLD",
+      "independent_disposition": "HOLD",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "v4-vax-authority-18",
+        "UMPJE-R-0216"
+      ],
+      "reason": "Retain the original age/product/route/order scope. RI specific immunization ages conflict with the broader general medication-administration wording; the new qualified examples do not resolve that actual pediatric-answer branch. No permission is inferred from silence.",
+      "remaining_material_blockers": [
+        "Rhode Island specific immunization age/product clause must be reconciled with current general medication-administration provision that lists vaccines and says anyage. This could change a pediatric-answer choice; no unrestrictedpermissioninferred.",
+        "The remaining ordinary product/route comparison cannot be passed solely from the adultflu and qualified-technician propositions."
+      ],
+      "next_actions": [
+        "Reconcile RI specific-versus-general clause with an operative official clarification/enactment and finish the actual product/route distinctions carried by the retained state comparison; no allpossible-service census."
+      ],
+      "separate_state_evidence_gate": false
+    },
+    {
+      "objective_id": "UMPJE-CH18-U05",
+      "original_objective": "Patient screening, informed consent and emergency preparedness",
+      "frozen_scope": "STATE_PRINCIPLE_CANDIDATE",
+      "prior_status": "HOLD",
+      "author_proposal": "HOLD",
+      "independent_disposition": "PASS",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "UMPJE-R-0218",
+        "UMPJE-R-0219",
+        "UMPJE-R-0220",
+        "recall-18-1"
+      ],
+      "reason": "PASS for the full unchanged screening, informed-consent and emergency-preparedness objective. R0218 preserves current-patient/product screening and distinguishes clinical guidance from law. R0220 and the worked recall retain legal representative, absent-parent acknowledgment, valid series consent and applicable withdrawal conditions; they expressly condition validity on actual state law rather than asserting state series authorization. The new IA/MD/NC/WV examples supply concrete written/minor/representative consent and binding preparedness counterexamples, with AZ/WV emergency-actor boundaries elsewhere in the same chapter. The accepted federal VIS framework remains separate from consent. No material taught claim says that a named substitute can consent in an unreviewed jurisdiction. Requiring an additional exhaustive representative/series census would add an unclaimed gate and is not needed to approve this full decision objective.",
+      "remaining_material_blockers": [],
+      "next_actions": [],
+      "separate_state_evidence_gate": false
+    },
+    {
+      "objective_id": "UMPJE-CH18-U07",
+      "original_objective": "Administration documentation and immunization registry reporting",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "prior_status": "HOLD",
+      "author_proposal": "PASS_PROPOSED_PENDING_INDEPENDENT_REVIEW",
+      "independent_disposition": "PASS",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "f14-state-vaccine-records",
+        "UMPJE-R-0221",
+        "UMPJE-R-0222",
+        "UMPJE-R-0223"
+      ],
+      "reason": "PASS for the full unchanged documentation/registry objective. Accepted federal permanent-record fields and both VIS dates remain intact. The current thirteen-jurisdiction table distinguishes administration records, retention, predose query, postdose IIS submission, provider notice, exceptions, consent/program conditions and adverse-event records. Every materially changed named-state claim is supported; Conditional source evidence is counted separately from this full-objective decision.",
+      "remaining_material_blockers": [],
+      "next_actions": [],
+      "separate_state_evidence_gate": false
+    },
+    {
+      "objective_id": "UMPJE-CH18-U10",
+      "original_objective": "Postadministration monitoring, adverse reactions, referral and records",
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "prior_status": "HOLD",
+      "author_proposal": "PASS_PROPOSED_PENDING_INDEPENDENT_REVIEW",
+      "independent_disposition": "PASS",
+      "full_original_scope_reviewed": true,
+      "scope_narrowed": false,
+      "exact_anchors": [
+        "UMPJE-R-0224",
+        "v41-quick-18"
+      ],
+      "reason": "PASS for the full unchanged monitoring, adverse-reaction, referral and records objective. Current CDC same-type precaution and severe-allergy contraindication branches, emergency treatment/EMS, transfer after stabilization, recurrent-reaction monitoring and referral are integrated with binding state/protocol observation, emergency-drug actor limits and actual follow-up record/report duties. The narrow final allergic/onset precision delta has a distinct reviewer. No universal observation interval or antihistamine substitution is taught.",
+      "remaining_material_blockers": [],
+      "next_actions": [],
+      "separate_state_evidence_gate": false
+    }
+  ],
+  "patch_reviews": [
+    {
+      "patch_id": "F15-VAX-RECORD-TABLE",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "54912b2322ea61908cb9c03a43cca70944df88d9b1a37e8cca9bbd16e7420e22",
+      "objective_ids": [
+        "UMPJE-CH18-U07",
+        "UMPJE-CH18-U10"
+      ],
+      "official_urls": [
+        "https://www.azleg.gov/ars/32/01974.htm",
+        "https://apps.azsos.gov/public_services/Title_04/4-23.pdf",
+        "https://www.flsenate.gov/Laws/Statutes/2026/465.189",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://www.kslegislature.gov/b2025_26/laws/065_000_0000_chapter/065_016_0000_article/065_016_0035a_section/065_016_0035a_k/",
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gho&section=12-508&enactments=false",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.06/index.full.html",
+        "https://mca.legmt.gov/bills/mca/title_0370/chapter_0070/part_0010/section_0050/0370-0070-0010-0050.html",
+        "https://dhhs.ne.gov/Pages/Immunization-Records.aspx",
+        "https://dhhs.ne.gov/Pages/Vaccine-Resources-For-Healthcare-Providers.aspx",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2869",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15B.html",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-04",
+        "https://rules.sos.ri.gov/regulations/part/216-40-15-1",
+        "https://law.lis.virginia.gov/vacode/title32.1/chapter2/section32.1-46.01/",
+        "https://law.lis.virginia.gov/admincode/title12/agency5/chapter115/section60/",
+        "https://law.lis.virginia.gov/admincode/title18/agency110/chapter21/section46/",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-020",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-417",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-350",
+        "https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/data-exchange/immunization-information-system/providers",
+        "https://www.cdc.gov/iis/policy-legislation/washington.html",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "reason": "Thirteen current jurisdictions are compared by the actual duty and actor/pathway. Seven newly supported cells and six metadata updates are accepted individually below; no federal permanent-record duty is shortened by a state minimum."
+    },
+    {
+      "patch_id": "F15-VAX-IA-TECH",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "fff8afb5d2f256e2b78294a64307a499db87ed89bf1833a675b5be444e6113e6",
+      "objective_ids": [
+        "UMPJE-CH18-U01",
+        "UMPJE-CH18-U02",
+        "UMPJE-CH18-U03"
+      ],
+      "official_urls": [
+        "https://dial.iowa.gov/about-dial/boards-and-commissions/board-pharmacy/statewide-protocols",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration"
+      ],
+      "reason": "Current Board-linked protocol expressly supports pharmacist-assessed/prescribed, supervised qualified-technician administration; successor 481 IAC context is retained."
+    },
+    {
+      "patch_id": "F15-VAX-IA-PHARMACIST",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "6709636606b1b4016c9daee95a7032cd253f33db97f3582078b7a279b7d9bbee",
+      "objective_ids": [
+        "UMPJE-CH18-U03",
+        "UMPJE-CH18-U07"
+      ],
+      "official_urls": [
+        "https://www.legis.iowa.gov/docs/code/2026/155A.46.pdf",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view"
+      ],
+      "reason": "The specific Iowa protocol product/age, authorization and qualification context is supported; the old 657 locator is not treated as operative authority."
+    },
+    {
+      "patch_id": "F15-VAX-ORDINARY-EXAMPLES",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "0d5922da33d2f1444bc48d5c000e2616e3741ab3cc4e1e1fe5a3d7ea24782011",
+      "objective_ids": [
+        "UMPJE-CH18-U01",
+        "UMPJE-CH18-U02",
+        "UMPJE-CH18-U03"
+      ],
+      "official_urls": [
+        "https://apps.azsos.gov/public_services/Title_04/4-23.pdf",
+        "https://dial.iowa.gov/about-dial/boards-and-commissions/board-pharmacy/statewide-protocols",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://www.kslegislature.gov/b2025_26/laws/065_000_0000_chapter/065_016_0000_article/065_016_0035a_section/065_016_0035a_k/",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2891",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15B.html",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.3.html",
+        "https://codes.ohio.gov/ohio-revised-code/section-4729.41",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/1/278/",
+        "https://www.dhp.virginia.gov/Boards/Pharmacy/AbouttheBoard/News/Announcements/Content-1297670-en.html",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF",
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gho&section=12-508&enactments=false",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://health.maryland.gov/pharmacy/Pages/Expanded-Vaccination-Authority-for-Pharmacists.aspx",
+        "https://health.maryland.gov/regs/Pages/Emergency-Regs.aspx"
+      ],
+      "reason": "AZ/IA/KS/NE/NC/OH/VA/WV examples and MD unresolved-renewal warning match the cited actual pathways, including distinct actor and patient ages, delegation, emergency-drug authority and temporary-route limits."
+    },
+    {
+      "patch_id": "F15-VAX-CONSENT-EXAMPLES",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "0ac2a9c2828ed44561587d7ae8682af44f490a703f7f791549b15762f8b67eed",
+      "objective_ids": [
+        "UMPJE-CH18-U05"
+      ],
+      "official_urls": [
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15B.html",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "reason": "IA/MD/NC/WV actual written-consent, minor/representative and emergency obligations are supported. Series-consent validity remains conditional; the text does not authorize a form, substitute decision-maker or continuing consent in an unnamed jurisdiction."
+    },
+    {
+      "patch_id": "F15-VAX-MONITORING",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5",
+      "objective_ids": [
+        "UMPJE-CH18-U10"
+      ],
+      "official_urls": [
+        "https://www.cdc.gov/vaccines/hcp/administration/after.html",
+        "https://www.cdc.gov/covid/hcp/vaccine-considerations/contraindications-precautions.html",
+        "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://www.azleg.gov/ars/32/01974.htm",
+        "https://apps.azsos.gov/public_services/Title_04/4-23.pdf"
+      ],
+      "reason": "Current CDC risk distinctions, observation, emergency treatment, transfer/referral and recurrence monitoring are supported alongside binding MD/Ohio/WV and AZ/WV actor examples. The final narrow precision correction is separately accepted by credentials reviewer."
+    },
+    {
+      "patch_id": "F15-VAX-QUICK-MONITORING",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "b954080c69cd321624f3463cb2bfd4b99f38cbaa6928eb92f44e3e5a38b54659",
+      "objective_ids": [
+        "UMPJE-CH18-U10"
+      ],
+      "official_urls": [
+        "https://www.cdc.gov/vaccines/hcp/administration/after.html",
+        "https://www.cdc.gov/covid/hcp/vaccine-considerations/contraindications-precautions.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "reason": "The concise summary preserves general guidance versus binding state/protocol duties, same-type precautions versus contraindication, and postreaction record/report tasks."
+    },
+    {
+      "patch_id": "F15-VAX-QUICK-RECORDS",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "9da548d307be755b2dad800ae732310d4b9dca493cf04b01229870017ce0eca5",
+      "objective_ids": [
+        "UMPJE-CH18-U07"
+      ],
+      "official_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2026/465.189",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-04",
+        "https://law.lis.virginia.gov/admincode/title12/agency5/chapter115/section60/"
+      ],
+      "reason": "FL five years, OH three years/provider notice and VA current three-day reporting summarize the underlying distinct duties without conflating IIS and PCP reporting."
+    },
+    {
+      "patch_id": "F15-VAX-EXAM-OBSERVATION",
+      "decision": "ACCEPT",
+      "path": "site/umpje/chapter-18.html",
+      "proposed_html_sha256": "6d56beb3049ada760b4d61e1a09a4a715da95492efe7c73f3184dc4d2e43ebe8",
+      "objective_ids": [
+        "UMPJE-CH18-U10"
+      ],
+      "official_urls": [
+        "https://www.cdc.gov/vaccines/hcp/administration/after.html",
+        "https://www.cdc.gov/covid/hcp/vaccine-considerations/contraindications-precautions.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "reason": "The application summary does not make 15 or 30 minutes a universal statutory rule or allow longer observation to cure a contraindication."
+    }
+  ],
+  "state_cell_reviews": [
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "AZ",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Report to ASIIS. Notify the identified PCP/physician within 48 hours and document that notification within 72 hours. Keep administration records at least 7 years.",
+      "limits": "The two notice/documentation clocks are different. These authorities do not supply a numeric ASIIS submission clock. A known or witnessed reaction listed by the manufacturer as contraindicating further doses also triggers the statute’s 24-hour physician-notification duty.",
+      "source_ids": [
+        "AZ-STAT-RULE"
+      ],
+      "official_urls": [
+        "https://www.azleg.gov/ars/32/01974.htm",
+        "https://apps.azsos.gov/public_services/Title_04/4-23.pdf"
+      ],
+      "pinpoint": "§32-1974(A)–(E), (J)–(M); R4-23-411(C)–(E), (H)–(I)",
+      "independent_reason": "Read the current raw Arizona Supp.26-3 PDF, including R4-23-411(C)-(E),(H)-(I), and the current statute. Separate 48-hour provider notification, 72-hour documentation, seven-year retention, ASIIS reporting without an invented submission clock, and the statutory 24-hour contraindicating-reaction notice. Intern emergency-medication permission and technician prohibition are not interchangeable.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "IA",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Review the registry or health-information network before vaccination. Report the dose to IRIS/network and the known PCP as soon as reasonably possible. Keep the required vaccination record under state and federal retention rules; the general pharmacy-record minimum is 2 years after the last recorded activity.",
+      "limits": "If no PCP is identified, give the patient a written record and advise consultation with a physician. Report a clinically significant event to VAERS and the PCP within 24 hours, even if causation is uncertain. A longer applicable retention duty still controls.",
+      "source_ids": [
+        "IA-PROTOCOL"
+      ],
+      "official_urls": [
+        "https://www.legis.iowa.gov/docs/code/2026/155A.46.pdf",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://dial.iowa.gov/about-dial/boards-and-commissions/board-pharmacy/statewide-protocols",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration"
+      ],
+      "pinpoint": "Iowa Code §155A.46; 481 IAC 552.9, .26, .30; protocol §§III–IX, XI, Appendices D–E",
+      "independent_reason": "Read the actual current Board-linked July 1, 2022 protocol, sections III-IX and XI, alongside the current 481 IAC successor framework. Pharmacist assessment/prescription precedes delegated technician administration; practical training, provider BCLS and one hour per renewal are explicit. Query, IRIS/network and PCP reporting, no-PCP patient record, written consent, and clinically significant adverse-event reporting within 24 hours are distinct duties. The dated protocol is not misrepresented as a newly enacted 2026 document.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "KS",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Give the patient a written immunization record. Promptly report the dose to the PCP, or to the protocol physician if the patient has no PCP. Report to the appropriate county/state registry unless the patient, or the minor’s parent/guardian, objects.",
+      "limits": "Do not turn “promptly” into an invented hour or day limit. The registry objection does not erase the separate patient-record and provider-report requirements.",
+      "source_ids": [
+        "KS-STAT"
+      ],
+      "official_urls": [
+        "https://www.kslegislature.gov/b2025_26/laws/065_000_0000_chapter/065_016_0000_article/065_016_0035a_section/065_016_0035a_k/"
+      ],
+      "pinpoint": "§65-1635a(a)–(c)",
+      "independent_reason": "Fresh current official section 65-1635a supports actor age 18, patient influenza age six and other-vaccine age twelve, current CPR/training, patient record, prompt provider report, and the separate patient/parent/guardian objection to registry reporting. No invented hour clock.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "MT",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Give the patient and identified PCP a signed immunization certificate. Retain the record for 7 years after administration or 7 years after age 18, whichever is later. Offer the patient the opportunity to have the immunization reported to the state IIS.",
+      "limits": "The statute’s offer of IIS reporting is not an unconditional reporting mandate. The general two-year patient-record rule does not replace this longer vaccine-specific rule. Follow the separate adverse-event notification duties.",
+      "source_ids": [
+        "MT-STAT"
+      ],
+      "official_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0370/chapter_0070/part_0010/section_0050/0370-0070-0010-0050.html",
+        "https://boards.bsd.dli.mt.gov/_docs/pha/24-174-81adp-arm.pdf",
+        "https://boards.bsd.dli.mt.gov/_docs/pha/MT-Board-of-Pharmacy-Rules-Unofficial-09-30-2024.pdf"
+      ],
+      "pinpoint": "§37-7-105(1)–(5); 2024 adoption response4–5",
+      "independent_reason": "Fresh current MCA 37-7-105 supports the signed patient/identified-PCP certificate, seven-year/later-minor retention, offer of IIS reporting and separate adverse-event notices. A statutory offer is not mandatory general IIS submission. This does not resolve current ARM endorsement/renewal implementation.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "NE",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Maintain the required patient medication history. DHHS describes general NESIIS reporting as voluntary, with a COVID-19 exception; providers using federally purchased vaccines must use NESIIS for inventory and administration records.",
+      "limits": "Identify the product and program before answering whether reporting is optional. General voluntary participation does not remove a program, contract or applicable federal duty. These sources do not establish a vaccine-specific state retention period.",
+      "source_ids": [
+        "NE-RECORDS"
+      ],
+      "official_urls": [
+        "https://dhhs.ne.gov/Pages/Immunization-Records.aspx",
+        "https://dhhs.ne.gov/Pages/Vaccine-Resources-For-Healthcare-Providers.aspx",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2869",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2891",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=71-2454"
+      ],
+      "pinpoint": "DHHS current immunization-record and federal-vaccine program pages; §§38-2869,38-2891(2),71-2454(2)(b),(14)(d)(ii)",
+      "independent_reason": "Read current DHHS immunization-record and federal-vaccine provider guidance and the statutory patient-history/technician clauses. General NESIIS reporting is described as optional subject to the stated COVID/program exceptions; federally purchased vaccine reporting is a program condition. Section 38-2869 is a dispensing/delivery drug-review and patient-history provision, not a newly inferred vaccine-specific retention or CPA-monitoring rule. The exact technician age, IM/SC route, prior verification and on-site pharmacist conditions were checked.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "WA",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Keep required pharmacy records generally at least 2 years after creation or receipt, whichever is later, unless another rule provides otherwise. Maintain secure patient medication records. General IIS reporting is voluntary; the actual CDTA supplies its documentation and prescriber-feedback plan.",
+      "limits": "Voluntary general IIS participation does not waive the CDTA, vaccine-program, data-sharing-agreement or applicable federal conditions. The cited general authorities do not supply one universal PCP-notification clock.",
+      "source_ids": [
+        "WA-CURRENT"
+      ],
+      "official_urls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-020",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-417",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-350",
+        "https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/data-exchange/immunization-information-system/providers",
+        "https://www.cdc.gov/iis/policy-legislation/washington.html"
+      ],
+      "pinpoint": "WAC246-945-020,-417,-350;DOHproviderIISguidance;CDCstateIISprofile",
+      "independent_reason": "Read the current pharmacy retention/secure-record/CDTA requirements and current agency IIS guidance/profile. General voluntary IIS participation is not an exception to contractual, program, CDTA or applicable federal duties. The learner does not manufacture one universal PCP-notification clock or vaccine-specific state retention rule.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "WV",
+      "old_status": "PENDING",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Send the immunization record to the identified PCP/provider and enter the dose in WVSII within 30 days. Keep the questionnaire, consent and administration record at least 5 years.",
+      "limits": "If the patient affirmatively states in writing that there is no provider, retain that statement and give the patient the record. Report adverse events to VAERS and promptly send copies to the Board, health department and identified provider. Off-site records return to the practice/employment pharmacy.",
+      "source_ids": [
+        "WV-FINAL2026"
+      ],
+      "official_urls": [
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "pinpoint": "15CSR12§§3–8",
+      "independent_reason": "Read the actual effective July 1, 2026 15CSR12 PDF sections3-8. Qualification/renewal, questionnaire and minor consent, CDC-incorporated observation, provider and WVSII 30-day duties, five-year records, no-provider statement, offsite custody, adverse-event reports and qualified technician emergency-medication authority are supported.",
+      "objective_credit_automatic": false
+    },
+    {
+      "proposition_id": "CS-VAX-002",
+      "state": "IA",
+      "old_status": "HOLD",
+      "approved_status": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "decision": "ACCEPT_CONDITIONAL_EVIDENCE",
+      "finding": "Current Board-linked statewide protocol §IV expressly permits qualified technician administration after pharmacist clinical assessment and prescription, under supervision; hands-on ACPE training, provider BCLS and1himmunizationCEperregistrationrenewal.",
+      "limits": "Only protocol-eligible patients/products and trained registered actor; no independent assessment or order. Current481frameworkandcurrentDIALprotocollinkreconcileold657locator;protocolitselfdatedJuly1,2022.",
+      "source_ids": [
+        "IA-PROTOCOL"
+      ],
+      "official_urls": [
+        "https://dial.iowa.gov/about-dial/boards-and-commissions/board-pharmacy/statewide-protocols",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration"
+      ],
+      "pinpoint": "Protocol§IV;481IAC552.9,.26;currentDIALCPhTpage",
+      "independent_reason": "Protocol section IV directly supplies the previously missing technician authorization and qualifications; this is not inferred from general delegation.",
+      "objective_credit_automatic": false
+    }
+  ],
+  "existing_conditional_metadata_reviews": [
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "FL",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Keep the pharmacist’s qualifying immunization records at least 5 years and forward the vaccination record to the state registry.",
+      "limits": "The cited subsections do not supply a numeric registry-submission deadline. Apply any separately applicable reporting or program requirement.",
+      "source_id": "FL-STAT",
+      "official_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2026/465.189"
+      ]
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "MD",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Effective October 1, 2026, report vaccinations ordered or administered by the pharmacist to ImmuNet. Document at least one required prescriber/PCP notification attempt. Records are kept at least 5 years; for a minor, until majority plus 3 years or 5 years after the record was made, whichever is later.",
+      "limits": "Prescription administration requires the prescriber attempt; except for influenza under §12-508(a)(1), make the PCP/usual-care attempt when the prescriber is different or there was no prescription. Do not import the regional registry’s 14-day transmission rule as a pharmacist’s filing clock.",
+      "source_id": "MD-CURRENT",
+      "official_urls": [
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gho&section=12-508&enactments=false",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.06/index.full.html",
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=18-109&enactments=false",
+        "https://health.maryland.gov/pharmacy/Pages/Expanded-Vaccination-Authority-for-Pharmacists.aspx",
+        "https://health.maryland.gov/regs/Pages/Emergency-Regs.aspx"
+      ]
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "NC",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Record vaccination in the patient profile. Notify an identified PCP within 72 hours. Query the registry before vaccination and submit within 72 hours, except influenza administered under subsection (c).",
+      "limits": "If the registry is unavailable, report as soon as reasonably possible. The subsection-(c) influenza exception concerns registry duties; it does not waive PCP notification. For a patient without an identified PCP, follow the statute’s information direction.",
+      "source_id": "NC-STAT",
+      "official_urls": [
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15B.html",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.3.html"
+      ]
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "OH",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Retain immunization records for 3 years. For covered doses other than influenza in adults 18+, notify the PCP or local health board within 30 days. A confirmed registry entry is one permitted notification method.",
+      "limits": "Thirty days is the covered provider-notice deadline, not a universal IIS filing rule. Keep required patient, vaccine, route/site, lot/expiry, vaccinator and consent-giver identification; electronic records must meet the rule’s safeguards.",
+      "source_id": "OH-CURRENT",
+      "official_urls": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4729.41",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-04"
+      ]
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "RI",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Give written notice to the known PCP within 7 days; keep immunization records at least 2 years. Pharmacists authorized to administer influenza vaccine to ages 9–18 must electronically report all immunizations administered within 7 days, in the required format and populations.",
+      "limits": "Keep the reporting actor and scope attached to that seven-day rule. It is not a finding that no other registry rule applies to other providers or pathways.",
+      "source_id": "RI-RULE",
+      "official_urls": [
+        "https://rules.sos.ri.gov/regulations/part/216-40-15-1"
+      ]
+    },
+    {
+      "proposition_id": "CS-VAX-RECORD-001",
+      "state": "VA",
+      "decision": "ACCEPT_METADATA_ONLY",
+      "status_before": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_after": "AUTHOR_SOURCE_REVIEW_CONDITIONAL",
+      "status_credit": 0,
+      "finding": "Health care providers report administered vaccines to VIIS within 3 days under the rule effective August 13, 2026. In the statewide pharmacist-protocol pathway, notify the PCP if the patient consents and keep patient records generally 6 years after the last encounter.",
+      "limits": "The three-day administration clock supersedes older seven-day guidance. The statewide-protocol retention rule contains transfer/patient-copy exceptions and preserves longer applicable requirements; do not automatically apply it to every temporary prescribing route.",
+      "source_id": "VA-CURRENT",
+      "official_urls": [
+        "https://law.lis.virginia.gov/vacode/title54.1/chapter33/section54.1-3303.1/",
+        "https://law.lis.virginia.gov/vacode/title32.1/chapter2/section32.1-46.01/",
+        "https://law.lis.virginia.gov/admincode/title12/agency5/chapter115/section60/",
+        "https://law.lis.virginia.gov/admincode/title18/agency110/chapter21/section46/",
+        "https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/1/278/",
+        "https://www.dhp.virginia.gov/Boards/Pharmacy/AbouttheBoard/News/Announcements/Content-1297670-en.html"
+      ]
+    }
+  ],
+  "source_reviews": [
+    {
+      "source_id": "AZ-STAT-RULE",
+      "official_urls": [
+        "https://www.azleg.gov/ars/32/01974.htm",
+        "https://apps.azsos.gov/public_services/Title_04/4-23.pdf"
+      ],
+      "pinpoint": "§32-1974(A)–(E), (J)–(M); R4-23-411(C)–(E), (H)–(I)",
+      "version_context": "Current statute; official rule PDF Supp. 26-3, R4-23-411 amendment effective February 3, 2026. Actual raw PDF used; earlier machine-extraction/version confusion rejected.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read the current raw Arizona Supp.26-3 PDF, including R4-23-411(C)-(E),(H)-(I), and the current statute. Separate 48-hour provider notification, 72-hour documentation, seven-year retention, ASIIS reporting without an invented submission clock, and the statutory 24-hour contraindicating-reaction notice. Intern emergency-medication permission and technician prohibition are not interchangeable.",
+      "local_artifacts": [
+        {
+          "path": "/workspace/scratch/f2e1c97aeebe/f14-a3-evidence/az_current.pdf",
+          "sha256": "5b2fd5ddfbce2d87169647b2d3f4cd9a65ee64758ad3d319494cccb63b1755c8"
+        }
+      ]
+    },
+    {
+      "source_id": "FL-STAT",
+      "official_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2026/465.189"
+      ],
+      "pinpoint": "§465.189(1)–(9)",
+      "version_context": "2026 Florida Statutes; current page rechecked.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Current official section 465.189(5)-(6) supports five-year records and forwarding to the registry. The cited clauses do not establish a universal numeric registry-filing deadline.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "IA-PROTOCOL",
+      "official_urls": [
+        "https://www.legis.iowa.gov/docs/code/2026/155A.46.pdf",
+        "https://www.legis.iowa.gov/docs/iac/chapter/481.552.pdf",
+        "https://dial.iowa.gov/about-dial/boards-and-commissions/board-pharmacy/statewide-protocols",
+        "https://drive.google.com/file/d/1QbCI3HuYmnMSCj-eWVEHyNhJkhkGiDOt/view",
+        "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration"
+      ],
+      "pinpoint": "Iowa Code §155A.46; 481 IAC 552.9, .26, .30; protocol §§III–IX, XI, Appendices D–E",
+      "version_context": "Current DIAL page links July 1, 2022 protocol; that older document date is expressly disclosed. Current 481 chapter 552 IAC 9/30/26 carries 2025 successor framework. Current CPhT page confirms immunization CE under Board protocol.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read the actual current Board-linked July 1, 2022 protocol, sections III-IX and XI, alongside the current 481 IAC successor framework. Pharmacist assessment/prescription precedes delegated technician administration; practical training, provider BCLS and one hour per renewal are explicit. Query, IRIS/network and PCP reporting, no-PCP patient record, written consent, and clinically significant adverse-event reporting within 24 hours are distinct duties. The dated protocol is not misrepresented as a newly enacted 2026 document.",
+      "local_artifacts": [
+        {
+          "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-sources/ia_current_immunization_protocol.pdf",
+          "sha256": "9966732280fd53de2b3c055c5dccd20b947ca164ce9cde61870932164b0d7ec9"
+        },
+        {
+          "path": "/workspace/scratch/f2e1c97aeebe/f14-a3-evidence/ia_552.pdf",
+          "sha256": "23a83eef38d32b6fc64d34009e07ad5b1d0d64ff3a3211e00552ada14ba4a05a"
+        }
+      ]
+    },
+    {
+      "source_id": "KS-STAT",
+      "official_urls": [
+        "https://www.kslegislature.gov/b2025_26/laws/065_000_0000_chapter/065_016_0000_article/065_016_0035a_section/065_016_0035a_k/"
+      ],
+      "pinpoint": "§65-1635a(a)–(c)",
+      "version_context": "Current 2026 Legislature statute; history through July 1, 2023.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Fresh current official section 65-1635a supports actor age 18, patient influenza age six and other-vaccine age twelve, current CPR/training, patient record, prompt provider report, and the separate patient/parent/guardian objection to registry reporting. No invented hour clock.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "MD-CURRENT",
+      "official_urls": [
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gho&section=12-508&enactments=false",
+        "https://regs.maryland.gov/us/md/exec/comar/10.34.32/index.full.html",
+        "https://regs.maryland.gov/us/md/exec/comar/10.06/index.full.html",
+        "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=18-109&enactments=false",
+        "https://health.maryland.gov/pharmacy/Pages/Expanded-Vaccination-Authority-for-Pharmacists.aspx",
+        "https://health.maryland.gov/regs/Pages/Emergency-Regs.aspx"
+      ],
+      "pinpoint": "§12-508(a); COMAR10.34.32.03(A),(D),.05–.07; 10.06.03.04–.08; Health-General18-109",
+      "version_context": "§12-508 amendment effective October1,2026; new official regs.maryland.gov full chapter records emergency expiry November28,2026. Requested Nov29,2026–May28,2027 extension is pending, not treated as effective.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read current COMAR 10.34.32 and its emergency history. Record/consent/15-minute observation clauses remain supported while the actual renewal-CE discrepancy is retained. Current October 1, 2026 ordered-or-administered statutory reporting and influenza-conditioned provider-attempt duties are distinct from the regional registry transmission rule. The minor-record retention exception is preserved.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "MT-STAT",
+      "official_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0370/chapter_0070/part_0010/section_0050/0370-0070-0010-0050.html",
+        "https://boards.bsd.dli.mt.gov/_docs/pha/24-174-81adp-arm.pdf",
+        "https://boards.bsd.dli.mt.gov/_docs/pha/MT-Board-of-Pharmacy-Rules-Unofficial-09-30-2024.pdf"
+      ],
+      "pinpoint": "§37-7-105(1)–(5); 2024 adoption response4–5",
+      "version_context": "Current2025MCA; 2024final adoption confirms general-record rule does not override vaccine statute and IIS reporting is opt-in. .504 repealed; .503 amended.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Fresh current MCA 37-7-105 supports the signed patient/identified-PCP certificate, seven-year/later-minor retention, offer of IIS reporting and separate adverse-event notices. A statutory offer is not mandatory general IIS submission. This does not resolve current ARM endorsement/renewal implementation.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "NE-RECORDS",
+      "official_urls": [
+        "https://dhhs.ne.gov/Pages/Immunization-Records.aspx",
+        "https://dhhs.ne.gov/Pages/Vaccine-Resources-For-Healthcare-Providers.aspx",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2869",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=38-2891",
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=71-2454"
+      ],
+      "pinpoint": "DHHS current immunization-record and federal-vaccine program pages; §§38-2869,38-2891(2),71-2454(2)(b),(14)(d)(ii)",
+      "version_context": "Current official DHHS guidance plus current Legislature statutes. Current173NAC8 index datesJune10,2020; full raw173NAC8 not acquired.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read current DHHS immunization-record and federal-vaccine provider guidance and the statutory patient-history/technician clauses. General NESIIS reporting is described as optional subject to the stated COVID/program exceptions; federally purchased vaccine reporting is a program condition. Section 38-2869 is a dispensing/delivery drug-review and patient-history provision, not a newly inferred vaccine-specific retention or CPA-monitoring rule. The exact technician age, IM/SC route, prior verification and on-site pharmacist conditions were checked.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "NC-STAT",
+      "official_urls": [
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.15B.html",
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-85.3.html"
+      ],
+      "pinpoint": "§90-85.15B(a1),(b1),(c),(c1),(c3),(d),(f)–(g); §90-85.3(i1)",
+      "version_context": "Current Legislature text rechecked.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Fresh current section 90-85.15B supports the seven-year specified-product route, separate six-year prescription/examination route, written minor consent, technician two-hour annual CE, profile, identified-PCP 72-hour notice and separately qualified registry query/reporting. Section 90-85.3(i1) supplies pharmacist three hours every two years. Influenza and registry-outage exceptions stay attached to the correct duty.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "OH-CURRENT",
+      "official_urls": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4729.41",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-3-02",
+        "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-04"
+      ],
+      "pinpoint": "§4729.41; 4729:1-3-02(A)–(M); 4729:5-5-04(I)–(J),(L)",
+      "version_context": "Statute effectiveMarch20,2025; immunization rule effectiveMay19,2025; record rule effectiveDec1,2020, publisherupdatedJuly21,2026.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read current ORC 4729.41 and OAC 4729:1-3-02, plus 4729:5-5-04(I)-(J). Statutory age five and registered/certified technician eligibility do not include trainees. The prescriber protocol supplies product/route/observation/emergency instructions; records are three years; covered provider/local-board notice is 30 days except adult influenza. Confirmed registry submission is an allowed notice method, not one universal IIS mandate.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "RI-RULE",
+      "official_urls": [
+        "https://rules.sos.ri.gov/regulations/part/216-40-15-1"
+      ],
+      "pinpoint": "216-RICR-40-15-1 §1.12.1(B)–(E); general administration provision displayed as §1.11.3",
+      "version_context": "Current Secretary of State regulation; publisher PDF March23,2026.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read current 216-RICR-40-15-1 section 1.12.1 records/provider/registry paragraphs. Keep written known-PCP notice seven days, two-year records and the registry rule's specified pharmacist authorization/population scope separate. The general medication-administration age counterevidence remains an explicit U03 issue and is not silently resolved here.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "VA-CURRENT",
+      "official_urls": [
+        "https://law.lis.virginia.gov/vacode/title54.1/chapter33/section54.1-3303.1/",
+        "https://law.lis.virginia.gov/vacode/title32.1/chapter2/section32.1-46.01/",
+        "https://law.lis.virginia.gov/admincode/title12/agency5/chapter115/section60/",
+        "https://law.lis.virginia.gov/admincode/title18/agency110/chapter21/section46/",
+        "https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/1/278/",
+        "https://www.dhp.virginia.gov/Boards/Pharmacy/AbouttheBoard/News/Announcements/Content-1297670-en.html"
+      ],
+      "pinpoint": "§§54.1-3303.1,32.1-46.01;12VAC5-115-60(C)–(E);18VAC110-21-46(C);2026Item278(Q)",
+      "version_context": "VIISrule effectiveAugust13,2026; currentbudget route July1,2026–June30,2027; contingent statute not automatically effective PREP-expiration substitute.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Fresh current 12VAC5-115-60(C) supplies the three-day VIIS administration clock; the August 13, 2026 effective context supersedes older seven-day guidance. Statewide-protocol PCP consent/record conditions are not applied universally to all temporary routes. Read actual 2026 Item278(Q): FDA-approved influenza/COVID age three, supervised delegation and June 30, 2027 expiry; the Board's trainee interpretation is labeled agency guidance.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "WA-CURRENT",
+      "official_urls": [
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-020",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-417",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-350",
+        "https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/data-exchange/immunization-information-system/providers",
+        "https://www.cdc.gov/iis/policy-legislation/washington.html"
+      ],
+      "pinpoint": "WAC246-945-020,-417,-350;DOHproviderIISguidance;CDCstateIISprofile",
+      "version_context": "CurrentofficialWAC; CDCstateprofileApril16,2026.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read the current pharmacy retention/secure-record/CDTA requirements and current agency IIS guidance/profile. General voluntary IIS participation is not an exception to contractual, program, CDTA or applicable federal duties. The learner does not manufacture one universal PCP-notification clock or vaccine-specific state retention rule.",
+      "local_artifacts": []
+    },
+    {
+      "source_id": "WV-FINAL2026",
+      "official_urls": [
+        "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58933&Format=PDF"
+      ],
+      "pinpoint": "15CSR12§§3–8",
+      "version_context": "FinalSecretaryofStatePDF effectiveJuly1,2026;sunsetAugust1,2031.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Read the actual effective July 1, 2026 15CSR12 PDF sections3-8. Qualification/renewal, questionnaire and minor consent, CDC-incorporated observation, provider and WVSII 30-day duties, five-year records, no-provider statement, offsite custody, adverse-event reports and qualified technician emergency-medication authority are supported.",
+      "local_artifacts": [
+        {
+          "path": "/workspace/scratch/f2e1c97aeebe/f15-execution/vaccination-sources/wv_15csr12_2026.pdf",
+          "sha256": "7a7d74c80737d1798a7f8a47bd6048ed20d872643a98a7e8ad3f139e73a221a3"
+        }
+      ]
+    },
+    {
+      "source_id": "CDC-CLINICAL",
+      "official_urls": [
+        "https://www.cdc.gov/vaccines/hcp/administration/before.html",
+        "https://www.cdc.gov/vaccines/hcp/administration/after.html",
+        "https://www.cdc.gov/covid/hcp/vaccine-considerations/contraindications-precautions.html",
+        "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html",
+        "https://www.cdc.gov/vaccines/hcp/clinic-planning/running.html"
+      ],
+      "pinpoint": "Screen beforeeachdose;Aftervaccinationobservation;COVIDallergytableandconsiderations;acuteanaphylaxis/referral",
+      "version_context": "BeforeJuly10,2025;AfterJune23,2025;COVIDcontraindicationsSept23,2026;adverse-reactionsJuly25,2024;generalclinicApril14,2026.",
+      "verdict": "SUPPORTED_WITH_STATED_LIMITS",
+      "independent_findings": "Fresh current CDC contraindications/precautions and adverse-reaction management guidance were read. Same-type COVID allergy precautions, alternate-type assessment, considered 30-minute observation and specialist referral differ from a severe-allergy same-type contraindication. Prompt epinephrine/emergency response, transfer after stabilization and monitoring for recurrent reaction remain explicit. The final less-than-four-hours/allergic wording has its own distinct independent approval.",
+      "local_artifacts": []
+    }
+  ],
+  "integrated_content_checks": [
+    {
+      "branch": "main",
+      "baseline_commit": "8b37d134263c35f307961a6fe72b60bfa4e657ae",
+      "chapter": {
+        "path": "/workspace/scratch/f2e1c97aeebe/oddments/site/umpje/chapter-18.html",
+        "sha256": "344a2f62208288719bdc819399e849194d119e04c1277397930df7237705708f"
+      },
+      "only_exact_nine_approved_operations": true,
+      "original_html_id_count_preserved": 33,
+      "ma_anchor_count_unchanged": 3,
+      "recall_sections_unchanged": 5,
+      "fragment_checks": [
+        {
+          "patch_id": "F15-VAX-RECORD-TABLE",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "54912b2322ea61908cb9c03a43cca70944df88d9b1a37e8cca9bbd16e7420e22"
+        },
+        {
+          "patch_id": "F15-VAX-IA-TECH",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "fff8afb5d2f256e2b78294a64307a499db87ed89bf1833a675b5be444e6113e6"
+        },
+        {
+          "patch_id": "F15-VAX-IA-PHARMACIST",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "6709636606b1b4016c9daee95a7032cd253f33db97f3582078b7a279b7d9bbee"
+        },
+        {
+          "patch_id": "F15-VAX-ORDINARY-EXAMPLES",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "0d5922da33d2f1444bc48d5c000e2616e3741ab3cc4e1e1fe5a3d7ea24782011"
+        },
+        {
+          "patch_id": "F15-VAX-CONSENT-EXAMPLES",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "0ac2a9c2828ed44561587d7ae8682af44f490a703f7f791549b15762f8b67eed"
+        },
+        {
+          "patch_id": "F15-VAX-MONITORING",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5"
+        },
+        {
+          "patch_id": "F15-VAX-QUICK-MONITORING",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "b954080c69cd321624f3463cb2bfd4b99f38cbaa6928eb92f44e3e5a38b54659"
+        },
+        {
+          "patch_id": "F15-VAX-QUICK-RECORDS",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "9da548d307be755b2dad800ae732310d4b9dca493cf04b01229870017ce0eca5"
+        },
+        {
+          "patch_id": "F15-VAX-EXAM-OBSERVATION",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "6d56beb3049ada760b4d61e1a09a4a715da95492efe7c73f3184dc4d2e43ebe8"
+        }
+      ]
+    },
+    {
+      "branch": "research",
+      "baseline_commit": "f4ae08db06e2480cb3726642a053ac54f7a0d475",
+      "chapter": {
+        "path": "/workspace/scratch/f2e1c97aeebe/oddments-research/site/umpje/chapter-18.html",
+        "sha256": "344a2f62208288719bdc819399e849194d119e04c1277397930df7237705708f"
+      },
+      "only_exact_nine_approved_operations": true,
+      "original_html_id_count_preserved": 33,
+      "ma_anchor_count_unchanged": 3,
+      "recall_sections_unchanged": 5,
+      "fragment_checks": [
+        {
+          "patch_id": "F15-VAX-RECORD-TABLE",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "54912b2322ea61908cb9c03a43cca70944df88d9b1a37e8cca9bbd16e7420e22"
+        },
+        {
+          "patch_id": "F15-VAX-IA-TECH",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "fff8afb5d2f256e2b78294a64307a499db87ed89bf1833a675b5be444e6113e6"
+        },
+        {
+          "patch_id": "F15-VAX-IA-PHARMACIST",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "6709636606b1b4016c9daee95a7032cd253f33db97f3582078b7a279b7d9bbee"
+        },
+        {
+          "patch_id": "F15-VAX-ORDINARY-EXAMPLES",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "0d5922da33d2f1444bc48d5c000e2616e3741ab3cc4e1e1fe5a3d7ea24782011"
+        },
+        {
+          "patch_id": "F15-VAX-CONSENT-EXAMPLES",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "0ac2a9c2828ed44561587d7ae8682af44f490a703f7f791549b15762f8b67eed"
+        },
+        {
+          "patch_id": "F15-VAX-MONITORING",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "451fab2001c3dcf9ba72efd25a64e3cb33720e282c1ed8da250ac08f0413b2b5"
+        },
+        {
+          "patch_id": "F15-VAX-QUICK-MONITORING",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "b954080c69cd321624f3463cb2bfd4b99f38cbaa6928eb92f44e3e5a38b54659"
+        },
+        {
+          "patch_id": "F15-VAX-QUICK-RECORDS",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "9da548d307be755b2dad800ae732310d4b9dca493cf04b01229870017ce0eca5"
+        },
+        {
+          "patch_id": "F15-VAX-EXAM-OBSERVATION",
+          "exact_final_fragment_occurrences": 1,
+          "fragment_sha256": "6d56beb3049ada760b4d61e1a09a4a715da95492efe7c73f3184dc4d2e43ebe8"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "objectives_reviewed": 6,
+    "full_original_objectives_passed": 3,
+    "full_original_objectives_held": 3,
+    "exact_patch_operations_accepted": 9,
+    "state_promotions_accepted": 8,
+    "pending_to_conditional": 7,
+    "hold_to_conditional": 1,
+    "metadata_only_updates": 6
+  },
+  "editorial_status_followup": {
+    "legal_wording_changes_required": [],
+    "instruction": "After this independent acceptance, root may replace new independent-review-pending labels and the new consent-section full-cross-state-acceptance-open status sentence with an accurate dated status note. These are review-status labels, not legal conditions. Preserve the substantive jurisdiction limits and legal wording; pin the final editorial-only integration separately. Unresolved U01/U02/U03 and MA-only issues remain explicit."
+  },
+  "independence": {
+    "shared_learner_edits_by_this_reviewer": false,
+    "own_accepted_substantive_learner_corrections_without_distinct_review": false,
+    "frozen_objective_or_question_edits": false,
+    "full_scope_decision_differs_from_author_for": [
+      "UMPJE-CH18-U05"
+    ]
+  },
+  "verification_results": {
+    "final_author_and_manifest_hashes": "PASS",
+    "both_integrated_chapter_hashes": "PASS",
+    "nine_exact_patch_reconstruction_from_each_baseline": "PASS",
+    "original_Chapter18_HTML_IDs": "PASS",
+    "Chapter18_MA_anchors_and_recall_sections": "PASS",
+    "state_evidence_and_objective_counts_kept_separate": "PASS"
+  },
+  "not_claimed": [
+    "No new whole-guide or whole-bank legal acceptance.",
+    "No publishing, remote commit, build or live Pages check was performed in this independent source review.",
+    "No new authorization for every product, representative, program or medication route is inferred.",
+    "No external professional certification is claimed."
+  ],
+  "remaining_corrections": []
+}

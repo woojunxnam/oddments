@@ -1,10 +1,12 @@
 # F15 — Combined closure plan
 
+> **Execution update — 2026-12-10:** All 20 original targets received full-scope decisions: 13 new PASS, 7 remaining HOLD. Current cumulative decisions: **147 PASS / 153 HOLD**. [Execution and exact remaining actions](audits/2026-12-09-final/f15-independent-closure.md). The original planning baseline and assignments are preserved below.
+
 Planned December 10, 2026 (America/New_York). **Planning only: 20 original HOLD targets, three parallel workstreams, one integrated content release checkpoint.**
 
-The current legal register remains **134 PASS / 166 HOLD / 0 REVISE out of 300**. The separate state-source ledger remains **728 Conditional / 192 HOLD / 354 PENDING out of 1,274**. Selecting a target is not an acceptance decision or a predicted PASS yield.
+At plan creation, the legal register was **134 PASS / 166 HOLD / 0 REVISE out of 300**. The separate state-source ledger remains **728 Conditional / 192 HOLD / 354 PENDING out of 1,274**. Selecting a target is not an acceptance decision or a predicted PASS yield.
 
-This plan supplements [Final Closure Protocol V2](FINAL_CLOSURE_PROTOCOL_V2.md). [The worklist](closure-worklist-v2.json) remains the execution register and [F14-A4 adjudication](audits/2026-12-09-final/f14-a4-objective-adjudication.json) remains the current legal decision record. [Machine-readable assignments and source pins](f15-combined-closure-plan.json) preserve exact original scopes.
+This plan supplements [Final Closure Protocol V2](FINAL_CLOSURE_PROTOCOL_V2.md). [The worklist](closure-worklist-v2.json) remains the execution register and [F14-A4 adjudication](audits/2026-12-09-final/f14-a4-objective-adjudication.json) was the legal decision record at plan creation. [Machine-readable assignments and source pins](f15-combined-closure-plan.json) preserve exact original scopes.
 
 ## Why this bundle
 
