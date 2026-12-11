@@ -1,14 +1,13 @@
 # Retake Mock B/C acceptance gates
 
-**HOLD — authoring slots only.** The attached manifest reserves 120 slots in each form across 22 competencies, using the existing internal blueprint (26 / 40 / 29 / 25). It is neither a scored exam nor a release. Source references are linked through the candidate rule IDs in the three named source catalogs. Reassess candidate rule eligibility and effective authority before authoring; no implicit approval.
+**AUTHOR PREVIEW — final acceptance HOLD.** Two 120-item forms have been authored and integrated. Internal blueprint: 26 / 40 / 29 / 25, all 22 competencies, 150 minutes each. No official MPJE passing-score equivalence.
 
-| Gate | Evidence required | Status |
+| Gate | Evidence | Status |
 |---|---|---|
-| Blueprint | 120 unique items/form; all 22 competencies | Slots allocated |
-| Novelty | Exact normalized comparison plus human review of similar cases across every exposed bank and B/C | HOLD |
-| Legal review | Independent item-level sign-off, correct and incorrect choices checked against current official authority | HOLD |
-| Quality | Plausible distractors; distinct decisive facts; answer position review | HOLD |
-| Function | Separate first-attempt records, timing, confidence, scoring, backup and resume | HOLD |
-| Deployment | Green CI, reviewed PR, matching public pages and browser tests | HOLD |
+| Blueprint | 120 items each; 22 competencies; 26/40/29/25 | Author check PASS |
+| Novelty | Exact normalized comparison and targeted revisions of similar cases; full semantic and independent review not completed | PARTIAL |
+| Legal accuracy | Existing source-linked catalog and V8 selected current-source additions; independent item-level source and distractor review outstanding | HOLD |
+| Function | Separate A/B/C storage keys, packet fingerprints, timed engine, separate exports; regression tests added | CI verification pending |
+| Deployment | Reviewed PR and matching public pages required | Pending |
 
-Do not manufacture fresh forms from reshuffled learning questions. No authoring-slot count is credited as an available question, practice score or legal validation. Preserve all existing data.
+Do not equate a code test or raw practice score with legal approval or exam readiness. Full USP, unresolved source-specific conflicts and 2027 effective-date recheck remain HOLD. Catalog target: 600 cards and 720 questions; authored as of December 11: 486 cards and 612 questions. Avoid inflating counts with cosmetic variations.

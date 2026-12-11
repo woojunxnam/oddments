@@ -10,3 +10,22 @@ test('deadline persists; no early feedback; confidence and exact choices require
 test('timeout, early finish and unanswered counts',()=>{const s=submit(p,start(p,t),p.questions[0].answer,'sure',t+1);const f=settle(p,s,t+9000001);assert.equal(f.reason,'timeout');assert.equal(f.finishedAt,t+9000000);const r=results(p,f);assert.equal(r.right,1);assert.equal(r.total,120);assert.equal(r.areas.reduce((v,a)=>v+a.unanswered,0),119);assert.equal(finish(p,s,t+2).reason,'early');assert.equal(submit(p,f,['A'],'sure',t+9000002).answers.length,1)});
 test('all answers, exact-match SATA and uncertainty priority',()=>{let s=start(p,t);const idx=p.questions.findIndex(q=>q.type==='SATA');for(const [i,q] of p.questions.entries())s=submit(p,s,i===idx?q.answer.slice(0,-1):q.answer,i===idx?'sure':i===((idx+1)%120)?'guess':'sure',t+i+1);const r=results(p,s);assert.equal(s.reason,'completed');assert.equal(r.right,119);assert.equal(r.review.length,2);assert.equal(r.review[0].priority,0);assert.equal(r.review[1].priority,2)});
 test('first-attempt backup restore and conflicts',()=>{const a=start(p,t),b=submit(p,a,p.questions[0].answer,'sure',t+1);assert.deepEqual(merge(p,a,b),b);assert.throws(()=>merge(p,b,start(p,t+1)));assert.throws(()=>merge(p,b,submit(p,a,p.questions[0].answer,'guess',t+1)));assert.throws(()=>clean(p,{...b,packet:'old'}));assert.throws(()=>merge(p,finish(p,a,t+1),b));assert.notEqual(fingerprint(p),fingerprint({...p,version:'changed'}))});
+
+const forms=['b','c'].map(form=>JSON.parse(fs.readFileSync(new URL('../site/retake/mock-'+form+'-data.json',import.meta.url))));
+test('Mock B/C full packets, all source links, SATA, separate first attempts',()=>{
+ const seen=new Set(p.questions.map(q=>q.stem.toLowerCase().replace(/[^a-z0-9]/g,'')));
+ for(const file of ['diagnostic-data.json','v3-content.json','content.json']){
+  const bank=JSON.parse(fs.readFileSync(new URL('../site/retake/'+file,import.meta.url)));
+  for(const q of bank.questions??[])seen.add((q.stem??q.question??'').toLowerCase().replace(/[^a-z0-9]/g,''));
+ }
+ for(const [index,form] of forms.entries()){
+  assert.equal(validate(form),true);assert.equal(form.questions.length,120);
+  assert.equal(form.questions.filter(q=>q.type==='SATA').length,[9,11][index]);
+  for(const r of form.rules){const [file,id]=r.guide.split('#');const html=fs.readFileSync(new URL('../site/retake/'+file,import.meta.url),'utf8');if(id)assert.ok(html.includes('id="'+id+'"'),r.id);}
+  for(const q of form.questions){const stem=q.stem.toLowerCase().replace(/[^a-z0-9]/g,'');assert.ok(!seen.has(stem),'duplicate '+q.id);seen.add(stem);}
+  let state=start(form,t);assert.throws(()=>results(form,state));assert.throws(()=>clean(p,state));assert.throws(()=>clean(forms[1-index],state));
+  for(const [i,q] of form.questions.entries())state=submit(form,state,q.answer,'sure',t+i+1);
+  assert.equal(results(form,state).right,120);assert.equal(results(form,state).review.length,0);
+  assert.throws(()=>merge(p,start(p,t),state));assert.equal(clean(form,JSON.parse(JSON.stringify(state))).reason,'completed');
+ }
+});
