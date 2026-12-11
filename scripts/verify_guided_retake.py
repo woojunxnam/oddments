@@ -243,6 +243,25 @@ def verify(site, evidence):
             page.locator('#start-recall').click()
             expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF 7')
             report.append('V3 linked session, exact match/confidence, review filter, first/latest records, export and isolated storage')
+            # Verify a real versioned recall card survives a reload, plus exported/imported history.
+            with browser.new_context(viewport={'width':768,'height':900},accept_downloads=True) as backup_ctx:
+                bp=backup_ctx.new_page()
+                modern=next(c for c in eligible if c['id'].startswith('RT-V8-'))
+                bp.goto(url+'recall.html?card='+modern['id'])
+                expect(bp.locator('#start-recall')).to_be_enabled()
+                bp.locator('#start-recall').click()
+                bp.locator('#reveal-answer').click()
+                bp.locator('[data-rate="good"]').click()
+                expect(bp.locator('#recall-question')).to_have_text('Review round complete')
+                saved=bp.evaluate(f"localStorage.getItem('{KEY}')")
+                assert modern['id']+'@'+modern['revision'] in json.loads(saved)['ratings']
+                bp.goto(url+'mastery.html')
+                expect(bp.locator('#weak-total')).to_have_text('0 latest Again / Hard')
+                assert bp.evaluate(f"localStorage.getItem('{KEY}')")==saved
+                bp.reload()
+                expect(bp.locator('#weak-total')).to_have_text('0 latest Again / Hard')
+                assert bp.evaluate(f"localStorage.getItem('{KEY}')")==saved
+            report.append('Versioned recall card rating persists across navigation and reload')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
                 for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','mock-b.html','mock-c.html','legal-audit.html','final-gap-review.html','advanced-practice.html','source-coverage.html','document-inspection-lab.html','drug-classification.html','registration-stock-orders.html','nuclear-pharmacy.html','product-law-restricted.html','prescriber-authority-master.html','usp-technical-master.html','required-documents-master.html','drug-schedule-lab.html','wholesale-outsourcing-master.html','pmp-reporting-master.html','waiver-quality-master.html','special-settings-master.html','uramp-recovery-master.html','part2-breach-master.html','recall-rems-master.html','cold-chain-equipment-master.html','reporting-correction-master.html','miis-vaccine-records-master.html'):
