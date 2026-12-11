@@ -1,0 +1,54 @@
+# UMPJE — Resume checkpoint and remaining-work roadmap
+
+Last verified: 2026-12-11 (America/New_York). This is a durable handoff, not a new legal approval. If the owner says "Continue UMPJE", "UMPJE 계속 진행해줘", or equivalent, start with this file, then read the latest remote README, adjudication and worklist. Do not restart the textbook or rely on this dated snapshot if a later commit exists.
+
+## Current state
+
+- All 29 numbered chapters, Chapter 00 orientation and all 8 appendices have Study Preview drafts. All 300 original learning objectives received partial author review; 162 independently adjudicated PASS, 138 HOLD, 0 REVISE. This is 54% objective closure, not an exam score or predicted readiness.
+- 272 question drafts in 26 canonical packets are frozen and preserved, not formally released by this handoff. Original MA materials remain separate.
+- Current independent batch F16: 15 new PASS from 20 targets (147 → 162). F17: saved candidate evidence for the five F16 residuals, author-only, zero promotions.
+- State ledger: 759 conditional, 168 HOLD, 347 PENDING = 1,274. Twenty propositions have conditional evidence for all thirteen operational adopters; six also cover scheduled Colorado. Recheck current official NABP participation on resume (Colorado scheduled Dec 16, 2026 at this checkpoint).
+- HOLD categories: 7 state-principle candidate, 40 state-variable, 60 mixed, 30 professional-standard, 1 federal. The worklist contains 129 TRIAGE_REQUIRED, 8 SCOPE_INCOMPLETE, 1 SOURCE_BLOCKED among the remaining 138. Generic next-action rows still require exact issue triage; do not claim all 138 have completed independent legal review.
+- F16 recorded integration QA: 119/119, 0 failed. Live deployment of F16 still requires exact verification; latest publication record is pending. The F15 observation is the last recorded verified all-43-assets publication. The [F16 Pages workflow](https://github.com/woojunxnam/oddments/actions/runs/48797978291) was in progress at checkpoint review. No claim of new publication or tests for this documentation-only handoff.
+- Whole-guide status remains HOLD / Study Preview. No formal release or canonical completion flags changed.
+
+## Source of truth and links
+
+- [README](README.md) · [Final acceptance](FINAL_ACCEPTANCE.md) · [Final Closure Protocol V2](FINAL_CLOSURE_PROTOCOL_V2.md) · [Repository instructions](../../AGENTS.md).
+- [F16 independent closure report](audits/2026-12-09-final/f16-independent-closure.md) · [all 300 decisions](audits/2026-12-09-final/f16-objective-adjudication.json) · [state ledger delta](audits/2026-12-09-final/f16-state-evidence-delta.json) · [integration QA](audits/2026-12-09-final/f16-integration-qa.json) · [publication record](audits/2026-12-09-final/f16-publication.json).
+- [F17 author-only residual evidence and English candidate edits](audits/2026-12-09-final/f17-targeted-residual-evidence.md).
+- [Per-ID execution worklist](closure-worklist-v2.json) retains its historical 189-row allocation; current fields contain all 138 HOLDs. [Machine-readable resume plan](resume-plan.json) assigns **every remaining ID exactly once**.
+- [Public Study Preview](https://woojunxnam.github.io/oddments/umpje/). Research branch: umpje-v2-scope-reset; public content: main.
+
+Pinned pre-handoff heads: main `ff79857d8624c93e684998415a249756214a3b1d`; research `1346d5b6ef91d78b9861705425788685e0ac2c1e`. F16 adjudication blobs: main `420e2001c0383d3b9edae04ca43ba19fcdad0676`, research `420e2001c0383d3b9edae04ca43ba19fcdad0676`. Both ledgers were compared on all 300 IDs/titles/scopes/dispositions; both worklists match the 138 HOLD IDs.
+
+## Next execution — compact, non-overlapping batches
+
+This is a proposed execution schedule, not expected PASS yield. Acquire shared evidence once and reuse approved claims. Select a bounded subset within a batch if necessary for quality. The exact ID list and action per batch are in resume-plan.json.
+
+| Batch | Scope | Original HOLD targets | Action |
+|---|---|---:|---|
+| F18 | Prescription validity, dispensing, refills, labels, DUR, counseling and substitution | 29 | Start next |
+| F19 | Controlled substances, PDMP, inventory, records, returns and recalls | 20 | Queued |
+| F20A | Nonsterile and sterile compounding | 25 | Source-gated; acquire USP in parallel |
+| F20B | Hazardous drugs, compounding delegation/labels and hazardous waste | 13 | Source-gated; acquire USP in parallel |
+| F21 | Technology, packaging, storage, institutional stock and privacy | 20 | Queued |
+| F22 | Scope, licensure, Board enforcement, liability and ethics | 25 | Queued |
+| F17-RESIDUAL | Five finite prior residuals | 5 | Targeted review / source gaps |
+| F23-FEDERAL-BLOCKER | MATE statutory ambiguity | 1 | Wait for new controlling authority |
+| Total | All outstanding original objectives | 138 | Exact disjoint partition verified |
+
+Start F18 now on the next request; in parallel pursue authorized USP access, F16 publication verification, and F17 precise residual evidence only where new authority is available. F20 may be delayed by access, so continue F21/F22 if needed. No need to finish F17 before starting F18.
+
+F17 finite issues: Maryland technician unchanged additional oral refill (CH02-U07); Rhode Island product/age reconciliation (CH18-U03); Maryland unexpected resident responsible-pharmacist departure (CH27-U04); AZ/FL/NE/WV home-technician task/location authority (CH28-U06); emergency kit/stock actor, trigger and records, including Maryland controlled overlay (CH29-U02). The F17 packet records concrete new research; verify it independently and keep unresolved claims out of scored material. Other finite residuals in F22 and MATE remain in the worklist.
+
+## Resume procedure on each new session
+
+1. Read AGENTS.md, README, this checkpoint and current authoritative worklist and cumulative adjudication; pin both branch heads. If later commits exist, reconcile them, recalculate counts and skip already resolved objectives.
+2. Select next unresolved shared-authority group from the machine plan. Read exact chapter/appendix anchors and previous evidence. Convert generic HOLDs into specific missing decisions and verify current primary official authorities, including effective dates, exceptions and counterevidence. Retain original scope; no arbitrary all-state survey or unsupported nationalization.
+3. Write beginner-friendly English notes and short original recall variants. Use a distinct reviewer for full original-scope decisions and substantive corrections; if unavailable, save author-only candidate/evidence, no PASS promotion.
+4. Apply approved changes once; update cumulative adjudication, per-ID worklist, applicable separate state-source ledger, source/QA records, README, and this resume plan/pointer. Preserve all previous PASS claims unless material contrary evidence, all 300 frozen IDs/scopes, 272 frozen drafts and unrelated MA material.
+5. Run relevant preservation/build/link checks. Commit research and public content with branch-specific baselines and no force push. Observe exact content commit, Pages workflow and live asset bytes before claiming deployment. Record blockers and the next executable batch in GitHub, even if no new PASS.
+6. Continue until all material core learning objectives, licensed current USP evidence, independent review and final acceptance/publication gates are met. Do not equate partial research, source-cell counts, QA or legal adjudications with whole-guide approval or exam readiness.
+
+This handoff changes scheduling documentation only. It does not change any existing objective disposition, state cell, question, learner HTML, or release approval.

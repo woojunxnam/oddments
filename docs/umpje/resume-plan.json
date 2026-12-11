@@ -1,0 +1,971 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-12-11",
+  "timezone": "America/New_York",
+  "status": "PLANNING_AND_RESUME_ONLY",
+  "repository": "woojunxnam/oddments",
+  "baseline_heads": {
+    "umpje-v2-scope-reset": {
+      "sha": "1346d5b6ef91d78b9861705425788685e0ac2c1e",
+      "tree": "48eed48fd4b3e0de4ff821e6c39bb894b81374ad"
+    },
+    "main": {
+      "sha": "ff79857d8624c93e684998415a249756214a3b1d",
+      "tree": "55ba07c43fccb778c389e9011f6ba640475f1249"
+    }
+  },
+  "current_adjudication": {
+    "path": "docs/umpje/audits/2026-12-09-final/f16-objective-adjudication.json",
+    "main_blob": "420e2001c0383d3b9edae04ca43ba19fcdad0676",
+    "research_blob": "420e2001c0383d3b9edae04ca43ba19fcdad0676",
+    "counts": {
+      "PASS": 162,
+      "HOLD": 138,
+      "REVISE": 0,
+      "total": 300
+    }
+  },
+  "current_state_evidence": {
+    "path": "docs/umpje/v2/adopter-coverage-v4.json",
+    "branch": "umpje-v2-scope-reset",
+    "counts": {
+      "conditional": 759,
+      "HOLD": 168,
+      "PENDING": 347,
+      "total": 1274
+    }
+  },
+  "public_site": "https://woojunxnam.github.io/oddments/umpje/",
+  "publication": {
+    "last_verified_batch": "F15",
+    "f16_content_commit": "18b591369e4f5fe3f59acfab63ae2cf73426de1a",
+    "status": "PENDING_EXACT_CONTENT_COMMIT_AND_LIVE_OBSERVATION",
+    "record": "docs/umpje/audits/2026-12-09-final/f16-publication.json",
+    "actions_url": "https://github.com/woojunxnam/oddments/actions/runs/48797978291"
+  },
+  "worklist": "docs/umpje/closure-worklist-v2.json",
+  "worklist_status": {
+    "TRIAGE_REQUIRED": 129,
+    "SCOPE_INCOMPLETE": 8,
+    "SOURCE_BLOCKED": 1
+  },
+  "preserve": {
+    "original_objectives": 300,
+    "previous_PASS": 162,
+    "frozen_question_drafts": 272,
+    "original_MA_material": true
+  },
+  "next_execution": "F18",
+  "parallel_dependencies": [
+    "F17-RESIDUAL targeted exact-source review",
+    "F20A/F20B authorized USP acquisition",
+    "F16 deployment verification"
+  ],
+  "rules": [
+    "Always read current branch heads, README, latest cumulative adjudication and worklist; this checkpoint is a dated plan, not a replacement ledger. Recompute and filter already-PASS IDs before resuming.",
+    "Follow AGENTS.md and FINAL_CLOSURE_PROTOCOL_V2.md; keep frozen objective scope and all prior reviewed content unless a documented material reason requires reopening.",
+    "Use current official NABP participating-state list, effective-date text and prior source packets; distinguish federal, state-variable, and standards claims. Verify current Colorado start status on resume.",
+    "Perform compact shared-source batches, with distinct author/independent reviewer for substantive changes; if reviewer unavailable, save candidate evidence without awarding PASS.",
+    "Verify preservation, relevant build/QA, both branch writes, and actual Pages bytes before claiming successful publication. Do not represent QA or objective counts as exam readiness.",
+    "At each checkpoint update README and the resume pointer/plan to reflect actual new decisions and next executable targets. Keep historical reports and old baselines; no force push."
+  ],
+  "batches": [
+    {
+      "id": "F18",
+      "title": "Prescription validity, dispensing, refills, labels, DUR, counseling and substitution",
+      "action": "Start here. Read current Chapter 09/11/12/14/16/17 anchors and prior accepted controlled-prescription, oral/refill and product-selection packets. Reuse federal evidence and check only outstanding current-adopter actors, timing, authorization, dispensing, substitution, labels and counseling exceptions; separately review authored changes. Reuse label/record findings in later batches.",
+      "gate": "Ordinary original-scope independent review",
+      "objectives": [
+        {
+          "id": "UMPJE-CH09-U01",
+          "title": "Prescription versus inpatient medication order and authority to issue",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U02",
+          "title": "Prescriber licensure, scope, DEA registration and exemptions",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U04",
+          "title": "Required patient, prescriber, drug, signature and issue-date fields",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U05",
+          "title": "Permitted paper, oral, fax and electronic order routes",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U06",
+          "title": "Authenticity, fraudulent orders, verification and documentation",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U07",
+          "title": "Out-of-state, foreign and veterinarian prescriptions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U08",
+          "title": "Correctable prescription fields versus required new prescription",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U09",
+          "title": "Prescriber authorization, pharmacist documentation and EPCS constraints",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH09-U10",
+          "title": "Quantity or formulation changes and state authority limits",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH11-U10",
+          "title": "Controlled prescription validity: federal boundaries versus state rules",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH11-U11",
+          "title": "Controlled prescription changes and current agency guidance",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH12-U03",
+          "title": "Schedule V and noncontrolled refill rules",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH12-U09",
+          "title": "State quantity, day-supply and expiration rules",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH12-U10",
+          "title": "Emergency supply without prescriber contact, exclusion and documentation",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH12-U11",
+          "title": "Early fill, expired prescriptions, cancellations and documented authorization",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH14-U01",
+          "title": "Patient-specific dispensing label fields and exemptions",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH14-U09",
+          "title": "Auxiliary labels, language access and state-specific label fields",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH14-U10",
+          "title": "Labeling versus prescription content and pharmacy record requirements",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U02",
+          "title": "Prospective DUR screen and medication profile requirements",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U03",
+          "title": "Therapeutic duplication, contraindication, interaction and dose review",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U04",
+          "title": "Clinical intervention, prescriber contact and documentation",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U07",
+          "title": "State counseling obligations for new, refill and transferred prescriptions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U08",
+          "title": "Counseling content, authorized personnel and patient refusal",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH16-U09",
+          "title": "Delivery, remote counseling, accessibility and record requirements",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH17-U05",
+          "title": "State generic substitution authorization and restrictions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH17-U06",
+          "title": "DAW, prescriber prohibition and patient consent",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH17-U07",
+          "title": "Biologic substitution, prescriber communication and records",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH17-U08",
+          "title": "Therapeutic interchange and need for separate authority",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH17-U09",
+          "title": "Label and record consequences of product selection",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "title": "Controlled substances, PDMP, inventory, records, returns and recalls",
+      "action": "Reuse accepted DEA inventory/loss/distribution and PDMP source packets. Resolve current state schedule, query/reporting, records and additional inventory/notification requirements; distinguish quarantine, recalls, reuse, donation and disposal. Coordinate shared storage evidence with F21.",
+      "gate": "Ordinary original-scope independent review",
+      "objectives": [
+        {
+          "id": "UMPJE-CH03-U05",
+          "title": "Expiration, damaged stock, contamination and quarantine triggers",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH10-U06",
+          "title": "State additional schedules and tighter state classification differences",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH10-U10",
+          "title": "Prescription versus retail OTC listed-chemical restrictions",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH13-U08",
+          "title": "Reporting covered drugs, required fields, timing and correction",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH13-U09",
+          "title": "Mandatory query triggers, exemptions and delegation",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH13-U10",
+          "title": "Interstate data sharing and access restrictions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U02",
+          "title": "Recall receipt, affected lot identification and quarantine",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U03",
+          "title": "Patient notification, documentation and completion of recall",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U04",
+          "title": "Return to stock versus patient-returned medication",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U06",
+          "title": "Institutional unopened or unit-dose medication reuse conditions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U07",
+          "title": "Donation, drug repository programs and product exclusions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U08",
+          "title": "Expired, damaged, recalled and counterfeit drug handling",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH19-U09",
+          "title": "Controlled returns and destruction pathway cross-reference",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH21-U08",
+          "title": "State controlled-substance registrations and practice authority",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH22-U06",
+          "title": "State additional inventory triggers including ownership or manager change",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH22-U11",
+          "title": "Prescription, inventory, invoice and loss-report record reconciliation",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH22-U12",
+          "title": "State longer retention periods and additional logs",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH23-U09",
+          "title": "Suspicious orders, authorized trading partners and separate DSCSA duties",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH24-U04",
+          "title": "Documentation of discrepancies, breakage and non-reportable events",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH24-U05",
+          "title": "State board, law-enforcement and other notification obligations",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F20A",
+      "title": "Nonsterile and sterile compounding",
+      "action": "Obtain authorized current USP <795>/<797> and revision/effective-date information; compare operative adoption and existing FDA 503A/503B/labeling sources. Verify all retained conditions, BUD tables, facilities, competency, testing, records and quality claims; align A06 and chapter recall material.",
+      "gate": "Current authorized USP text and applicable state adoption; independent technical review. If source unavailable, record precise blocker and proceed to F21/F22 rather than stall.",
+      "objectives": [
+        {
+          "id": "UMPJE-CH04-U10",
+          "title": "Compounding versus manufacturing, repackaging or preparation under approved labeling",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH04-U11",
+          "title": "Federal exemptions do not resolve state facility authorization",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U01",
+          "title": "Scope of nonsterile compounding and designated person duties",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U02",
+          "title": "Initial and ongoing training, qualification and competency documentation",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U03",
+          "title": "Designated workspace, sanitation, equipment and balance suitability",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U04",
+          "title": "Ingredient acceptance, storage and quality requirements",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U05",
+          "title": "Water activity and formulation categories",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U06",
+          "title": "Default and extended BUD decision tables with conditions",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U07",
+          "title": "Master formulation and compounding records: required fields",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U08",
+          "title": "Packaging, preparation labels and storage instructions",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U09",
+          "title": "Release checks, complaints, recalls and quality assurance",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH05-U10",
+          "title": "Record retention and state adoption or more specific requirements",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U01",
+          "title": "CSP scope, immediate-use pathway and preparation per approved labeling",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U02",
+          "title": "Category 1, 2 and 3 distinctions and eligibility",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U03",
+          "title": "PEC, SEC, segregated areas, ISO classification and pressure relationships",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U04",
+          "title": "Cleaning, disinfection, sporicidal application and frequency",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U05",
+          "title": "Hand hygiene, garbing and aseptic workflow",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U06",
+          "title": "Initial qualification, media fills, gloved fingertip sampling and requalification",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U07",
+          "title": "Air, surface and environmental monitoring and corrective actions",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U08",
+          "title": "Facility certification, recertification and documentation",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U09",
+          "title": "CSP BUD by category, processing, sterility testing and temperature",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U10",
+          "title": "Sterility, endotoxin and other release testing and failure responses",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U11",
+          "title": "Master formula, compounding records, labels and traceability",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U12",
+          "title": "Transport, storage, complaints, recalls and quality management",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH06-U13",
+          "title": "Responsible personnel, permitted delegated tasks and state adoption",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F20B",
+      "title": "Hazardous drugs, compounding delegation/labels and hazardous waste",
+      "action": "Reuse F20A and current USP <800>/<825> as applicable, NIOSH, EPA, DEA and operative adoption. Resolve delegated roles, compounded labels/BUD, exposure/engineering/PPE, storage, waste and records; align appendices.",
+      "gate": "Authorized current standards for technical claims; no promotion from FAQ or old excerpts alone.",
+      "objectives": [
+        {
+          "id": "UMPJE-CH02-U10",
+          "title": "Compounding and medication administration delegation conditions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U03",
+          "title": "Occupational exposure, exposure control and emergency response responsibilities",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U04",
+          "title": "Hazardous-drug list, assessment of risk and alternative handling eligibility",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U05",
+          "title": "Receipt, unpacking, transport and segregated storage",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U06",
+          "title": "C-PEC, C-SEC, engineering controls and pressure",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U07",
+          "title": "PPE and handling of dosage forms, including closed-system transfer devices",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U08",
+          "title": "Competency, designated person, requalification and documentation",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U09",
+          "title": "Deactivation, decontamination, cleaning and disinfection",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U10",
+          "title": "Spill response, exposure reporting and medical surveillance distinctions",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U11",
+          "title": "Waste segregation, disposal and hazardous pharmaceutical waste interaction",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH07-U12",
+          "title": "Radiopharmaceutical preparation and USP 825 scope (supporting topic)",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH14-U08",
+          "title": "Compounded preparation label and BUD cross-reference to Chapters 5–6",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH24-U12",
+          "title": "EPA hazardous pharmaceutical waste and DEA compliance intersection",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "title": "Technology, packaging, storage, institutional stock and privacy",
+      "action": "Reuse F16 technology/access and F17 emergency-stock packets plus F18 label and F19 stock records. Verify central fill, electronic records/security, ADS, barcode checking, packaging, temperature, delivery and kit conditions. Separate federal, guidance, professional-standard and state-specific elements.",
+      "gate": "Obtain authorized storage/packaging standards when materially required; do not assume CDC guidance is a state mandate.",
+      "objectives": [
+        {
+          "id": "UMPJE-CH08-U10",
+          "title": "State privacy protections, retention and federal preemption",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH15-U05",
+          "title": "Unit-dose, unit-of-use and multiple-drug compliance packaging",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH15-U06",
+          "title": "Repackaging expiration or BUD and appropriate container selection",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH15-U07",
+          "title": "Repackaging records, lot traceability, label and quality checks",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH15-U08",
+          "title": "Reusable containers, original packaging and storage constraints",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U01",
+          "title": "Electronic pharmacy records, access control and data integrity",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U03",
+          "title": "Fax, electronic transmission and transcription verification",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U04",
+          "title": "Central fill versus shared processing, permitted tasks and contracts",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U05",
+          "title": "Central fill controlled prescription and dispensing records",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U07",
+          "title": "Automated dispensing systems, loading, access and accountability",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U08",
+          "title": "Barcode or automated product checking and final-check authority",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U09",
+          "title": "Downtime, backups, audit trails and record retrievability",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH28-U10",
+          "title": "Electronic data sharing, privacy, security and required documentation",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U05",
+          "title": "Temperature categories and product-specific storage conditions",
+          "scope": "PROFESSIONAL_STANDARD",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U06",
+          "title": "Cold chain monitoring, excursions and quarantine",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U07",
+          "title": "Refrigerator/freezer logs, calibration and appropriate storage equipment",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U08",
+          "title": "Expired, damaged, recalled and segregated stock management",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U09",
+          "title": "Receipt, transportation, delivery and protection from contamination",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U10",
+          "title": "Sanitation, pest control, premises and equipment maintenance",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH29-U11",
+          "title": "Emergency kits, institutional access and inventory safeguards",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "title": "Scope, licensure, Board enforcement, liability and ethics",
+      "action": "Reuse F14 CPA, personnel and F16 facility records; verify specific authority/limitations, license and CE status, discipline/reporting, liability, QA protections and ethical versus legal requirements. CH01-U03/U08 and CH20-U08 retain their finite prior blockers; resolve separately without delaying unrelated IDs.",
+      "gate": "Ordinary original-scope independent review",
+      "objectives": [
+        {
+          "id": "UMPJE-CH01-U01",
+          "title": "Professional scope: dispensing, prescribing, administration and clinical judgment",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH01-U02",
+          "title": "Authority of pharmacists versus prescribers and other professionals",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH01-U03",
+          "title": "Collaborative practice agreement formation, parties and written terms",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH01-U05",
+          "title": "Independent pharmacist prescribing: indications and authority pathways",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH01-U06",
+          "title": "Patient assessment, test ordering, therapy initiation and modification",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH01-U08",
+          "title": "Refusal, professional judgment, referral and continuity of care",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH01-U09",
+          "title": "Public health and emergency authorizations versus ordinary scope",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH20-U05",
+          "title": "Inspection scope, required records and lawful response",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH20-U08",
+          "title": "Disciplinary actions, sanctions, hearings and appeal process",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH20-U09",
+          "title": "Mandatory reporting of licensee conduct, impairment or criminal events",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH20-U10",
+          "title": "Federal-state interaction and application of stricter compatible obligations",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U01",
+          "title": "Negligence elements: duty, breach, causation and damages",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U02",
+          "title": "Professional standard of care and malpractice versus adverse outcome",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U03",
+          "title": "Vicarious liability and employer or employee responsibilities",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U04",
+          "title": "Civil, criminal and administrative consequences of pharmacy conduct",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U05",
+          "title": "Medication errors, patient notification and documentation",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U06",
+          "title": "State quality assurance reporting, confidentiality and protections",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U07",
+          "title": "Informed consent, confidentiality and professional boundaries",
+          "scope": "STATE_PRINCIPLE_CANDIDATE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH25-U08",
+          "title": "Ethical duties versus enforceable requirements and conflicts of interest",
+          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U02",
+          "title": "Initial license, internship hours and examination requirements",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U03",
+          "title": "License transfer, endorsement and jurisdiction-specific conditions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U04",
+          "title": "Renewal cycles, CE categories, accreditation and proof",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U05",
+          "title": "Inactive, expired, suspended and reinstated license distinctions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U08",
+          "title": "Specialty permissions and professional qualification renewals",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        },
+        {
+          "id": "UMPJE-CH26-U09",
+          "title": "Reporting contact changes, disciplinary history and other disclosures",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "TRIAGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "id": "F17-RESIDUAL",
+      "title": "Five finite prior residuals",
+      "action": "Read the saved F17 evidence and F16 distinct review; independently review the exact candidate corrections and seek only missing authoritative evidence. No repeated generic state surveys. Park unanswered Board/statutory interpretation questions until new evidence; no Board outreach claimed.",
+      "gate": "Exact operative authority and distinct reviewer; none of the five has yet been promoted.",
+      "objectives": [
+        {
+          "id": "UMPJE-CH02-U07",
+          "title": "Who may accept, enter, transcribe and clarify prescription orders",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH18-U03",
+          "title": "Patient age, vaccine type, routes, orders and protocol restrictions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH27-U04",
+          "title": "PIC qualifications, appointment, replacement and notice",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH28-U06",
+          "title": "Remote processing, telepharmacy, remote supervision and site authorization",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        },
+        {
+          "id": "UMPJE-CH29-U02",
+          "title": "After-hours, emergency, institutional and authorized access exceptions",
+          "scope": "STATE_VARIABLE",
+          "worklist_substatus": "SCOPE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "id": "F23-FEDERAL-BLOCKER",
+      "title": "MATE statutory ambiguity",
+      "action": "Use the F13 MATE blocker report. Reopen only for a new controlling statutory correction, applicable decision or current DEA implementation clarifying the pharmacy-graduate alternative; do not repeat exhausted older FAQ searches.",
+      "gate": "Source-blocked; no unsupported memorization rule.",
+      "objectives": [
+        {
+          "id": "UMPJE-CH21-U09",
+          "title": "MATE Act training and applicable registrant exemptions",
+          "scope": "FEDERAL",
+          "worklist_substatus": "SOURCE_BLOCKED"
+        }
+      ]
+    }
+  ],
+  "partition_check": {
+    "unique_ids": 138,
+    "exact_match_to_current_HOLD": true,
+    "overlap": 0
+  }
+}
