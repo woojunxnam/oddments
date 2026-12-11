@@ -54,6 +54,14 @@ Study emphasis is 35% dispensing, 35% operations, 20% pharmacist practice and 10
 
 [MASTER_PLAN.md](MASTER_PLAN.md) records the comprehensive January 2027 coverage, source-family checklist, rule-level learning standard, priorities, readiness criteria and batch sequence. It supersedes the earlier proposed execution ordering where different; the implemented-content and verification records above remain historical facts. The plan is not a completed site upgrade.
 
+## Guided study V2 — first implementation (2026-12-11)
+
+- [Study path](../../site/retake/study.html): seven available sessions, next unreviewed session, learning goals, daily routine, weekly plan and local review marks.
+- [Recall lab](../../site/retake/recall.html): 82 prompts (79 eligible self-ratings; 3 reference-only). Due/new/all filters, reveal, Again/Hard/Good, skip, separate local backup and revision-aware progress. Not scored diagnostic items.
+- [Packaging safety](../../site/retake/packaging-safety.html): selected PPPA, OTC labeling, tamper evidence and Massachusetts planner policy. See [source evidence](packaging-recall-evidence.md).
+- [Coverage map](../../site/retake/coverage.html): all 22 competency destinations with partial/reference-only states, not a complete audit.
+- See [guided-study implementation](guided-study-v2.md) for references, verification and next work. Existing ten-question labeling quiz and learner namespace unchanged. No root homepage link.
+
 ## Next execution
 
 1. Use the first labeling set to collect actual errors/uncertainty; a read checkbox is not mastery.
