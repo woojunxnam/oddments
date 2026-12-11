@@ -31,3 +31,6 @@ Official 247 CMR 8 and 4 complete extracted PDFs retrieved; screenshots 8 pages 
 
 ## Implementation
 All sources keyed to rule IDs, scopes, references and recall prompts. Card and guide anchors validated during authoring. New material is separate from existing baseline and recall history. Study path integration and workflow tests follow separately.
+
+## Integration
+21 sessions; 290 recall prompts (283 rated-eligible; 7 source comparison). First 227 cards checked for exact JSON-object preservation; prior diagnostic and labeling packet untouched. Added R5 master reference and updated 22-code map. Independent legal review and actual workflow/publication verification still separate.
