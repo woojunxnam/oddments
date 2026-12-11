@@ -62,11 +62,18 @@ Study emphasis is 35% dispensing, 35% operations, 20% pharmacist practice and 10
 - [Coverage map](../../site/retake/coverage.html): all 22 competency destinations with partial/reference-only states, not a complete audit.
 - See [guided-study implementation](guided-study-v2.md) for references, verification and next work. Existing ten-question labeling quiz and learner namespace unchanged. No root homepage link.
 
+## R1 — initial required-information ledger and baseline (2026-12-11)
+
+- [Master requirement tables](../../site/retake/master-tables.html): 60 stable rule IDs, source/subsection, actor, scope, legal distinction and document comparison. Samples all 22 competencies; not a complete legal inventory.
+- [Baseline diagnostic](../../site/retake/diagnostic.html): 60 original questions (10/10/20/20; 52 SBA and 8 SATA), confidence required, no answers until all 60 submitted, three 20-item blocks, area and rule-level review. Author-checked preview, not independently approved. Local version-specific first attempt and backup isolated from older history.
+- Study path includes baseline step 0 and master tables. Prior 10 scored labeling items and 82 recall prompts remain intact.
+- [R1 evidence](r1-baseline-evidence.md): legal source and assessment limitations. Full curriculum, independently reviewed bank and unseen final assessments remain pending.
+
 ## Next execution
 
 1. Use the first labeling set to collect actual errors/uncertainty; a read checkbox is not mastery.
 2. The first packaging and removable-cell extension is now available. Complete PPPA, OTC/manufacturer labels, patient information, product-selection specifics, facility lifecycle clocks and current USP-specific BUD boundaries. Resolve policy/regulation issues before scoring them.
-3. Build the broad diagnostic (10 Licensure/Personnel, 10 Pharmacist Practice, 20 Dispensing, 20 Operations), using fresh legal decisions and reserving genuinely unseen cases for later assessment.
+3. Use the initial 60-item baseline; independently review legal interpretations and distractors before treating the bank as final. Extend the rule ledger and reserve genuinely unseen cases for final assessments.
 4. Improve only the relevant existing MA guide when a gap or error is demonstrated; retain source history and Korean original links.
 5. Group subsequent work into dispensing, operations, compounding, and personnel/practice maintenance. Check January effective-date changes before the exam.
 
