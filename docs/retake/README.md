@@ -1,0 +1,55 @@
+# Massachusetts MPJE — January 2027 retake
+
+Created: December 11, 2026. Public route: https://woojunxnam.github.io/oddments/retake/
+
+## Owner direction and teaching design
+
+The owner requested a dedicated `retake` page, with no new link from the main homepage. The January 2027 exam target uses the pre-March-2027 MPJE blueprint. Keep UMPJE separate and resumable from its existing checkpoint.
+
+The owner’s general post-exam style feedback was that questions felt direct, especially required information and additions on prescription labels. Prior feedback also emphasized prescription-order elements, roles/qualifications, training, renewal and certificates; Form H felt relatively similar. These are personal impressions, not a measured exam-topic distribution. No actual examination wording or reconstructed items are stored or used.
+
+Follow the existing `docs/STUDY_EDITORIAL_GUIDE.md`: approximately 70% direct knowledge, 25% short application and 5% integrated application across personal practice. This does not override the fixed specifications of prior forms. English lessons/questions; Korean explanation can be supplied in conversation or linked original notes.
+
+## Available now
+
+- Standalone responsive blue study hub, four-week plan and status of planned modules.
+- Labeling lesson: statutory baseline, broader Board checklist, document distinctions, selected required additions, precise exceptions, citations and official source dates.
+- Ten original labeling checks, IDs `MA-RETAKE-LABEL-001` through `010`, with complete option rationales.
+- SBA and exact-match SATA practice grading; required confidence selection.
+- Immutable first-attempt history within each question revision; separate latest-attempt review list.
+- Incorrect and uncertain-correct review; personal reason/takeaway.
+- Local progress, JSON backup/restore and CSV export. New namespace: `oddments.mpje.retake.v1`.
+
+The 60-question broad diagnostic and new unseen full-length assessments are **planned, not built**. The first labeling set is focused educational practice, not a substitute for either.
+
+## Source and publication boundary
+
+Publication is explicitly authorized by the owner’s request to create and use this GitHub page. New retake material is source-checked educational practice with a bounded AI cross-check; it is not admitted to the canonical `RELEASED` corpus and does not change existing independent-review or release requirements. Existing IDs, audit histories, homepage, original notes, questions and browser namespaces remain unchanged.
+
+Read `labeling-evidence.md` for exact legal source scope and source conflicts. Current complete USP text was not independently inspected. The Board’s March 2026 published checklist is identified as Board guidance, and the statutory baseline is not presented as the only applicable labeling requirement. No pass probability or psychometric calibration is claimed.
+
+Personal scores from prior exams are not published. The browser starts empty, and answers/notes are stored locally. No analytics, backend, remote score collection or device synchronization was added. The standalone route is public; absence of a homepage link is not access control.
+
+## Maintaining the page
+
+`site/retake/content.json` is the labeling packet. `scripts/build_retake.py` computes question revision hashes and builds the three static pages. Do not hand-edit the generated page text. A substantive question change creates a new revision; historical attempts stay in backups but do not count toward the revised question’s current score.
+
+```bash
+python scripts/build_retake.py
+python scripts/build_retake.py --check
+python scripts/verify_retake.py
+python scripts/publish_practice.py --output /tmp/mpje-retake-public-site
+python scripts/check_study_hub.py --site /tmp/mpje-retake-public-site
+```
+
+The existing publisher copies `site/retake/` without a builder or navigation change. The existing Pages workflow triggers on `site/**`. Meaningful checks cover keys/rationales, static links and anchors, unchanged homepage, scoring, confidence, reload, backup, blocked storage, no-JavaScript reading and mobile overflow. See `verification.md` for observations, not assumed outcomes.
+
+## Next execution
+
+1. Use the first labeling set to collect actual errors/uncertainty; a read checkbox is not mastery.
+2. Expand the labeling track to compliance packages, unit-dose/removable cells, patient information and the relevant exact BUD/USP boundaries.
+3. Build the broad diagnostic (10 Licensure/Personnel, 10 Pharmacist Practice, 20 Dispensing, 20 Operations), using fresh legal decisions and reserving genuinely unseen cases for later assessment.
+4. Improve only the relevant existing MA guide when a gap or error is demonstrated; retain source history and Korean original links.
+5. Group subsequent work into dispensing, operations, compounding, and personnel/practice maintenance. Check January effective-date changes before the exam.
+
+Progress must distinguish drafted/published/source-checked material from the learner’s demonstrated recall. Do not make UMPJE HOLD closure or a full audit of every archived MA item a prerequisite for the next focused lesson.
