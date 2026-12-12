@@ -3,8 +3,8 @@
   "date": "2026-12-12",
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
-  "stage": "V10-A1",
-  "next": "V10-A2 — source census and atomic requirement ledger pilot (247 CMR + c.13 + c.112/c.94C linked scope; inventory all source families before claiming completeness); reconcile legacy 33 chapters/306 sections and rule registry to stable units.",
+  "stage": "V10-A2",
+  "next": "Continue V10-A2: first verify PR #305 fix CI and baseline; extend c.13 linked conditions and source census (c.112, c.94C then remaining families); then A3 legacy item/card-to-rule reconciliation. Do not claim all source contents taught.",
   "stages": [
     {
       "id": "V10-A1",
@@ -25,8 +25,9 @@
     {
       "id": "V10-A2",
       "title": "Full source census and atomic requirement ledger",
-      "status": "NEXT",
-      "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text."
+      "status": "IN_PROGRESS",
+      "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
+      "evidence": "107 statute headings indexed; all 5 c.13 source texts read, 38 candidate proposition rows saved in census/ma13.json; full atomic/source-family census open."
     },
     {
       "id": "V10-A3",
@@ -54,7 +55,7 @@
     }
   ],
   "openBlockers": [
-    "Q2 snapshot PR #305 not yet merged at start of plan work; do not equate it with main or deployed Pages.",
+    "PR #305 Q2 initial browser CI #49001279635 failed because returning from ?note= deep link left query in URL and reload reopened the note. Fix commit fbd2fcf4d805d938ded3e89bffd0618211fc587b clears only note parameter when returning to catalog, retains initialization direct links, adds explicit prior-history/storage and catalog checks. JS syntax parsed; exact-head browser re-run pending. Do not merge failed/unverified learner build.",
     "All 45 prior legal crosswalk flags inherited; no closures claimed.",
     "Full authorized current USP standards access unresolved; broad Title 21/USP index scope must be censused and relevance explicitly justified.",
     "Source-date/legal conflicts and independent acceptance remain open.",
@@ -69,7 +70,9 @@
       "All 124 existing 247 CMR section entries link to valid sets and topic candidates",
       "All 15 official 247 chapter IDs and four official 105 chapter headings indexed",
       "All 22 pre-2027 NABP competency codes have at least one planned topic",
-      "Existing data read-only; no notes, question bank or learner history changed"
+      "Existing data read-only; no notes, question bank or learner history changed",
+      "All 107 official statute heading entries across named ranges assigned to existing stable units or repeal-indexed disposition; no duplicate IDs.",
+      "All five c.13 texts read; 38 initial source-specific proposition rows linked, no independent acceptance."
     ],
     "counts": {
       "chapters": 9,
@@ -81,8 +84,13 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 0,
-      "verifiedCompleteChapters": 0
+      "atomicRequirements": 38,
+      "verifiedCompleteChapters": 0,
+      "statuteHeadings": 107,
+      "repealedStatuteHeadings": 5,
+      "atomicRequirementsAccepted": 0,
+      "fullAtomicDenominatorEstablished": false,
+      "c13SourceTextsRead": 5
     },
     "chapterStats": [
       {
@@ -159,5 +167,27 @@
       }
     ]
   },
-  "updateRule": "After each batch update this file and append dated checkpoint to README/progress log. A stage may be checked off only with evidence and explicit PASS/FAIL/HOLD/NOT_TESTED; preserve prior records. Read this and curriculum before starting any new task. Do not claim full completion from counts, headings, or deployment."
+  "updateRule": "After each batch update this file and append dated checkpoint to README/progress log. A stage may be checked off only with evidence and explicit PASS/FAIL/HOLD/NOT_TESTED; preserve prior records. Read this and curriculum before starting any new task. Do not claim full completion from counts, headings, or deployment.",
+  "history": [
+    {
+      "date": "2026-12-12",
+      "stage": "V10-A2",
+      "result": "STARTED",
+      "statuteHeadingCounts": {
+        "13": 5,
+        "112": 50,
+        "94C": 52
+      },
+      "pilotCandidateRows": 38,
+      "sourceTextsRead": 5,
+      "qa": "Owner/unique/source mapping checks passed; source-specific self-review only; independent and final coverage pending.",
+      "baselineFix": {
+        "pr": 305,
+        "sha": "fbd2fcf4d805d938ded3e89bffd0618211fc587b",
+        "previousRun": 49001279635,
+        "status": "PATCH_COMMITTED_CI_PENDING"
+      },
+      "next": "Continue V10-A2: first verify PR #305 fix CI and baseline; extend c.13 linked conditions and source census (c.112, c.94C then remaining families); then A3 legacy item/card-to-rule reconciliation. Do not claim all source contents taught."
+    }
+  ]
 }

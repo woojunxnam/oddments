@@ -30,3 +30,7 @@ The user asked for source-equivalent study notes: do not hide a material excepti
 
 ## Initial state
 `curriculum.json` contains 22 mapped reference entries, 124 preexisting 247 CMR section-title records, four 105 CMR index titles and existing legacy asset mapping. There is no new verified atomic row yet. A2 creates and populates machine-readable per-source census files and atomic rows incrementally under this directory (or a documented canonical data location). Track census-denominator completeness; do not publish an invented 100%. A2 first proves the schema with one bounded source batch, then expands. Preserve prior S1–S3/Q2 coverage ledgers and all unresolved flags, and cite them as leads rather than independent acceptance.
+
+## First census example
+
+[census/ma13.json](census/ma13.json) is the first source-specific pilot, not an accepted complete legal unit. Maintain and extend its IDs rather than recreating a parallel ledger. Its 38 rows include scope and numeric qualifiers; distinguish source-text read, legal review, teaching and publication. See progress.json for status.
