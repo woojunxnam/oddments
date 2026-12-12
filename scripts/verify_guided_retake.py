@@ -175,6 +175,25 @@ def verify(site, evidence):
             expect(page.locator('#mock-explanations details')).to_have_count(120)
             assert page.evaluate(f"localStorage.getItem('{KEY}')")==before
             report.append('Mock timer, confidence gate, reload, timeout and source-linked feedback')
+            # B and C use separate storage keys, packet fingerprints and answer records.
+            a_record=page.evaluate("localStorage.getItem('oddments.mpje.retake.mock-a.v1')")
+            for letter in ('b','c'):
+                page.goto(url+'mock-'+letter+'.html')
+                expect(page.locator('#mock-start')).to_be_enabled()
+                page.locator('#mock-start').click()
+                expect(page.locator('#mock-position')).to_have_text('Question 1 of 120')
+                expect(page.locator('#mock-results')).to_be_hidden()
+                page.locator('#mock-options input').first.check()
+                page.locator('input[name="confidence"][value="sure"]').check()
+                page.locator('#mock-submit').click()
+                expect(page.locator('#mock-position')).to_have_text('Question 2 of 120')
+                page.reload()
+                expect(page.locator('#mock-position')).to_have_text('Question 2 of 120')
+                expect(page.locator('#mock-results')).to_be_hidden()
+                assert page.evaluate("key => JSON.parse(localStorage.getItem(key)).answers.length", 'oddments.mpje.retake.mock-'+letter+'.v1')==1
+            assert page.evaluate("localStorage.getItem('oddments.mpje.retake.mock-a.v1')")==a_record
+            report.append('Mock B/C separate first-attempt storage, scoring and reload')
+
             # V3 distinction practice: disposable state, exact-match grading, confidence, local isolation.
             v3=json.loads((site/'retake/v3-content.json').read_text())
             page.goto(url+'advanced-practice.html?session=S25')
@@ -222,11 +241,30 @@ def verify(site, evidence):
             expect(page.locator('#recall-filter')).to_have_value('S29')
             expect(page.locator('#start-recall')).to_be_enabled()
             page.locator('#start-recall').click()
-            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF 7')
+            expect(page.locator('#recall-counter')).to_contain_text('PROMPT 1 OF '+str(sum(c['session']=='S29' for c in eligible)))
             report.append('V3 linked session, exact match/confidence, review filter, first/latest records, export and isolated storage')
+            # Verify a real versioned recall card survives a reload, plus exported/imported history.
+            with browser.new_context(viewport={'width':768,'height':900},accept_downloads=True) as backup_ctx:
+                bp=backup_ctx.new_page()
+                modern=next(c for c in eligible if c['id'].startswith('RT-V8-'))
+                bp.goto(url+'recall.html?card='+modern['id'])
+                expect(bp.locator('#start-recall')).to_be_enabled()
+                bp.locator('#start-recall').click()
+                bp.locator('#reveal-answer').click()
+                bp.locator('[data-rate="good"]').click()
+                expect(bp.locator('#recall-question')).to_have_text('Review round complete')
+                saved=bp.evaluate(f"localStorage.getItem('{KEY}')")
+                assert modern['id']+'@'+modern['revision'] in json.loads(saved)['ratings']
+                bp.goto(url+'mastery.html')
+                expect(bp.locator('#weak-total')).to_have_text('0 latest Again / Hard')
+                assert bp.evaluate(f"localStorage.getItem('{KEY}')")==saved
+                bp.reload()
+                expect(bp.locator('#weak-total')).to_have_text('0 latest Again / Hard')
+                assert bp.evaluate(f"localStorage.getItem('{KEY}')")==saved
+            report.append('Versioned recall card rating persists across navigation and reload')
             for width in (390,768,1440):
                 page.set_viewport_size({'width':width,'height':900})
-                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','legal-audit.html','final-gap-review.html','advanced-practice.html','source-coverage.html','document-inspection-lab.html','drug-classification.html','registration-stock-orders.html','nuclear-pharmacy.html','product-law-restricted.html'):
+                for route in ('index.html','study.html','recall.html?session=S01','packaging-safety.html','coverage.html','prescription-changes.html','controlled-pathways.html','patient-information.html','restricted-sales.html','facility-lifecycle.html','inspection-quality.html','stock-and-disposal.html','shared-and-institutional.html','compounding-law.html','fda-supply-safety.html','personal-licensure.html','personnel-authority.html','immunization-prescribing.html','collaboration-counseling-privacy.html','mastery.html','mock.html','mock-b.html','mock-c.html','legal-audit.html','final-gap-review.html','advanced-practice.html','source-coverage.html','document-inspection-lab.html','drug-classification.html','registration-stock-orders.html','nuclear-pharmacy.html','product-law-restricted.html','prescriber-authority-master.html','usp-technical-master.html','required-documents-master.html','drug-schedule-lab.html','wholesale-outsourcing-master.html','pmp-reporting-master.html','waiver-quality-master.html','special-settings-master.html','uramp-recovery-master.html','part2-breach-master.html','recall-rems-master.html','cold-chain-equipment-master.html','reporting-correction-master.html','miis-vaccine-records-master.html'):
                     page.goto(url+route)
                     page.wait_for_load_state('networkidle')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),(width,route)
