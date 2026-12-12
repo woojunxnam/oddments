@@ -13,3 +13,30 @@ Built December 12, 2026 from the Board MPJE review sheet dated November 5, 2026.
 ## Pilot limitations
 
 Only 9.00's subsection titles have been inventoried; other official reference families need a full census. No fixed total question claim before scope is inventoried. The 60 items are a separate learning bank, not additions to the Retake 720 or new readiness mocks. Short answer rationales summarize the decisive rule; option-specific explanations and broader cross-source review remain improvement targets. No mid-round resume or backup import in this pilot; export is available, and completed rounds persist in local storage. Browser/mobile validation is pending.
+
+
+## Master development roadmap — December 12, 2026
+
+Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5, 2026 official review list and NABP pre-March 1, 2027 competency statements. Real exam: 120 selected-response questions, 150 minutes, adaptive delivery. Our practice is not adaptive or psychometrically calibrated. Official area weights 22% / 33% / 24% / 21%.
+
+| Stage | Scope | Status |
+|---|---|---|
+| S1-A | 247 CMR 9.01–9.08 | Source-specific sets authored; residual requirement map open |
+| S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Pending |
+| S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Pending |
+| S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Pending |
+| S2 | 247 CMR 2,3,4,6,8 | Pending |
+| S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
+| S4 | MGL 13,112,94C and linked statutes | Pending |
+| S5 | 105 CMR 700–722 and PMP | Pending |
+| S6 | Board policies, DCP circulars, medical prescriber guidelines | Pending |
+| S7 | CSA, DEA Parts 1300–1321, pharmacist manual crosswalk | Pending |
+| S8 | FDCA, FDA, PPPA, PDMA, patient materials, REMS, recalls | Pending |
+| S9 | USP, compounding and hazardous drugs | Full-text access HOLD |
+| S10 | Cross-law mixed assessment, independent acceptance and deployment | Pending |
+
+Each stage: inventory operative requirements and exceptions; map exact sources and dates; author 20-item rounds and option-specific rationales; map to NABP competency; distinguish state/federal overlap; validate every key and option; run static/unit/browser QA; mark unresolved sources HOLD; publish only author previews until independently approved.
+
+## S1-A output
+
+80 added SBA items (4 sets), 140 total in 7 sets. Eight of 25 regulation section titles link to sets; this is **section availability, not verified legal coverage**. All previous Speed Run questions and keys preserved. New questions have question-level source, competency and four rationales. S1-A target map and residuals: site/retake/speed-run/coverage-s1a.json. Source-specific policy/regulation differences remain flagged. Visual source check of Board 2024-01 p.3 failed; indexed text was available, but independent visual check remains pending. Future exam mode (no feedback until end, 25-minute target for 20 items), SATA, mid-round resume, backup import and mobile/browser QA remain pending. 
