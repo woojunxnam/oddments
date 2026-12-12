@@ -86,3 +86,7 @@ S3-B release regression: initial catalog/scoring CI passed, mobile browser check
 ## S3-C — December 12, 2026
 
 Five sets / 100 items (68 SBA, 32 SATA), 54 sets / 1,080 cumulative (775 SBA, 305 SATA), all 11 new section titles linked, 15/15 CMR chapters. All previous 980 questions and revision IDs preserved. All 11 physical pages of published 13/16 PDFs read visually and in text; duplicate 13.05 continuations, conflicting paragraph numbering, stale references and obsolete separate-business wording tracked. 243 CMR 2.12 relevant pages checked; 2019 advisory, current nuclear application and §24B½/¾ crosswalk distinguish PharmD grandfather, experience equivalence, 30-day extension and comorbidity scope; direct images for advisory/checklist unavailable. No new unsupported blanket exemptions or federal radiation authority. Full atomic requirement census, federal/state crosswalk and independent legal acceptance HOLD. `site/retake/speed-run/coverage-s3c.json`. Incremental release after targeted QA; S4 statutes next.
+
+## Q1 — Note-first learning and question-quality gate
+
+54 focused English study notes (268 rule bullets), 11 substantive question replacements, same 1,080 active items. See study_aids/retake-speed-run-quality-standard.md. Five purpose-only sections remain mapped as unscored context. 43 unaffected set revisions preserved; 11 revised sets retain earlier history under old revision keys. Full legal and item-level review remains open.

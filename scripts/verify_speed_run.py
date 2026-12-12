@@ -39,6 +39,28 @@ def main():
                 overflow = page.evaluate("""() => ({actual: document.documentElement.scrollWidth, viewport: window.innerWidth, offenders: Array.from(document.querySelectorAll('main *')).filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.right > window.innerWidth + 1; }).slice(0, 12).map(el => ({tag:el.tagName, id:el.id, className:String(el.className), text:(el.textContent || '').slice(0,100)}))})""")
                 assert overflow["actual"] <= overflow["viewport"] + 1, f"Catalog horizontal overflow: {overflow}"
             page.set_viewport_size({"width": 390, "height": 844})
+            page.locator("#chapter-filter").select_option(packet["chapter"])
+            expect(page.locator("#sets .sr-card")).to_have_count(sum(s["chapter"] == packet["chapter"] for s in DATA["sets"]))
+            page.locator("#chapter-filter").select_option("")
+            page.locator("#topic-search").fill("Emergency kits")
+            expect(card).to_have_count(1)
+            card.get_by_role("button", name="Study Notes", exact=True).click()
+            expect(page.locator("#note")).to_be_visible()
+            expect(page.locator("#note-title")).to_have_text(DATA["studyNotes"][packet["id"]]["title"])
+            expect(page.locator("#note-content a").first).to_have_attribute("href", DATA["sources"][DATA["studyNotes"][packet["id"]]["rules"][0]["source"]]["url"])
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Study note mobile overflow"
+            page.locator("#note-back").click()
+            page.locator("#topic-search").fill("")
+            expect(page.locator("#sets .sr-card")).to_have_count(len(DATA["sets"]))
+            revised = next(s for s in DATA["sets"] if s.get("previousRevisions"))
+            old_key = revised["id"] + "@" + revised["previousRevisions"][0]
+            legacy = {"schema":1,"sets":{old_key:{"firstFull":{"right":17}}},"exams":{}}
+            page.evaluate("(value) => localStorage.setItem('oddments.mpje.speed-run.v1', JSON.stringify(value))", legacy)
+            page.reload()
+            old_card = page.locator("#sets .sr-card").filter(has=page.get_by_role("heading", name=revised["title"], exact=True))
+            expect(old_card).to_contain_text("Earlier revision retained")
+            expect(old_card).to_contain_text("learning first 17/20")
+            expect(old_card).to_contain_text("Learning not yet attempted")
             def select(question, choices):
                 expect(page.locator("#stem")).to_have_text(question["stem"])
                 for choice in choices:
