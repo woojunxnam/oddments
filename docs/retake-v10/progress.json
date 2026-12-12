@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "Continue V10-A2: first verify PR #305 fix CI and baseline; extend c.13 linked conditions and source census (c.112, c.94C then remaining families); then A3 legacy item/card-to-rule reconciliation. Do not claim all source contents taught.",
+  "next": "V10-A2 — continue source census. Complete c.13 cross-reference/effective-date verification and linked requirement conditions; then c.112 and c.94C operative clauses, 105 CMR, policies, DEA/FDA/USP and remaining families. Check live preview deployment before UI migration; proceed to A3 after census gate.",
   "stages": [
     {
       "id": "V10-A1",
@@ -55,7 +55,7 @@
     }
   ],
   "openBlockers": [
-    "PR #305 Q2 initial browser CI #49001279635 failed because returning from ?note= deep link left query in URL and reload reopened the note. Fix commit fbd2fcf4d805d938ded3e89bffd0618211fc587b clears only note parameter when returning to catalog, retains initialization direct links, adds explicit prior-history/storage and catalog checks. JS syntax parsed; exact-head browser re-run pending. Do not merge failed/unverified learner build.",
+    "PR #305 targeted Speed Run QA passed after deep-note return fix (#49003197365); merged main 6ce31f62b8ac0d2a9322de041672f48223a9dc53; main catalog verified 1,080 items and 54 notes. Broader QA and public Pages payload not yet verified.",
     "All 45 prior legal crosswalk flags inherited; no closures claimed.",
     "Full authorized current USP standards access unresolved; broad Title 21/USP index scope must be censused and relevance explicitly justified.",
     "Source-date/legal conflicts and independent acceptance remain open.",
@@ -188,6 +188,27 @@
         "status": "PATCH_COMMITTED_CI_PENDING"
       },
       "next": "Continue V10-A2: first verify PR #305 fix CI and baseline; extend c.13 linked conditions and source census (c.112, c.94C then remaining families); then A3 legacy item/card-to-rule reconciliation. Do not claim all source contents taught."
+    },
+    {
+      "date": "2026-12-12",
+      "stage": "V10-A2",
+      "result": "BASELINE_TARGETED_QA_PASS_AND_MERGED",
+      "pr": 305,
+      "fix": "fbd2fcf4d805d938ded3e89bffd0618211fc587b",
+      "targetedCI": 49003197365,
+      "mergeCommit": "6ce31f62b8ac0d2a9322de041672f48223a9dc53",
+      "mainCatalog": {
+        "sets": 54,
+        "questions": 1080,
+        "notes": 54
+      },
+      "pagesRun": {
+        "id": 49003513087,
+        "status": "pending",
+        "conclusion": null
+      },
+      "publicVerification": "PENDING",
+      "next": "V10-A2 — continue source census. Complete c.13 cross-reference/effective-date verification and linked requirement conditions; then c.112 and c.94C operative clauses, 105 CMR, policies, DEA/FDA/USP and remaining families. Check live preview deployment before UI migration; proceed to A3 after census gate."
     }
   ]
 }
