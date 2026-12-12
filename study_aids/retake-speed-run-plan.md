@@ -25,7 +25,9 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Authored; dedicated browser/Node CI PASS at 1855580; independent review open |
 | S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Authored; dedicated Speed Run QA PASS #48979285453; independent review open |
 | S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Author-stage complete; full independent acceptance and site-wide QA open |
-| S2 | 247 CMR 2,3,4,6,8 | Pending |
+| S2-A | 247 CMR 2,3,4 | Author-stage 100 questions; residuals open |
+| S2-B | 247 CMR 6 | Pending |
+| S2-C | 247 CMR 8 | Pending |
 | S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
 | S4 | MGL 13,112,94C and linked statutes | Pending |
 | S5 | 105 CMR 700–722 and PMP | Pending |
@@ -56,3 +58,7 @@ Added 100 S1-D items and 20 earlier-gap review items. 22 sets / 440 total (340 S
 ### Navigation follow-up
 
 Added the existing site's common dock stylesheet and script once to all 26 changed Retake HTML pages from base PR #302, two additional generated pages, the Speed Run page and the Retake generator. No original notes or question history changed; base PR #302 remains separate. Also verified hold source IDs and updated the previously failed naloxone screenshot note. Dedicated and whole-site CI must confirm the correction.
+
+## S2-A — December 12, 2026
+
+Five 20-question sets, 100 new items (75 SBA, 25 SATA), 27 sets/540 cumulative (415 SBA, 125 SATA). All 14 section titles across 2.00/3.00/4.00 link to direct items. Original 440 items/revisions unchanged. Current published 3.00 (effective Jan 9, 2025), 2017 4.00 and revised Sep 4, 2025 CE policy used; 2024 draft not treated as law. Official text retrieved; several screenshots unavailable (see coverage-s2a.json). Source-specific immunization CE, specialty-site scope, CE documentation retention, and deficient-CE submission-channel discrepancies flagged. Raw mock correctness is not an official MPJE score. S2-B/C remain open. All 27 remaining Retake HTML pages found missing dock markers were corrected in b86572c; combined preview branch now includes full Retake navigation correction. Latest CI must verify site-wide release; do not represent as deployed. Previous dedicated S1-D QA #48981121652 passed at e7d55ac. Pure JS tests executed for all 540 items; new UI JS syntax parsed. No change to earlier question banks.
