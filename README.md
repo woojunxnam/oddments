@@ -6,6 +6,10 @@
 
 [Open the personal study hub](https://woojunxnam.github.io/oddments/). **Learn** is the shared English/Korean topic index; **Practice** links Forms A–H and supplemental practice; **Review** links existing memorization and review tools; **Archive** preserves earlier banks and original readers. The original root quiz workspace is at `site/legacy.html`. Old root `?set`, `?question` and `?seed` links redirect to it with parameters intact. Existing engines, IDs and browser storage remain separate. See [personal study preferences](docs/STUDY_EDITORIAL_GUIDE.md).
 
+## MA MPJE Retake — V10 full-reading textbook
+
+[Master plan](docs/retake-v10/README.md) · [Checkpoint](docs/retake-v10/progress.json) · [Curriculum and source map](docs/retake-v10/curriculum.json) · [Requirement ledger contract](docs/retake-v10/REQUIREMENT_LEDGER.md). Stable nine-chapter organization; source-first, complete plain-English teaching; planning and census status separate from legal release.
+
 ## Uniform MPJE (UMPJE) — separate English study book
 
 [Open UMPJE Study Notes](https://woojunxnam.github.io/oddments/umpje/) · [Project README and chapter order](docs/umpje/README.md) · [MA-only comparison notes](https://woojunxnam.github.io/oddments/umpje/ma-comparisons.html)

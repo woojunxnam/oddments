@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "activePlan": "docs/retake-v10/README.md",
+  "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
+  "stage": "V10-A2",
+  "next": "V10-A2 — continue source census. Complete c.13 cross-reference/effective-date verification and linked requirement conditions; then c.112 and c.94C operative clauses, 105 CMR, policies, DEA/FDA/USP and remaining families. Check live preview deployment before UI migration; proceed to A3 after census gate.",
+  "stages": [
+    {
+      "id": "V10-A1",
+      "title": "Canonical curriculum and initial source/asset mapping",
+      "status": "PASS_PLANNING_ONLY",
+      "evidence": "curriculum.json validation; 22 source entries, 124 CMR section records, 22 competency codes, 41 sessions, 54 sets.",
+      "done": [
+        "Read Board review sheet all three pages",
+        "Read repository MA governance and UMPJE skill adaptations",
+        "Map existing content, chapter structure and source families",
+        "Validate mapping references and counts"
+      ],
+      "limits": [
+        "No atomic requirement coverage or new teaching validation",
+        "No changes to study UI or question bank"
+      ]
+    },
+    {
+      "id": "V10-A2",
+      "title": "Full source census and atomic requirement ledger",
+      "status": "IN_PROGRESS",
+      "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
+      "evidence": "107 statute headings indexed; all 5 c.13 source texts read, 38 candidate proposition rows saved in census/ma13.json; full atomic/source-family census open."
+    },
+    {
+      "id": "V10-A3",
+      "title": "Legacy rule reconciliation and note/assessment gap baseline",
+      "status": "PENDING",
+      "gate": "Map each legacy note/card/question and canonical rule to actual requirement(s); flag duplicate, conflicts, missing prerequisites and unauthorized sources; preserve legacy IDs."
+    },
+    {
+      "id": "V10-B",
+      "title": "Study hub and canonical navigation",
+      "status": "PENDING",
+      "gate": "Nine chapters, subtopic anchors, four learning actions, one source library, search, preserved URLs/storage, mobile/keyboard QA."
+    },
+    {
+      "id": "V10-C",
+      "title": "Full explanatory notes and practice by chapter",
+      "status": "PENDING",
+      "gate": "Every applicable atomic rule source-checked, taught, independently reviewed as required, and mapped to assessment or documented context. Chapter-level incremental preview release; no full-complete claim until gate passes."
+    },
+    {
+      "id": "V10-D",
+      "title": "Progress, integrated assessment, effective-date check and release",
+      "status": "PENDING",
+      "gate": "Complete applicability dispositions, resolved material HOLDs, full note-only answerability and independent review, storage/route and live payload validation; final exam-date recheck."
+    }
+  ],
+  "openBlockers": [
+    "PR #305 targeted Speed Run QA passed after deep-note return fix (#49003197365); merged main 6ce31f62b8ac0d2a9322de041672f48223a9dc53; main catalog verified 1,080 items and 54 notes. Broader QA and public Pages payload not yet verified.",
+    "All 45 prior legal crosswalk flags inherited; no closures claimed.",
+    "Full authorized current USP standards access unresolved; broad Title 21/USP index scope must be censused and relevance explicitly justified.",
+    "Source-date/legal conflicts and independent acceptance remain open.",
+    "No verified atomic completeness denominator until census."
+  ],
+  "validation": {
+    "status": "PASS_PLANNING_ONLY",
+    "checks": [
+      "9 unique chapter IDs and all stable unit IDs",
+      "All 41 legacy sessions and 54 Speed Run sets assigned exactly one primary owner; related links resolve",
+      "All 22 Board-listed link entries (split statutes and PPI links) assigned candidate chapters",
+      "All 124 existing 247 CMR section entries link to valid sets and topic candidates",
+      "All 15 official 247 chapter IDs and four official 105 chapter headings indexed",
+      "All 22 pre-2027 NABP competency codes have at least one planned topic",
+      "Existing data read-only; no notes, question bank or learner history changed",
+      "All 107 official statute heading entries across named ranges assigned to existing stable units or repeal-indexed disposition; no duplicate IDs.",
+      "All five c.13 texts read; 38 initial source-specific proposition rows linked, no independent acceptance."
+    ],
+    "counts": {
+      "chapters": 9,
+      "units": 60,
+      "sessions": 41,
+      "sets": 54,
+      "questions": 1080,
+      "boardEntries": 22,
+      "cmr247Headings": 124,
+      "cmr105Headings": 4,
+      "competencies": 22,
+      "atomicRequirements": 38,
+      "verifiedCompleteChapters": 0,
+      "statuteHeadings": 107,
+      "repealedStatuteHeadings": 5,
+      "atomicRequirementsAccepted": 0,
+      "fullAtomicDenominatorEstablished": false,
+      "c13SourceTextsRead": 5
+    },
+    "chapterStats": [
+      {
+        "id": "C01",
+        "title": "Licensure, Personnel & Regulatory Authority",
+        "units": 7,
+        "primarySessions": 3,
+        "primarySets": 12,
+        "primaryQuestionCount": 240
+      },
+      {
+        "id": "C02",
+        "title": "Drug Classification & Restricted Products",
+        "units": 4,
+        "primarySessions": 3,
+        "primarySets": 1,
+        "primaryQuestionCount": 20
+      },
+      {
+        "id": "C03",
+        "title": "Prescribers & Prescription Requirements",
+        "units": 5,
+        "primarySessions": 3,
+        "primarySets": 1,
+        "primaryQuestionCount": 20
+      },
+      {
+        "id": "C04",
+        "title": "Dispensing, Labels & Patient-Facing Distribution",
+        "units": 8,
+        "primarySessions": 7,
+        "primarySets": 8,
+        "primaryQuestionCount": 160
+      },
+      {
+        "id": "C05",
+        "title": "Patient Care & Pharmacist Services",
+        "units": 6,
+        "primarySessions": 3,
+        "primarySets": 6,
+        "primaryQuestionCount": 120
+      },
+      {
+        "id": "C06",
+        "title": "Controlled Registration, Supply, Inventory & Reporting",
+        "units": 8,
+        "primarySessions": 6,
+        "primarySets": 5,
+        "primaryQuestionCount": 100
+      },
+      {
+        "id": "C07",
+        "title": "Pharmacy Facilities & Operations",
+        "units": 9,
+        "primarySessions": 9,
+        "primarySets": 15,
+        "primaryQuestionCount": 300
+      },
+      {
+        "id": "C08",
+        "title": "Compounding & Specialty Pharmacy",
+        "units": 8,
+        "primarySessions": 3,
+        "primarySets": 6,
+        "primaryQuestionCount": 120
+      },
+      {
+        "id": "C09",
+        "title": "Product Safety, FDA & Patient Privacy",
+        "units": 5,
+        "primarySessions": 4,
+        "primarySets": 0,
+        "primaryQuestionCount": 0
+      }
+    ]
+  },
+  "updateRule": "After each batch update this file and append dated checkpoint to README/progress log. A stage may be checked off only with evidence and explicit PASS/FAIL/HOLD/NOT_TESTED; preserve prior records. Read this and curriculum before starting any new task. Do not claim full completion from counts, headings, or deployment.",
+  "history": [
+    {
+      "date": "2026-12-12",
+      "stage": "V10-A2",
+      "result": "STARTED",
+      "statuteHeadingCounts": {
+        "13": 5,
+        "112": 50,
+        "94C": 52
+      },
+      "pilotCandidateRows": 38,
+      "sourceTextsRead": 5,
+      "qa": "Owner/unique/source mapping checks passed; source-specific self-review only; independent and final coverage pending.",
+      "baselineFix": {
+        "pr": 305,
+        "sha": "fbd2fcf4d805d938ded3e89bffd0618211fc587b",
+        "previousRun": 49001279635,
+        "status": "PATCH_COMMITTED_CI_PENDING"
+      },
+      "next": "Continue V10-A2: first verify PR #305 fix CI and baseline; extend c.13 linked conditions and source census (c.112, c.94C then remaining families); then A3 legacy item/card-to-rule reconciliation. Do not claim all source contents taught."
+    },
+    {
+      "date": "2026-12-12",
+      "stage": "V10-A2",
+      "result": "BASELINE_TARGETED_QA_PASS_AND_MERGED",
+      "pr": 305,
+      "fix": "fbd2fcf4d805d938ded3e89bffd0618211fc587b",
+      "targetedCI": 49003197365,
+      "mergeCommit": "6ce31f62b8ac0d2a9322de041672f48223a9dc53",
+      "mainCatalog": {
+        "sets": 54,
+        "questions": 1080,
+        "notes": 54
+      },
+      "pagesRun": {
+        "id": 49003513087,
+        "status": "pending",
+        "conclusion": null
+      },
+      "publicVerification": "PENDING",
+      "next": "V10-A2 — continue source census. Complete c.13 cross-reference/effective-date verification and linked requirement conditions; then c.112 and c.94C operative clauses, 105 CMR, policies, DEA/FDA/USP and remaining families. Check live preview deployment before UI migration; proceed to A3 after census gate."
+    }
+  ]
+}
