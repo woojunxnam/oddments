@@ -1,0 +1,37 @@
+name: Retake Speed Run QA
+on:
+  pull_request:
+    paths:
+      - 'site/retake/speed-run/**'
+      - 'scripts/test_speed_run.mjs'
+      - 'scripts/verify_speed_run.py'
+      - '.github/workflows/retake-speed-run-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'site/retake/speed-run/**'
+      - 'scripts/test_speed_run.mjs'
+      - 'scripts/verify_speed_run.py'
+      - '.github/workflows/retake-speed-run-qa.yml'
+permissions:
+  contents: read
+jobs:
+  speed-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Catalog and scoring tests
+        run: node scripts/test_speed_run.mjs
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise isolated browser
+        run: python scripts/verify_speed_run.py
