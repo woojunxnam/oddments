@@ -28,7 +28,9 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | S2-A | 247 CMR 2,3,4 | Author-stage 100 questions; residuals open |
 | S2-B | 247 CMR 6 | Author-stage 100 questions; residuals open |
 | S2-C | 247 CMR 8 | Author-stage 100 questions; residuals open |
-| S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
+| S3-A | 247 CMR 7,11,21 | Author-stage 120 questions; residuals open |
+| S3-B | 247 CMR 10,14,15,20 | Pending |
+| S3-C | 247 CMR 13,16 | Pending |
 | S4 | MGL 13,112,94C and linked statutes | Pending |
 | S5 | 105 CMR 700–722 and PMP | Pending |
 | S6 | Board policies, DCP circulars, medical prescriber guidelines | Pending |
@@ -70,3 +72,7 @@ Five new 20-item sets (100 questions: 65 SBA, 35 SATA); 32 sets / 640 cumulative
 ## S2-C — December 12, 2026
 
 Five 20-item sets, 100 new items (68 SBA, 32 SATA); 37 sets / 740 cumulative (548 SBA, 192 SATA). All eight section titles in 247 CMR 8.00 linked to direct items; six of 15 CMR chapters now have sets. All previous 640 items and revision IDs preserved. All six regulation pages and four Policy 2026-02 pages checked in text and images; scope policy text and pages 5–6, intern hours guidance, and indexed Policy 2023-11 and vaccine policy introduction checked. Preserve distinct statutory/policy vaccine, expired out-of-state credential, and Schedule II ADD/transport paths. Policy 2026-02 supersedes 2024-03. Independent acceptance, complete nested coverage and full 105 CMR/PREP/ADD crosswalks remain open. S2 author-stage complete; S3 next. Structural JS assertions run before commit; remote CI and public deployment pending. `site/retake/speed-run/coverage-s2c.json`.
+
+## S3-A — December 12, 2026
+
+Six sets / 120 items (78 SBA, 42 SATA) added; 43 sets / 860 cumulative (626 SBA, 234 SATA). All 29 new section titles mapped; 9/15 chapters now linked. Previous 740 items and revision IDs preserved. All 17 regulation PDF pages and both loss policy pages visually inspected, including retries; §36A/B/C/E, c.94C §§7,12, current Board outsourcing application page, FDA registration and DSCSA records checked. Older statutory MCSR cycles, nonresident MCSR eligibility, printed cross-references and ambiguous incoming ownership application clock logged without unsupported interpretation. Full federal and statutory crosswalks and independent review remain open. Direct eCFR blocked this turn. `site/retake/speed-run/coverage-s3a.json`. Pure JS engine checks before commit; latest CI and public deployment pending. S3-B next.
