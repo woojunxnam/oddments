@@ -54,6 +54,8 @@ def main():
             expect(page.locator("#note")).to_be_visible()
             expect(page.locator("#note-title")).to_have_text(DATA["studyNotes"][packet["id"]]["title"])
             page.locator("#note-back").click()
+            expect(page.locator("#catalog")).to_be_visible()
+            assert page.evaluate("!new URLSearchParams(location.search).has('note')"), "Returning to topics must clear the deep-note URL"
             page.locator("#topic-search").fill("")
             expect(page.locator("#sets .sr-card")).to_have_count(len(DATA["sets"]))
             revised = next(s for s in DATA["sets"] if s.get("previousRevisions"))
@@ -61,6 +63,9 @@ def main():
             legacy = {"schema":1,"sets":{old_key:{"firstFull":{"right":17}}},"exams":{}}
             page.evaluate("(value) => localStorage.setItem('oddments.mpje.speed-run.v1', JSON.stringify(value))", legacy)
             page.reload()
+            expect(page.locator("#catalog")).to_be_visible()
+            expect(page.locator("#sets .sr-card")).to_have_count(len(DATA["sets"]))
+            assert page.evaluate("(key) => JSON.parse(localStorage.getItem('oddments.mpje.speed-run.v1')).sets[key].firstFull.right", old_key) == 17
             old_card = page.locator("#sets .sr-card").filter(has=page.get_by_role("heading", name=revised["title"], exact=True))
             expect(old_card).to_contain_text("Earlier revision retained")
             expect(old_card).to_contain_text("learning first 17/20")
