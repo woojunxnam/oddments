@@ -1,0 +1,26 @@
+# Skill adaptation — MA MPJE Retake V10
+
+Checked repository snapshot `e2c3b6769bbca8fadece7ffd43b06c44d20da03d` on 2026-12-12. Read root `AGENTS.md`: it explicitly governs UMPJE only, so we do not apply its jurisdiction/UMPJE numbering as MA instructions. Adapt its relevant editorial and review methods; MA source, audit, release and exam-specific rules control. This is an adaptation of the repository's existing research, not a new installation or a claim that external skill files were independently re-fetched today.
+
+## Repository references read
+- [MA study editorial preferences](../STUDY_EDITORIAL_GUIDE.md): concise consequential recall, actor/role/limits/required fields; flexible direct/application/integrated mix.
+- [MA question authoring](../QUESTION_AUTHORING_STANDARD.md), [source-use](../SOURCE_USE_POLICY.md), [audit workflow](../AUDIT_WORKFLOW.md), [release policy](../RELEASE_POLICY.md): official sources, fresh cases, family deduplication, current-hash independent legal/realism evidence, no protected or commercial question paraphrases, release gate unchanged.
+- [UMPJE note style](../umpje/NOTE_STYLE_GUIDE.md), [Phase 2D public skill research](../umpje/SKILL_RESEARCH_PHASE2D.md), [exam preparation](../umpje/EXAM_PREPARATION_STANDARD.md), [six-lens backward design](../umpje/EXAM_BACKWARD_DESIGN.md), [authoring and verification](../umpje/AUTHORING_AND_VERIFICATION.md), [study preview verification](../umpje/VERIFICATION_STANDARD_V1_2.md): use reader-first prose, concise recall with full conditions, forward/backward legal coverage, source/version status and independent review. UMPJE state-generalizations/other-state numbers are not MA law.
+- [Current Speed Run quality standard](../../study_aids/retake-speed-run-quality-standard.md) (Q2 snapshot in PR #305; if not yet merged, read pinned branch): no low-transfer title/identifier questions, preserve revision history.
+
+## Relevant public writing/design skills already researched in the repository (use principles, not code)
+
+| Skill reference | Application in V10 | Excluded |
+|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer/blob/main/SKILL.md) | Remove filler and needless repetition; preserve exact qualifiers. | AI detector avoidance, fictional voice, arbitrary phrasing restrictions. |
+| [SugarMGP/study.skill](https://github.com/SugarMGP/study.skill/blob/main/SKILL.md) | Concrete pharmacy situation first; define unfamiliar terms, one concept at a time, worked examples. | New viewer/platform, forced format or progress schema. |
+| [Jellypod lecture-to-study-guide](https://github.com/Jellypod-Inc/school-skills/blob/main/skills/lecture-to-study-guide/SKILL.md) | Meaningful definitions, source connections, optional recall and answer reveals. | Required diagram/glossary/question quota. |
+| [mcollina documentation](https://github.com/mcollina/skills/blob/main/skills/documentation/SKILL.md) | Separate readable complete explanation from searchable lookup reference without hiding essential law. | Fragmenting every concept across many documentation types. |
+| [SkillMedev study-system](https://github.com/SkillMedev/skills/blob/main/skills/study-system/SKILL.md) | Specific retrieval prompts, connect mistakes to misunderstood legal conditions. | Replacing existing learner progress/storage or adding scheduling system blindly. |
+| [Scibly learning-objectives](https://github.com/scibly-dev/skills/blob/main/skills/learning-objectives/SKILL.md) | Observable legal decisions, prerequisite knowledge, scope and criteria. | Treating numbers/mandatory facts as trivia or arbitrary mastery thresholds. |
+| [Scibly assessment-design](https://github.com/scibly-dev/skills/blob/main/skills/assessment-design/SKILL.md) | Plausible near-miss distractors, comparable length, all-choice explanations, note-to-item alignment. | Importing fixed format incompatible with existing MA engines or exam goals. |
+| [Anthropic socratic-drill](https://github.com/anthropics/claude-for-legal/blob/main/law-student/skills/socratic-drill/SKILL.md) | One-fact variation, explain the controlling boundary, optional guided recall. | Adversarial tone, refusal to teach, law-school assumptions. |
+| [Scibly content-editing](https://github.com/scibly-dev/skills/blob/main/skills/content-editing/SKILL.md) | Remove fragmentation, explain missing prerequisites, check claims and flow. | Unchecked fixed length/style rules or reducing legal completeness. |
+| [Microsoft building-accessible-ui](https://github.com/microsoft/a11y-llm-eval/blob/main/config/skills/building-accessible-ui/SKILL.md) | Semantic headings/labels, keyboard focus and mobile reflow with actual tests. | Blindly importing another stack; numeric accessibility claims use W3C rather than skill summaries. |
+
+Do not execute external scripts or install every public skill. These are workflow references and not legal authorities or proof of educational effectiveness. Use the adapted instructions from repository research; if adopting additional skills later, read exact file, verify license/scope, record source, date, applied ideas, and excluded instructions. Preserve existing repository instructions and original content. For actual implementation, use the established GitHub branch/PR/diff/QA/deployment workflow; unrelated plugins are not needed for this planning-only change.
