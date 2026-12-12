@@ -20,3 +20,6 @@ Screened 1,080 stems/targets for obvious low-transfer prompts; 11 targeted rewri
 ## Release checks
 
 Validate all note/source links and question/revision preservation, exact answer keys, mobile browser note flow, filters, learning/exam and prior-revision storage behavior. Merge only after targeted QA; Pages deployment and actual public payload verification separately. Next S4-A: substantive c.13 Board rules, not section-title recall.
+
+## Q2 extension
+Six additional rewrites after targeted official source checks. Total 17 replaced, 1,063 unchanged, 14 revised sets. 54 integrated note packets, 276 rule bullets, direct link to each note, open crosswalks visible in note. No full option-level audit claimed. Maintain this quality standard for S4 and later.

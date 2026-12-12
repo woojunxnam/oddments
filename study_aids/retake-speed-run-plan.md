@@ -90,3 +90,6 @@ Five sets / 100 items (68 SBA, 32 SATA), 54 sets / 1,080 cumulative (775 SBA, 30
 ## Q1 — Note-first learning and question-quality gate
 
 54 focused English study notes (268 rule bullets), 11 substantive question replacements, same 1,080 active items. See study_aids/retake-speed-run-quality-standard.md. Five purpose-only sections remain mapped as unscored context. 43 unaffected set revisions preserved; 11 revised sets retain earlier history under old revision keys. Full legal and item-level review remains open.
+
+## Q2 — applied decisions and note enhancements
+Six more bare-reference or paragraph-number questions replaced, including emergency CII quantity, faxed/deleted EPCS, setting-specific dispensing and facility/security exceptions. Total revised 17 of 1,080 in 14 sets; no new question padding. Original items and revisions preserved; existing 54 note packets retained and expanded to 276 cited rules, with direct links and source-map crosswalk disclosures. Exact source recheck of 105 CMR 721.010/.020(G)/.060(B), 247 CMR 9.04/9.19/9.21. All note-to-question anchors and engine validation executed; browser CI required. Author preview only.

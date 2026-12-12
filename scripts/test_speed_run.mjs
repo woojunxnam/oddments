@@ -25,10 +25,13 @@ for(const [ch,n] of [['10.',8],['14.',1],['15.',3],['20.',7]])assert.equal(d.s2S
 
 for(const [ch,n] of [['13.',6],['16.',5]])assert.equal(d.s2Sections.filter(u=>u.section.startsWith(ch)).length,n);
 
-// Q1 study notes and revisions: every active set has a matching, cited note.
+// Q1–Q2 study notes and revisions: every active set has a matching, cited note.
 assert.equal(Object.keys(d.studyNotes).length,d.sets.length);
-assert.equal(d.quality.changed,11);assert.equal(d.progress.noteOnlyPurposeSections,5);
+assert.equal(d.quality.changed,17);assert.equal(d.progress.noteOnlyPurposeSections,5);
 for(const s of d.sets){const n=d.studyNotes[s.id];assert.ok(n.title&&n.intro&&n.trap&&n.example);assert.equal(n.basisRevision,s.revision);assert.ok(n.rules.length>=4);for(const r of n.rules){const q=s.questions.find(q=>q.id===r.questionId);assert.ok(q&&r.text&&d.sources[r.source]?.url);assert.equal(r.citation,q.section);assert.equal(r.source,q.source||s.source);}}
-assert.equal(d.sets.filter(s=>s.previousRevisions?.length).length,11);assert.equal(d.s2Sections.filter(s=>s.status==='NOTE_ONLY_CONTEXT').length,5);
+assert.equal(d.sets.filter(s=>s.previousRevisions?.length).length,14);assert.equal(d.s2Sections.filter(s=>s.status==='NOTE_ONLY_CONTEXT').length,5);
 assert.ok(!d.sets.flatMap(s=>s.questions).some(q=>/^(what does 247 CMR \d+\.00 (principally regulate|establish)|what process is principally described by 247 CMR|what is the primary purpose of 247 CMR|what is the purpose of 4\.00)/i.test(q.stem)));
-console.log('Q1 note coverage, source anchors, revised-item history and low-value title screen passed');
+console.log('Q2 note coverage, source anchors, revised-item history and low-value title screen passed');
+
+assert.equal(Object.values(d.studyNotes).reduce((n,s)=>n+s.rules.length,0),276);
+assert.ok(!d.sets.flatMap(s=>s.questions).some(q=>/^(which Massachusetts regulation is expressly referenced for emergency Schedule II|which sets of 9\.04 paragraphs|to which Massachusetts regulation does the definition of electronically transmitted prescription)/i.test(q.stem)));

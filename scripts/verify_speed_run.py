@@ -48,7 +48,11 @@ def main():
             expect(page.locator("#note")).to_be_visible()
             expect(page.locator("#note-title")).to_have_text(DATA["studyNotes"][packet["id"]]["title"])
             expect(page.locator("#note-content a").first).to_have_attribute("href", DATA["sources"][DATA["studyNotes"][packet["id"]]["rules"][0]["source"]]["url"])
+            expect(page.get_by_role("link", name="Direct link to this note")).to_have_attribute("href", "?note=" + packet["id"])
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Study note mobile overflow"
+            page.get_by_role("link", name="Direct link to this note").click()
+            expect(page.locator("#note")).to_be_visible()
+            expect(page.locator("#note-title")).to_have_text(DATA["studyNotes"][packet["id"]]["title"])
             page.locator("#note-back").click()
             page.locator("#topic-search").fill("")
             expect(page.locator("#sets .sr-card")).to_have_count(len(DATA["sets"]))

@@ -402,6 +402,11 @@
       "title": "Acts of 2000 Chapter 381 — Nuclear pharmacy",
       "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2000/Chapter381",
       "edition": "Approved 2001-01-04; statutory independent/separate wording removed; checked 2026-12-12"
+    },
+    "cmr721Q2": {
+      "title": "105 CMR 721.000 — Standards for Prescription Format and Security in Massachusetts",
+      "url": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
+      "edition": "Published 2024-09-27; official pages 2–4 text and images checked 2026-12-12 for 721.010, .020(G), .060(B)(1)-(3); full crosswalk pending S5."
     }
   },
   "sets": [
@@ -946,7 +951,7 @@
       "source": "cmr9",
       "guide": "../dispensing.html",
       "scope": "Source-specific regulation questions. The overlapping 14-day regulation and 30-day Policy 2023-04 continuity-of-care pathways require separate review; do not generalize either number.",
-      "revision": "2026-12-12-r1",
+      "revision": "2026-12-12-quality-r2",
       "checked": "2026-12-12",
       "status": "SOURCE_SPECIFIC_AUTHOR_PREVIEW",
       "targetSeconds": 600,
@@ -1057,29 +1062,36 @@
         },
         {
           "id": "ma247-9-04-05",
-          "section": "9.04(5)",
-          "target": "Emergency CII source",
-          "stem": "Which Massachusetts regulation is expressly referenced for emergency Schedule II dispensing?",
+          "section": "721.060(B)(1)-(3); 247 CMR 9.04(5)",
+          "target": "Emergency CII quantity and documentation",
+          "stem": "A physician calls in a Schedule II prescription during an emergency that meets applicable state and federal emergency criteria. The patient needs two days of medication until the emergency ends, but the physician requests a 30-day supply. What is the pharmacist's appropriate response?",
           "options": [
             {
               "id": "A",
-              "text": "105 CMR 721.000."
+              "text": "Limit the quantity to what is adequate for the emergency period and immediately document the oral authorization; satisfy all applicable follow-up requirements.",
+              "rationale": "Emergency supply is limited to the emergency period; an oral order must be immediately recorded and other state and federal duties still apply."
             },
             {
               "id": "B",
-              "text": "105 CMR 720.000."
+              "text": "Dispense all 30 days because the prescriber orally authorized them.",
+              "rationale": "The emergency exception limits quantity."
             },
             {
               "id": "C",
-              "text": "247 CMR 14.00."
+              "text": "Dispense a fixed seven-day supply regardless of actual emergency duration.",
+              "rationale": "A follow-up deadline is not a blanket authorized quantity."
             },
             {
               "id": "D",
-              "text": "247 CMR 21.00."
+              "text": "Wait until the follow-up prescription arrives before documenting the emergency order.",
+              "rationale": "The pharmacist records the order immediately."
             }
           ],
           "answer": "A",
-          "explanation": "9.04(5) points to the prescription-format and security regulation; applicable federal emergency rules also apply."
+          "explanation": "Emergency supply is limited to the emergency period; an oral order must be immediately recorded and other state and federal duties still apply.",
+          "source": "cmr721Q2",
+          "competency": "3.4",
+          "type": "SBA"
         },
         {
           "id": "ma247-9-04-06",
@@ -1447,30 +1459,40 @@
         },
         {
           "id": "ma247-9-04-20",
-          "section": "9.04(15)",
-          "target": "Institutional sterile compounding",
-          "stem": "Which provision is expressly excluded for institutional sterile compounding pharmacies by 9.04(15)?",
+          "section": "9.04(1),(2),(3),(14),(15)",
+          "target": "Institutional sterile compounding exception",
+          "stem": "At a Massachusetts institutional sterile compounding pharmacy, an employee argues that the exemption from the retail positive-identification rule also eliminates the final pharmacist verification requirement. Which statement is correct?",
           "options": [
             {
               "id": "A",
-              "text": "9.04(1), final pharmacist validation."
+              "text": "Both requirements are waived by the specialty license.",
+              "rationale": "Final validation is not one of the listed exemptions."
             },
             {
               "id": "B",
-              "text": "9.04(2), computerized systems."
+              "text": "Both requirements always apply under 9.04 with no exceptions.",
+              "rationale": "The positive-identification paragraph is specifically excluded."
             },
             {
               "id": "C",
-              "text": "9.04(3), label printing."
+              "text": "Final validation is waived but retail identification remains required.",
+              "rationale": "The stated distinction is reversed."
             },
             {
               "id": "D",
-              "text": "9.04(14), the positive-identification paragraph."
+              "text": "The positive-identification paragraph does not apply to this facility under 9.04(15), but final dispensing validation by a licensed pharmacist remains required.",
+              "rationale": "The exemption lists specific paragraphs; it does not include final validation."
             }
           ],
           "answer": "D",
-          "explanation": "The exclusion list includes (4), (5), (6), (9), (10), (12), (13), (14). It does not itself exempt the pharmacy from other applicable laws."
+          "explanation": "The exemption lists specific paragraphs; it does not include final validation.",
+          "source": "cmr9",
+          "competency": "3.4",
+          "type": "SBA"
         }
+      ],
+      "previousRevisions": [
+        "2026-12-12-r1"
       ]
     },
     {
@@ -10295,7 +10317,7 @@
       "source": "cmr9",
       "guide": "../inspection-quality.html",
       "scope": "Exact triggers for auto-refill consent, signage, pharmacist presence, temporary absence, self-inspection, downtime and subsection-specific exclusions.",
-      "revision": "2026-12-12-s1c-r1",
+      "revision": "2026-12-12-quality-r2",
       "checked": "2026-12-12",
       "status": "SOURCE_SPECIFIC_AUTHOR_PREVIEW",
       "targetSeconds": 600,
@@ -10957,39 +10979,42 @@
         {
           "id": "ma247-9-19-b-20",
           "source": "cmr9",
-          "section": "9.19(23)-(24); (8)",
+          "section": "9.19(2),(8),(11),(23)-(24)",
           "competency": "4.7",
-          "target": "Resident/nonresident/institutional distinctions",
-          "stem": "Which statements accurately describe the explicit exemptions and display distinctions? Select all that apply.",
+          "target": "Facility inspection exemptions",
+          "stem": "A Board investigator reviews a nonresident pharmacy and a Massachusetts institutional sterile compounding pharmacy. Which findings accurately distinguish their obligations under 9.19? Select all that apply.",
           "type": "SATA",
           "options": [
             {
               "id": "A",
-              "text": "Institutional sterile compounding pharmacies are exempt from (1)(a),(1)(d),(1)(e),(1)(g),(1)(j),(8),(11),(20)",
-              "rationale": "The regulation names these particular provisions."
+              "text": "The nonresident pharmacy is not subject to the specified 325-square-foot prescription-area rule and keeps the listed applicable facility credentials readily retrievable.",
+              "rationale": "Paragraph (23) excludes (2), while (8) separately specifies retrieval for nonresidents."
             },
             {
               "id": "B",
-              "text": "All pharmacies outside Massachusetts are exempt from every part of 9.19",
-              "rationale": "The exemption list is limited."
+              "text": "The nonresident pharmacy is exempt from all Massachusetts pharmacy law when shipping into the Commonwealth.",
+              "rationale": "The exemptions are specific, not universal."
             },
             {
               "id": "C",
-              "text": "An institutional sterile compounding exemption automatically removes all federal registration and record obligations",
-              "rationale": "The paragraph concerns listed Massachusetts requirements, not blanket legal immunity."
+              "text": "The institutional sterile compounding pharmacy may dispense without any pharmacist validation.",
+              "rationale": "The facility-operation exemption does not eliminate the final pharmacist validation rule."
             },
             {
               "id": "D",
-              "text": "Nonresident pharmacies are exempt from (1)(e),(1)(j),(2),(9),(10),(11),(14),(16),(17); credentials under (8) remain readily retrievable",
-              "rationale": "These are the named exemptions; (8) has its own nonresident retrieval rule."
+              "text": "The institutional sterile compounding pharmacy is expressly exempt from the MOR entrance-sign paragraph and the credential display paragraph of 9.19.",
+              "rationale": "Paragraph (24) expressly excludes (8) and (11); other applicable requirements remain."
             }
           ],
           "answer": [
             "A",
             "D"
           ],
-          "explanation": "These are the named exemptions; (8) has its own nonresident retrieval rule. The regulation names these particular provisions."
+          "explanation": "Paragraph (23) excludes (2), while (8) separately specifies retrieval for nonresidents. Paragraph (24) expressly excludes (8) and (11); other applicable requirements remain."
         }
+      ],
+      "previousRevisions": [
+        "2026-12-12-s1c-r1"
       ]
     },
     {
@@ -11701,7 +11726,7 @@
       "source": "cmr9",
       "guide": "../stock-and-disposal.html",
       "scope": "Massachusetts resident pharmacy controls. Distinguish general secure storage, transaction entries, discrepancy adjustments, video retention and the specific nonresident/institutional provisions.",
-      "revision": "2026-12-12-s1d-r1",
+      "revision": "2026-12-12-quality-r2",
       "checked": "2026-12-12",
       "status": "SOURCE_SPECIFIC_AUTHOR_PREVIEW",
       "targetSeconds": 600,
@@ -12361,36 +12386,39 @@
         {
           "id": "ma247-9-21-a-20",
           "source": "cmr9",
-          "section": "9.21(12)",
+          "section": "9.21(11)-(12)",
           "competency": "4.7",
-          "target": "Institutional sterile security",
-          "stem": "Which state regulation does 9.21(12) expressly identify for institutional sterile compounding pharmacy controlled-stock storage and security?",
+          "target": "Institutional controlled-stock security",
+          "stem": "An institutional sterile compounding pharmacy's manager argues that specialty licensure removes the need for controlled-substance storage safeguards. What should the pharmacist conclude?",
           "type": "SBA",
           "options": [
             {
               "id": "A",
-              "text": "105 CMR 700.000",
-              "rationale": "This is the cross-referenced state controlled-substance regulation."
+              "text": "The facility must store and secure controlled substances under applicable 105 CMR 700 requirements; the specialty license does not remove security obligations.",
+              "rationale": "Chapter 9 directs this setting to the state controlled-substance regulation."
             },
             {
               "id": "B",
-              "text": "105 CMR 222.000",
-              "rationale": "MIIS is not the specified security authority."
+              "text": "The pharmacy is exempt from all controlled-substance security rules.",
+              "rationale": "The separate regulation still applies."
             },
             {
               "id": "C",
-              "text": "247 CMR 14.00 only",
-              "rationale": "Waiver rules are not this storage cross-reference."
+              "text": "Only noncontrolled sterile ingredients require secure storage.",
+              "rationale": "Controlled stock remains regulated."
             },
             {
               "id": "D",
-              "text": "No security requirement whatsoever",
-              "rationale": "The paragraph explicitly directs compliance with another regulation."
+              "text": "The facility may substitute an internal policy for all applicable state and federal rules.",
+              "rationale": "Internal policy does not override law."
             }
           ],
           "answer": "A",
-          "explanation": "This is the cross-referenced state controlled-substance regulation."
+          "explanation": "Chapter 9 directs this setting to the state controlled-substance regulation."
         }
+      ],
+      "previousRevisions": [
+        "2026-12-12-s1d-r1"
       ]
     },
     {
@@ -14496,7 +14524,7 @@
       "source": "cmr9",
       "guide": "../legal-audit.html",
       "scope": "Targeted closure of earlier question-map gaps. Continuity provisions are source-specific, not a combined permission. Cross-authority and independent review remain open.",
-      "revision": "2026-12-12-quality-r1",
+      "revision": "2026-12-12-quality-r2",
       "checked": "2026-12-12",
       "status": "SOURCE_SPECIFIC_AUTHOR_PREVIEW",
       "targetSeconds": 600,
@@ -14748,31 +14776,31 @@
         {
           "id": "ma247-9-s1-review-08",
           "source": "cmr9",
-          "section": "9.04(15)",
+          "section": "9.04(1),(4),(10),(12),(15)",
           "competency": "4.7",
-          "target": "Institutional sterile exemptions",
-          "stem": "Which sets of 9.04 paragraphs are expressly inapplicable to institutional sterile compounding pharmacies? Select all that apply.",
+          "target": "Which rules change by setting",
+          "stem": "A licensed institutional sterile compounding pharmacy reviews which requirements of the dispensing regulation apply specifically to its setting. Which provisions are expressly excluded by the state regulation? Select all that apply. Assume other laws may impose separate requirements.",
           "type": "SATA",
           "options": [
             {
               "id": "A",
-              "text": "Paragraphs (9) and (10)",
-              "rationale": "Both are expressly listed."
+              "text": "The bedside-delivery consent and delivery provision.",
+              "rationale": "Paragraph (4) is expressly excluded."
             },
             {
               "id": "B",
-              "text": "Paragraphs (12), (13) and (14)",
-              "rationale": "These three complete the eight listed exemptions."
+              "text": "The rule counting the day after issue as day one.",
+              "rationale": "Paragraph (10) is expressly excluded."
             },
             {
               "id": "C",
-              "text": "Paragraphs (1), (2) and (3)",
-              "rationale": "The exception does not list these three paragraphs."
+              "text": "The pharmacist's responsibility for final dispensing validation.",
+              "rationale": "Paragraph (1) is not excluded."
             },
             {
               "id": "D",
-              "text": "Paragraphs (4), (5) and (6)",
-              "rationale": "All three appear in the exception."
+              "text": "The ordinary Schedule VI one-year validity and continuity-dispensing paragraph.",
+              "rationale": "Paragraph (12) is expressly excluded by 9.04(15)."
             }
           ],
           "answer": [
@@ -14780,7 +14808,7 @@
             "B",
             "D"
           ],
-          "explanation": "Both are expressly listed. These three complete the eight listed exemptions. All three appear in the exception."
+          "explanation": "Paragraph (4) is expressly excluded. Paragraph (10) is expressly excluded. Paragraph (12) is expressly excluded by 9.04(15)."
         },
         {
           "id": "ma247-9-s1-review-09",
@@ -15198,7 +15226,8 @@
         }
       ],
       "previousRevisions": [
-        "2026-12-12-s1d-r1"
+        "2026-12-12-s1d-r1",
+        "2026-12-12-quality-r1"
       ]
     },
     {
@@ -15900,7 +15929,7 @@
       "source": "cmr2",
       "guide": "../registration-stock-orders.html",
       "scope": "Definitions are not blanket permissions. Apply current substantive Massachusetts and federal law to a transaction; older label terminology is tested only as source-specific vocabulary.",
-      "revision": "2026-12-12-quality-r1",
+      "revision": "2026-12-12-quality-r2",
       "checked": "2026-12-12",
       "status": "SOURCE_SPECIFIC_AUTHOR_PREVIEW",
       "targetSeconds": 600,
@@ -16110,36 +16139,36 @@
         },
         {
           "id": "ma247-2-b-07",
-          "source": "cmr2",
-          "section": "2.00 Electronically Transmitted Prescription",
+          "source": "cmr721Q2",
+          "section": "721.010 (Electronic Transmission; Failover), 721.020(G), 721.040(C)",
           "competency": "3.1",
-          "target": "Electronic order standard",
-          "stem": "To which Massachusetts regulation does the definition of electronically transmitted prescription expressly refer?",
+          "target": "Fax versus valid e-prescription",
+          "stem": "A pharmacy receives a faxed image of a deleted electronic Schedule II prescription. The prescriber has not issued a separate lawful written or oral prescription. May the pharmacist treat the image as the original electronic prescription?",
           "type": "SBA",
           "options": [
             {
               "id": "A",
-              "text": "105 CMR 721.020",
-              "rationale": "The electronic transmission must comply with prescription format requirements."
+              "text": "No; fax is not compliant electronic transmission and the defined failover pathway is limited to qualifying Schedule VI prescriptions.",
+              "rationale": "A scanned or faxed image does not restore an authenticated electronic prescription; obtain valid authorization under applicable law."
             },
             {
               "id": "B",
-              "text": "247 CMR 4.06",
-              "rationale": "That provision concerns CE records."
+              "text": "Yes; a visible signature image establishes electronic authentication.",
+              "rationale": "An image is not compliant electronic transmission."
             },
             {
               "id": "C",
-              "text": "21 CFR 1305.03 only",
-              "rationale": "That provision concerns controlled-substance ordering rather than the named state prescription format."
+              "text": "Yes; any Schedule II electronic prescription automatically qualifies as failover when faxed.",
+              "rationale": "The defined failover is limited to Schedule VI and additional conditions apply."
             },
             {
               "id": "D",
-              "text": "247 CMR 9.25",
-              "rationale": "That provision concerns plans of correction."
+              "text": "Yes; printing the fax converts it into an original signed paper prescription.",
+              "rationale": "Printing an image does not establish lawful issuance of a separate written prescription."
             }
           ],
           "answer": "A",
-          "explanation": "The electronic transmission must comply with prescription format requirements."
+          "explanation": "A scanned or faxed image does not restore an authenticated electronic prescription; obtain valid authorization under applicable law."
         },
         {
           "id": "ma247-2-b-08",
@@ -16596,7 +16625,8 @@
         }
       ],
       "previousRevisions": [
-        "2026-12-12-s2a-r1"
+        "2026-12-12-s2a-r1",
+        "2026-12-12-quality-r1"
       ]
     },
     {
@@ -38808,11 +38838,11 @@
     "cmr9SectionsWithSets": 25,
     "cmr9SectionTotal": 25,
     "independentAcceptance": "HOLD",
-    "next": "Q1 release; S4 — statute notes plus practice-first questions. Remaining full legal review HOLD.",
+    "next": "S4 — statute notes plus practice-first questions after Q2 release; all remaining full legal crosswalks HOLD.",
     "cmrChaptersWithSets": 15,
     "cmrChapterTotal": 15,
     "s2SectionsWithSets": 99,
-    "qualityRevision": "Q1",
+    "qualityRevision": "Q2",
     "noteOnlyPurposeSections": 5,
     "noteSets": 54
   },
@@ -39915,11 +39945,11 @@
     }
   ],
   "quality": {
-    "stage": "Q1",
+    "stage": "Q2",
     "date": "2026-12-12",
     "screened": 1080,
-    "changed": 11,
-    "setsRevised": 11,
+    "changed": 17,
+    "setsRevised": 14,
     "noteOnlySections": [
       "4.01",
       "6.01",
@@ -39928,12 +39958,12 @@
       "21.01"
     ],
     "independentAcceptance": "HOLD",
-    "method": "All stems/targets screened for title, purpose and low-value identifier prompts; targeted editorial replacement, not complete option-level legal audit. Current sources rechecked for replacements. All other question objects and set revisions unchanged.",
+    "method": "Q1 screened 1,080 stems/targets and replaced 11 low-transfer items. Q2 replaced 6 more reference/exception-number items with source-specific applied cases. This is an editorial screen, not full item-level legal or psychometric certification.",
     "notes": {
       "count": 54,
-      "rules": 268,
+      "rules": 276,
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basis": "Curated English notes synthesized from prior author-reviewed catalog and linked guides. Current targeted source rechecks cover Q1 replacement topics, not every consolidated note."
+      "basis": "Consolidated source-linked notes based on prior author-reviewed catalog; targeted Q2 rechecks of 247 CMR 9 and 105 CMR 721, not independent verification of every note."
     }
   },
   "studyNotes": {
@@ -39994,7 +40024,7 @@
           "questionId": "ma247-9-04-14"
         },
         {
-          "text": "Ordinary Schedule VI prescription validity is one year; MA Schedule V refilling is limited to five refills in six months.",
+          "text": "Ordinary Schedule VI prescription validity is one year.",
           "source": "cmr9",
           "citation": "9.04(12)",
           "questionId": "ma247-9-04-16"
@@ -40004,12 +40034,30 @@
           "source": "cmr9",
           "citation": "9.04(14)(c)",
           "questionId": "ma247-9-04-19"
+        },
+        {
+          "text": "A qualifying emergency Schedule II supply is limited to the emergency-period quantity. Immediately document the oral authorization; make a good-faith effort to verify an unknown practitioner and meet applicable follow-up rules.",
+          "source": "cmr721Q2",
+          "citation": "721.060(B)(1)-(3); 247 CMR 9.04(5)",
+          "questionId": "ma247-9-04-05"
+        },
+        {
+          "text": "The institutional sterile exception to retail positive-identification requirements does not remove final pharmacist validation.",
+          "source": "cmr9",
+          "citation": "9.04(1),(2),(3),(14),(15)",
+          "questionId": "ma247-9-04-20"
+        },
+        {
+          "text": "Massachusetts Schedule V: no filling or refilling more than six months after issuance; no more than five refills.",
+          "source": "cmr9",
+          "citation": "9.04(13)",
+          "questionId": "ma247-9-04-17"
         }
       ],
       "trap": "A pharmacist's approval of a refill does not extend the underlying prescription's statutory validity.",
       "example": "Before filling a refill, check remaining authorization, date and schedule, then document the actual dispensing.",
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basisRevision": "2026-12-12-r1"
+      "basisRevision": "2026-12-12-quality-r2"
     },
     "mgl94c-21": {
       "title": "Prescription label checklist",
@@ -40542,7 +40590,7 @@
           "questionId": "ma247-9-19-b-01"
         },
         {
-          "text": "Unexpected closure triggers the Board notification rule at the specified 24-hour threshold; maintain continuity procedures.",
+          "text": "Maintain a written continuity plan; notify the Board if operations are unexpectedly suspended for more than 24 hours.",
           "source": "cmr9",
           "citation": "9.19(15)",
           "questionId": "ma247-9-19-b-06"
@@ -40564,12 +40612,18 @@
           "source": "cmr9",
           "citation": "9.19(21)",
           "questionId": "ma247-9-19-b-18"
+        },
+        {
+          "text": "Nonresident pharmacies are exempt from the specified 325-square-foot rule; applicable credentials remain readily retrievable. Institutional sterile compounding pharmacies are exempt from the named credential display and MOR entrance-sign paragraphs, not from all other legal obligations.",
+          "source": "cmr9",
+          "citation": "9.19(2),(8),(11),(23)-(24)",
+          "questionId": "ma247-9-19-b-20"
         }
       ],
       "trap": "A break does not grant technicians independent dispensing or final verification authority.",
       "example": "Before a break, separate checked refills from checked new prescriptions and ensure the correct pickup/documentation workflow.",
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basisRevision": "2026-12-12-s1c-r1"
+      "basisRevision": "2026-12-12-quality-r2"
     },
     "ma247-9-20-24-25": {
       "title": "Inspections and plans of correction",
@@ -40644,12 +40698,18 @@
           "source": "cmr9",
           "citation": "9.21(8)(d)-(f)",
           "questionId": "ma247-9-21-a-15"
+        },
+        {
+          "text": "Institutional sterile compounding pharmacies must store and secure controlled substances under applicable 105 CMR 700 requirements. Specialty licensure is not an exemption from all security duties.",
+          "source": "cmr9",
+          "citation": "9.21(11)-(12)",
+          "questionId": "ma247-9-21-a-20"
         }
       ],
       "trap": "A perpetual-inventory entry is not an authorized discrepancy adjustment.",
       "example": "If the physical count is off, investigate and document; do not simply edit the balance to make it match.",
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basisRevision": "2026-12-12-s1d-r1"
+      "basisRevision": "2026-12-12-quality-r2"
     },
     "ma247-9-21-b": {
       "title": "Loss, theft and federal inventory",
@@ -40782,7 +40842,7 @@
           "questionId": "ma247-9-s1-review-01"
         },
         {
-          "text": "Printed 9.04 continuity quantity is up to 14 days or smallest unit-of-use; Policy 2023-04's qualifying pathway uses 30 days or smallest unit-of-use for non-PMP Schedule VI.",
+          "text": "Printed 9.04 continuity quantity is up to 14 days or the smallest available unit-of-use package, when the specified conditions apply.",
           "source": "cmr9",
           "citation": "9.04(12)",
           "questionId": "ma247-9-s1-review-03"
@@ -40804,12 +40864,24 @@
           "source": "ma12d",
           "citation": "M.G.L. c.112 §12D final paragraph",
           "questionId": "ma247-9-s1-review-19"
+        },
+        {
+          "text": "Policy 2023-04 describes a 30-day or smallest-unit-of-use pathway for qualifying non-PMP Schedule VI. Check all safeguards and the regulatory-policy distinction; do not treat this as unlimited authority.",
+          "source": "continuity",
+          "citation": "Policy 2023-04 first paragraph A",
+          "questionId": "ma247-9-s1-review-04"
+        },
+        {
+          "text": "Institutional sterile compounding is expressly excluded from specified bedside delivery, day-count and Schedule VI validity/continuity paragraphs, among others. Final pharmacist validation remains required.",
+          "source": "cmr9",
+          "citation": "9.04(1),(4),(10),(12),(15)",
+          "questionId": "ma247-9-s1-review-08"
         }
       ],
       "trap": "Source-specific exceptions cannot be generalized to all prescriptions or all facilities.",
       "example": "Ask first which continuity pathway applies, then check schedule, amount, documentation and prescriber status.",
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basisRevision": "2026-12-12-quality-r1"
+      "basisRevision": "2026-12-12-quality-r2"
     },
     "ma247-2-a": {
       "title": "Personnel and education definitions",
@@ -40878,12 +40950,18 @@
           "source": "cmr2",
           "citation": "2.00 Wholesale Distribution (a),(b),(d)",
           "questionId": "ma247-2-b-17"
+        },
+        {
+          "text": "Faxed images are not authenticated electronic transmission; defined failover is a qualifying Schedule VI pathway only, subject to its conditions. An image of a deleted CII e-prescription is not a valid original electronic prescription.",
+          "source": "cmr721Q2",
+          "citation": "721.010 (Electronic Transmission; Failover), 721.020(G), 721.040(C)",
+          "questionId": "ma247-2-b-07"
         }
       ],
       "trap": "The federal five-percent rule alone does not settle MA wholesale authority.",
       "example": "Before fulfilling a stock order from another business, distinguish a genuine shortage transfer, ordinary dispensing and wholesale distribution.",
       "status": "CONSOLIDATED_AUTHOR_PREVIEW",
-      "basisRevision": "2026-12-12-quality-r1"
+      "basisRevision": "2026-12-12-quality-r2"
     },
     "ma247-3": {
       "title": "Examination, reciprocity and retirement",
