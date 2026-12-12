@@ -29,7 +29,7 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | S2-B | 247 CMR 6 | Author-stage 100 questions; residuals open |
 | S2-C | 247 CMR 8 | Author-stage 100 questions; residuals open |
 | S3-A | 247 CMR 7,11,21 | Author-stage 120 questions; residuals open |
-| S3-B | 247 CMR 10,14,15,20 | Pending |
+| S3-B | 247 CMR 10,14,15,20 | Author-stage 120 questions; residuals open |
 | S3-C | 247 CMR 13,16 | Pending |
 | S4 | MGL 13,112,94C and linked statutes | Pending |
 | S5 | 105 CMR 700–722 and PMP | Pending |
@@ -76,3 +76,9 @@ Five 20-item sets, 100 new items (68 SBA, 32 SATA); 37 sets / 740 cumulative (54
 ## S3-A — December 12, 2026
 
 Six sets / 120 items (78 SBA, 42 SATA) added; 43 sets / 860 cumulative (626 SBA, 234 SATA). All 29 new section titles mapped; 9/15 chapters now linked. Previous 740 items and revision IDs preserved. All 17 regulation PDF pages and both loss policy pages visually inspected, including retries; §36A/B/C/E, c.94C §§7,12, current Board outsourcing application page, FDA registration and DSCSA records checked. Older statutory MCSR cycles, nonresident MCSR eligibility, printed cross-references and ambiguous incoming ownership application clock logged without unsupported interpretation. Full federal and statutory crosswalks and independent review remain open. Direct eCFR blocked this turn. `site/retake/speed-run/coverage-s3a.json`. Pure JS engine checks before commit; latest CI and public deployment pending. S3-B next.
+
+## S3-B — December 12, 2026
+
+Six sets / 120 items (81 SBA, 39 SATA), 49 sets / 980 cumulative (707 SBA, 273 SATA), all 19 new section titles linked, 13/15 chapters. All 860 earlier items and revisions preserved. Official 10/14/15/20 PDF text and all ten images reviewed; 2026-01 both images, 2026-03 p.2 and 2025-02 p.3 images checked; 2025-02 p.2, 2024-04, current reporting overview and disclosure form image access unavailable, official text read. Source-specific 10.03 vs 20.03 clocks, 20.02 vs 20.07 triggers, immediate defective SADE form, EM and certification clocks, outdated references, and CQI vs defective record scopes logged. Full USP/statutory/federal crosswalk and independent review HOLD. `site/retake/speed-run/coverage-s3b.json`. Incremental preview release on the existing route after targeted QA; broader release and public verification tracked separately. S3-C next.
+
+S3-B release regression: initial catalog/scoring CI passed, mobile browser check failed on horizontal catalog overflow at 390px. Scoped wrapping/max-width corrections address long chapter/source text and buttons without hiding overflow; test now checks 320/390/768px and reports offending elements. Re-run required before release.

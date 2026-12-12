@@ -34,7 +34,11 @@ def main():
             expect(page.locator("#sets .sr-card")).to_have_count(len(DATA["sets"]))
             card = page.locator("#sets .sr-card").filter(has=page.get_by_role("heading", name=packet["title"], exact=True))
             expect(card).to_have_count(1)
-            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Mobile overflow on catalog"
+            for width in (320, 390, 768):
+                page.set_viewport_size({"width": width, "height": 844})
+                overflow = page.evaluate("""() => ({actual: document.documentElement.scrollWidth, viewport: window.innerWidth, offenders: Array.from(document.querySelectorAll('main *')).filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.right > window.innerWidth + 1; }).slice(0, 12).map(el => ({tag:el.tagName, id:el.id, className:String(el.className), text:(el.textContent || '').slice(0,100)}))})""")
+                assert overflow["actual"] <= overflow["viewport"] + 1, f"Catalog horizontal overflow: {overflow}"
+            page.set_viewport_size({"width": 390, "height": 844})
             def select(question, choices):
                 expect(page.locator("#stem")).to_have_text(question["stem"])
                 for choice in choices:
