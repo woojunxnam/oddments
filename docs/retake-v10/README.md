@@ -131,3 +131,11 @@ Track independently: (a) reference families mapped, (b) source documents/section
 - 105 CMR 720.200 product appendix not fully inspected; current product status, statutory interchange defaults, and effective dates remain open.
 - Structural author validation PASS (all prior IDs, ownership, source references, exact duplicate and count checks). No claims of full atomic coverage, independent approval or scored-bank readiness; no original notes, questions, learner histories or chapter/lesson content changed. Public reference coverage status updated; exact-head CI and live verification separately pending.
 - Next: A2-04/05-03 integrated remaining MA text: 247 CMR 2/6/8/9/10/16/20, residual 3/4/7/11/13/14/15/21; 105 CMR 700 and remaining 720/721/722 incl product appendix; remaining Board/DCP documents and statewide protocols, current eRx and DEA reporting crosswalks. Then federal B08–B21, USP and remaining standards. Keep source-specific HOLDs; no scored-bank acceptance.
+
+### V10-A2-04/05-03 — selected remaining Massachusetts chapters (2026-12-12)
+
+- Added **146** source-specific candidate rows from 37 section records, total **949**, retaining all 803 preceding IDs. 33 new legal HOLD flags; independent acceptance remains zero.
+- 247 CMR 2/6/8/9/10/16/20, selected 105 CMR 700.012 and 700.100, Board Policy 2025-02. See [source ledger](census/ma-reg-policy-a204-05-03.json).
+- Important boundaries: 14-day notice vs 90-day nonresident PIC application; 7-business-day and 30-day disciplinary-rule reporting vs 14-calendar-day reporting; 2026 staffing/administration policy vs older personnel provisions; proposed 105 CMR 700 amendment vs effective law. No conflict-based scored answer released.
+- Author structural checks PASS (prior IDs, sequential IDs, source references, owner units, exact duplicates). Selected text, not full clause census; original lessons and all question sets unchanged. Independent review and public deployment verification remain open.
+- Next: Complete residual MA clauses and current Board/DCP policy and protocol census (including 105 CMR 700/720/721/722, product appendix, newer reporting and administration crosswalks), then integrated federal B08–B21, followed by USP and remaining standards; preserve all existing HOLDs.
