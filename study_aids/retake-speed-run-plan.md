@@ -52,3 +52,7 @@ Five new 20-item sets (100 questions: 63 SBA, 37 SATA) bring the catalog to 16 s
 ## S1-D / S1 chapter wrap — December 12, 2026
 
 Added 100 S1-D items and 20 earlier-gap review items. 22 sets / 440 total (340 SBA, 100 SATA), all 25 section titles linked; legacy 320 items and revisions unchanged. Primary PDF all 17 pages visually checked. Policy 2026-04 (Dec 3), Policy 2026-01, federal 1301.76/1304.11, Policy 2020-05, 247 CMR 20.05/20.07 and earlier gap provisions checked; Policy 2024-01 p.3 visual check recovered. Source-specific MOR clocks and continuity-of-care differences remain flagged, as do federal/state reporting overlap and USP full text. `coverage-s1-final.json` records section and paragraph inventory, direct and related question IDs, and remaining crosswalks. All sections have direct questions. Counts, grade, history, exact SATA, timers and malformed inputs tested in JS; new branch CI and whole-site release still require confirmation. This completes S1 author-stage coverage, not independent legal acceptance or public deployment. S2 next.
+
+### Navigation follow-up
+
+Added the existing site's common dock stylesheet and script once to all 26 changed Retake HTML pages from base PR #302, two additional generated pages, the Speed Run page and the Retake generator. No original notes or question history changed; base PR #302 remains separate. Also verified hold source IDs and updated the previously failed naloxone screenshot note. Dedicated and whole-site CI must confirm the correction.

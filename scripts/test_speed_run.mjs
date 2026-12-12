@@ -8,3 +8,5 @@ const bad=JSON.parse(JSON.stringify(d));bad.sets[3].questions[0].source='missing
 console.log('Speed Run S1-D: counts, keys, exact-match SATA, weak retry, delayed recall, timeout, unanswered handling, separate exam first attempt passed');
 
 for(const u of d.cmr9){assert.ok(u.setId);assert.ok((u.setIds||[u.setId]).every(id=>d.sets.some(s=>s.id===id)))}
+
+for(const h of d.holds){assert.ok(Array.isArray(h.sources));assert.ok(h.sources.every(id=>d.sources[id]?.url))}
