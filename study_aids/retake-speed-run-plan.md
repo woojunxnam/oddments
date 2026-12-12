@@ -23,8 +23,8 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 |---|---|---|
 | S1-A | 247 CMR 9.01–9.08 | Source-specific sets authored; residual requirement map open |
 | S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Authored; dedicated browser/Node CI PASS at 1855580; independent review open |
-| S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Authored; static checks PASS; new CI and independent review open |
-| S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Pending |
+| S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Authored; dedicated Speed Run QA PASS #48979285453; independent review open |
+| S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Author-stage complete; full independent acceptance and site-wide QA open |
 | S2 | 247 CMR 2,3,4,6,8 | Pending |
 | S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
 | S4 | MGL 13,112,94C and linked statutes | Pending |
@@ -48,3 +48,7 @@ Four sets (80 new items: 51 SBA, 29 SATA) integrated, giving eleven sets and 220
 ## S1-C output — December 12, 2026
 
 Five new 20-item sets (100 questions: 63 SBA, 37 SATA) bring the catalog to 16 sets / 320 questions (254 SBA, 66 SATA). 19 of 25 regulatory section titles have sets; no claim of full legal coverage. All previous 220 questions and revision IDs remain unchanged. Source-specific comparisons: federal paper CIII–V red-C alternative vs MA 9.16; §21A refusal record/presumption and toll-free service; regulation 9.17 vs retail inspection item 152 wording; ordinary vs break pickup rules; resident/nonresident/institutional sterile exceptions. 9.19(1)–(24) all represented, with cross-authority and atomic gaps retained. Official PDF pages 9–14 and retail checklist pp.4/20 visually inspected; legislature and eCFR text checked. `coverage-s1c.json` records citations, competencies, mapped requirements and limitations. Prior dedicated Speed Run CI #48974799979 succeeded; whole-site refresh CI #48974799901 failed on base Retake global dock markup in special-settings-master.html. No claim that whole-site QA or new S1-C browser CI passed. The existing base PR must resolve that integration issue before release. Next S1-D.
+
+## S1-D / S1 chapter wrap — December 12, 2026
+
+Added 100 S1-D items and 20 earlier-gap review items. 22 sets / 440 total (340 SBA, 100 SATA), all 25 section titles linked; legacy 320 items and revisions unchanged. Primary PDF all 17 pages visually checked. Policy 2026-04 (Dec 3), Policy 2026-01, federal 1301.76/1304.11, Policy 2020-05, 247 CMR 20.05/20.07 and earlier gap provisions checked; Policy 2024-01 p.3 visual check recovered. Source-specific MOR clocks and continuity-of-care differences remain flagged, as do federal/state reporting overlap and USP full text. `coverage-s1-final.json` records section and paragraph inventory, direct and related question IDs, and remaining crosswalks. All sections have direct questions. Counts, grade, history, exact SATA, timers and malformed inputs tested in JS; new branch CI and whole-site release still require confirmation. This completes S1 author-stage coverage, not independent legal acceptance or public deployment. S2 next.
