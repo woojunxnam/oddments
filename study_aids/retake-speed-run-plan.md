@@ -22,8 +22,8 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | Stage | Scope | Status |
 |---|---|---|
 | S1-A | 247 CMR 9.01–9.08 | Source-specific sets authored; residual requirement map open |
-| S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Authored; static tests PASS; browser and independent review open |
-| S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Pending |
+| S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Authored; dedicated browser/Node CI PASS at 1855580; independent review open |
+| S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Authored; static checks PASS; new CI and independent review open |
 | S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Pending |
 | S2 | 247 CMR 2,3,4,6,8 | Pending |
 | S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
@@ -44,3 +44,7 @@ Each stage: inventory operative requirements and exceptions; map exact sources a
 ## S1-B output — December 12, 2026
 
 Four sets (80 new items: 51 SBA, 29 SATA) integrated, giving eleven sets and 220 questions. Fourteen of 25 9.00 sections now have linked sets, not complete requirement coverage. Original seven sets and revision IDs unchanged. New exam mode gives 25 minutes for 20 reused questions, no immediate answer feedback, separate first/latest exam history, unanswered count at deadline or early submission. Learning mode retains its original weak queue and 48-hour recall target. Exact-match SATA (no partial credit). Source and requirement ledger: site/retake/speed-run/coverage-s1b.json. Published 9.09–9.14, federal 1306.08/.25, current scope policy, APS and ADD guidance cross-checked with limitations documented. Signed LTCF PDF includes exactly 50 beds in the lowest tier. APS regulatory consultation hours differ from older policy. Indexed ADD policy text accessible but direct retrieval failed; scope policy p.6 screenshot failed. Browser/mobile tests and deployment not confirmed. No new unseen exam claims; independent legal and item-level acceptance HOLD. Next S1-C: 9.15–9.19.
+
+## S1-C output — December 12, 2026
+
+Five new 20-item sets (100 questions: 63 SBA, 37 SATA) bring the catalog to 16 sets / 320 questions (254 SBA, 66 SATA). 19 of 25 regulatory section titles have sets; no claim of full legal coverage. All previous 220 questions and revision IDs remain unchanged. Source-specific comparisons: federal paper CIII–V red-C alternative vs MA 9.16; §21A refusal record/presumption and toll-free service; regulation 9.17 vs retail inspection item 152 wording; ordinary vs break pickup rules; resident/nonresident/institutional sterile exceptions. 9.19(1)–(24) all represented, with cross-authority and atomic gaps retained. Official PDF pages 9–14 and retail checklist pp.4/20 visually inspected; legislature and eCFR text checked. `coverage-s1c.json` records citations, competencies, mapped requirements and limitations. Prior dedicated Speed Run CI #48974799979 succeeded; whole-site refresh CI #48974799901 failed on base Retake global dock markup in special-settings-master.html. No claim that whole-site QA or new S1-C browser CI passed. The existing base PR must resolve that integration issue before release. Next S1-D.
