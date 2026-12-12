@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "V10-A2-03 — c.94C operative section texts in source order, split registration/prescribing/dispensing/PMP and enforcement; carry c.112 crosswalk and amendment HOLDs; then 247 CMR, 105 CMR, policies and federal families.",
+  "next": "V10-A2-04/05 bundled — complete 247 CMR clause census by chapter (reuse existing partial linked rows without duplicating IDs), 105 CMR 700/720/721/722 and active Board policy/DCP circular inventory; resolve 2026-01/2022-01 and other crosswalks; then federal source families.",
   "stages": [
     {
       "id": "V10-A1",
@@ -27,7 +27,7 @@
       "title": "Full source census and atomic requirement ledger",
       "status": "IN_PROGRESS",
       "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
-      "evidence": "107 indexed statute headings; 5 c.13 and 45 c.112 operative texts read/extracted; five c.112 repealed headings confirmed by index; one supplementary §9B; 275 source-specific candidate rows; remaining c.94C and other families open."
+      "evidence": "All 107 listed MGL headings dispositioned: 102 operative first-pass text inspections and five repeal-index entries. 506 source-specific candidates; 13 selected linked regulation/policy/guidance source records. Full clause completeness, remaining source families and independent acceptance open."
     },
     {
       "id": "V10-A3",
@@ -61,7 +61,8 @@
     "Source-date/legal conflicts and independent acceptance remain open.",
     "No verified atomic completeness denominator until census.",
     "§24 statutory retake/assistant language requires reconciliation with current Board/NABP processes. 247 CMR 3/4/8 and current CE policy crosswalk, c.13 ethics/§39, and amendment history remain open. §39D dependency text read; full extraction pending.",
-    "A2-02: current DCP wholesale registration route vs older Board statutory wording, §35 repeal references, CDTM setting and current disease scope, §39D adverse-event/recall crosswalk, §42A modern licensure/summary rules, c.112 protected care and general discipline authorities; January effective-date recheck and independent review pending."
+    "A2-02: current DCP wholesale registration route vs older Board statutory wording, §35 repeal references, CDTM setting and current disease scope, §39D adverse-event/recall crosswalk, §42A modern licensure/summary rules, c.112 protected care and general discipline authorities; January effective-date recheck and independent review pending.",
+    "A2-03: c.94C full clause/definition completeness, marijuana 2026 amendment, §18/20/23 eRx/partial-fill/current federal law, 105 CMR 700.012 PMP timing and §24A disclosure detail; DCP vs Board jurisdiction, DEA clocks and current 2026-01 policy reconciliation; full 247/105 CMR and policy/circular inventory pending."
   ],
   "validation": {
     "status": "PASS_PLANNING_ONLY",
@@ -76,7 +77,8 @@
       "All 107 official statute heading entries across named ranges assigned to existing stable units or repeal-indexed disposition; no duplicate IDs.",
       "All five c.13 texts read; 38 initial source-specific proposition rows linked, no independent acceptance.",
       "A2 personnel batch: unique IDs, valid stable owner and source document references, candidate counts verified; source-specific only.",
-      "A2-02: every one of 50 c.112 headings accounted for exactly once across two ledgers; 45 operative text reads, five repeal-index dispositions; stable rule/owner/source IDs and totals checked."
+      "A2-02: every one of 50 c.112 headings accounted for exactly once across two ledgers; 45 operative text reads, five repeal-index dispositions; stable rule/owner/source IDs and totals checked.",
+      "PASS structural: all 52 c.94C indexed headings have candidates; all 107 listed statute headings dispositioned (102 operative first-pass, 5 repeal-index); prior 275 IDs preserved; unique IDs, valid owner/source IDs and exact totals; no independent review, full atomic completeness or site QA."
     ],
     "counts": {
       "chapters": 9,
@@ -88,7 +90,7 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 275,
+      "atomicRequirements": 506,
       "verifiedCompleteChapters": 0,
       "statuteHeadings": 107,
       "repealedStatuteHeadings": 5,
@@ -100,8 +102,13 @@
       "c13SupplementaryCandidateRows": 8,
       "c112RepealedHeadingsIndexVerified": 5,
       "c112HeadingsDispositioned": 50,
-      "listedOperativeStatuteTextsReadAndExtracted": 50,
-      "listedStatuteHeadingsDispositioned": 55
+      "listedOperativeStatuteTextsReadAndExtracted": 102,
+      "listedStatuteHeadingsDispositioned": 107,
+      "c94CHeadingsDispositioned": 52,
+      "c94CSourceTextsInspected": 52,
+      "c94CRequirementCandidates": 183,
+      "linkedRegulatorySourceRecords": 13,
+      "linkedRegulatoryRequirementCandidates": 48
     },
     "chapterStats": [
       {
@@ -312,6 +319,22 @@
         "publicFetch": "UNAVAILABLE"
       },
       "next": "V10-A2-03 — c.94C operative section texts in source order, split registration/prescribing/dispensing/PMP and enforcement; carry c.112 crosswalk and amendment HOLDs; then 247 CMR, 105 CMR, policies and federal families."
+    },
+    {
+      "date": "2026-12-12",
+      "stage": "V10-A2",
+      "batch": "A2-03+targeted A2-04/05",
+      "result": "C94C_FIRST_PASS_ALL_INDEXED_HEADINGS_AND_PARTIAL_REG_POLICY_CROSSWALK",
+      "baseline": "f6eb65fcd99ae002f004c1428fded4af91f3443f",
+      "addedStatuteCandidateRows": 183,
+      "addedLinkedCandidateRows": 48,
+      "linkedSources": 13,
+      "totalCandidateRows": 506,
+      "c94CHeadingsDispositioned": 52,
+      "listedStatuteHeadingsDispositioned": 107,
+      "independentAccepted": 0,
+      "qa": "PASS structural: all 52 c.94C indexed headings have candidates; all 107 listed statute headings dispositioned (102 operative first-pass, 5 repeal-index); prior 275 IDs preserved; unique IDs, valid owner/source IDs and exact totals; no independent review, full atomic completeness or site QA.",
+      "next": "V10-A2-04/05 bundled — complete 247 CMR clause census by chapter (reuse existing partial linked rows without duplicating IDs), 105 CMR 700/720/721/722 and active Board policy/DCP circular inventory; resolve 2026-01/2022-01 and other crosswalks; then federal source families."
     }
   ]
 }

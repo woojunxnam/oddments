@@ -100,3 +100,12 @@ Track independently: (a) reference families mapped, (b) source documents/section
 - Key boundaries: CDTM retail limits and additional CE; statutory wholesale license vs MCSR/current DCP route; 150-day application decisions with distinct default approval rules; compounding specialty licensing, MOR disclosures, and recall clocks; summary action vs ordinary discipline. See ledger for exact source locations and crosswalk HOLDs.
 - QA: structural PASS (unique IDs, source/owner, complete c.112 heading disposition); no teaching or assessment changes, no independent review, no public deployment claim (prior Pages run queued; public fetch unavailable). Full authorized USP access, effective-date/linked-law verification and clause splitting remain open.
 - Next: V10-A2-03 — c.94C operative section texts in source order, split registration/prescribing/dispensing/PMP and enforcement; carry c.112 crosswalk and amendment HOLDs; then 247 CMR, 105 CMR, policies and federal families.
+
+
+### 2026-12-12 — V10-A2-03 + targeted A2-04/05 crosswalk
+
+- [c.94C first-pass ledger](census/ma94c-core.json): all 52 Board-listed headings receive initial text inspection and 183 source-specific candidate rows. Across the three listed MGL ranges, 107/107 headings dispositioned (102 operative first-pass text inspections, five repeal-index entries). This is not clause completeness.
+- [Linked regulations/policies](census/ma94c-linked-regulations.json): 13 source records, 48 candidates covering selected 247 CMR 9/20, 105 CMR 700, current Board Policy 2026-01 and DPH PMP guidance. Full A2-04/05 family census remains open.
+- Policy 2026-01 (adopted 3/26/2026) supersedes 2022-01; current resident Board reporting distinguishes confirmed loss from unconfirmed discrepancies; separate CQI, DCP and DEA/police duties. Preserve current guidance and do not promote unverified older items to keys.
+- 275 existing candidate IDs preserved; 506 total. Structural QA PASS; legal independent acceptance 0, no new teaching/assessment/publication. Exact amendment dates, clause splitting, full §1/§7/§18/§24A and linked-law completeness, remaining source families and Pages validation HOLD.
+- Next: V10-A2-04/05 bundled — complete 247 CMR clause census by chapter (reuse existing partial linked rows without duplicating IDs), 105 CMR 700/720/721/722 and active Board policy/DCP circular inventory; resolve 2026-01/2022-01 and other crosswalks; then federal source families.
