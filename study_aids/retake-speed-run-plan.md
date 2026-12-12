@@ -27,7 +27,7 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Author-stage complete; full independent acceptance and site-wide QA open |
 | S2-A | 247 CMR 2,3,4 | Author-stage 100 questions; residuals open |
 | S2-B | 247 CMR 6 | Author-stage 100 questions; residuals open |
-| S2-C | 247 CMR 8 | Pending |
+| S2-C | 247 CMR 8 | Author-stage 100 questions; residuals open |
 | S3 | 247 CMR 7,10,11,13,14,15,16,20,21 | Pending |
 | S4 | MGL 13,112,94C and linked statutes | Pending |
 | S5 | 105 CMR 700–722 and PMP | Pending |
@@ -66,3 +66,7 @@ Five 20-question sets, 100 new items (75 SBA, 25 SATA), 27 sets/540 cumulative (
 ## S2-B — December 12, 2026
 
 Five new 20-item sets (100 questions: 65 SBA, 35 SATA); 32 sets / 640 cumulative (480 SBA, 160 SATA). All 18 section titles in published 247 CMR 6.00 link to direct items. Prior 540 items and revisions preserved. All eleven official regulation PDF pages checked visually and in text; current 20.05/20.03 cross-check page verified. January 2026 application checklist indexed text retrieved but full PDF image access unavailable; distinguish 14-day ownership minimum from 45-day recommendation and checklist nonresident MCSR note from general 6.04 text. Nonresident PIC 14-calendar-day notice and 90-day change application are separate clocks; not authorization to operate without designated PIC. Printed 6.11(1) cross-reference, closure notice method, nonresident patient notice scope and federal transfer/disposal crosswalk remain flagged. Source ledger: site/retake/speed-run/coverage-s2b.json. Prior S2-A dedicated Speed Run QA and guided study QA passed; latest full site CI and actual public deployment still unverified. Pure JS regression assertions executed on the 640-item catalog. Next S2-C (8.00). Independent legal acceptance remains HOLD.
+
+## S2-C — December 12, 2026
+
+Five 20-item sets, 100 new items (68 SBA, 32 SATA); 37 sets / 740 cumulative (548 SBA, 192 SATA). All eight section titles in 247 CMR 8.00 linked to direct items; six of 15 CMR chapters now have sets. All previous 640 items and revision IDs preserved. All six regulation pages and four Policy 2026-02 pages checked in text and images; scope policy text and pages 5–6, intern hours guidance, and indexed Policy 2023-11 and vaccine policy introduction checked. Preserve distinct statutory/policy vaccine, expired out-of-state credential, and Schedule II ADD/transport paths. Policy 2026-02 supersedes 2024-03. Independent acceptance, complete nested coverage and full 105 CMR/PREP/ADD crosswalks remain open. S2 author-stage complete; S3 next. Structural JS assertions run before commit; remote CI and public deployment pending. `site/retake/speed-run/coverage-s2c.json`.
