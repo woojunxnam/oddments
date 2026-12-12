@@ -393,6 +393,42 @@ jobs:
           PY
           set -o pipefail
           python scripts/verify_ch30_form_h_browser.py --base-url "$PAGE_URL" 2>&1 | tee test-results/ch30-public/form-h.log
+      - name: Verify published EFGH mixed exam assets and isolated exam behavior
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, os, time, urllib.request
+          from pathlib import Path
+          base = os.environ['PAGE_URL'].rstrip('/') + '/mpje-side-notes/exam-simulation-30/'
+          paths = ['mock-120-efgh.html', 'mock-120-efgh.js', 'mock-review-tools-efgh.js',
+                   'efgh-mix-manifest.js', 'index.html', 'form-e-manifest.js', 'form-f-manifest.js', 'form-g-manifest.js', 'form-h-manifest.js', 'form-g-questions.js', 'form-h-questions.js'] + [f'form-e-batch{i:02d}-questions.js' for i in range(1,7)] + [f'form-f-batch{i:02d}-questions.js' for i in range(1,5)]
+          evidence = Path('test-results/ch30-public')
+          evidence.mkdir(parents=True, exist_ok=True)
+          for attempt in range(12):
+              try:
+                  verified = {}
+                  for path in paths:
+                      request = urllib.request.Request(base + path + '?release=' + os.environ['GITHUB_SHA'],
+                                                       headers={'Cache-Control': 'no-cache'})
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          actual = response.read()
+                      expected = (Path('/tmp/mpje-public-site/mpje-side-notes/exam-simulation-30') / path).read_bytes()
+                      digest = hashlib.sha256(actual).hexdigest()
+                      assert digest == hashlib.sha256(expected).hexdigest(), path
+                      verified[path] = digest
+                  import json
+                  (evidence / 'efgh-assets.json').write_text(json.dumps({'passed': True, 'release': os.environ['GITHUB_SHA'], 'verified_sha256': verified}, indent=2) + '\n')
+                  print('Published EFGH mixed exam assets match the deployed build exactly.')
+                  break
+              except Exception:
+                  if attempt == 11:
+                      raise
+                  time.sleep(5)
+          PY
+          set -o pipefail
+          python scripts/verify_ch30_efgh_browser.py --base-url "$PAGE_URL" 2>&1 | tee test-results/ch30-public/efgh.log
       - name: Retain published Chapter 30 verification evidence
         if: always()
         uses: actions/upload-artifact@v4
