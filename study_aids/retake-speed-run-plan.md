@@ -22,7 +22,7 @@ Objective: Massachusetts MPJE retake, January 2027, using the Board's November 5
 | Stage | Scope | Status |
 |---|---|---|
 | S1-A | 247 CMR 9.01–9.08 | Source-specific sets authored; residual requirement map open |
-| S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Pending |
+| S1-B | 9.09–9.14; kits, automation, return, transfer; exact-match SATA and exam mode | Authored; static tests PASS; browser and independent review open |
 | S1-C | 9.15–9.19; prescriber authority, records, DUR, counseling, operations | Pending |
 | S1-D | 9.20–9.25; nonresident, security, cold chain, MOR, inspection, correction; S1 cross-check | Pending |
 | S2 | 247 CMR 2,3,4,6,8 | Pending |
@@ -40,3 +40,7 @@ Each stage: inventory operative requirements and exceptions; map exact sources a
 ## S1-A output
 
 80 added SBA items (4 sets), 140 total in 7 sets. Eight of 25 regulation section titles link to sets; this is **section availability, not verified legal coverage**. All previous Speed Run questions and keys preserved. New questions have question-level source, competency and four rationales. S1-A target map and residuals: site/retake/speed-run/coverage-s1a.json. Source-specific policy/regulation differences remain flagged. Visual source check of Board 2024-01 p.3 failed; indexed text was available, but independent visual check remains pending. Future exam mode (no feedback until end, 25-minute target for 20 items), SATA, mid-round resume, backup import and mobile/browser QA remain pending. 
+
+## S1-B output — December 12, 2026
+
+Four sets (80 new items: 51 SBA, 29 SATA) integrated, giving eleven sets and 220 questions. Fourteen of 25 9.00 sections now have linked sets, not complete requirement coverage. Original seven sets and revision IDs unchanged. New exam mode gives 25 minutes for 20 reused questions, no immediate answer feedback, separate first/latest exam history, unanswered count at deadline or early submission. Learning mode retains its original weak queue and 48-hour recall target. Exact-match SATA (no partial credit). Source and requirement ledger: site/retake/speed-run/coverage-s1b.json. Published 9.09–9.14, federal 1306.08/.25, current scope policy, APS and ADD guidance cross-checked with limitations documented. Signed LTCF PDF includes exactly 50 beds in the lowest tier. APS regulatory consultation hours differ from older policy. Indexed ADD policy text accessible but direct retrieval failed; scope policy p.6 screenshot failed. Browser/mobile tests and deployment not confirmed. No new unseen exam claims; independent legal and item-level acceptance HOLD. Next S1-C: 9.15–9.19.
