@@ -333,3 +333,11 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - Two discipline sets / 40 actual questions traced: 17 answerable, 12 partial, 11 missing on the reviewed teaching path; 220/1,080 across 11/54 sets. Original bank unchanged.
 - 10.03 versus 20.03 reporting overlap preserved; Canadian 2020-03 direct PDF access held; one 1301.11 federal pending heading dispositioned (275 remaining).
 - [Ledger](census/ma-fed-p1c-discipline-registration.json) · [Evidence](census/ma-fed-p1c-source-evidence.json) · [Trace](a3-ma247-10-a-b-trace.json) · [English draft](drafts/c01-07-discipline-reporting-supplement.md) · [Gap index](census/source-gap-index-p1c.json). All eight macro packages remain open.
+
+
+## V10 P2-A continuation — four federal sections and MA cross-reference (2026-12-14)
+
+- Concurrent P1-C commit 55c94e2 already saved 27 candidates and 40 question traces. Those are retained. This continuation adds 16 distinct candidate IDs (1 prospective HOLD), 2165 cumulative; four additional federal headings now linked, 271 pending. 220 unique questions unchanged.
+- [Ledger](census/federal-p2a-registration-supplement.json) · [Evidence](census/federal-p2a-registration-evidence.json) · [Gap index](census/source-gap-index-p2a-supplement.json) · [English draft](drafts/c01-07-discipline-reporting-supplement.md).
+- Eight macro packages remain open (P1/P2 partially advanced). Baseline 2149 preflight IDs; 16 sequential unique noncolliding additions, valid source and owner references, within-batch tuple uniqueness; 4 previously unlinked federal headings; question trace 220 preserved, not counted again. Full combined ledger semantic audit and independent approval not performed.
+- Next: P1-D + P2-B: finish the remaining two C01-owned sets ma247-9-01 and ma247-2-a, policy/circular active-status inventory, BORIM full body, 105 CMR 700 final filing and MLID product scope; continue high-priority Part 1301 and 1306 leads and parallel English teaching. Preserve all eight macro gates until met; no duplicate counts.
