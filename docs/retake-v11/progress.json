@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "project": "MA MPJE V11 Integrated Learn",
   "baseline": "f372da5c88d5e40a9712208b0e9e3042358e9be6",
-  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "status": "PARTIAL_AUTHOR_PREVIEW",
   "canonicalCurriculum": "../retake-v10/curriculum.json",
   "target": "https://woojunxnam.github.io/oddments/#learn",
   "baselineCounts": {
@@ -50,22 +50,22 @@
     },
     {
       "id": "V11-02",
-      "status": "NOT_STARTED",
+      "status": "PARTIAL_LOCAL_FLOW_PASS",
       "gate": "Real C04.04 pilot and main Learn shell, actual end-to-end and compatibility tests"
     },
     {
       "id": "V11-03",
-      "status": "NOT_STARTED",
+      "status": "PARTIAL_C04.04_ONLY",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
       "id": "V11-04",
-      "status": "NOT_STARTED",
+      "status": "PARTIAL_FILTERED_PRACTICE",
       "gate": "All question/card crosswalks, 1080 author traces, targeted gap questions and review"
     },
     {
       "id": "V11-05",
-      "status": "NOT_STARTED",
+      "status": "HOLD_INDEPENDENCE_DATE_AND_COVERAGE",
       "gate": "Independent current-hash review, exam-date legal freeze, QA and actual Pages verification"
     }
   ],
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "C04.04 범위 원문과 이력 검증 후 통합 미리보기",
+  "next": "247 CMR 운영 단원 추적 및 남은 소유자 검토",
   "history": [
     {
       "date": "2026-12-14",
@@ -124,6 +124,44 @@
         "docs/retake-v11/inventory.csv",
         "scripts/audit_v11.py"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7499471e183b191d71e6d2ca62e34ba2faa26349",
+      "sha": "07a5a2ee6e013e87de9d0ae826af45e763d5227e",
+      "action": "C04.04 영어 본문, 회상, 혼합 및 단원별 연습 미리보기",
+      "counts": {
+        "visibleUnits": 60,
+        "partialIntegrated": 1,
+        "accepted": 0,
+        "existingQuestions": 7,
+        "existingCards": 7,
+        "unscoredDrafts": 2,
+        "newMocks": 0
+      },
+      "checks": {
+        "Chromium": "PASS",
+        "legacy": "PASS",
+        "backupRetake": "PASS",
+        "independent": "HOLD",
+        "deployment": "NOT_TESTED"
+      },
+      "blockers": "시험일 미확정, 연방 현행 원문 및 USP 검증, 독립 심사, 59개 통합 단원과 기존 공백",
+      "next": "247 CMR 운영 단원 추적 및 남은 소유자 검토",
+      "evidence": "PILOT.md, units/C04.04.json, verify_v11.py, verify_retake.py --browser, verify_guided_retake.py",
+      "paths": [
+        "docs/retake-v11/PILOT.md",
+        "docs/retake-v11/units/C04.04.json",
+        "scripts/build_v11.py",
+        "scripts/verify_retake.py",
+        "scripts/verify_v11.py",
+        "site/assets/course.css",
+        "site/assets/course.js",
+        "site/assets/unit.mjs",
+        "site/index.html",
+        "site/learn/C04.04.html",
+        "site/retake/app.js"
+      ]
     }
   ],
   "planningAdditions": {
@@ -138,7 +176,7 @@
       "ma-mpje-learning-qa"
     ],
     "externalReferencesNew": 8,
-    "practiceExpansionStatus": "PLANNED_NO_NEW_QUESTIONS_OR_SITE_CHANGES",
+    "practiceExpansionStatus": "PARTIAL_PREVIEW",
     "codexSkillDiscovery": "READ_DIRECTLY"
   }
 }

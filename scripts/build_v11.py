@@ -147,4 +147,3 @@ emit('site/' + url, f"""<!doctype html>
 <script type="application/json" id="unit-map">{json.dumps(dict(routes=routes, deck=deck))}</script>
 </main></body></html>
 """)
-
