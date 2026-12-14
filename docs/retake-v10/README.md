@@ -288,3 +288,12 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - [A3 pilot](a3-pilot-c01-c03.json): existing licensure and prescription lessons, first six questions in ma247-3. Canonical note coverage not accepted; missing document and exception detail recorded. No bank edits.
 - Closure03 structural PASS: baseline preflight has 1978 distinct IDs; 28 new contiguous noncolliding IDs, valid source/owner references, 11 exact gap links, unique within-batch tuples and pilot candidate/question IDs. Full all-ledger semantic/tuple rerun and independent review not performed.
 - Next: A2-SOURCE-CLOSURE-04 + A3 continuation: resolve 1304/1311 residual sections, 105 CMR 700/721 and MA active-policy aliases, current BORIM full body, DEA manual, licensed USP and product lists. Continue all 20 ma247-3 items then CE sets and C03 prescription questions; reconcile each actual stem/options and original Korean/canonical notes. Freeze January effective dates before scored use. Independent approval and full denominator remain open.
+
+
+## V10-A2-SOURCE-CLOSURE-04 + A3 complete single-set trace — 2026-12-14
+
+- 38 additional source-specific candidates (31 federal, 6 MA, one NABP guidance), 2044 cumulative; 9 DEA section leads added and 4 context dispositions. Three existing EPCS rows have source-supported missing-deadline supplements.
+- All 3 pages of 247 CMR 3.00 checked visually and in text; all 20 actual ma247-3 keys checked against the cited authorities. Two pinned legacy notes: 8 answerable, 4 partial, 8 missing. Not independent acceptance.
+- [Ledger](census/federal-ma-a2closure04.json) · [Gap index](census/source-gap-index-a2closure04.json) · [20-question trace](a3-ma247-3-trace.json) · [English lesson supplement draft](drafts/c01-02-licensure-supplement.md).
+- Baseline preflight 2006 distinct IDs; 38 contiguous noncolliding IDs, valid sources/owners, unique new exact tuples, all 20 actual question IDs and rule links validated; 9 pending section leads linked and 4 context-only. Full combined ledger and independent QA not performed.
+- Next: A2-SOURCE-CLOSURE-05 + A3 CE/practice trace: 1304 remaining specialized/EMS and reporting clauses, 105 CMR residual and current MA policy/official manual access; verify effective dates and product/USP access. Map ma247-4-a and ma247-4-b actual questions and notes, then C03 prescription sets. Continue Korean notes/canonical registry reconciliation. No independent acceptance yet.
