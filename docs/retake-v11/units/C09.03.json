@@ -1,8 +1,10 @@
 {
   "intro": "A firm can correct a problem without physically retrieving every package. Start with where the lot went and why the firm intervened.",
-  "limits": "FDA recall vocabulary only. State reporting, product-specific actions and risk management programs require separate checks.",
+  "limits": "FDA recall vocabulary and selected vaccine reports. Check additional state reporting, product instructions and risk management programs separately.",
   "sources": {
-    "21 CFR §7.3": "https://www.ecfr.gov/on/2026-12-10/title-21/section-7.3"
+    "21 CFR §7.3": "https://www.ecfr.gov/on/2026-12-10/title-21/section-7.3",
+    "Policy 2023-02": "https://www.mass.gov/doc/2023-02-vaccine-administration-pdf/download",
+    "HHS VAERS table": "https://vaers.hhs.gov/resources/VAERS_Table_of_Reportable_Events_Following_Vaccination.pdf"
   },
   "sections": [
     {
@@ -42,6 +44,26 @@
           "RT-V11-RECALL-02",
           "Where would you look for the depth of a recall?",
           "The recall strategy."
+        ]
+      ]
+    },
+    {
+      "anchor": "vaers",
+      "title": "Recognize a reportable event",
+      "intro": "A recall addresses a product. The Vaccine Adverse Event Reporting System (VAERS) collects event reports after vaccination. Under Massachusetts policy check whether the manufacturer identifies the event as a contraindication to further doses or whether it appears in the federal table within the applicable onset interval. Either trigger requires reporting.",
+      "detail": "For example, the table lists anaphylaxis within seven days for a tetanus-containing vaccine. The interval measures time until onset. It does not give the reporter seven days to file. Check the exact vaccine and event row, manufacturer information and any separate product-specific obligations.",
+      "memory": "Match vaccine, event and onset. Check manufacturer contraindications separately.",
+      "citation": "Policy 2023-02 VII · HHS VAERS reportable events table, tetanus and footnote **",
+      "refs": [
+        1464
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EVENT-01",
+          "What interval does the VAERS table describe?",
+          "The time between vaccination and onset of the event."
         ]
       ]
     }
@@ -108,6 +130,38 @@
           "D",
           "II",
           "Both features fit the second category."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EVENT-3",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "vaers",
+      "rule": 1464,
+      "family": "vaers-onset",
+      "stem": "A listed event occurs two days after a vaccination. Its VAERS table row specifies seven days. What does seven days measure?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Time allowed to file",
+          "The table specifies onset."
+        ],
+        [
+          "B",
+          "Interval from vaccination to onset",
+          "Two days falls within this window."
+        ],
+        [
+          "C",
+          "Time to wait before reporting",
+          "There is no waiting period in that interval."
+        ],
+        [
+          "D",
+          "Recall duration",
+          "Product recall is separate."
         ]
       ]
     }
