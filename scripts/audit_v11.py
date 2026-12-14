@@ -113,7 +113,8 @@ for line in read(out / 'operations-review.txt').splitlines():
     qid = set_id + '-' + suffix
     assert qid not in operations and qid not in traces
     refs = [] if ids == '-' else ['MA10-R-%06d' % int(x) for x in ids.split(',')]
-    scoped = {'ma247-11-b': ('MA10-R-000696',),
+    scoped = {'ma247-7-a': ('MA10-R-000646', 'MA10-R-000650') if suffix in ('01','02','06') else (),
+              'ma247-11-b': ('MA10-R-000696',),
               'ma247-9-20-24-25': ('MA10-R-001021',),
               'ma247-20-a': ('MA10-R-001021', 'MA10-R-000926', 'MA10-R-000823') if suffix == '19' else ('MA10-R-001021',),
               'ma247-20-b': ('MA10-R-001021', 'MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069'),
