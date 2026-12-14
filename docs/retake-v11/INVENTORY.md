@@ -139,3 +139,8 @@ Revisited Chapter 7 after the initial all-HOLD pass. Scoped ordinary Massachuset
 
 ### C01.01–07 · 2026-12-14
 Read [c.13 §22](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter13/Section22) and §23, 247 CMR 3, 4, 8 and 10, policies 2021-04 and 2026-02 for the selected passages. Source URLs are in each unit. Separate statutory seats, licensure and CE clocks, internship credit, technician qualification, staffing and interim hearings. The shared trainee section in the earlier draft remains linked from three units. Ordinary staffing findings apply only to the matching three- and four-person combinations. The vaccination exception and intern eligibility conflict remain open. Fourteen original unscored cases and no new scored items.
+
+### C02 / C03 · 2026-12-14
+Four classification units and five prescribing units. Each includes links to the earlier draft and separately scoped primary authorities. Reviewed the 2026-12-10 eCFR XML for listed federal examples. HTML requests can encounter Federal Register access checks. The logbook finding is limited to §1314.30(a) and 21 USC §830(e). Retail quantity, §1314.45 privacy, state exceptions and drug-specific exemptions remain outside the assessment. The §1314.45 endpoint returned HTTP 429. Compare MGL c.94C §20(c), 105 CMR 721.060(B)(4) and .070(B), 21 CFR 1306.11(d)(4) before using any follow-up interval. Older §20 paragraph letters are stale. No single deadline is taught. No scored promotion.
+
+Twelve new prompts use RT-V11 IDs with content- and citation-specific revisions and the existing Retake study rating and backup contract. Existing card data are untouched. Browser checks include a new-card rating, reload and due selection.

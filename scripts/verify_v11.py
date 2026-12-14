@@ -15,6 +15,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+paired = [f'C{chapter:02}.{unit:02}' for chapter, count in [(1, 7), (2, 4), (3, 5)]
+          for unit in range(1, count + 1)]
+
+
 def static_checks():
     site = Path('site')
     hub = BeautifulSoup((site / 'index.html').read_text(encoding='utf8'), 'html.parser')
@@ -31,12 +35,12 @@ def static_checks():
     requirements = {r['requirementId']: r for p in Path('docs/retake-v10/census').glob('*.json')
                     for r in json.loads(p.read_text(encoding='utf-8-sig')).get('requirements', [])}
     findings = json.loads(Path('docs/retake-v11/hold-review.json').read_text(encoding='utf8'))
-    for uid in tuple(f'C01.0{i}' for i in range(1, 8)) + ('C04.01', 'C04.02', 'C04.03', 'C04.04', 'C04.05', 'C04.06', 'C04.07', 'C04.08', 'C07.05', 'C07.01', 'C07.09', 'C08.07', 'C08.08', 'C08.05', 'C05.01', 'C05.02', 'C06.03', 'C09.05', 'C06.01'):
+    for uid in tuple(paired) + ('C04.01', 'C04.02', 'C04.03', 'C04.04', 'C04.05', 'C04.06', 'C04.07', 'C04.08', 'C07.05', 'C07.01', 'C07.09', 'C08.07', 'C08.08', 'C08.05', 'C05.01', 'C05.02', 'C06.03', 'C09.05', 'C06.01'):
         unit = json.loads(Path(f'docs/retake-v11/units/{uid}.json').read_text(encoding='utf8'))
         for section in unit['sections']:
             ids = [r if isinstance(r, str) else f'MA10-R-{r:06d}' for r in section['refs']]
             assert all(r in requirements for r in ids)
-            if section.get('question') or section.get('items') or any(c['anchor'] == section['anchor'] for c in unit.get('cases', [])):
+            if section.get('recall') or section.get('question') or section.get('items') or any(c['anchor'] == section['anchor'] for c in unit.get('cases', [])):
                 assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' or (
                     r in {'C04.02': ('MA10-R-001297', 'MA10-R-001530'), 'C04.03': ('MA10-R-000970', 'MA10-R-001041'), 'C04.08': ('MA10-R-000961',), 'C07.05': ('MA10-R-000964',),
                     'C07.01': ('MA10-R-000823', 'MA10-R-000926'), 'C07.09': ('MA10-R-001021',),
@@ -96,6 +100,12 @@ def test(base):
         p.goto(base + 'learn/C08.05.html#' + qid)
         p.locator('#' + qid + ' summary').click()
         expect(p.locator('#' + qid + ' [role=status]')).to_contain_text('missed')
+        p.goto(base + 'learn/C02.04.html#recall')
+        p.click('#reveal')
+        p.click('[data-rating=again]')
+        p.reload()
+        p.click('#due')
+        expect(p.locator('#card')).to_contain_text('package size')
         p.goto(base + '#review')
         p.click('[data-review=missed]')
         expect(p.locator('#round-item article')).to_have_id(qid)
@@ -182,7 +192,7 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
-        for uid, size in [(f'C01.0{i}', 2) for i in range(1, 8)] + [('C04.01', 6), ('C04.02', 2), ('C04.03', 33), ('C04.05', 29), ('C04.06', 18), ('C04.07', 7), ('C04.08', 21), ('C05.01', 25), ('C05.02', 22), ('C05.05', 43), ('C08.08', 34), ('C08.05', 31), ('C06.03', 6), ('C09.05', 3), ('C06.01', 35), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 21), ('C07.08', 18)]:
+        for uid, size in [(u, 2) for u in paired] + [('C04.01', 6), ('C04.02', 2), ('C04.03', 33), ('C04.05', 29), ('C04.06', 18), ('C04.07', 7), ('C04.08', 21), ('C05.01', 25), ('C05.02', 22), ('C05.05', 43), ('C08.08', 34), ('C08.05', 31), ('C06.03', 6), ('C09.05', 3), ('C06.01', 35), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 21), ('C07.08', 18)]:
             p.goto(base + 'learn/' + uid + '.html')
             for width in (390, 768, 1440):
                 p.set_viewport_size({'width': width, 'height': 900})
@@ -206,7 +216,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 470 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 488 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()

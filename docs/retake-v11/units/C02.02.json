@@ -1,0 +1,116 @@
+{
+  "intro": "Recognize the active ingredient, then verify the formulation and units. A familiar drug name can hide a different schedule for a qualifying combination.",
+  "limits": "Selected federal examples from the December 10, 2026 eCFR edition. Verify state changes, product exceptions and the exact formulation separately. This is not a complete product list.",
+  "sources": {
+    "21 CFR §1308.12": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1308.12",
+    "21 CFR §1308.13": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1308.13",
+    "21 CFR §1308.14": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1308.14",
+    "21 CFR §1308.15": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1308.15"
+  },
+  "sections": [
+    {
+      "anchor": "names",
+      "title": "Use the list rather than the therapeutic class",
+      "intro": "Examples in Schedule II include hydrocodone, hydromorphone, methylphenidate and lisdexamfetamine. Buprenorphine and ketamine appear in III. Tramadol appears in IV. The fact that two drugs treat similar conditions does not establish a shared schedule.",
+      "detail": "Compare seizure medicines. Perampanel is in III, while brivaracetam, cenobamate and lacosamide are in V. Check the named ingredient and any specific exception before using a rule tied to that schedule.",
+      "memory": "Perampanel III versus brivaracetam, cenobamate and lacosamide V.",
+      "citation": "21 CFR 1308.12(b),(d), 1308.13(c),(e), 1308.14(b), 1308.15(e)",
+      "refs": [
+        1374,
+        1377,
+        1380,
+        1383,
+        1395
+      ],
+      "cards": [
+        "RT-V57-DRUG-04@d55b1d05",
+        "RT-V57-DRUG-10@6e6b9252"
+      ],
+      "items": ""
+    },
+    {
+      "anchor": "codeine",
+      "title": "Check the combination before applying a number",
+      "intro": "Codeine itself is II. Unless excepted or listed elsewhere, a III combination may contain up to 1.8 g per 100 mL or 90 mg per dosage unit with active nonnarcotic ingredients in recognized therapeutic amounts. Another III pathway pairs those limits with an equal or greater quantity of an isoquinoline alkaloid of opium. Calculate salts as free anhydrous base or alkaloid.",
+      "detail": "Check the more specific V category. It allows up to 200 mg of codeine per 100 mL or 100 g with active nonnarcotic medicinal ingredients in a proportion contributing valuable medicinal qualities beyond the narcotic alone. The denominator matters. A total bottle amount without volume does not establish concentration.",
+      "memory": "III and V use different ingredient tests. Normalize amounts before comparing limits.",
+      "citation": "21 CFR 1308.12(b), 1308.13(e)(1)(i)–(ii), 1308.15(c)(1)",
+      "refs": [
+        1374,
+        1381,
+        1393
+      ],
+      "cards": [
+        "RT-SCHED-08@418df8ad",
+        "RT-SCHED-09@91fd1ffd"
+      ],
+      "items": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "V11-FORMULATION-1",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "codeine",
+      "rule": 1393,
+      "family": "concentration-denominator",
+      "stem": "A 50 mL bottle contains 150 mg of codeine as base and qualifying active nonnarcotic ingredients. Does it satisfy the V codeine concentration ceiling?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Yes, any amount below 200 mg per bottle qualifies",
+          "The denominator is 100 mL."
+        ],
+        [
+          "B",
+          "Yes, the ingredients alone decide",
+          "The concentration requirement also applies."
+        ],
+        [
+          "C",
+          "No, all codeine products are II",
+          "Qualifying combinations can have other schedules."
+        ],
+        [
+          "D",
+          "No, this is 300 mg per 100 mL",
+          "Doubling both amount and volume gives the comparison."
+        ]
+      ]
+    },
+    {
+      "id": "V11-FORMULATION-2",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "names",
+      "rule": 1380,
+      "family": "seizure-contrast",
+      "stem": "Which listed ingredient is in federal Schedule III?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Lacosamide",
+          "It appears in V."
+        ],
+        [
+          "B",
+          "Perampanel",
+          "It appears in III."
+        ],
+        [
+          "C",
+          "Cenobamate",
+          "It appears in V."
+        ],
+        [
+          "D",
+          "Brivaracetam",
+          "It appears in V."
+        ]
+      ]
+    }
+  ]
+}

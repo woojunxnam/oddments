@@ -1,0 +1,145 @@
+{
+  "intro": "Read a prescription in layers. Confirm the legal format, identify the people and product, and check whether this specific order needs extra information.",
+  "limits": "Selected Massachusetts and federal fields only. EPCS software controls, detailed exceptions, failover and profession-specific authority require additional checks.",
+  "sources": {
+    "105 CMR 721": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
+    "21 CFR §1306.05": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.05",
+    "21 CFR §1306.11": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.11"
+  },
+  "sections": [
+    {
+      "anchor": "format",
+      "title": "Start with the method of issue",
+      "intro": "A prescription generated in Massachusetts ordinarily must be electronic and electronically signed unless an applicable exception permits another method. For federally controlled drugs the application must also satisfy Part 1311. Where a written order is permitted by state and federal law, Massachusetts requires a signed compliant form transmitted by facsimile or similar technology, or a Medicaid-standard tamper-resistant form.",
+      "detail": "Under federal rules a computer printout or practitioner fax requires a manual signature. When an oral order is prohibited, permitted paper preparation methods include ink, indelible pencil, typewriter or computer printing with manual signature. A prescription fax is not an original electronic controlled prescription.",
+      "memory": "Confirm the exception before checking the alternative format.",
+      "citation": "105 CMR 721.010, 721.020(A),(F) · 21 CFR 1306.05(d)–(e)",
+      "refs": [
+        567,
+        1282
+      ],
+      "cards": [
+        "RT-RX-05@d1ffce01"
+      ],
+      "items": ""
+    },
+    {
+      "anchor": "elements",
+      "title": "Reconstruct an ordinary outpatient order",
+      "intro": "Use the date of issue. The federal controlled prescription is dated and signed that day. Include practitioner name, address and registration number, full patient name and address, drug, strength, dosage form, quantity and directions. Massachusetts also calls for dosage and strength per unit, quantity of units, required cautions and refill count. Identify a hospital or clinic by name and address on its prescriptions.",
+      "detail": "Under the state rule the patient name and address may be blank for veterinary orders, approved opioid antagonist prescriptions and §721.070(A)(7) or (12) cases. For an approved antagonist the recipient’s name may substitute. Check federal requirements independently. Federal gamma-hydroxybutyric acid prescriptions must also identify medical need on the face.",
+      "memory": "Issue date belongs to the order. A later fill date serves another purpose.",
+      "citation": "105 CMR 721.020(C)–(D) · 21 CFR 1306.05(a),(c)",
+      "refs": [
+        568,
+        569,
+        1280,
+        1281
+      ],
+      "cards": [
+        "RT-RX-01@adf33a95",
+        "RT-RX-04@8d51dd37"
+      ],
+      "items": ""
+    },
+    {
+      "anchor": "extra",
+      "title": "Check separate instructions",
+      "intro": "Massachusetts prescriptions must permit an affirmative no-substitution instruction and include the mandated interchange statement. The instruction cannot be the default and needs its own element. A signature alone cannot serve both purposes.",
+      "detail": "A Schedule II opioid order must indicate the patient may request less than the full recommended quantity. For a certified nurse practitioner, psychiatric nurse mental health clinical specialist or certified registered nurse anesthetist, include the supervising qualified professional’s name unless independent practice is authorized under the nursing rules.",
+      "memory": "Check the substitution element, then schedule and practitioner additions.",
+      "citation": "105 CMR 721.020(B),(D)(7),(E)",
+      "refs": [
+        567,
+        570,
+        571
+      ],
+      "cards": [
+        "RT-RX-02@7a8a69e7",
+        "RT-RX-03@48f940b2"
+      ],
+      "items": ""
+    },
+    {
+      "anchor": "fax",
+      "title": "Recognize narrow federal Schedule II fax originals",
+      "intro": "Federal rules allow a qualifying fax to act as the original for a Schedule II narcotic compounded for direct administration by the listed infusion routes and for a Schedule II substance for a long-term care facility resident. The latter provision does not require the drug to be a narcotic.",
+      "detail": "A separate route applies to Schedule II narcotics for patients enrolled in Medicare-certified or Medicare-paid hospice programs or state-licensed hospice. Mark hospice status on the order. Each pathway requires a compliant prescription, transmission by practitioner or agent and retention under §1304.04(h). Also verify Massachusetts law before using a fax.",
+      "memory": "The federal resident pathway covers Schedule II. The infusion and hospice pathways specify narcotics.",
+      "citation": "21 CFR 1306.11(e)–(g)",
+      "refs": [
+        1290,
+        1291,
+        1292
+      ],
+      "cards": [],
+      "items": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "V11-ELEMENTS-1",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "extra",
+      "rule": 571,
+      "family": "independent-practice",
+      "stem": "A Massachusetts certified nurse practitioner is authorized for independent practice. Under §721.020(E), which additional field falls away?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Issue date",
+          "That belongs to the ordinary order."
+        ],
+        [
+          "B",
+          "Supervising professional’s name",
+          "Independent authority supplies the specified exception."
+        ],
+        [
+          "C",
+          "Drug strength",
+          "Strength remains necessary."
+        ],
+        [
+          "D",
+          "Directions for use",
+          "Independent practice does not remove directions."
+        ]
+      ]
+    },
+    {
+      "id": "V11-ELEMENTS-2",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "fax",
+      "rule": 1291,
+      "family": "resident-fax",
+      "stem": "Which federal Schedule II fax-original provision can encompass a nonnarcotic when its other conditions are met?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "The specified infusion pathway",
+          "That requires a narcotic."
+        ],
+        [
+          "B",
+          "The hospice pathway",
+          "That also requires a narcotic."
+        ],
+        [
+          "C",
+          "The long-term care facility resident pathway",
+          "Subsection (f) specifies Schedule II without the narcotic limitation."
+        ],
+        [
+          "D",
+          "Any outpatient fax",
+          "Ordinary outpatient status is insufficient."
+        ]
+      ]
+    }
+  ]
+}

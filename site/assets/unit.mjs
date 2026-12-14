@@ -53,7 +53,8 @@ refresh();
 window.addEventListener('storage', () => { refresh(); readStatus(); });
 async function start() {
   const data = await (await fetch('../retake/study-data.json')).json();
-  const {deck} = JSON.parse($('unit-map').textContent);
+  const {deck, additions = []} = JSON.parse($('unit-map').textContent);
+  data.cards.push(...additions);
   data.cards = deck.map(([id, revision, anchor]) => {
     const card = data.cards.find(c => c.id === id && c.revision === revision && c.status === 'study');
     if (!card) throw Error('Card revision mismatch');

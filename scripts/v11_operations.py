@@ -62,6 +62,7 @@ def build_operations(chapters, cards, load, emit):
     for uid, unit in units.items():
         lesson = table = checks = ''
         deck = []
+        additions = []
         count = 0
         for part in unit['sections']:
             anchor, title = part['anchor'], escape(part['title'])
@@ -72,6 +73,14 @@ def build_operations(chapters, cards, load, emit):
             for key in part['cards']:
                 cid, revision = key.split('@')
                 assert cards[cid]['revision'] == revision and cards[cid]['status'] == 'study'
+                deck.append([cid, revision, anchor])
+            for prompt in part.get('recall', []):
+                cid, question, answer = prompt
+                assert cid.startswith('RT-V11-') and cid not in cards and cid not in covered
+                assert question and answer and part['refs']
+                covered.add(cid)
+                revision = hashlib.sha256(json.dumps([prompt, part['citation'], part['refs']]).encode()).hexdigest()[:8]
+                additions.append(dict(id=cid, revision=revision, q=question, a=answer, status='study'))
                 deck.append([cid, revision, anchor])
             for group in filter(None, part['items'].split(';')):
                 suffix, numbers = group.split(':')
@@ -116,6 +125,8 @@ def build_operations(chapters, cards, load, emit):
         if uid.startswith('C01.'):
             earlier = uid.lower().replace('.', '-') if uid not in ('C01.05', 'C01.06') else 'c01-04'
             links += f' · <a href="../retake/v10-c01.html#{earlier}">Earlier chapter draft</a>'
+        if uid.startswith(('C02.', 'C03.')):
+            links += f' · <a href="../retake/v10-{uid[:3].lower()}.html">Earlier chapter draft</a>'
         if uid == 'C05.05':
             links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
         if uid == 'C04.07':
@@ -148,7 +159,7 @@ def build_operations(chapters, cards, load, emit):
 <section id="quiz"><h2>Practice · {count} worked questions</h2>
 <p>{origin} Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>
 <section id="sources"><h2>Official texts</h2>{sources}<p><a href="../retake/recall.html">Original recall and backup</a> · <a href="../#learn">All chapters</a></p></section>
-<script type="application/json" id="unit-map">{json.dumps(dict(deck=deck))}</script>
+<script type="application/json" id="unit-map">{json.dumps(dict(deck=deck, additions=additions) if additions else dict(deck=deck)).replace('<', '&lt;')}</script>
 </main></body></html>
 ''')
     return counts
