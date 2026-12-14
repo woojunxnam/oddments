@@ -48,3 +48,7 @@ P1은 MA 원문 및 C01/C03, P2는 연방 및 C02/C04/C06, P3은 기술·제품�
 - Chapter 28의 1080개는 원본 270, supplemental 270, moderate 270, hard 270이다. 원본 HTML의 summary 행과 별개로 details 전체를 연결했다. 동적 ID가 없는 경우 slug/level/index는 위치 표시에만 쓴다. Speed Run 1080과 서로 다른 은행이다.
 - original 33개 주제, 41개 session의 후보를 Learn에서 관련 자료로 제공한다. 60개 모두 하나 이상의 실제 경로가 있다는 의미이고 60개 교재가 완성되었다는 뜻은 아니다. Part D 및 MassHealth 관련 MA-DRAFT33-005/007/018/029/033은 현 TOC의 교육 범위와 법적 시점 결정을 기다린다.
 - 재현 환경은 Python 3.14, beautifulsoup4 4.14.3, Playwright Chromium, Node 24다. scripts/verify_v11.py는 60개 단원의 연결 대상, 내부 앵커, C04 채점·예제의 HOLD 차단과 브라우저 동작을 점검한다.
+
+### CQI and waiver review · 2026-12-14
+
+Author comparison of ma247-14-a and ma247-15-a used the Board's [waiver regulation](https://www.mass.gov/doc/247-cmr-14-petition-for-waiver/download), [CQI regulation](https://www.mass.gov/doc/247-cmr-15-continuous-quality-improvement-program/download), [reporting regulation](https://www.mass.gov/doc/247-cmr-20-reporting/download), [definitions policy](https://www.mass.gov/doc/2025-02-definitions-pdf/download) and [Board instructions](https://www.mass.gov/lists/verifications-renovations-and-other-information). The last two waiver guidance decisions (18 and 19) remain HOLD pending precise authority mapping. Of these 40 items, legacy notes supported 24 fully, 8 partially and 8 insufficiently. The readers demonstrate reasoning without adding a scored revision. January applicability and independent review remain open.

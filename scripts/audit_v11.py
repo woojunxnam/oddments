@@ -110,6 +110,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     note = ''
     if guide not in ('-', 'focused'):
         filename, prefix = {'INSPECT': ('inspection-quality', 'R3'), 'FAC': ('facility-lifecycle', 'R3'),
+                            'QA': ('waiver-quality-master', 'V57'),
                             'COLD': ('cold-chain-equipment-master', 'V8')}[guide.split('-')[0]]
         note = f'{filename}.html#MA-RT-{prefix}-{guide}'
         assert 'id="' + note.split('#')[1] + '"' in read(retake / (filename + '.html'))
@@ -118,7 +119,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 80
+assert len(operations) == 120
 speed_ids = set()
 review = []
 for packet in bank['sets']:
@@ -141,7 +142,8 @@ for packet in bank['sets']:
             assert ''.join(q['answer']) == trace['expected'], qid
             evidence = 'docs/retake-v11/operations-review.txt'
             review.append(dict(questionId=qid, revision=packet['revision'], sha256=fingerprint(q),
-                               citation=q['section'], expected=trace['expected'],
+                               citation=q['section'], sourceURL=bank['sources'][q.get('source', packet['source'])]['url'],
+                               expected=trace['expected'],
                                ruleRefs=join(trace['requirementIds']), note=trace['note'],
                                noteOnly=trace['status'], gate=trace['gate'], reason=trace['reason']))
         refs = trace.get('requirementIds', [])

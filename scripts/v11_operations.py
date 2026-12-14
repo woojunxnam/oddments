@@ -44,7 +44,8 @@ def build_operations(chapters, cards, load, emit):
             for group in filter(None, part['items'].split(';')):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
-                    key = f'ma247-9-{suffix}-{int(number):02d}'
+                    prefix = 'ma247-' if suffix in ('14-a', '15-a') else 'ma247-9-'
+                    key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
                     packet, q = bank[key]
                     assert key not in covered and row['gate'] == 'AUDIT_PENDING', key
@@ -64,7 +65,9 @@ def build_operations(chapters, cards, load, emit):
         if uid == 'C04.07':
             links = '<a href="C04.04.html">Patient labels</a> · <a href="../notes/#chapter/packaging-returns/return-pathways">Korean original</a>'
         sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
-                             for k in (['cmr9'] if uid == 'C04.07' else ['cmr9', 'cmr20', 'cold2020']))
+                             for k in {'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
+                                       'C07.08': ['cmr14', 'waiverGuide'], 'C07.04': ['cmr9', 'cold2020']
+                                       }.get(uid, ['cmr9', 'cmr20']))
         revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
         emit(f'site/learn/{uid}.html', f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
