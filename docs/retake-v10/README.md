@@ -345,8 +345,10 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 
 ## V10-P1-D + P2-B — 2026-12-14
 
-- 43 additional candidates, 2208 cumulative, rebased on prior concurrent federal supplement. Four policy PDFs (10 pages) verified, two access HOLDs. 0 federal material links and 7 context dispositions; 264 pending.
+- 43 additional candidates, 2208 cumulative, rebased on prior concurrent federal supplement. Four policy PDFs (10 pages) verified, two access HOLDs. 8 federal material links and 7 context dispositions; 256 pending.
 - 60 existing questions traced (35 sufficient, 9 partial, 16 missing); 280 unique across 14 sets. [English supplement](drafts/naloxone-packaging-research-registration-supplement.md).
 - [Ledger](census/ma-fed-p1d-policy-registration.json) · [Evidence](census/ma-fed-p1d-source-evidence.json) · [Gap index](census/source-gap-index-p1d.json) · [Trace](a3-naloxone-packaging-trace.json).
-- Eight macro gates remain. Baseline 2165 distinct IDs; 43 contiguous unique new IDs, valid source and owner refs and within-batch unique exact tuples; 60 distinct actual item IDs and expected keys checked, all rule links resolve. 0 new section links, 7 context dispositions; 4 policies linked, 2 inaccessible held. No combined semantic/independent audit.
+- Eight macro gates remain. Baseline 2165 distinct IDs; 43 contiguous unique new IDs, valid source and owner refs and within-batch unique exact tuples; 60 distinct actual item IDs and expected keys checked, all rule links resolve. 8 new section links, 7 context dispositions; 4 policies linked, 2 inaccessible held. No combined semantic/independent audit.
 - Next: P1-E + P2-B: remaining Board/DCP policy aliases and full bodies, BORIM/MLID and 700 promulgation; finish C01-owned general practice and definitions sets, then controlled dispensing and federal registration/scheduling. Begin consolidated chapter integration from reviewed drafts in parallel; preserve all eight macro gates until satisfied.
+
+- Quiz-quality HOLD: All three reviewed sets repeat the same B-A-D-C answer-position sequence five times; answer position predictability is a legacy quiz-quality issue. Preserve existing bank; address during P4/P8 quiz QA and do not infer exam readiness from key agreement.
