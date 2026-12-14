@@ -41,14 +41,22 @@ def main():
         ctx=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
         page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base,wait_until='load')
-        page.locator('[data-tab="archive"]').click()
-        expect(page.locator('a[href="practice-expansion/"]')).to_have_count(1)
-        page.locator('a[href="practice-expansion/"]').first.click()
-        expect(page.locator('#question')).to_be_visible()
-        expect(page.locator('#ack')).to_have_count(0)
-        expect(page.locator('#practice')).to_be_enabled()
-        assert page.evaluate('MPJE_DIAGNOSTICS().status')=='PUBLISHED_PRACTICE'
-        ok('main button opens active first question without a draft gate')
+        entry = 'a[href="practice-expansion/"]'
+        expect(page.locator(entry)).to_have_count(2)
+        for tab in ('home', 'archive'):
+            if tab == 'archive':
+                page.goto(base, wait_until='load')
+                page.locator('[data-tab="archive"]').click()
+            link = page.locator(f'#{tab} {entry}')
+            expect(link).to_have_count(1)
+            expect(page.locator(entry + ':visible')).to_have_count(1)
+            expect(link).to_be_visible()
+            link.click()
+            expect(page.locator('#question')).to_be_visible()
+            expect(page.locator('#ack')).to_have_count(0)
+            assert page.evaluate('MPJE_DIAGNOSTICS().status') == 'PUBLISHED_PRACTICE'
+            expect(page.locator('#practice')).to_be_enabled()
+            ok(f'{tab} entry opens the published practice edition')
         expect(page.locator('.choice')).to_have_count(4)
         page.locator('#check').click();expect(page.locator('#answer-msg')).to_contain_text('먼저')
         q=by[page.evaluate('MPJE_DIAGNOSTICS().active')]
