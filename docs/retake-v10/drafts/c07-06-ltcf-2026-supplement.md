@@ -1,6 +1,6 @@
 # C07.06 — LTCF medication services: November 2026 regulation
 
-Author preview 2026-12-14. Selected 105 CMR 150.008 clauses (PDF pp.28–30); not an exhaustive LTCF chapter.
+Author preview 2026-12-14. **Source reconciliation warning:** The posted PDF text and page images disagree on Level IV MAP requirements in B(1), C(1)–(2), D(6). Do not treat the older responsible-person wording as sufficient; actor scope and transition dates are HOLD. The 30-day countersignature agrees. See [P1-J records and source reconciliation](c07-06-ltcf-records-source-addendum.md). Selected 105 CMR 150.008 clauses (PDF pp.28–30); not an exhaustive LTCF chapter.
 
 - Written medication policies with PCP, pharmacist and nurse advice; no exclusive supply agreement preventing resident/guardian choice; no FDA-removed drug stock.
 - Telephone/verbal order: licensed nurse (responsible person in Level IV-only facility), immediately written/signed; authorized prescriber countersigns within 30 days.
