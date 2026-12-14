@@ -147,3 +147,6 @@ Twelve new prompts use RT-V11 IDs with content- and citation-specific revisions 
 
 ### Complete the C06 preview sequence with six federal and state lessons · 2026-12-14
 Used the Dec 10 eCFR versions of §§1305.12–13, 1304.11, 1301.75–76 and 1317.30, .40 and .75. Added exact XML digests. Matched §1305.12(e) against the amendment effective March 20 (changes (d)). Remaining state duties are explicitly separate. Checked MGL c.94C §24A and corrected the C03.05 locator to include subsection (c). All eight C06 previews remain partial.
+
+### Teach institutional oversight and specialty inspection decisions · 2026-12-14
+Checked MGL c.112 §§39D and 39F–J, 21 USC §353a, Board policies 2026-03 and 2026-04. Inspected the initial and renewal columns on pp. 2–3 visually. C08.04 tests only the state nonresident inspection scope (770–773). The January 2026 FAQ disclaims authoritative interpretation. All four underlying hazardous drug technical holds remain. C08.02–04 are Massachusetts orientation only. No technical USP signoff.

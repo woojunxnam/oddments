@@ -16,7 +16,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 paired = [f'C{chapter:02}.{unit:02}' for chapter, count in [(1, 7), (2, 4), (3, 5)]
-          for unit in range(1, count + 1)] + ['C06.02','C06.04','C06.05','C06.06','C06.07','C06.08']
+          for unit in range(1, count + 1)] + ['C07.06','C08.01','C08.02','C08.03','C08.04','C08.06'] + ['C06.02','C06.04','C06.05','C06.06','C06.07','C06.08']
 
 
 def static_checks():
@@ -216,7 +216,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 500 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 512 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()
