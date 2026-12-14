@@ -113,6 +113,9 @@ def build_operations(chapters, cards, load, emit):
         if count == len(originals):
             origin = 'Original author drafts.'
         links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid and u[:3] == uid[:3])
+        if uid.startswith('C01.'):
+            earlier = uid.lower().replace('.', '-') if uid not in ('C01.05', 'C01.06') else 'c01-04'
+            links += f' · <a href="../retake/v10-c01.html#{earlier}">Earlier chapter draft</a>'
         if uid == 'C05.05':
             links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
         if uid == 'C04.07':
