@@ -50,6 +50,7 @@ sets = {s['id']: s for s in curriculum['legacySets']}
 topics = {t['legacySlug']: t for t in load(out / 'asset-crosswalk.json')['topics']}
 assert (len(units), len(sessions), len(sets), len(topics)) == (60, 41, 54, 33)
 rows = []
+prior_stems = []
 guides = defaultdict(list)
 for session in sessions.values():
     guides[session['originalGuide'].split('#')[0]].append(session['owner'])
@@ -57,6 +58,9 @@ for session in sessions.values():
 
 def index(kind, path, key, obj, candidates=(), *, parent='', decision='', refs=(),
           status='', disposition='UNINSPECTED', revision='', evidence='', anchor=''):
+    if kind in {'speed', 'main', 'archivedMain', 'canonical', 'expansion', 'retake', 'cumulative', 'draft'}:
+        stem = decision if kind == 'cumulative' else obj.get('stem') or obj.get('q')
+        prior_stems.append((kind, key, revision, fingerprint(obj), stem))
     candidates = unique(candidates)
     assert set(candidates) <= units.keys(), (key, candidates)
     data = obj if isinstance(obj, dict) else {}
@@ -477,6 +481,56 @@ print('Rule triage', Counter(row['nextAction'] for row in matrix))
 print('Sections', len(anchors), 'originals', len(originals), 'new recall',
       sum(len(s.get('recall', [])) for u in lessons.values() for s in u['sections']))
 
+# Lexical neighbors help find prior exposure. Neither a low score nor an absent
+# match establishes a new semantic family. Keep frozen forms out of public output.
+def words(stem):
+    return set(re.findall(r"[a-z0-9]+", stem.casefold()))
+
+
+def neighbors():
+    pool = prior_stems.copy()
+    drafts = {c['id']: c for u in lessons.values() for c in u['cases']}
+    assert len(drafts) == len(originals)
+    for draft in originals:
+        case = drafts[draft['questionId']]
+        pool.append(('v11', case['id'], case['revision'], draft['sha256'], case['stem']))
+    grouped = defaultdict(list)
+    for kind, key, revision, digest, stem in pool:
+        assert isinstance(stem, str) and stem.strip(), (kind, key)
+        grouped[kind].append((key, revision, digest, words(stem)))
+    print('Draft comparisons against', {k: len(g) for k, g in grouped.items()})
+    edges = []
+    for draft in originals:
+        case = drafts[draft['questionId']]
+        query = words(case['stem'])
+        for kind, candidates in sorted(grouped.items()):
+            best = None
+            for key, revision, digest, tokens in candidates:
+                if kind == 'v11' and key == case['id']:
+                    continue
+                common = len(query & tokens)
+                total = len(query) + len(tokens) - common
+                if best is None or common * best[1] > total * best[0]:
+                    best = common, total, key, revision, digest
+            common, total, key, revision, digest = best
+            edges.append(dict(questionId=case['id'], sha256=draft['sha256'], bank=kind,
+                              closestId=key, closestRevision=revision, closestHash=digest,
+                              sharedTokens=common, unionTokens=total,
+                              jaccard=f'{common / total:.4f}', familyReview='PENDING'))
+    return edges
+
+
+overlap = neighbors()
+current = {case['questionId']: case for case in originals}
+for key, record in load(out / 'case-history.json').items():
+    previous = record['previous']
+    assert previous['id'] == key and previous['revision'] != current[key]['revision']
+    assert record['revision'] == current[key]['revision']
+    assert record['comparison'] and all(
+        edge['questionId'] == key and edge['sha256'] == fingerprint(previous)
+        for edge in record['comparison'])
+    assert current[key]['mock'] == current[key]['scoring'] == 'EXCLUDED'
+
 coverage = []
 for uid, unit in units.items():
     owned = {k for k, r in rules.items() if r['ownerUnit'] == uid}
@@ -522,7 +576,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
 for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending),
-                      ('lesson-map', anchors), ('original-cases', originals), ('rule-matrix', matrix)]:
+                      ('lesson-map', anchors), ('original-cases', originals), ('rule-matrix', matrix),
+                      ('draft-neighbors', overlap)]:
     buffer = io.StringIO()
     fields = (['questionId', 'revision', 'sha256', 'source', 'url', 'section', 'target',
                'sameUrlRules', 'sectionCandidates', 'heldCandidates', 'route', 'disposition']
