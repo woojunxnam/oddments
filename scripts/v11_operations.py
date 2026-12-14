@@ -8,7 +8,7 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
-    for uid in ('C04.01', 'C04.02', 'C04.03'):
+    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.08'):
         units[uid] = load(f'docs/retake-v11/units/{uid}.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
@@ -31,7 +31,7 @@ def build_operations(chapters, cards, load, emit):
             key = trace['questionId']
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
                 continue
-            if set_id.endswith('9-04') and key[-2:] not in ('06', '16', '17', '20'):
+            if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '16', '17', '20'):
                 continue
             q = bank[key][1]
             assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
