@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 URL과 배포 결과 대조",
+  "next": "공개 버전 검증 및 독립 검토",
   "history": [
     {
       "date": "2026-12-14",
@@ -1306,6 +1306,29 @@
       "paths": [
         "scripts/verify_v11_rounds.py"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7e4a508b1a045a6748c0e8dabd52644cd902b748",
+      "sha": "646e503f27b2f79ef5dc3ecccb257d53a3717b0a",
+      "action": "연방 규칙과 DEA 일정표 대조",
+      "counts": {
+        "dateMatches": 4,
+        "conflicts": 2
+      },
+      "checks": {
+        "dateComparison": "PASS",
+        "examDate": "HOLD"
+      },
+      "blockers": "1307.42–43 timetable conflict. Independent verification and exam date required.",
+      "next": "공개 버전 검증 및 독립 검토",
+      "evidence": "scripts/verify_v11_transition.py, hold-review.json",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/rule-matrix.csv",
+        "scripts/verify_v11_transition.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1339,8 +1362,8 @@
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 28,
-    "remainingAuthorHolds": 335,
+    "authorScopedHoldFindings": 32,
+    "remainingAuthorHolds": 331,
     "publicReadersVerified": 25,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
