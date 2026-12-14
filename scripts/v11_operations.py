@@ -1,4 +1,4 @@
-"""Render C07 worked questions only where an exact note section exists."""
+"""Render unscored worked questions only where an exact note section exists."""
 import csv
 import hashlib
 import json
@@ -9,6 +9,7 @@ from pathlib import Path
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
+    units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
     catalog = load('site/retake/speed-run/catalog.json')
     with Path('docs/retake-v11/operations.csv').open(encoding='utf8') as f:
         review = {row['questionId']: row for row in csv.DictReader(f)}
@@ -25,6 +26,12 @@ def build_operations(chapters, cards, load, emit):
             assert trace['key'] == q['answer']
             review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
                                citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
+    # Four physician-side checks have primary-text support but no V10 requirement trace.
+    for key, digest in units['C05.05']['sourceChecks'].items():
+        packet, q = bank[key]
+        assert q.get('source', packet['source']) == 'medCDTM'
+        review[key] = dict(revision=packet['revision'], expected=q['answer'], gate='AUDIT_PENDING',
+                           citation=q['section'], sha256=digest)
     counts = {}
     covered = set()
     for uid, unit in units.items():
@@ -44,7 +51,7 @@ def build_operations(chapters, cards, load, emit):
             for group in filter(None, part['items'].split(';')):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
-                    prefix = 'ma247-' if suffix in ('14-a', '15-a') else 'ma247-9-'
+                    prefix = 'ma247-' if suffix in ('14-a', '15-a', '16-b', '16-c') else 'ma247-9-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
                     packet, q = bank[key]
@@ -62,10 +69,12 @@ def build_operations(chapters, cards, load, emit):
 </details></article>\n'''
         counts[uid] = count
         links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid and u[:3] == uid[:3])
+        if uid == 'C05.05':
+            links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
         if uid == 'C04.07':
             links = '<a href="C04.04.html">Patient labels</a> · <a href="../notes/#chapter/packaging-returns/return-pathways">Korean original</a>'
         sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
-                             for k in {'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
+                             for k in {'C05.05': ['medCDTM', 'cmr16'], 'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
                                        'C07.08': ['cmr14', 'waiverGuide'], 'C07.04': ['cmr9', 'cold2020']
                                        }.get(uid, ['cmr9', 'cmr20']))
         revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]

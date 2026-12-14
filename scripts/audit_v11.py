@@ -7,6 +7,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urldefrag
 
 from bs4 import BeautifulSoup
 
@@ -402,10 +403,38 @@ for uid, unit in units.items():
                          teaching='UNVERIFIED', assessment='NEEDS_DECISION_REVIEW', independent='PENDING',
                          publication='NOT_TESTED'))
 
+# Triage only. A matching section can include unrelated paragraphs or exceptions.
+by_url = defaultdict(list)
+for rule in rules.values():
+    by_url[urldefrag(rule.get('sourceURL') or '')[0]].append(rule)
+
+
+def sections(citation):
+    return set(re.findall(r'(?<![\d.])\d{1,3}\.\d{2,3}\b', citation))
+
+
+pending = []
+for packet in bank['sets']:
+    for q in packet['questions']:
+        if q['id'] in operations or q['id'] in traces:
+            continue
+        source = q.get('source', packet['source'])
+        url = urldefrag(bank['sources'][source]['url'])[0]
+        pool = by_url[url]
+        hits = [rule for rule in pool if sections(q['section']) & sections(rule['exactCitation'])]
+        pending.append(dict(questionId=q['id'], revision=packet['revision'], sha256=fingerprint(q),
+                            source=source, url=url, section=q['section'], target=q['target'],
+                            sameUrlRules=len(pool), sectionCandidates=join(x['requirementId'] for x in hits),
+                            heldCandidates=join(x['requirementId'] for x in hits if x['legalStatus'] == 'HOLD'),
+                            route='SECTION_LEAD' if hits else 'URL_ONLY' if pool else 'NO_URL_MATCH',
+                            disposition='UNINSPECTED'))
+assert len(pending) + len(operations) + len(traces) == len(speed_ids)
+print('Pending', Counter(x['route'] for x in pending))
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
-for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review)]:
+for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending)]:
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=list(records[0]), lineterminator='\n')
     writer.writeheader()

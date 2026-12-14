@@ -75,7 +75,7 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Start with patient labels, returns or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
+<h2>Study by decision</h2><p>Start with patient labels, returns, collaborative care or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
@@ -87,7 +87,7 @@ for chapter in chapters:
     toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
-    if cid in ('C04', 'C07'):
+    if cid in ('C04', 'C05', 'C07'):
         practice += f'<p>{sum(n for u, n in operations.items() if u.startswith(cid))} unscored worked examples across the available units.</p>'
     if count:
         practice += link(cid, f'All available in {cid} ({count})')

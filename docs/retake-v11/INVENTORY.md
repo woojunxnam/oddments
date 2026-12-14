@@ -52,3 +52,18 @@ P1은 MA 원문 및 C01/C03, P2는 연방 및 C02/C04/C06, P3은 기술·제품�
 ### CQI and waiver review · 2026-12-14
 
 Author comparison of ma247-14-a and ma247-15-a used the Board's [waiver regulation](https://www.mass.gov/doc/247-cmr-14-petition-for-waiver/download), [CQI regulation](https://www.mass.gov/doc/247-cmr-15-continuous-quality-improvement-program/download), [reporting regulation](https://www.mass.gov/doc/247-cmr-20-reporting/download), [definitions policy](https://www.mass.gov/doc/2025-02-definitions-pdf/download) and [Board instructions](https://www.mass.gov/lists/verifications-renovations-and-other-information). The last two waiver guidance decisions (18 and 19) remain HOLD pending precise authority mapping. Of these 40 items, legacy notes supported 24 fully, 8 partially and 8 insufficiently. The readers demonstrate reasoning without adding a scored revision. January applicability and independent review remain open.
+
+### Pending evidence and C05.05 · 2026-12-14
+
+[Pending items](pending.csv) preserves every question hash and revision outside the 620 complete author traces. The deterministic audit reports 361 common URL and numbered section leads, 62 URL-only leads and 37 without the same URL. The match ignores URL fragments. A section match cannot establish the controlling paragraph, exception, operative date, correct answer or owner. [Source snapshot](source-access.csv) records downloaded hashes and access separately for 38 source keys. Refresh with python scripts/v11_evidence.py (PyMuPDF, bs4, IANA time zone data). HTML can change on each request.
+
+The [Massachusetts law library](https://www.mass.gov/regulations/243-CMR-200-licensing-and-the-practice-of-medicine) currently links the [54-page PDF](https://www.mass.gov/doc/243-cmr-2-licensing-and-the-practice-of-medicine-0/download) (Register 1545, April 11, 2025). Pages 45–46 support a scoped author check despite the earlier unavailable Board DOCX. Compare the consent handoff with [247 CMR 16.03(5)(d)](https://www.mass.gov/doc/247-cmr-16-collaborative-drug-therapy-management/download).
+
+| Question | Proposed key | 243 CMR | Limitation |
+|---|---|---|---|
+| ma247-16-b-07 | ABD | 2.12(1) Referral | Financial distractor is implausible |
+| ma247-16-c-17 | D | 2.12(3)(a)–(b) | Replace implausible distractors before scored use |
+| ma247-16-c-18 | ABD | 2.12(3)(d) | Distinguish restricted registration from administrative changes |
+| ma247-16-c-19 | A | 2.12(4)(e)4 | Key paraphrases meaning. Teach the actual required sentence |
+
+These four worked examples have pinned hashes in units/C05.05.json. They stay in the pending queue until legacy note sufficiency, ledger mapping and full item review are resolved. No previous HOLD lifted.
