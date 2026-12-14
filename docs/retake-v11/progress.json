@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_25_READERS",
+      "status": "PARTIAL_32_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Verify deployed pages and history",
+  "next": "C02 and C03 source reconciliation, live verification",
   "history": [
     {
       "date": "2026-12-14",
@@ -918,6 +918,46 @@
         "site/learn/C06.03.html",
         "site/learn/C09.05.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "8477b58ef16cb1c1f271aac7684e1a2f25d14fa6",
+      "sha": "223a7db9ec86f1e7b46e3a3f2e242b4c6c39d669",
+      "action": "C01 전체 7개 부분 단원과 신규 사례 14개",
+      "counts": {
+        "newPartial": 7,
+        "originals": 14,
+        "scoped": 1
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "School-year discrepancy, special staffing and credential exceptions, independent and date checks",
+      "next": "C02 and C03 source reconciliation, live verification",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/units/C01.01.json",
+        "docs/retake-v11/units/C01.02.json",
+        "docs/retake-v11/units/C01.03.json",
+        "docs/retake-v11/units/C01.04.json",
+        "docs/retake-v11/units/C01.05.json",
+        "docs/retake-v11/units/C01.06.json",
+        "docs/retake-v11/units/C01.07.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C01.01.html",
+        "site/learn/C01.02.html",
+        "site/learn/C01.03.html",
+        "site/learn/C01.04.html",
+        "site/learn/C01.05.html",
+        "site/learn/C01.06.html",
+        "site/learn/C01.07.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -936,7 +976,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 25,
+    "partialReaders": 32,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -946,13 +986,13 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 41,
+    "newUnscored": 55,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 18,
-    "remainingAuthorHolds": 345,
+    "authorScopedHoldFindings": 19,
+    "remainingAuthorHolds": 344,
     "publicReadersVerified": 8,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
@@ -1015,6 +1055,12 @@
     {
       "sha": "17cef2684f95714a4ca797751d52ada5277fd9ae",
       "run": 49380430081,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED_BEFORE_DEPLOY"
+    },
+    {
+      "sha": "8477b58ef16cb1c1f271aac7684e1a2f25d14fa6",
+      "run": 49381387388,
       "public": "NOT_TESTED",
       "ci": "QUEUED"
     }
