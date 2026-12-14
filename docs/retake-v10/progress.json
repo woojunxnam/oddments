@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "A2-FED-05 + MA residual: online pharmacy/EMS/LTCF registration, residual 1306 labeling and OTC, 1307 exceptions, 1308 exemptions and remaining section census; DEA Pharmacist's Manual crosswalk; then FDCA/FDA, PPPA, PDMA, Medication Guides, REMS, recalls, HIPAA/Part 2 and MA 105 CMR 700/720/721/722, standing orders/DCP residual. Reconcile January telemedicine, marijuana, vaccine PDF version and USP; independent acceptance separate.",
+  "next": "A2-FED-05B: FDCA/FDA, adulteration/misbranding, PPPA, PDMA, Medication Guides, oral contraceptive and estrogen inserts, REMS and recalls; then HIPAA/Part 2, DEA Pharmacist's Manual crosswalk, remaining B10 sections, MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions.",
   "stages": [
     {
       "id": "V10-A1",
@@ -27,7 +27,7 @@
       "title": "Full source census and atomic requirement ledger",
       "status": "IN_PROGRESS",
       "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
-      "evidence": "107 statutory headings dispositioned; 1520 source-specific candidates; 20 federal parts indexed, full clause denominator unknown; independent acceptance zero."
+      "evidence": "107 statutory headings dispositioned; 1562 source-specific candidates; 20 federal parts indexed, full clause denominator unknown; independent acceptance zero."
     },
     {
       "id": "V10-A3",
@@ -74,7 +74,8 @@
     "A2-MA-FED-01: residual MA policy and 105 CMR census, full B10 and other federal families, 2026-12-02 telemedicine/record amendment January applicability, full USP text, 2026-03 partial screenshot access, source-specific loss clocks and defect/SADE crosswalk; no independent acceptance.",
     "A2-MA-FED-02: residual federal sections, 1308/1311, December 2 future-law effective/compliance dates, MA office-stock and CII partial-fill crosswalk, contraceptive repeat-visit interval, remaining 105 CMR/Board policies and USP. Source images partially unavailable; no independent acceptance.",
     "A2-FED-03-MA-RESIDUAL: 2027/2028 telemedicine timetable discrepancy, future compliance, marijuana/MA crosswalk, remaining federal and MA sources, full USP and independent review.",
-    "FED-04: vaccine PDF text/image revision mismatch, partial visual verification, technician scope reconciliation, product exemptions and federal/state law crosswalk; remaining source families and independent acceptance."
+    "FED-04: vaccine PDF text/image revision mismatch, partial visual verification, technician scope reconciliation, product exemptions and federal/state law crosswalk; remaining source families and independent acceptance.",
+    "FED-05A: January applicability, state/federal OTC and vaccination scope, seasonal order exact official file pin and page-image verification, EMS/LTCF crosswalk, exemption/product scope and residual full source census; independent acceptance pending."
   ],
   "validation": {
     "status": "PASS_PLANNING_ONLY",
@@ -98,7 +99,8 @@
       "A2-MA-FED-01 structural PASS: all 1059 prior contiguous IDs preserved, 133 sequential new IDs, source/owner/related ID validation, exact URL/citation/text uniqueness. Previous head's five workflows all passed, direct public page could not be retrieved. New deployment and independent review separate.",
       "A2-MA-FED-02 structural PASS: 1192 contiguous prior IDs preserved, 142 new sequential IDs, valid owners, document/related ID references, unique exact URL/citation/text tuples. Not semantic deduplication or independent legal audit.",
       "A2-FED-03-MA-RESIDUAL preliminary structural PASS: 1334 prior IDs confirmed in earlier read; 110 sequential new IDs with valid owners and sources, exact-new-tuple uniqueness. Post-commit all-ledger exact duplicate check required; not semantic deduplication or independent audit.",
-      "FED-04 author structural checks: pinned baseline 1444 and last ID verified, 76 sequential unique new IDs, owner and census links; prior ledger files left unchanged. Full all-ledger and independent review separate."
+      "FED-04 author structural checks: pinned baseline 1444 and last ID verified, 76 sequential unique new IDs, owner and census links; prior ledger files left unchanged. Full all-ledger and independent review separate.",
+      "FED-05A preliminary structural PASS: pinned baseline 1520 and last 76 contiguous ledger rows verified; 42 sequential unique new IDs, owners and source records validated; exact new-tuple uniqueness and comparison with last 76 rows. Earlier ledgers unchanged. All-ledger semantic reconciliation and independent review pending."
     ],
     "counts": {
       "chapters": 9,
@@ -110,7 +112,7 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 1520,
+      "atomicRequirements": 1562,
       "verifiedCompleteChapters": 0,
       "statuteHeadings": 107,
       "repealedStatuteHeadings": 5,
@@ -153,7 +155,10 @@
       "federalB10IndexedParts": 20,
       "maPolicyA2MF04Candidates": 38,
       "federalControlledA2MF04Candidates": 38,
-      "maFederalA2MF04SourceRecords": 34
+      "maFederalA2MF04SourceRecords": 34,
+      "maPolicyA2MF05ACandidates": 3,
+      "federalResidualA2MF05ACandidates": 39,
+      "maFederalA2MF05ASourceRecords": 27
     },
     "chapterStats": [
       {
@@ -543,6 +548,23 @@
       "independentAccepted": 0,
       "qa": "Author structural checks passed; full all-ledger check and CI pending. Previous ledgers, notes, question bank and learner storage not edited.",
       "next": "A2-FED-05 + MA residual: online pharmacy/EMS/LTCF registration, residual 1306 labeling and OTC, 1307 exceptions, 1308 exemptions and remaining section census; DEA Pharmacist's Manual crosswalk; then FDCA/FDA, PPPA, PDMA, Medication Guides, REMS, recalls, HIPAA/Part 2 and MA 105 CMR 700/720/721/722, standing orders/DCP residual. Reconcile January telemedicine, marijuana, vaccine PDF version and USP; independent acceptance separate."
+    },
+    {
+      "date": "2026-12-14",
+      "stage": "V10-A2",
+      "batch": "A2-FED-05A-MA-RESIDUAL",
+      "result": "PARTIAL_MA_AND_FEDERAL_SOURCE_CENSUS",
+      "baseline": "4b694abb8e6576c837222de506392dc803d48f15",
+      "priorCandidateRows": 1520,
+      "addedCandidateRows": 42,
+      "totalCandidateRows": 1562,
+      "sourceSectionRecords": 27,
+      "ma": 3,
+      "federal": 39,
+      "explicitLegalHolds": 10,
+      "independentAccepted": 0,
+      "qa": "Pinned baseline and latest rows, sequential new IDs, source/owner links and exact-new-tuple checks passed; full independent QA and deployment pending. Original learning content preserved.",
+      "next": "A2-FED-05B: FDCA/FDA, adulteration/misbranding, PPPA, PDMA, Medication Guides, oral contraceptive and estrogen inserts, REMS and recalls; then HIPAA/Part 2, DEA Pharmacist's Manual crosswalk, remaining B10 sections, MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions."
     }
   ]
 }

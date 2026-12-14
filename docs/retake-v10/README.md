@@ -185,3 +185,12 @@ Added 76 source-specific candidates (38 MA, 38 federal), 34 source-section/polic
 Selected vaccine/scope policies and Parts 1314/1302 plus residual electronic records/exemptions. Policy 2023-02 extracted revised text conflicts with older first-page screenshot; later screenshots unavailable. No final legal acceptance or full clause denominator. Existing learning content unchanged. CI and live deployment verification separate.
 
 Next: A2-FED-05 + MA residual: online pharmacy/EMS/LTCF registration, residual 1306 labeling and OTC, 1307 exceptions, 1308 exemptions and remaining section census; DEA Pharmacist's Manual crosswalk; then FDCA/FDA, PPPA, PDMA, Medication Guides, REMS, recalls, HIPAA/Part 2 and MA 105 CMR 700/720/721/722, standing orders/DCP residual. Reconcile January telemedicine, marijuana, vaccine PDF version and USP; independent acceptance separate.
+
+
+### 2026-12-14 — V10-A2-FED-05A-MA-RESIDUAL
+
+Added 42 source-specific candidates (3 MA, 39 federal/supplemental), 27 source-section records, total 1562; 10 explicit HOLDs. Baseline 1520 retained. [MA ledger](census/ma-standing-order-a2mf05a.json) · [Federal ledger](census/federal-residual-a2mf05a.json) · [Crosswalk](census/ma-federal-crosswalk-a2mf05a.json).
+
+Selected Parts 1301, 1304, 1306, 1307 and 1308, statutory purchaser limit, covered-vaccine VIS duties and 105 CMR vaccine residual. Seasonal order research not counted until exact document pin and visual evidence are resolved. Vaccine version, state scope, January law, remaining clause census and independent review remain open. No changes to learning content. Author structural validation only; CI and public deployment separate.
+
+Next: A2-FED-05B: FDCA/FDA, adulteration/misbranding, PPPA, PDMA, Medication Guides, oral contraceptive and estrogen inserts, REMS and recalls; then HIPAA/Part 2, DEA Pharmacist's Manual crosswalk, remaining B10 sections, MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions.
