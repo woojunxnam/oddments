@@ -531,6 +531,70 @@ for key, record in load(out / 'case-history.json').items():
         for edge in record['comparison'])
     assert current[key]['mock'] == current[key]['scoring'] == 'EXCLUDED'
 
+# Verify actual rendered placements, including the separately scored label route.
+placement = defaultdict(list)
+embedded = {}
+for uid in units:
+    page = Path(f'site/learn/{uid}.html')
+    doc = BeautifulSoup(read(page), 'html.parser')
+    metadata = json.loads(doc.select_one('#unit-map').string)
+    parts = {s['anchor']: s for s in lessons[uid]['sections']}
+
+    def attach(kind, key, anchor, revision, mode):
+        section = parts[anchor]
+        assert doc.find(id=anchor) and section['title'] == doc.find(id=anchor).h2.get_text()
+        placement[kind, key].append((uid, f'learn/{uid}.html#{anchor}', revision, mode))
+
+    for key, (anchor, owner, rev) in metadata.get('routes', {}).items():
+        assert parts[anchor]['owner'] == owner
+        attach('retake', key, anchor, rev, 'EXISTING_LABEL_QUIZ')
+    for card in metadata.get('additions', []):
+        assert card['id'] not in embedded
+        embedded[card['id']] = card
+    for key, rev, anchor in metadata['deck']:
+        attach('addedRecall' if key in embedded else 'recall', key, anchor, rev, 'SELF_RATING')
+    for article in doc.select('#quiz article[id], #cases article[id]'):
+        key = article['id']
+        anchor = article.select_one('details a')['href'].removeprefix('#')
+        if key in current:
+            expected = current[key]
+            assert expected['target'] == f'learn/{uid}.html#{anchor}'
+            attach('original', key, anchor, expected['revision'], 'UNSCORED')
+        else:
+            assert key in speed_ids
+            assert key not in operations or operations[key]['gate'] == 'AUDIT_PENDING'
+            attach('speed', key, anchor, packets[key.rsplit('-', 1)[0]]['revision'], 'UNSCORED')
+
+delivery = []
+
+
+def record(kind, key, rev, digest, status, candidates='', disposition=''):
+    entries = placement.pop((kind, key), [])
+    if kind in ('original', 'addedRecall'):
+        assert len(entries) == 1
+    if kind == 'speed':
+        assert len(entries) <= 1
+    for uid, target, bound, mode in entries or [('', '', rev, 'NOT_IN_READER')]:
+        assert rev == bound, (key, rev, bound)
+        assert kind != 'recall' or not target or status == 'study'
+        delivery.append(dict(kind=kind, recordId=key, revision=rev, sha256=digest,
+                             sourceStatus=status, candidateUnits=candidates, readerUnit=uid,
+                             noteTarget=target, mode=mode, originalNoteReview=disposition,
+                             newMockEligibility='EXCLUDED'))
+
+
+for row in rows:
+    kind, key = row['kind'], row['recordId']
+    if kind in ('recall', 'speed', 'retake'):
+        record(kind, key, row['revision'], row['sha256'], row['sourceStatus'],
+               row['candidates'], row['disposition'] if kind == 'speed' else '')
+for key, card in embedded.items():
+    record('addedRecall', key, card['revision'], fingerprint(card), card['status'])
+for key, case in current.items():
+    record('original', key, case['revision'], case['sha256'], case['status'])
+assert not placement, placement
+print('Reader placements', Counter(x['kind'] for x in delivery if x['noteTarget']))
+
 coverage = []
 for uid, unit in units.items():
     owned = {k for k, r in rules.items() if r['ownerUnit'] == uid}
@@ -577,7 +641,7 @@ parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
 for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending),
                       ('lesson-map', anchors), ('original-cases', originals), ('rule-matrix', matrix),
-                      ('draft-neighbors', overlap)]:
+                      ('draft-neighbors', overlap), ('delivery', delivery)]:
     buffer = io.StringIO()
     fields = (['questionId', 'revision', 'sha256', 'source', 'url', 'section', 'target',
                'sameUrlRules', 'sectionCandidates', 'heldCandidates', 'route', 'disposition']
