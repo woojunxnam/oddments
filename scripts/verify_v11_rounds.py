@@ -1,0 +1,108 @@
+"""Verify unscored Practice through the actual UI with a clean browser context."""
+import argparse
+import csv
+import functools
+import http.server
+import threading
+from collections import defaultdict
+from contextlib import contextmanager
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+@contextmanager
+def site_url(public):
+    if public:
+        yield 'https://woojunxnam.github.io/oddments/'
+        return
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    handler = functools.partial(Handler, directory='site')
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f'http://127.0.0.1:{server.server_port}/'
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def verify(base):
+    cases = defaultdict(dict)
+    with Path('docs/retake-v11/original-cases.csv').open(encoding='utf8') as stream:
+        for row in csv.DictReader(stream):
+            assert row['scoring'] == row['mock'] == 'EXCLUDED'
+            cases[row['unit']][row['questionId']] = row['target']
+    chapters = sorted({uid[:3] for uid in cases})
+    assert len(chapters) == 9 and len(cases) == 60
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(reduced_motion='reduce')
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(base + '#practice')
+        page.select_option('#round-size', '40')
+        page.select_option('#round-filter', 'new')
+        article = page.locator('#round-item article')
+        status = page.locator('#round-status')
+        start = page.locator('#round-start')
+        next_button = page.locator('#round-next')
+
+        def start_round(scope):
+            page.select_option('#round-scope', scope)
+            start.click()
+            expect(start).to_be_enabled(timeout=30000)
+            expect(article).to_have_count(1)
+
+        visited = set()
+        for uid, expected in cases.items():
+            start_round(uid)
+            for number in range(1, len(expected) + 1):
+                expect(status).to_contain_text(f'{uid} · {number} of {len(expected)} ·')
+                key = article.get_attribute('id')
+                assert key not in visited and key in expected, (uid, key)
+                visited.add(key)
+                expect(article.locator('input')).to_have_count(4)
+                expect(article.locator('details a')).to_have_attribute('href', expected[key])
+                expect(article.locator('details details p').first).not_to_be_empty()
+                next_button.click()
+            expect(status).to_contain_text('Round complete')
+        print('PASS unique draft IDs and lesson targets', len(visited), flush=True)
+        for chapter in chapters + ['']:
+            start_round(chapter)
+            count = min(40, sum(len(items) for uid, items in cases.items() if uid.startswith(chapter)))
+            seen = set()
+            for number in range(1, count + 1):
+                key = article.get_attribute('id')
+                uid = status.inner_text()[:6]
+                assert uid.startswith(chapter) and key in cases[uid] and key not in seen
+                seen.add(key)
+                if not chapter and number == count:
+                    break
+                next_button.click()
+        print('PASS chapters and mixed rounds', base, flush=True)
+        article.locator('summary').first.click()
+        article.get_by_text('Uncertain', exact=True).click()
+        page.reload()
+        page.goto(base + '#review')
+        page.click('[data-review=unsure]')
+        expect(article).to_have_id(key, timeout=30000)
+        article.locator('summary').first.click()
+        article.get_by_text('Clear flag').click()
+        start.click()
+        expect(status).to_contain_text('No matching cases')
+        assert not errors, errors
+        browser.close()
+        print('PASS uncertainty, reload, review and removal')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--public', action='store_true')
+    with site_url(parser.parse_args().public) as url:
+        verify(url)
