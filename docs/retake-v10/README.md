@@ -278,3 +278,13 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - [A3 reconciliation preflight](a3-preflight.json): baseline file hashes, exact duplicate and reference checks, candidate IDs and status by 60 curriculum units; no legacy mapping, accepted teaching, new questions or independent review claimed. Existing notes, quizzes and learner storage unchanged.
 - Full authorized USP, BORIM body, current DEA manual crosswalk, current product boundaries, policy version/alias reconciliation and January operative dates remain open.
 - Next: A2-SOURCE-CLOSURE-03 + A3 pilot: resolve exact-reference gaps in priority federal and MA sections, reconcile auxiliary DEA indexes and active policy aliases, finish BORIM/USP/DEA Manual access and current MLID/PPPA/REMS scope; audit January 2027 operative dates. Begin legacy note/card/question-to-candidate mapping for C01 and C03 with held rules excluded from accepted teaching. A2 and independent acceptance stay open.
+
+
+## V10-A2-SOURCE-CLOSURE-03 + A3 bounded pilot — 2026-12-14
+
+28 new exact-section candidates, 11 DEA section links, 2 new legal HOLDs; 7 actual legacy note/card segments and 6 actual Speed Run items traced. Existing future-law IDs supplemented, no new teaching or independent acceptance.
+
+- [Federal source ledger](census/federal-controlled-a2closure03.json), [updated gap index](census/source-gap-index-a2closure03.json), [future-law date reconciliation](census/federal-telemedicine-effective-dates-a2closure03.json).
+- [A3 pilot](a3-pilot-c01-c03.json): existing licensure and prescription lessons, first six questions in ma247-3. Canonical note coverage not accepted; missing document and exception detail recorded. No bank edits.
+- Closure03 structural PASS: baseline preflight has 1978 distinct IDs; 28 new contiguous noncolliding IDs, valid source/owner references, 11 exact gap links, unique within-batch tuples and pilot candidate/question IDs. Full all-ledger semantic/tuple rerun and independent review not performed.
+- Next: A2-SOURCE-CLOSURE-04 + A3 continuation: resolve 1304/1311 residual sections, 105 CMR 700/721 and MA active-policy aliases, current BORIM full body, DEA manual, licensed USP and product lists. Continue all 20 ma247-3 items then CE sets and C03 prescription questions; reconcile each actual stem/options and original Korean/canonical notes. Freeze January effective dates before scored use. Independent approval and full denominator remain open.
