@@ -31,7 +31,7 @@ def static_checks():
     requirements = {r['requirementId']: r for p in Path('docs/retake-v10/census').glob('*.json')
                     for r in json.loads(p.read_text(encoding='utf-8-sig')).get('requirements', [])}
     findings = json.loads(Path('docs/retake-v11/hold-review.json').read_text(encoding='utf8'))
-    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.04', 'C04.05', 'C04.06', 'C04.07', 'C04.08', 'C07.05', 'C07.01', 'C07.09', 'C08.07'):
+    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.04', 'C04.05', 'C04.06', 'C04.07', 'C04.08', 'C07.05', 'C07.01', 'C07.09', 'C08.07', 'C06.01'):
         unit = json.loads(Path(f'docs/retake-v11/units/{uid}.json').read_text(encoding='utf8'))
         for section in unit['sections']:
             ids = [r if isinstance(r, str) else f'MA10-R-{r:06d}' for r in section['refs']]
@@ -40,7 +40,7 @@ def static_checks():
                 assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' or (
                     r in {'C04.02': ('MA10-R-001297', 'MA10-R-001530'), 'C04.03': ('MA10-R-000970', 'MA10-R-001041'), 'C04.08': ('MA10-R-000961',), 'C07.05': ('MA10-R-000964',),
                     'C07.01': ('MA10-R-000823', 'MA10-R-000926'), 'C07.09': ('MA10-R-001021',),
-                    'C08.07': ('MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069')}.get(uid, ())
+                    'C06.01': ('MA10-R-000696',), 'C08.07': ('MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069')}.get(uid, ())
                     and findings[r]['author'] == 'SOURCE_CHECKED') for r in ids)
     for path in (site / 'learn').glob('*.html'):
         soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
@@ -149,7 +149,7 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
-        for uid, size in [('C04.01', 6), ('C04.02', 2), ('C04.03', 33), ('C04.05', 29), ('C04.06', 18), ('C04.07', 7), ('C04.08', 21), ('C05.05', 43), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 21), ('C07.08', 18)]:
+        for uid, size in [('C04.01', 6), ('C04.02', 2), ('C04.03', 33), ('C04.05', 29), ('C04.06', 18), ('C04.07', 7), ('C04.08', 21), ('C05.05', 43), ('C06.01', 35), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 21), ('C07.08', 18)]:
             p.goto(base + 'learn/' + uid + '.html')
             for width in (390, 768, 1440):
                 p.set_viewport_size({'width': width, 'height': 900})
@@ -173,7 +173,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 300 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 335 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()

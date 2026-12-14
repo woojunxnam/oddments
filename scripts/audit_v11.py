@@ -113,7 +113,8 @@ for line in read(out / 'operations-review.txt').splitlines():
     qid = set_id + '-' + suffix
     assert qid not in operations and qid not in traces
     refs = [] if ids == '-' else ['MA10-R-%06d' % int(x) for x in ids.split(',')]
-    scoped = {'ma247-9-20-24-25': ('MA10-R-001021',),
+    scoped = {'ma247-11-b': ('MA10-R-000696',),
+              'ma247-9-20-24-25': ('MA10-R-001021',),
               'ma247-20-a': ('MA10-R-001021', 'MA10-R-000926', 'MA10-R-000823') if suffix == '19' else ('MA10-R-001021',),
               'ma247-20-b': ('MA10-R-001021', 'MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069'),
               'ma247-16-b': ('MA10-R-000903', 'MA10-R-000908'),
@@ -137,7 +138,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 280
+assert len(operations) == 320
 speed_ids = set()
 review = []
 for packet in bank['sets']:
