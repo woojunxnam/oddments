@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_32_READERS",
+      "status": "PARTIAL_41_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "C02 and C03 source reconciliation, live verification",
+  "next": "Reconcile remaining specialty, clinical and distribution scopes",
   "history": [
     {
       "date": "2026-12-14",
@@ -958,6 +958,53 @@
         "site/learn/C01.06.html",
         "site/learn/C01.07.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "ad768872c95665c139bd53d7b0bb11c2b1ec77b3",
+      "sha": "9986c22188f3f42561db3f386c7559a4e59b31d9",
+      "action": "C02 4개, C03 5개 단원 및 신규 회상",
+      "counts": {
+        "newPartial": 9,
+        "originals": 18,
+        "newCards": 12,
+        "xmlHashesPassed": 23
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Emergency documentation conflict, federal exemptions, independent and date gates",
+      "next": "Reconcile remaining specialty, clinical and distribution scopes",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/units/C02.01.json",
+        "docs/retake-v11/units/C02.02.json",
+        "docs/retake-v11/units/C02.03.json",
+        "docs/retake-v11/units/C02.04.json",
+        "docs/retake-v11/units/C03.01.json",
+        "docs/retake-v11/units/C03.02.json",
+        "docs/retake-v11/units/C03.03.json",
+        "docs/retake-v11/units/C03.04.json",
+        "docs/retake-v11/units/C03.05.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_sources.py",
+        "site/assets/unit.mjs",
+        "site/index.html",
+        "site/learn/C02.01.html",
+        "site/learn/C02.02.html",
+        "site/learn/C02.03.html",
+        "site/learn/C02.04.html",
+        "site/learn/C03.01.html",
+        "site/learn/C03.02.html",
+        "site/learn/C03.03.html",
+        "site/learn/C03.04.html",
+        "site/learn/C03.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -976,7 +1023,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 32,
+    "partialReaders": 41,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -986,19 +1033,20 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 55,
+    "newUnscored": 73,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 19,
-    "remainingAuthorHolds": 344,
+    "authorScopedHoldFindings": 20,
+    "remainingAuthorHolds": 343,
     "publicReadersVerified": 8,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
-    "operationsHeld": 200
+    "operationsHeld": 200,
+    "newRecall": 12
   },
   "exam": {
     "month": "2027-01",
@@ -1063,6 +1111,12 @@
       "run": 49381387388,
       "public": "NOT_TESTED",
       "ci": "QUEUED"
+    },
+    {
+      "sha": "ad768872c95665c139bd53d7b0bb11c2b1ec77b3",
+      "run": 49382443350,
+      "public": "NOT_TESTED",
+      "ci": "PENDING"
     }
   ]
 }
