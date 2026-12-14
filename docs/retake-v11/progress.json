@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "법령별 본문과 연습문제 누락 범위 계산",
+  "next": "법령 충돌 검토 및 공개 버전 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1164,6 +1164,32 @@
         "site/learn/C07.07.html",
         "site/learn/C07.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "fdeb1a9965e735fe7426d164e4d899a18573160e",
+      "sha": "ccb5292f6004f42b950fe423f0257778d590473e",
+      "action": "법령별 본문, Speed Run 및 신규 문항 해시 연결",
+      "counts": {
+        "lessons": 60,
+        "sections": 235,
+        "originals": 123
+      },
+      "checks": {
+        "rebuild": "PASS",
+        "independent": "HOLD"
+      },
+      "blockers": "Full scope, eight mapping gaps, independent and exam date checks",
+      "next": "법령 충돌 검토 및 공개 버전 검증",
+      "evidence": "rule-matrix.csv, lesson-map.csv, original-cases.csv",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/README.md",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "scripts/audit_v11.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1206,7 +1232,12 @@
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
     "newRecall": 50,
-    "unitsWithOriginalCases": 60
+    "unitsWithOriginalCases": 60,
+    "lessonSections": 235,
+    "unmappedSections": 8,
+    "sourceCheckedWithoutLessonLink": 1457,
+    "linkedWithoutSpeedOrDraft": 148,
+    "sourceCheckedWithLessonLink": 558
   },
   "exam": {
     "month": "2027-01",
@@ -1300,6 +1331,12 @@
       "sha": "22c11f04b914806d0def190db2707fed72a55b1d",
       "run": 49387043540,
       "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "fdeb1a9965e735fe7426d164e4d899a18573160e",
+      "run": 49387622544,
+      "public": "PENDING",
       "ci": "PENDING"
     }
   ]
