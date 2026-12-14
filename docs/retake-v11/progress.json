@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_21_READERS",
+      "status": "PARTIAL_23_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Verify public workshop and navigation",
+  "next": "Verify latest public payload and source conflicts",
   "history": [
     {
       "date": "2026-12-14",
@@ -854,6 +854,34 @@
         "site/assets/workshop.mjs",
         "site/index.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "0ba81baa1212c3576eec25596459bfd5adaec921",
+      "sha": "9e58b4df1891273bdb3d3ef26d44990568db4c49",
+      "action": "C05.01, C05.02 환자 기록, 처방 검토 및 복약 상담",
+      "counts": {
+        "worked": 43,
+        "originals": 4
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Program-specific duties, inspection wording, independent review and exam date",
+      "next": "Verify latest public payload and source conflicts",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/units/C05.01.json",
+        "docs/retake-v11/units/C05.02.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C05.01.html",
+        "site/learn/C05.02.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -872,7 +900,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 21,
+    "partialReaders": 23,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -881,8 +909,8 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 371,
-    "newUnscored": 32,
+    "workedExamples": 414,
+    "newUnscored": 36,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -910,7 +938,7 @@
       "public": "PASS",
       "readers": 8,
       "assets": 13,
-      "ci": "IN_PROGRESS"
+      "ci": "PASS"
     },
     {
       "sha": "4d59e4e67446567a72b1183fb47107d16c73cbd4",
@@ -940,7 +968,13 @@
       "sha": "d67e6ce580121f96bf975872ee0e56e201170320",
       "run": 49378667055,
       "public": "NOT_TESTED",
-      "ci": "PENDING"
+      "ci": "SUPERSEDED_BEFORE_DEPLOY"
+    },
+    {
+      "sha": "0ba81baa1212c3576eec25596459bfd5adaec921",
+      "run": 49379704278,
+      "public": "NOT_TESTED",
+      "ci": "QUEUED"
     }
   ]
 }
