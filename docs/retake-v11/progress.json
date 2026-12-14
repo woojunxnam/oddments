@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Pages 전체 회귀 검사 및 공개 경로 검증",
+  "next": "공개 60개 단원 및 수정된 연습 문제 경로 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1244,6 +1244,47 @@
         "scripts/verify_public_practice.py",
         "site/index.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "6416a677f0df2dcd843ae160389e505d6b9f5593",
+      "sha": "487342e5fd35e30b209e1d78a94828a763853ec2",
+      "action": "신규 사례 8개를 응용형으로 개정하고 이전 버전 및 비교 기록 보존",
+      "counts": {
+        "revisedDrafts": 8,
+        "originals": 0
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Source conflicts, missing coverage, independent review and January date hold",
+      "next": "공개 60개 단원 및 수정된 연습 문제 경로 검증",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/case-history.json",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/units/C01.03.json",
+        "docs/retake-v11/units/C03.04.json",
+        "docs/retake-v11/units/C04.06.json",
+        "docs/retake-v11/units/C06.01.json",
+        "docs/retake-v11/units/C07.09.json",
+        "docs/retake-v11/units/C07.json",
+        "docs/retake-v11/units/C08.05.json",
+        "docs/retake-v11/units/C09.03.json",
+        "scripts/audit_v11.py",
+        "site/learn/C01.03.html",
+        "site/learn/C03.04.html",
+        "site/learn/C04.06.html",
+        "site/learn/C06.01.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.09.html",
+        "site/learn/C08.05.html",
+        "site/learn/C09.03.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1291,7 +1332,9 @@
     "unmappedSections": 8,
     "sourceCheckedWithoutLessonLink": 1453,
     "linkedWithoutSpeedOrDraft": 151,
-    "sourceCheckedWithLessonLink": 562
+    "sourceCheckedWithLessonLink": 562,
+    "revisedUnscored": 8,
+    "lexicalComparisonRows": 1143
   },
   "exam": {
     "month": "2027-01",
@@ -1396,6 +1439,12 @@
     {
       "sha": "5f307464566f9a0d8b72dc20ee0810cf50c3ea53",
       "run": 49388713981,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "6416a677f0df2dcd843ae160389e505d6b9f5593",
+      "run": 49389538369,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
