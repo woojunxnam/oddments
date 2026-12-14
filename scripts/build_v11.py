@@ -75,11 +75,11 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Start with refills, partial filling, patient labels, returns, collaborative care or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
+<h2>Study by decision</h2><p>Each unit has a partial English lesson. Read its scope, cover the answers in the memory table, then try recall and a practice round. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
-practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Reused questions with immediate feedback. Unit and chapter selections share progress. A dash means no integrated drill yet.</p>'
+practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Every unit includes original unscored cases. Mix chapters or focus on one unit. The separate label quiz uses existing questions and saves its own results.</p>'
 options = ''
 for chapter in chapters:
     available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
@@ -104,7 +104,7 @@ for chapter in chapters:
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
     if any(u.startswith(cid) for u in operations):
-        practice += f'<p>{sum(n for u, n in operations.items() if u.startswith(cid))} unscored worked examples across the available units.</p>'
+        practice += f'<p>{sum(n for u, n in operations.items() if u.startswith(cid)) + (len(unit["cases"]) if cid == "C04" else 0)} unscored worked examples across the available units.</p>'
     if count:
         practice += link(cid, f'All available in {cid} ({count})')
     for u in chapter['units']:
