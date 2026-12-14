@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_53_READERS",
+      "status": "PARTIAL_60_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Clinical service and federal product scopes",
+  "next": "단원별 근거와 누락 범위 확인 및 공개 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1092,6 +1092,47 @@
         "site/learn/C08.07.html",
         "site/learn/C08.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "8690ff9b1cddadfcf07b1a3f653ddcb0a013241a",
+      "sha": "404afe74edd3e3d7aefc141f2685eec916443490",
+      "action": "마지막 7개 단원에 부분 학습 자료 및 14문항 추가",
+      "counts": {
+        "newPartial": 7,
+        "originals": 14
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Remaining source conflicts, independent review and January date hold",
+      "next": "단원별 근거와 누락 범위 확인 및 공개 검증",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/units/C05.03.json",
+        "docs/retake-v11/units/C05.04.json",
+        "docs/retake-v11/units/C05.06.json",
+        "docs/retake-v11/units/C09.01.json",
+        "docs/retake-v11/units/C09.02.json",
+        "docs/retake-v11/units/C09.03.json",
+        "docs/retake-v11/units/C09.04.json",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_sources.py",
+        "site/index.html",
+        "site/learn/C05.01.html",
+        "site/learn/C05.02.html",
+        "site/learn/C05.03.html",
+        "site/learn/C05.04.html",
+        "site/learn/C05.06.html",
+        "site/learn/C09.01.html",
+        "site/learn/C09.02.html",
+        "site/learn/C09.03.html",
+        "site/learn/C09.04.html",
+        "site/learn/C09.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1110,7 +1151,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 53,
+    "partialReaders": 60,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -1120,20 +1161,20 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 97,
+    "newUnscored": 111,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
     "authorScopedHoldFindings": 21,
     "remainingAuthorHolds": 342,
-    "publicReadersVerified": 8,
+    "publicReadersVerified": 25,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 12
+    "newRecall": 50
   },
   "exam": {
     "month": "2027-01",
@@ -1196,8 +1237,8 @@
     {
       "sha": "8477b58ef16cb1c1f271aac7684e1a2f25d14fa6",
       "run": 49381387388,
-      "public": "NOT_TESTED",
-      "ci": "QUEUED"
+      "public": "PASS_25_READERS_CHROMIUM",
+      "ci": "IN_PROGRESS"
     },
     {
       "sha": "ad768872c95665c139bd53d7b0bb11c2b1ec77b3",
@@ -1214,6 +1255,12 @@
     {
       "sha": "9f27cdb36e886bfc0681cc8b9b7a88c6e6a041c3",
       "run": 49385237020,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "8690ff9b1cddadfcf07b1a3f653ddcb0a013241a",
+      "run": 49386050244,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
