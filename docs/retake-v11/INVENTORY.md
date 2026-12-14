@@ -150,3 +150,6 @@ Used the Dec 10 eCFR versions of §§1305.12–13, 1304.11, 1301.75–76 and 131
 
 ### Teach institutional oversight and specialty inspection decisions · 2026-12-14
 Checked MGL c.112 §§39D and 39F–J, 21 USC §353a, Board policies 2026-03 and 2026-04. Inspected the initial and renewal columns on pp. 2–3 visually. C08.04 tests only the state nonresident inspection scope (770–773). The January 2026 FAQ disclaims authoritative interpretation. All four underlying hazardous drug technical holds remain. C08.02–04 are Massachusetts orientation only. No technical USP signoff.
+
+### Introduce vaccination, prescribing, overdose, drug quality, tracing, recall and privacy previews · 2026-12-14
+C05.03/.04/.06 and C09.01–04. Checked policy 2023-02 III–IV, c.94C §§19B,19F, 21 USC §§351,352,360eee and eCFR 7.3/164.522 linked in the lessons. No inference on repeat interval, age scope, DSCSA exemptions or state override. 60 partial previews, 14 new unscored cases. Local Chromium, build, audit, hub and 33 eCFR section comparisons passed. Public 8477b58 confirmed 25 payloads plus six assets and Chromium routes.

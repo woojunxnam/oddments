@@ -1,0 +1,117 @@
+{
+  "intro": "Listen for the action a patient wants. Blocking a disclosure and changing where reminders go invoke different privacy rights.",
+  "limits": "HIPAA covered entities only. Examine applicable state law and special records separately.",
+  "sources": {
+    "45 CFR §164.522": "https://www.ecfr.gov/on/2026-12-10/title-45/section-164.522"
+  },
+  "sections": [
+    {
+      "anchor": "restrict",
+      "title": "Test a request to withhold information",
+      "intro": "Covered entities must allow restriction requests for treatment, payment, operations and specified involvement-in-care disclosures. Usually they can decline. For a health plan disclosure, check the mandatory exception.",
+      "detail": "The individual must request the restriction. The disclosure must concern only an item or service paid in full by the individual or someone other than the plan on their behalf, be for payment or operations, and have no legal mandate. Paying a copay alone leaves a plan balance.",
+      "memory": "Requested + plan + payment or operations + solely fully paid item + no compulsory disclosure.",
+      "citation": "45 CFR §164.522(a)(1)(i)–(ii), (vi)",
+      "refs": [
+        1661,
+        1663
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PRIVACY-01",
+          "Does cash payment automatically create a request?",
+          "No. Determine what disclosure the patient asked to restrict."
+        ]
+      ]
+    },
+    {
+      "anchor": "contact",
+      "title": "Route communications privately",
+      "intro": "A covered provider must accommodate reasonable requests for another method or location for communications containing protected health information. It can require writing, alternative contact details and appropriate payment arrangements.",
+      "detail": "A provider cannot demand the personal reason. A health plan has a different standard and may require a statement that disclosure could endanger the individual.",
+      "memory": "Provider asks how to reach the patient. Plan may ask about danger.",
+      "citation": "45 CFR §164.522(b)",
+      "refs": [
+        1665,
+        1666
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PRIVACY-02",
+          "Can a covered pharmacy provider insist on an explanation for a reasonable alternate mailing address?",
+          "No. It may ask for the address itself."
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "V11-PRIVACY-1",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "restrict",
+      "rule": 1663,
+      "family": "paid-service",
+      "stem": "A patient requests withholding from a plan solely the record of a fully self-paid service. The disclosure is for operations and no law requires it. What applies?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "Accept this restriction",
+          "All mandatory conditions are present."
+        ],
+        [
+          "B",
+          "Always decline",
+          "This is the mandatory exception."
+        ],
+        [
+          "C",
+          "Require danger evidence",
+          "That concerns a different request."
+        ],
+        [
+          "D",
+          "Suppress every future record",
+          "Only the specified service is covered."
+        ]
+      ]
+    },
+    {
+      "id": "V11-PRIVACY-2",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "contact",
+      "rule": 1666,
+      "family": "private-mail",
+      "stem": "A covered pharmacy provider receives a reasonable request to mail reminders elsewhere. What may it require?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "Proof of danger",
+          "This is a provider request."
+        ],
+        [
+          "B",
+          "A personal history",
+          "Reasons cannot be required."
+        ],
+        [
+          "C",
+          "A written request specifying the alternate address",
+          "Those practical details are permitted."
+        ],
+        [
+          "D",
+          "Payment in full as a universal prerequisite",
+          "The paid-item restriction is a separate test."
+        ]
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@ from xml.etree import ElementTree
 
 AS_OF = '2026-12-10'
 DIGESTS = {
+    '164.522': 'dd168aa62e03f9d4d1e71cfc9d9c7e4431f50ff7eb224ef00e910f9639fa7c14',
+    '7.3': 'a7557ffb7d4c6b1656de74307ed0b864708d298f9aa31d7e4ceab5664e1e87cc',
     '1305.12': 'a790c38a362dc5fe50cbca775d9716045d293bd54bd3d0849d150a3cc8294152',
     '1305.13': '2409b89d8ca478dacccd1e9da6ecbb49a038204eddc7bacbfd11ffc6eb1c8598',
     '1304.11': '50032984d5bb035d03020dff8136d59abec34606640b9ad0dd82e4dd205c06d2',
@@ -42,7 +44,7 @@ DIGESTS = {
 
 def verify():
     for section, expected in DIGESTS.items():
-        title = 16 if section.startswith('1700.') else 21
+        title = 45 if section.startswith('164.') else 16 if section.startswith('1700.') else 21
         url = f'https://www.ecfr.gov/api/versioner/v1/full/{AS_OF}/title-{title}.xml?section={section}'
         request = urllib.request.Request(url, headers={'Accept-Encoding': 'gzip'})
         with urllib.request.urlopen(request, timeout=30) as response:

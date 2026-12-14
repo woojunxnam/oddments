@@ -1,0 +1,115 @@
+{
+  "intro": "When a second pharmacy asks for a package, separate why the transfer is requested from how the package is identified.",
+  "limits": "Definitions only. These terms do not establish a tracing exemption, transaction permission or current implementation deadline.",
+  "sources": {
+    "21 USC §360eee": "https://uscode.house.gov/us/usc/119-120/t21/s360eee/"
+  },
+  "sections": [
+    {
+      "anchor": "purpose",
+      "title": "Identify the patient behind the request",
+      "intro": "A specific patient need means a pharmacy transfers a product to another pharmacy to fill a prescription for an identified patient. Ask which prescription is being filled.",
+      "detail": "A neighboring pharmacy might expect several prescriptions tomorrow. Building its stock for those possible orders is excluded even if the shortage is urgent.",
+      "memory": "Identified patient + actual prescription + pharmacy-to-pharmacy transfer.",
+      "citation": "21 USC §360eee(19)",
+      "refs": [
+        1704
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-TRACE-01",
+          "Can forecast demand alone establish specific patient need?",
+          "No. Replenishment for possible future use is excluded."
+        ]
+      ]
+    },
+    {
+      "anchor": "package",
+      "title": "Read the package identifier",
+      "intro": "The standardized numerical identifier joins the package-specific National Drug Code (NDC) and a unique serial number of up to 20 alphanumeric characters. This distinguishes individual packages or homogeneous cases.",
+      "detail": "The product identifier adds the lot number and expiration date. Look for the information in both human-readable and standardized machine-readable form. A lot may cover multiple packages.",
+      "memory": "NDC plus serial identifies the package. Add lot and expiry for the product identifier.",
+      "citation": "21 USC §360eee(14), (20)",
+      "refs": [
+        1703
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-TRACE-02",
+          "Which two details accompany the standardized numerical identifier?",
+          "Lot number and expiration date."
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "V11-TRACE-1",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "purpose",
+      "rule": 1704,
+      "family": "forecast",
+      "stem": "Which pharmacy-to-pharmacy request describes specific patient need?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "One pack for a named patient’s pending prescription",
+          "The patient and prescription are identified."
+        ],
+        [
+          "B",
+          "Weekend replenishment",
+          "This builds inventory."
+        ],
+        [
+          "C",
+          "Three packs for anticipated visits",
+          "No prescription is identified."
+        ],
+        [
+          "D",
+          "Replacing expired shelf stock",
+          "Replacement is inventory management."
+        ]
+      ]
+    },
+    {
+      "id": "V11-TRACE-2",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "package",
+      "rule": 1703,
+      "family": "package-serial",
+      "stem": "Two packages have the same NDC, lot and expiry. Which component distinguishes the individual packages?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "Expiration month",
+          "It is shared."
+        ],
+        [
+          "B",
+          "Lot number",
+          "It is shared too."
+        ],
+        [
+          "C",
+          "Unique serial number",
+          "It is combined with the NDC."
+        ],
+        [
+          "D",
+          "Product name",
+          "The same product can have many packages."
+        ]
+      ]
+    }
+  ]
+}
