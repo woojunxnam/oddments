@@ -6,6 +6,10 @@
 
 [Open the personal study hub](https://woojunxnam.github.io/oddments/). **Learn** is the shared English/Korean topic index; **Practice** links Forms A–H and supplemental practice; **Review** links existing memorization and review tools; **Archive** preserves earlier banks and original readers. The original root quiz workspace is at `site/legacy.html`. Old root `?set`, `?question` and `?seed` links redirect to it with parameters intact. Existing engines, IDs and browser storage remain separate. See [personal study preferences](docs/STUDY_EDITORIAL_GUIDE.md).
 
+## MA MPJE — V11 integrated Learn (Codex handoff)
+
+**Planning only; implementation not started.** Owner direction: one coherent Main Learn curriculum integrating and improving existing Learn/Practice and Retake materials, preserving the V10 legal gates and all original assets. Start with [Codex handoff](docs/retake-v11/CODEX_HANDOFF.md) · [Master integration plan](docs/retake-v11/README.md) · [33-topic crosswalk](docs/retake-v11/ASSET_CROSSWALK.md) · [Progress and next action](docs/retake-v11/progress.json). Keep V10 research and UMPJE separate from navigation redesign; no new site or release claim.
+
 ## MA MPJE Retake — V10 full-reading textbook
 
 [Master plan](docs/retake-v10/README.md) · [Checkpoint](docs/retake-v10/progress.json) · [Curriculum and source map](docs/retake-v10/curriculum.json) · [Requirement ledger contract](docs/retake-v10/REQUIREMENT_LEDGER.md). Stable nine-chapter organization; source-first, complete plain-English teaching; planning and census status separate from legal release.
