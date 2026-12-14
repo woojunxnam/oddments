@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_14_READERS",
+      "status": "PARTIAL_15_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "C03 원문 및 기존 문항 연결, 진행 중 배포 확인",
+  "next": "남은 운영 및 보고 문항 대조",
   "history": [
     {
       "date": "2026-12-14",
@@ -608,6 +608,45 @@
         "site/learn/C04.06.html",
         "site/learn/C04.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7cd2fbad16c7193c068d2b034bf908d0928c3973",
+      "sha": "f47aed916930131fdb37582cf163d3753340109f",
+      "action": "C07.05, 기기 20문항 대조 및 오래된 전제 2개 보류",
+      "counts": {
+        "newUnscored": 2,
+        "legacyTrace": 20,
+        "held": 9
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "ADD approval, role exceptions and federal registration open. Pages 49375049890 pending.",
+      "next": "남은 운영 및 보고 문항 대조",
+      "evidence": "INVENTORY.md, hold-review.json, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/pending.csv",
+        "docs/retake-v11/units/C07.05.json",
+        "scripts/audit_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html",
+        "site/learn/C07.05.html",
+        "site/learn/C07.07.html",
+        "site/learn/C07.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -626,23 +665,23 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 14,
+    "partialReaders": 15,
     "independentAccepted": 0,
-    "legacySetsAuthorTraced": 35,
-    "legacyQuestionsAuthorTraced": 700,
-    "legacyQuestionsRemaining": 380,
+    "legacySetsAuthorTraced": 36,
+    "legacyQuestionsAuthorTraced": 720,
+    "legacyQuestionsRemaining": 360,
     "sourceChecked": 2015,
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 231,
-    "newUnscored": 18,
+    "workedExamples": 241,
+    "newUnscored": 20,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 7,
-    "remainingAuthorHolds": 356,
+    "authorScopedHoldFindings": 8,
+    "remainingAuthorHolds": 355,
     "publicReadersVerified": 8
   },
   "exam": {
@@ -664,6 +703,12 @@
     {
       "sha": "4d59e4e67446567a72b1183fb47107d16c73cbd4",
       "run": 49371472026,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "7cd2fbad16c7193c068d2b034bf908d0928c3973",
+      "run": 49375049890,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
