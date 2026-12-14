@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 버전 검증 및 독립 검토",
+  "next": "공개 60단원 검사",
   "history": [
     {
       "date": "2026-12-14",
@@ -1329,6 +1329,30 @@
         "docs/retake-v11/rule-matrix.csv",
         "scripts/verify_v11_transition.py"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7e3fcbcfa8f9eee348bb43a240bd8cf0d1a83191",
+      "sha": "b4192c0b14fb13dc40db7259b3f37024ce24d595",
+      "action": "기존 및 신규 자료 2,585개와 실제 본문 연결 상태 대조",
+      "counts": {
+        "legacyRecall": 138,
+        "newRecall": 58,
+        "speed": 418,
+        "originals": 127
+      },
+      "checks": {
+        "rebuild": "PASS",
+        "public25": "PASS"
+      },
+      "blockers": "Independent and blind answerability checks pending. Pages queued.",
+      "next": "공개 60단원 검사",
+      "evidence": "delivery.csv, scripts/audit_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/delivery.csv",
+        "scripts/audit_v11.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1378,7 +1402,12 @@
     "linkedWithoutSpeedOrDraft": 151,
     "sourceCheckedWithLessonLink": 562,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1143
+    "lexicalComparisonRows": 1143,
+    "readerChecks": 2585,
+    "integratedLegacyRecall": 138,
+    "integratedSpeed": 418,
+    "unlinkedSpeed": 662,
+    "integratedUnscored": 545
   },
   "exam": {
     "month": "2027-01",
@@ -1399,97 +1428,99 @@
     {
       "sha": "4d59e4e67446567a72b1183fb47107d16c73cbd4",
       "run": 49371472026,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "7cd2fbad16c7193c068d2b034bf908d0928c3973",
       "run": 49375049890,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "c369301f201fb571ac58aa8e163e6b9bc918cc01",
       "run": 49377682903,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "b24e16342b8fcdf1d5e484c26342bc1ddcf0f0b5",
       "run": 49378220997,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "d67e6ce580121f96bf975872ee0e56e201170320",
       "run": 49378667055,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED_BEFORE_DEPLOY"
     },
     {
       "sha": "0ba81baa1212c3576eec25596459bfd5adaec921",
       "run": 49379704278,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED_BEFORE_DEPLOY"
     },
     {
       "sha": "17cef2684f95714a4ca797751d52ada5277fd9ae",
       "run": 49380430081,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED_BEFORE_DEPLOY"
     },
     {
       "sha": "8477b58ef16cb1c1f271aac7684e1a2f25d14fa6",
       "run": 49381387388,
-      "public": "PASS_25_READERS_CHROMIUM",
-      "ci": "IN_PROGRESS"
+      "public": "PASS",
+      "ci": "PASS",
+      "readers": 25,
+      "assets": 31
     },
     {
       "sha": "ad768872c95665c139bd53d7b0bb11c2b1ec77b3",
       "run": 49382443350,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "a2e3ec4a73cae48ed33e2ec53794e56a39c06104",
       "run": 49384309482,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "9f27cdb36e886bfc0681cc8b9b7a88c6e6a041c3",
       "run": 49385237020,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "8690ff9b1cddadfcf07b1a3f653ddcb0a013241a",
       "run": 49386050244,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "22c11f04b914806d0def190db2707fed72a55b1d",
       "run": 49387043540,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "fdeb1a9965e735fe7426d164e4d899a18573160e",
       "run": 49387622544,
-      "public": "PENDING",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "5f307464566f9a0d8b72dc20ee0810cf50c3ea53",
       "run": 49388713981,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
       "sha": "6416a677f0df2dcd843ae160389e505d6b9f5593",
       "run": 49389538369,
-      "public": "NOT_TESTED",
+      "public": "NOT_DEPLOYED",
       "ci": "SUPERSEDED"
     },
     {
