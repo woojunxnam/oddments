@@ -31,3 +31,11 @@ site/index.html과 assets/study-hub.js는 기존 5개 해시와 legacy 쿼리를
 ## 후속 검토
 
 P1은 MA 원문 및 C01/C03, P2는 연방 및 C02/C04/C06, P3은 기술·제품·개인정보와 C05/C07/C08/C09, P4는 항목 매핑과 탐색, P5–P7은 각 세 장씩의 교재, P8은 독립 검토와 시험일 확정 및 배포다. 모두 진행 중이거나 미완료다. 203개 연방 표제, 105 CMR 150/700, BORIM, MLID, USP 원문 및 22개 출처 순방향 대조는 기존 HOLD를 유지한다. 섹션별 의미 검토, 미배정 항목, 과거 버전 및 동적 문제의 완전한 추적은 남아 있다. 우선 C04.04에 한정해 원문 대조 및 호환성 검사를 진행한다.
+
+## 2026-12-14 운영 규정 후속 배치
+
+[operations-review.txt](operations-review.txt)의 세트·집중 노트 해시와 수동 대조 키를 사용해 [operations.csv](operations.csv)를 생성한다. 기존 500개와 겹치지 않는 4세트 80개다. 기존 노트 평가는 해당 세트의 집중 노트와 연결된 inspection-quality, facility-lifecycle, cold-chain-equipment-master 본문 범위다. A 46, P 16, M 18이다. 누적 580개이며 첫 배치의 역사 수치는 유지한다. V10과 이번 추적을 합친 distinct requirement 연결은 396개다. 본문 보강 후의 독립 재풀이 결과로 소급해서 해석하지 않는다.
+
+[247 CMR 9.00](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download) 9.13(1)(b), 9.19, 9.22, 9.23, [247 CMR 20.00](https://www.mass.gov/doc/247-cmr-20-reporting/download) 20.02, 20.05의 2024-12-06 게시본과 [Policy 2020-05](https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download) 2020-10-23 개정본 I–XV를 2026-12-14 대조했다. 출처별 정답 키 일치와 실제 시험일 적용 여부는 별개다. 9.19(13)–(14)는 정확한 V10 ID가 없어 새 번호를 임의로 부여하지 않았다. 9.23 임시관리 기간과 정책 2022-02의 경계, 통지 기한 충돌, 근무 공백, 비거주·기관 예외, 제상 승인, 최신 CDC 및 USP는 HOLD를 유지한다. 냉동고 범위 출처는 기존 집중 노트의 III.A 대신 III.B를 적용한다.
+
+28개는 HOLD, 52개는 AUDIT_PENDING이다. C07.02/03/04에는 후자 중 48개만 무점수 예제로 연결했다. 나머지 4개의 주 소유자는 C09.03(회수), C01.06(고용), C07.09(폐기물·등록), C07.07(중상 보고)이다. [C07.json](units/C07.json) items는 ma247-9- 접두어 뒤 세트 식별자와 원본 순번이다. 세트 버전 및 각 문항 지문이 다르면 생성을 중단한다. 원래 읽음 표시와 동일한 방식으로 각 단원·버전별 읽음 상태를 구분하며 고정 시험과 Speed Run 점수를 쓰지 않는다. 단원별 기존 recall 카드는 study-engine.mjs를 그대로 사용한다. 원본의 약한 오답지와 답 위치 패턴은 독립 검토 전 개선 과제다.

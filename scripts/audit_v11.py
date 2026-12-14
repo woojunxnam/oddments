@@ -92,7 +92,35 @@ for path in sorted(v10.glob('a3-*trace*.json')):
 
 catalog = retake / 'speed-run/catalog.json'
 bank = load(catalog)
+# The author review is a separate layer. Never change V10 history or score eligibility.
+operations = {}
+packets = {s['id']: s for s in bank['sets']}
+for line in read(out / 'operations-review.txt').splitlines():
+    if line.startswith('#'):
+        continue
+    if line.startswith('@'):
+        set_id, digest = line[1:].split()
+        assert digest == fingerprint([packets[set_id], bank['studyNotes'][set_id]])
+        continue
+    suffix, expected, ids, guide, quality, reason = line.split(' ', 5)
+    qid = set_id + '-' + suffix
+    assert qid not in operations and qid not in traces
+    refs = [] if ids == '-' else ['MA10-R-%06d' % int(x) for x in ids.split(',')]
+    held = not refs or any(rules[k]['legalStatus'] == 'HOLD' for k in refs)
+    note = ''
+    if guide not in ('-', 'focused'):
+        filename, prefix = {'INSPECT': ('inspection-quality', 'R3'), 'FAC': ('facility-lifecycle', 'R3'),
+                            'COLD': ('cold-chain-equipment-master', 'V8')}[guide.split('-')[0]]
+        note = f'{filename}.html#MA-RT-{prefix}-{guide}'
+        assert 'id="' + note.split('#')[1] + '"' in read(retake / (filename + '.html'))
+    elif guide == 'focused':
+        note = 'catalog.json/studyNotes/' + set_id
+    operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
+                           status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
+                           gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
+assert len(operations) == 80
 speed_ids = set()
+review = []
 for packet in bank['sets']:
     key = packet['id']
     owner = sets[key]
@@ -108,11 +136,20 @@ for packet in bank['sets']:
         evidence, trace = traces.get(qid, ('', {}))
         if trace:
             assert (trace['setId'], trace['revision'], trace['key']) == (key, packet['revision'], q['answer']), qid
+        if qid in operations:
+            trace = operations[qid]
+            assert ''.join(q['answer']) == trace['expected'], qid
+            evidence = 'docs/retake-v11/operations-review.txt'
+            review.append(dict(questionId=qid, revision=packet['revision'], sha256=fingerprint(q),
+                               citation=q['section'], expected=trace['expected'],
+                               ruleRefs=join(trace['requirementIds']), note=trace['note'],
+                               noteOnly=trace['status'], gate=trace['gate'], reason=trace['reason']))
         refs = trace.get('requirementIds', [])
         owners = [rules[x]['ownerUnit'] for x in refs if x in rules]
         index('speed', catalog, qid, q, owners + candidates, parent=key,
               decision=q['target'], revision=packet['revision'], refs=refs, evidence=evidence,
               status=packet['status'], disposition=trace.get('status', 'UNINSPECTED'))
+assert operations.keys() <= speed_ids
 assert len(speed_ids) == 1080 and len(traces) == 500 and traces.keys() <= speed_ids
 
 for path in sorted(retake.glob('*.json')):
@@ -246,10 +283,11 @@ coverage = []
 for uid, unit in units.items():
     owned = {k for k, r in rules.items() if r['ownerUnit'] == uid}
     hits = {k for t in traces.values() for k in t[1].get('requirementIds', [])} & owned
+    added = {k for t in operations.values() for k in t['requirementIds']} & owned
     candidates = Counter(r['kind'] for r in rows if uid in r['candidates'].split('|'))
     coverage.append(dict(unit=uid, title=unit['title'], requirements=len(owned),
                          holds=sum(rules[k]['legalStatus'] == 'HOLD' for k in owned),
-                         speedTraceRefs=len(hits), noSpeedTrace=len(owned - hits),
+                         speedTraceRefs=len(hits | added), noSpeedTrace=len(owned - hits - added),
                          **{k: candidates[k] for k in ['section', 'korean', 'table', 'recall', 'retake', 'speed']},
                          teaching='UNVERIFIED', assessment='NEEDS_DECISION_REVIEW', independent='PENDING',
                          publication='NOT_TESTED'))
@@ -257,7 +295,7 @@ for uid, unit in units.items():
 parser = argparse.ArgumentParser()
 parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
-for name, records in [('inventory', rows), ('gaps', coverage)]:
+for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review)]:
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=list(records[0]), lineterminator='\n')
     writer.writeheader()
@@ -270,4 +308,4 @@ for name, records in [('inventory', rows), ('gaps', coverage)]:
 print(Counter(x['kind'] for x in rows))
 print('Distinct traced requirements', sum(x['speedTraceRefs'] for x in coverage))
 print('Speed dispositions', Counter(t['status'] for _, t in traces.values()))
-
+print('Operations', Counter(row['noteOnly'] for row in review), Counter(row['gate'] for row in review))

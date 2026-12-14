@@ -2,13 +2,14 @@ import {dayNY, key, rating, empty, clean, merge, queue} from '../retake/study-en
 
 const $ = id => document.getElementById(id);
 const storage = 'oddments.mpje.retake.study.v1';
-const readKey = 'oddments.mpje.learn.read.C04.04@' + document.querySelector('main').dataset.revision;
+const unit = document.querySelector('main').dataset.unitId;
+const readKey = 'oddments.mpje.learn.read.' + unit + '@' + document.querySelector('main').dataset.revision;
 const warn = () => { $('unit-status').textContent = 'Saved progress unavailable. Changes may last only for this visit.'; };
 function remember() {
   try {
     const section = location.hash.slice(1);
     localStorage.setItem('oddments.mpje.learn.resume.v1',
-      ['memorize', 'recall', 'quiz'].includes(section) ? section : 'order');
+      unit + '#' + (['memorize', 'recall', 'quiz'].includes(section) ? section : 'order'));
   } catch { warn(); }
 }
 function readStatus() {
@@ -16,6 +17,22 @@ function readStatus() {
   catch { warn(); }
 }
 readStatus();
+document.querySelectorAll('#quiz details a').forEach(link => {
+  link.addEventListener('click', () => {
+    const article = link.closest('article');
+    if (link.hash === '#' + article.id) link.closest('details').open = false;
+    else {
+      const target = document.getElementById(link.hash.slice(1));
+      document.getElementById('return-case')?.remove();
+      const back = document.createElement('a');
+      back.id = 'return-case';
+      back.href = '#' + article.id;
+      back.textContent = 'Retry this question';
+      back.onclick = () => { link.closest('details').open = false; };
+      target.append(back);
+    }
+  });
+});
 remember();
 window.addEventListener('hashchange', remember);
 $('read-unit').onchange = () => {
@@ -56,7 +73,7 @@ async function start() {
       $('answer').hidden = $('reveal').hidden = true;
       return;
     }
-    list = queue(data, state, 'S01', mode, dayNY());
+    list = queue(data, state, 'all', mode, dayNY());
     show();
   }
   $('due').onclick = () => select('due');

@@ -1,0 +1,77 @@
+"""Render C07 worked questions only where an exact note section exists."""
+import csv
+import hashlib
+import json
+from html import escape
+from pathlib import Path
+
+
+def build_operations(chapters, cards, load, emit):
+    units = load('docs/retake-v11/units/C07.json')
+    catalog = load('site/retake/speed-run/catalog.json')
+    with Path('docs/retake-v11/operations.csv').open(encoding='utf8') as f:
+        review = {row['questionId']: row for row in csv.DictReader(f)}
+    titles = {u['id']: u['title'] for chapter in chapters for u in chapter['units']}
+    bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
+    counts = {}
+    covered = set()
+    for uid, unit in units.items():
+        lesson = table = checks = ''
+        deck = []
+        count = 0
+        for part in unit['sections']:
+            anchor, title = part['anchor'], escape(part['title'])
+            lesson += f'''<section id="{anchor}" tabindex="-1"><h2>{title}</h2>
+<p>{escape(part['intro'])}</p><p>{escape(part['detail'])}</p>
+<p class="cite">{escape(part['citation'])}</p></section>\n'''
+            table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{escape(part["memory"])}</td></tr>\n'
+            for key in part['cards']:
+                cid, revision = key.split('@')
+                assert cards[cid]['revision'] == revision and cards[cid]['status'] == 'study'
+                deck.append([cid, revision, anchor])
+            for group in filter(None, part['items'].split(';')):
+                suffix, numbers = group.split(':')
+                for number in numbers.split(','):
+                    key = f'ma247-9-{suffix}-{int(number):02d}'
+                    row = review[key]
+                    packet, q = bank[key]
+                    assert key not in covered and row['gate'] == 'AUDIT_PENDING', key
+                    assert row['revision'] == packet['revision']
+                    assert row['sha256'] == hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                    covered.add(key)
+                    count += 1
+                    choices = ''.join(f'<li>{escape(o["text"])}</li>' for o in q['options'])
+                    assert [o['id'] for o in q['options']] == list('ABCD')
+                    checks += f'''<article id="{key}"><h3>{count}. {escape(q['stem'])}</h3>
+<ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
+<p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(q['explanation'])}</p>
+<a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
+</details></article>\n'''
+        counts[uid] = count
+        links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid)
+        sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
+                             for k in ['cmr9', 'cmr20', 'cold2020'])
+        revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
+        emit(f'site/learn/{uid}.html', f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{uid} · {escape(titles[uid])}</title><link rel="stylesheet" href="../retake/styles.css">
+<link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script></head>
+<body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
+<nav><a href="../#learn">← Learn</a> · {links} · <a href="../#practice">Practice</a></nav>
+<p class="eyebrow">{uid} · PARTIAL AUTHOR PREVIEW · 2026-12-14</p>
+<h1>{escape(titles[uid])}</h1><p>{escape(unit['intro'])}</p>
+<p class="notice">{escape(unit['limits'])} Independent and exam-date review pending.</p>
+<nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Practice</a> · <a href="#sources">Sources</a></nav>
+<div id="order">{lesson}</div>
+<label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
+<section id="memorize"><h2>Memorize the decision</h2><table><thead><tr><th>Trigger</th><th>Response</th></tr></thead><tbody>{table}</tbody></table></section>
+<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All cards</button>
+<p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
+<div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
+<section id="quiz"><h2>Practice · {count} worked questions</h2>
+<p>Reused Speed Run author previews. Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>
+<section id="sources"><h2>Official texts</h2>{sources}<p><a href="../retake/recall.html">Original recall and backup</a> · <a href="../#learn">All chapters</a></p></section>
+<script type="application/json" id="unit-map">{json.dumps(dict(deck=deck))}</script>
+</main></body></html>
+''')
+    return counts

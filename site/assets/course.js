@@ -19,11 +19,13 @@
   });
   function resume() {
     try {
-      const anchor = localStorage.getItem('oddments.mpje.learn.resume.v1');
+      const saved = localStorage.getItem('oddments.mpje.learn.resume.v1') || '';
+      const [unit, anchor] = saved.includes('#') ? saved.split('#') : ['C04.04', saved];
+      if (!['C04.04','C07.02','C07.03','C07.04'].includes(unit)) return;
       if (['order','memorize','recall','quiz'].includes(anchor)) {
         const link = document.querySelector('#resume');
-        link.href = 'learn/C04.04.html#' + anchor;
-        link.textContent = 'Continue C04.04 · ' + (anchor === 'order' ? 'Read' : anchor);
+        link.href = 'learn/' + unit + '.html#' + anchor;
+        link.textContent = 'Continue ' + unit + ' · ' + (anchor === 'order' ? 'Read' : anchor);
       }
     } catch { /* Direct navigation remains usable. */ }
   }

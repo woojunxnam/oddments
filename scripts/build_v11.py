@@ -1,5 +1,6 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
+from v11_operations import build_operations
 import hashlib
 import json
 import re
@@ -61,6 +62,7 @@ for case in unit['cases']:
 <details><summary>Check your reasoning</summary><p>Proposed answer · {case['answer']}</p>
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
+operations = build_operations(chapters, cards, load, emit)
 
 
 def link(scope, label):
@@ -68,7 +70,7 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Start with the patient label. Other units show their scope and any available draft reading. No unit has final independent approval.</p>
+<h2>Study by decision</h2><p>Start with patient labels or explore three pharmacy operations previews. Other units show scope and available drafts. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
@@ -80,14 +82,20 @@ for chapter in chapters:
     toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
+    if cid == 'C07':
+        practice += f'<p>{sum(operations.values())} unscored worked examples across the available units.</p>'
     if count:
         practice += link(cid, f'All available in {cid} ({count})')
     for u in chapter['units']:
         uid = u['id']
         label = uid + ' · ' + e(u['title'])
         count = sum(owner == uid for _, owner, _ in routes.values())
-        practice += '<p>' + (link(uid, f'{uid} · {u["title"]} ({count})') if count else label + ' —') + '</p>'
-        if uid == 'C04.04':
+        if uid not in operations:
+            practice += '<p>' + (link(uid, f'{uid} · {u["title"]} ({count})') if count else label + ' —') + '</p>'
+        if uid in operations:
+            practice += f'<a href="learn/{uid}.html#quiz">{uid} · {operations[uid]} worked examples</a>'
+            entry = f'<a href="learn/{uid}.html">{label} · Partial preview</a>'
+        elif uid == 'C04.04':
             entry = f'<a href="{url}">{label} · Preview</a>'
         elif cid in ('C01', 'C02', 'C03'):
             entry = label + f' · <a href="retake/v10-{cid.lower()}.html">Chapter draft</a>'
@@ -119,7 +127,7 @@ emit('site/' + url, f"""<!doctype html>
 <title>Patient labels · C04.04 · Massachusetts MPJE</title>
 <link rel="stylesheet" href="../retake/styles.css"><link rel="stylesheet" href="../assets/course.css">
 <script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script></head>
-<body><main class="course reader" data-revision="{rev}">
+<body><main class="course reader" data-unit-id="C04.04" data-revision="{rev}">
 <nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
 <p class="eyebrow">C04.04 · AUTHOR PREVIEW · {unit['checked']}</p>
 <h1>What belongs on the patient’s label?</h1>

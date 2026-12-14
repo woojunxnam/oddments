@@ -91,6 +91,22 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
+        for uid, size in [('C07.02', 8), ('C07.03', 15), ('C07.04', 25)]:
+            p.goto(base + 'learn/' + uid + '.html')
+            for width in (390, 768, 1440):
+                p.set_viewport_size({'width': width, 'height': 900})
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), (uid, width)
+            expect(p.locator('#quiz article')).to_have_count(size)
+            p.click('#reveal')
+            expect(p.locator('#answer p')).not_to_be_empty()
+            p.click('[data-rating="hard"]')
+            p.locator('#quiz summary').first.click()
+            p.locator('#quiz details a').first.click()
+            p.click('#return-case')
+            expect(p.locator('#quiz details[open]')).to_have_count(0)
+            p.goto(base + '#learn')
+            expect(p.locator('#resume')).to_contain_text(uid)
+        print('PASS C07 partial readers, 48 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         offline = browser.new_page(java_script_enabled=False)
