@@ -75,7 +75,7 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Start with patient labels, returns, collaborative care or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
+<h2>Study by decision</h2><p>Start with refills, partial filling, patient labels, returns, collaborative care or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
@@ -95,7 +95,7 @@ for chapter in chapters:
         uid = u['id']
         label = uid + ' · ' + e(u['title'])
         count = sum(owner == uid for _, owner, _ in routes.values())
-        if uid not in operations:
+        if uid not in operations or count:
             practice += '<p>' + (link(uid, f'{uid} · {u["title"]} ({count})') if count else label + ' —') + '</p>'
         if uid in operations:
             practice += f'<a href="learn/{uid}.html#quiz">{uid} · {operations[uid]} worked examples</a>'
@@ -142,7 +142,7 @@ emit('site/' + url, f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient labels · C04.04 · Massachusetts MPJE</title>
 <link rel="stylesheet" href="../retake/styles.css"><link rel="stylesheet" href="../assets/course.css">
-<script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script></head>
+<script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader" data-unit-id="C04.04" data-revision="{rev}">
 <nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
 <p class="eyebrow">C04.04 · STUDY PREVIEW · AUTHOR REVIEW · {unit['checked']}</p>

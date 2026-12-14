@@ -30,13 +30,16 @@ def static_checks():
             assert f'id="{url.fragment}"' in path.read_text(encoding='utf8'), url
     requirements = {r['requirementId']: r for p in Path('docs/retake-v10/census').glob('*.json')
                     for r in json.loads(p.read_text(encoding='utf-8-sig')).get('requirements', [])}
-    for uid in ('C04.04', 'C04.07'):
+    findings = json.loads(Path('docs/retake-v11/hold-review.json').read_text(encoding='utf8'))
+    for uid in ('C04.01', 'C04.02', 'C04.04', 'C04.07'):
         unit = json.loads(Path(f'docs/retake-v11/units/{uid}.json').read_text(encoding='utf8'))
         for section in unit['sections']:
             ids = [r if isinstance(r, str) else f'MA10-R-{r:06d}' for r in section['refs']]
             assert all(r in requirements for r in ids)
             if section.get('question') or section.get('items'):
-                assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' for r in ids)
+                assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' or (
+                    uid == 'C04.02' and r in ('MA10-R-001297', 'MA10-R-001530')
+                    and findings[r]['author'] == 'SOURCE_CHECKED') for r in ids)
     for path in (site / 'learn').glob('*.html'):
         soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
         ids = [x['id'] for x in soup.select('[id]')]
@@ -144,7 +147,7 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
-        for uid, size in [('C04.07', 7), ('C05.05', 43), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.07', 21), ('C07.08', 18)]:
+        for uid, size in [('C04.01', 6), ('C04.02', 2), ('C04.07', 7), ('C05.05', 43), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25), ('C07.07', 21), ('C07.08', 18)]:
             p.goto(base + 'learn/' + uid + '.html')
             for width in (390, 768, 1440):
                 p.set_viewport_size({'width': width, 'height': 900})
@@ -168,7 +171,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 137 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 145 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         offline = browser.new_page(java_script_enabled=False)

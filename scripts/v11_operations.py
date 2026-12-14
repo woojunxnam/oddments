@@ -8,6 +8,8 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
+    for uid in ('C04.01', 'C04.02'):
+        units[uid] = load(f'docs/retake-v11/units/{uid}.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
     catalog = load('site/retake/speed-run/catalog.json')
@@ -24,6 +26,17 @@ def build_operations(chapters, cards, load, emit):
             q = bank[key][1]
             assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
             assert trace['key'] == q['answer']
+            review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
+                               citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
+    packet = bank['ma247-9-04-06'][0]
+    assert hashlib.sha256(json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == (
+        '69247e6ccfa777bfe9755476baefcc2237a192272d50e71e927c305c8d3968a1')
+    for trace in load('docs/retake-v10/a3-ma247-9-04-trace.json')['questionMap']:
+        key = trace['questionId']
+        if key[-2:] in ('06', '16', '17', '20'):
+            q = bank[key][1]
+            assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
+            assert trace['key'] == q['answer'] == trace['reviewedExpectedKey']
             review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
                                citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
     # Four physician-side checks have primary-text support but no V10 requirement trace.
@@ -84,6 +97,8 @@ def build_operations(chapters, cards, load, emit):
         counts[uid] = count
         origin = (f'{count - len(originals)} reused Speed Run examples and {len(originals)} original author drafts.'
                   if originals else 'Reused Speed Run author previews.')
+        if count == len(originals):
+            origin = 'Original author drafts.'
         links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid and u[:3] == uid[:3])
         if uid == 'C05.05':
             links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
@@ -93,11 +108,13 @@ def build_operations(chapters, cards, load, emit):
                              for k in {'C05.05': ['medCDTM', 'cmr16', 'ma24bhalf', 'ce2021'], 'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
                                        'C07.08': ['cmr14', 'waiverGuide'], 'C07.04': ['cmr9', 'cold2020']
                                        }.get(uid, ['cmr9', 'cmr20']))
+        if unit.get('sources'):
+            sources = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in unit['sources'].items())
         revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
         emit(f'site/learn/{uid}.html', f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{uid} · {escape(titles[uid])}</title><link rel="stylesheet" href="../retake/styles.css">
-<link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script></head>
+<link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
 <nav><a href="../#learn">← Learn</a> · {links} · <a href="../#practice">Practice</a></nav>
 <p class="eyebrow">{uid} · PARTIAL STUDY PREVIEW · AUTHOR REVIEW · 2026-12-14</p>
