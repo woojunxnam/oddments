@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "A2-SOURCE-CLOSURE-02: complete explicit section-level gap inventory for B10, MA 105 CMR 700/720/721/722 and active Board/DCP sources; retrieve BORIM 2023 full body, current licensed USP chapters and General Notices, DEA manual body and remaining B21 publications; resolve PPPA/REMS product-specific boundaries and January operative dates. Prepare A3/B reconciliation in parallel; A2 remains open and independent acceptance remains zero.",
+  "next": "A2-SOURCE-CLOSURE-03 + A3 pilot: resolve exact-reference gaps in priority federal and MA sections, reconcile auxiliary DEA indexes and active policy aliases, finish BORIM/USP/DEA Manual access and current MLID/PPPA/REMS scope; audit January 2027 operative dates. Begin legacy note/card/question-to-candidate mapping for C01 and C03 with held rules excluded from accepted teaching. A2 and independent acceptance stay open.",
   "stages": [
     {
       "id": "V10-A1",
@@ -27,13 +27,14 @@
       "title": "Full source census and atomic requirement ledger",
       "status": "IN_PROGRESS",
       "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
-      "evidence": "1941 cumulative candidates; 107 statutory headings dispositioned, 20 DEA parts scope-touched. 9 additional USP FAQ/excerpt-only HOLDs; licensed USP and clause-level census remain open."
+      "evidence": "1978 research candidates; provisional 498 DEA section-heading entries and 55 105 CMR section-heading entries, direct citation gaps explicitly indexed. No verified atomic denominator."
     },
     {
       "id": "V10-A3",
       "title": "Legacy rule reconciliation and note/assessment gap baseline",
       "status": "PENDING",
-      "gate": "Map each legacy note/card/question and canonical rule to actual requirement(s); flag duplicate, conflicts, missing prerequisites and unauthorized sources; preserve legacy IDs."
+      "gate": "Map each legacy note/card/question and canonical rule to actual requirement(s); flag duplicate, conflicts, missing prerequisites and unauthorized sources; preserve legacy IDs.",
+      "evidence": "Preflight candidate-to-unit inventory across all 60 units saved; legacy note/card/question reconciliation not started."
     },
     {
       "id": "V10-B",
@@ -84,7 +85,8 @@
     "A2-FED-07-PRIVACY-MA: B08 current 2023 DOCX unavailable; B21 portal only; HIPAA future transition and Part 2 accounting, MA EPT implementing scope/section crosswalk, remaining privacy/MA/federal clauses and USP. Independent acceptance remains zero.",
     "A2-FED-07B-SOURCE-CLOSURE: BORIM 2023 and December 2026 telemedicine DOCX bodies inaccessible; DEA manual full body, NABP publications, 720 current product verification, residual 1310/1316 and other B10 parts, current policies and USP pending.",
     "A2-TECH-01-REFERENCE-SUPPLEMENT: licensed current USP texts and 825 proposal disposition needed; public FAQ leads only; BORIM DOCX inaccessible; prior full all-ledger read hit connector limit; remaining source closure and effective-date audit.",
-    "A2-TECH-02-SPECIALIZED: emergency kratom January applicability, licensed USP chapters including 825 proposal, BORIM full body, residual DEA sections and MA appendix/policies. No independent acceptance."
+    "A2-TECH-02-SPECIALIZED: emergency kratom January applicability, licensed USP chapters including 825 proposal, BORIM full body, residual DEA sections and MA appendix/policies. No independent acceptance.",
+    "A2-SOURCE-CLOSURE-02: six auxiliary DEA part heading lists require official reconciliation; remaining section/clause reads, policy alias/current versions, BORIM/USP access, manual crosswalk, product lists and exam-date law remain open."
   ],
   "validation": {
     "status": "PASS_PLANNING_ONLY",
@@ -118,7 +120,8 @@
       "A2-FED-07-PRIVACY-MA: prior 24 candidate ledger files read in two groups (653+1104 rows), individually sequential ranges and combined 1–1757 coverage checked; 78 sequential new IDs, valid existing unit ownership and source references, exact new tuple uniqueness; earlier semantic overlaps and independent review still pending.",
       "A2-FED-07B-SOURCE-CLOSURE: prior 25 candidate ledgers read in two groups, 1–1835 ID range check; 53 new contiguous IDs, valid owner/source links and within-batch exact duplicate check. Manual index completeness at section/appendix level only. No semantic or independent acceptance.",
       "A2-TECH-01-REFERENCE-SUPPLEMENT: 25 contiguous new IDs MA10-R-001889–MA10-R-001913, preceding final ID and progress count checked, valid owners/source links, new tuple uniqueness. Existing ledgers unchanged; full prior/semantic/independent QA not claimed.",
-      "A2-TECH-02-SPECIALIZED: new contiguous IDs 1914–1941, source/owner check and exact duplicate check against preceding USP/FDA supplement PASS. Prior files preserved; full all-ledger audit not completed (connector call cap)."
+      "A2-TECH-02-SPECIALIZED: new contiguous IDs 1914–1941, source/owner check and exact duplicate check against preceding USP/FDA supplement PASS. Prior files preserved; full all-ledger audit not completed (connector call cap).",
+      "A2-SOURCE-CLOSURE-02: all 28 prior ledgers, 1–1941 IDs, 37 sequential new IDs, 0 exact URL/citation/text duplicates; owner/source/related reference checks: 0/0/0 flagged. Full semantic/legal/teaching review pending."
     ],
     "counts": {
       "chapters": 9,
@@ -130,7 +133,7 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 1941,
+      "atomicRequirements": 1978,
       "verifiedCompleteChapters": 0,
       "statuteHeadings": 107,
       "repealedStatuteHeadings": 5,
@@ -203,7 +206,13 @@
       "federalA2Tech02Candidates": 16,
       "uspPublicTechnicalA2Tech02HoldCandidates": 9,
       "a2Tech02SourceRecords": 11,
-      "federalB10ScopeTouchedParts": 20
+      "federalB10ScopeTouchedParts": 20,
+      "maA2Closure02Candidates": 37,
+      "allLedgerStructuralFiles": 29,
+      "sourceCheckedCandidates": 1638,
+      "explicitLegalHolds": 340,
+      "federalProvisionalSectionHeadings": 498,
+      "ma105SectionHeadings": 55
     },
     "chapterStats": [
       {
@@ -764,6 +773,50 @@
       "independentAccepted": 0,
       "qa": "New candidate/preceding supplement structural checks PASS; prior files and study/assessment content preserved; full all-ledger and independent audits remain open.",
       "next": "A2-SOURCE-CLOSURE-02: complete explicit section-level gap inventory for B10, MA 105 CMR 700/720/721/722 and active Board/DCP sources; retrieve BORIM 2023 full body, current licensed USP chapters and General Notices, DEA manual body and remaining B21 publications; resolve PPPA/REMS product-specific boundaries and January operative dates. Prepare A3/B reconciliation in parallel; A2 remains open and independent acceptance remains zero."
+    },
+    {
+      "date": "2026-12-14",
+      "stage": "V10-A2",
+      "batch": "A2-SOURCE-CLOSURE-02",
+      "result": "PARTIAL_SOURCE_CENSUS_AND_A3_PREFLIGHT",
+      "baseline": "ddfa76243a840c40d30a9a7532be4a2263a2df01",
+      "priorCandidateRows": 1941,
+      "addedCandidateRows": 37,
+      "totalCandidateRows": 1978,
+      "sourceSectionRecords": 3,
+      "explicitLegalHolds": 5,
+      "independentAccepted": 0,
+      "indexCounts": {
+        "federalHeadings": 498,
+        "federalDispositionCounts": {
+          "MATERIAL_REQUIREMENTS_TO_EXTRACT": 159,
+          "PENDING_READ": 307,
+          "RESERVED_REPEALED_SUPERSEDED": 21,
+          "HOLD_UNAVAILABLE_OR_CONFLICT": 11
+        },
+        "federalAuxiliaryPartCount": 6,
+        "ma105Headings": 55,
+        "ma105DispositionCounts": {
+          "PENDING_READ": 9,
+          "MATERIAL_REQUIREMENTS_TO_EXTRACT": 43,
+          "HOLD_UNAVAILABLE_OR_CONFLICT": 1,
+          "CONTEXT_ONLY": 2
+        },
+        "boardIndexOccurrences": 36,
+        "boardDispositionCounts": {
+          "MATERIAL_REQUIREMENTS_TO_EXTRACT": 22,
+          "PENDING_READ": 14
+        },
+        "dcpCircularOccurrences": 16,
+        "dcpCircularDispositionCounts": {
+          "MATERIAL_REQUIREMENTS_TO_EXTRACT": 6,
+          "PENDING_READ": 10
+        },
+        "dcpPolicyOccurrences": 6,
+        "dcpGuidelineOccurrences": 6
+      },
+      "qa": "A2-SOURCE-CLOSURE-02: all 28 prior ledgers, 1–1941 IDs, 37 sequential new IDs, 0 exact URL/citation/text duplicates; owner/source/related reference checks: 0/0/0 flagged. Full semantic/legal/teaching review pending.",
+      "next": "A2-SOURCE-CLOSURE-03 + A3 pilot: resolve exact-reference gaps in priority federal and MA sections, reconcile auxiliary DEA indexes and active policy aliases, finish BORIM/USP/DEA Manual access and current MLID/PPPA/REMS scope; audit January 2027 operative dates. Begin legacy note/card/question-to-candidate mapping for C01 and C03 with held rules excluded from accepted teaching. A2 and independent acceptance stay open."
     }
   ]
 }
