@@ -199,3 +199,10 @@ Next: A2-FED-05B: FDCA/FDA, adulteration/misbranding, PPPA, PDMA, Medication Gui
 ### 2026-12-14 — FED-05A source-link and seasonal supplement
 
 Corrected the official 105 CMR 700 and US Code source URLs; successfully reopened the vaccine regulation pages 20–21 and both seasonal orders' first/final pages. Added four MA standing-order candidates (two HOLD), total 1566; [seasonal supplement](census/ma-seasonal-orders-a2mf05a-supplement.json). The order references, dates, adverse-event reporting and scope distinction are now pinned. Under-five authority, revised policy version and intermediate product schedules remain open. No independent release approval or learner-content changes.
+
+
+### 2026-12-14 — V10-A2-FED-05B-PRODUCT-CORE
+
+- 1566 → 1613 candidates (+47, all federal); 13 source records; 7 explicit HOLDs. [Product-source ledger](census/federal-product-a2mf05b-core.json).
+- Selected PPPA, Medication Guides, PPIs, FDCA adulteration/misbranding, drug samples, REMS and recall classification. Independent legal acceptance zero. Prior ledgers, lessons and question banks unchanged. New ledger structural checks PASS; full all-ledger audit and CI pending.
+- Next: A2-FED-05B residual: remaining FDCA/PDMA statutory provisions, PPPA drug thresholds and exceptions, Part 208/310, REMS and recall procedures (7.40–7.59); then HIPAA/Part 2, DEA Pharmacist's Manual, remaining B10 and MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions.
