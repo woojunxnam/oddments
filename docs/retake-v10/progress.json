@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "A2-FED-07B + MA closure: prioritize unresolved official-source families (B08 current 2023 BORIM document body, B21 relevant NABP resources, B11 DEA manual chapter map), remaining B10 section dispositions, FDCA device misbranding/PPPA/REMS residual, 105 CMR 720 product appendix and 721/722/700 residuals, Board policies/standing orders, then authorized USP and January effective-date checks. Proceed to A3/B/C/D only after explicit scope dispositions; no silent exclusions.",
+  "next": "A2-TECH + A2-SOURCE-CLOSURE: finish selected unresolved B10 parts/section dispositions and B08 current BORIM body, B21 linked regulatory publications, 105 CMR 720 product/current-list verification and 700/721/722 residuals, current Board/DCP policy inventory; verify FDCA device misbranding, PPPA/REMS residual and licensed current USP chapters, including <795>/<797>/<800>/<825>. Freeze explicit gaps and January operative dates before A3/B teaching integration; no independent acceptance until review.",
   "stages": [
     {
       "id": "V10-A1",
@@ -27,7 +27,7 @@
       "title": "Full source census and atomic requirement ledger",
       "status": "IN_PROGRESS",
       "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
-      "evidence": "107 statute headings dispositioned; 1835 cumulative research candidates. 78 additions (14 MA supplemental, 64 federal). Prior 24 ledger files re-read in two groups and contiguous ranges checked. Full census and independent acceptance remain open."
+      "evidence": "107 statutory headings dispositioned; 1888 cumulative source-specific candidates. 24 MA and 29 federal new candidates, DEA manual 14-section and 14-appendix index mapped. Full census and independent acceptance remain open."
     },
     {
       "id": "V10-A3",
@@ -81,7 +81,8 @@
     "FED-05B residual: scope and semantic reconciliation, remaining PPPA exemptions, current product-specific REMS, device-labeling reference, DSCSA and independent acceptance remain open.",
     "A2-FED-06: privacy future final rule 2027-01-19 effective/2027-07-19 compliance, Part 2 accounting date, remaining HIPAA/Part 2 and MA §93H scope, DSCSA exemptions and sunset, full DEA manual crosswalk; independent acceptance and complete clause denominator remain open.",
     "A2-FED-06-PRODUCT-SUPPLEMENT: FDA 503A MOU/enforcement and product lists, exact 503B label/MA overlay, current REMS, full PPPA and PMI final-rule/effective dates remain HOLD.",
-    "A2-FED-07-PRIVACY-MA: B08 current 2023 DOCX unavailable; B21 portal only; HIPAA future transition and Part 2 accounting, MA EPT implementing scope/section crosswalk, remaining privacy/MA/federal clauses and USP. Independent acceptance remains zero."
+    "A2-FED-07-PRIVACY-MA: B08 current 2023 DOCX unavailable; B21 portal only; HIPAA future transition and Part 2 accounting, MA EPT implementing scope/section crosswalk, remaining privacy/MA/federal clauses and USP. Independent acceptance remains zero.",
+    "A2-FED-07B-SOURCE-CLOSURE: BORIM 2023 and December 2026 telemedicine DOCX bodies inaccessible; DEA manual full body, NABP publications, 720 current product verification, residual 1310/1316 and other B10 parts, current policies and USP pending."
   ],
   "validation": {
     "status": "PASS_PLANNING_ONLY",
@@ -112,7 +113,8 @@
       "A2-FED-05B-RESIDUAL: pinned 61afd97; 39 sequential new IDs, 9 source records, valid owner/source links and exact new tuple uniqueness; full independent QA pending.",
       "A2-FED-06 new ledger structural PASS: 79 sequential IDs after 1652, unique new exact tuples, valid unit/source-family/document references. Prior ledger range review across 22 files; semantic duplicate and independent review remain open.",
       "A2-FED-06-PRODUCT-SUPPLEMENT: 165 intervening contiguous IDs verified and 26 new IDs, source/owner links and exact tuples checked against latest 165. Earlier 1566 checked in two batches; full semantic and independent QA pending.",
-      "A2-FED-07-PRIVACY-MA: prior 24 candidate ledger files read in two groups (653+1104 rows), individually sequential ranges and combined 1–1757 coverage checked; 78 sequential new IDs, valid existing unit ownership and source references, exact new tuple uniqueness; earlier semantic overlaps and independent review still pending."
+      "A2-FED-07-PRIVACY-MA: prior 24 candidate ledger files read in two groups (653+1104 rows), individually sequential ranges and combined 1–1757 coverage checked; 78 sequential new IDs, valid existing unit ownership and source references, exact new tuple uniqueness; earlier semantic overlaps and independent review still pending.",
+      "A2-FED-07B-SOURCE-CLOSURE: prior 25 candidate ledgers read in two groups, 1–1835 ID range check; 53 new contiguous IDs, valid owner/source links and within-batch exact duplicate check. Manual index completeness at section/appendix level only. No semantic or independent acceptance."
     ],
     "counts": {
       "chapters": 9,
@@ -124,7 +126,7 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 1835,
+      "atomicRequirements": 1888,
       "verifiedCompleteChapters": 0,
       "statuteHeadings": 107,
       "repealedStatuteHeadings": 5,
@@ -184,7 +186,12 @@
       "federalProductA2MF05BResidualSourceRecords": 9,
       "federalPrivacyA2MF07Candidates": 64,
       "maPrivacyA2MF07Candidates": 14,
-      "privacyMaA2MF07SourceRecords": 25
+      "privacyMaA2MF07SourceRecords": 25,
+      "maA2MF07BCandidates": 24,
+      "federalA2MF07BCandidates": 29,
+      "maFederalA2MF07BSourceRecords": 20,
+      "deaManualSectionsMapped": 14,
+      "deaManualAppendicesIndexed": 14
     },
     "chapterStats": [
       {
@@ -693,6 +700,23 @@
       "independentAccepted": 0,
       "qa": "Author structural checks and prior range audit PASS; no original learner-facing content or assessments changed; deployment and independent review separate.",
       "next": "A2-FED-07B + MA closure: prioritize unresolved official-source families (B08 current 2023 BORIM document body, B21 relevant NABP resources, B11 DEA manual chapter map), remaining B10 section dispositions, FDCA device misbranding/PPPA/REMS residual, 105 CMR 720 product appendix and 721/722/700 residuals, Board policies/standing orders, then authorized USP and January effective-date checks. Proceed to A3/B/C/D only after explicit scope dispositions; no silent exclusions."
+    },
+    {
+      "date": "2026-12-14",
+      "stage": "V10-A2",
+      "batch": "A2-FED-07B-SOURCE-CLOSURE",
+      "result": "PARTIAL_SOURCE_CENSUS_AND_GUIDANCE_INDEX",
+      "baseline": "c31bf3b63fa8b4480f6886f93f4d19a38015d3b2",
+      "priorCandidateRows": 1835,
+      "addedCandidateRows": 53,
+      "totalCandidateRows": 1888,
+      "sourceSectionRecords": 20,
+      "ma": 24,
+      "federal": 29,
+      "explicitLegalHolds": 10,
+      "independentAccepted": 0,
+      "qa": "Author structural checks PASS; prior ledger ranges preserved; no study/quiz changes; independent and CI/live checks separate.",
+      "next": "A2-TECH + A2-SOURCE-CLOSURE: finish selected unresolved B10 parts/section dispositions and B08 current BORIM body, B21 linked regulatory publications, 105 CMR 720 product/current-list verification and 700/721/722 residuals, current Board/DCP policy inventory; verify FDCA device misbranding, PPPA/REMS residual and licensed current USP chapters, including <795>/<797>/<800>/<825>. Freeze explicit gaps and January operative dates before A3/B teaching integration; no independent acceptance until review."
     }
   ]
 }
