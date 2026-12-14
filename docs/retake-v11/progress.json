@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 60개 단원 및 수정된 연습 문제 경로 검증",
+  "next": "공개 URL과 배포 결과 대조",
   "history": [
     {
       "date": "2026-12-14",
@@ -1285,6 +1285,27 @@
         "site/learn/C08.05.html",
         "site/learn/C09.03.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "5f28701df583f5c4ad578f22242dae563cc3133a",
+      "sha": "cf1763e31c6ba797665d9dae36c3a4c6e700a0a9",
+      "action": "전체 신규 사례와 단원 및 챕터 선택, 혼합 연습, 복습 플래그 브라우저 검사",
+      "counts": {
+        "originalsChecked": 127,
+        "units": 60,
+        "chapters": 9
+      },
+      "checks": {
+        "local": "PASS",
+        "public": "NOT_TESTED"
+      },
+      "blockers": "Public deployment queued, independent review and January day pending",
+      "next": "공개 URL과 배포 결과 대조",
+      "evidence": "scripts/verify_v11_rounds.py",
+      "paths": [
+        "scripts/verify_v11_rounds.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1445,6 +1466,12 @@
     {
       "sha": "6416a677f0df2dcd843ae160389e505d6b9f5593",
       "run": 49389538369,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "5f28701df583f5c4ad578f22242dae563cc3133a",
+      "run": 49390206388,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
