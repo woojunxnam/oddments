@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "project": "MA MPJE V11 Integrated Learn",
   "baseline": "f372da5c88d5e40a9712208b0e9e3042358e9be6",
-  "status": "PLANNING_DOCUMENTED_IMPLEMENTATION_NOT_STARTED",
+  "status": "IMPLEMENTATION_IN_PROGRESS",
   "canonicalCurriculum": "../retake-v10/curriculum.json",
   "target": "https://woojunxnam.github.io/oddments/#learn",
   "baselineCounts": {
@@ -45,7 +45,7 @@
   "stages": [
     {
       "id": "V11-01",
-      "status": "OPEN_TOPIC_CROSSWALK_SEED_ONLY",
+      "status": "PARTIAL_INVENTORY_OWNER_REVIEW_OPEN",
       "gate": "Full section/rule/item/card inventory, source/status/owner/disposition, storage/build/routing decisions and gap analysis"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "On owner request: read CODEX_HANDOFF.md, PRACTICE_EXPANSION.md, SKILL_REGISTRY.md; use relevant local skills; execute V11-01 then C04.04 pilot; preserve V10 holds.",
+  "next": "C04.04 범위 원문과 이력 검증 후 통합 미리보기",
   "history": [
     {
       "date": "2026-12-14",
@@ -91,6 +91,39 @@
     {
       "date": "2026-12-14",
       "action": "Expanded Practice plan and added six original repo-local skill instructions informed by eight additional public skill reference files; no site/bank edits, external code install, legal approval or deployment."
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "1783cd02f40e5b09fa896965d34dc6f78809cd32",
+      "sha": "4e40cf1c357d5da7614ae8cd5d6751feae2e1e2c",
+      "action": "V11-01 원본 및 항목별 인벤토리와 단원 공백 대조",
+      "counts": {
+        "requirements": 2378,
+        "sourceChecked": 2015,
+        "hold": 363,
+        "main": 960,
+        "retake": 720,
+        "recall": 600,
+        "speed": 1080,
+        "traced": 500,
+        "missingNote": 139,
+        "partialNote": 79,
+        "distinctTraceRefs": 354
+      },
+      "checks": {
+        "audit_v11.py": "PASS",
+        "semanticReview": "HOLD",
+        "deployment": "NOT_TESTED"
+      },
+      "blockers": "미배정 항목, 의미 중복 및 시험일 검토 대기",
+      "next": "C04.04 범위 원문과 이력 검증 후 통합 미리보기",
+      "evidence": "inventory.csv, gaps.csv, INVENTORY.md, V10 census and a3 trace files",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/inventory.csv",
+        "scripts/audit_v11.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -106,6 +139,6 @@
     ],
     "externalReferencesNew": 8,
     "practiceExpansionStatus": "PLANNED_NO_NEW_QUESTIONS_OR_SITE_CHANGES",
-    "codexSkillDiscovery": "NOT_TESTED"
+    "codexSkillDiscovery": "READ_DIRECTLY"
   }
 }

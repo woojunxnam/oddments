@@ -1,6 +1,6 @@
 # MA MPJE V11 — Integrated Learn master plan
 
-**Status: OWNER REQUESTED PLANNING / DOCUMENTED ONLY. Implementation not started.**
+**Status: IMPLEMENTATION IN PROGRESS. [Inventory](INVENTORY.md) · [Unit gaps](gaps.csv) · [Checkpoint](progress.json).**
 Baseline: [f372da5](https://github.com/woojunxnam/oddments/commit/f372da5c88d5e40a9712208b0e9e3042358e9be6), 2026-12-14. Target: [Main Learn](https://woojunxnam.github.io/oddments/#learn), Massachusetts MPJE retake in January 2027 (actual exam date and operative law must be checked). This repository plan incorporates and expands the prior local MA_MPJE_V11_Learn_Integration_Plan.md. It is the durable Codex handoff, not a claim that the legal textbook or site is complete.
 
 ## Owner intent / non-negotiable outcome
