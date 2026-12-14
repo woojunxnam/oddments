@@ -8,7 +8,7 @@
 
 ## MA MPJE — V11 integrated Learn (Codex handoff)
 
-**Planning only; implementation not started.** Owner direction: one coherent Main Learn curriculum integrating and improving existing Learn/Practice and Retake materials, preserving the V10 legal gates and all original assets. Start with [Codex handoff](docs/retake-v11/CODEX_HANDOFF.md) · [Master integration plan](docs/retake-v11/README.md) · [33-topic crosswalk](docs/retake-v11/ASSET_CROSSWALK.md) · [Progress and next action](docs/retake-v11/progress.json). Keep V10 research and UMPJE separate from navigation redesign; no new site or release claim.
+**Planning only; implementation not started.** Owner direction: one coherent Main Learn curriculum integrating and improving existing Learn/Practice and Retake materials, preserving the V10 legal gates and all original assets. Start with [Codex handoff](docs/retake-v11/CODEX_HANDOFF.md) · [Master integration plan](docs/retake-v11/README.md) · [33-topic crosswalk](docs/retake-v11/ASSET_CROSSWALK.md) · [Progress and next action](docs/retake-v11/progress.json) · [Practice expansion](docs/retake-v11/PRACTICE_EXPANSION.md) · [Codex skill registry](docs/retake-v11/SKILL_REGISTRY.md). Keep V10 research and UMPJE separate from navigation redesign; no new site or release claim.
 
 ## MA MPJE Retake — V10 full-reading textbook
 
