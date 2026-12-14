@@ -8,7 +8,7 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
-    for uid in ('C04.01', 'C04.02'):
+    for uid in ('C04.01', 'C04.02', 'C04.03'):
         units[uid] = load(f'docs/retake-v11/units/{uid}.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
@@ -17,23 +17,22 @@ def build_operations(chapters, cards, load, emit):
         review = {row['questionId']: row for row in csv.DictReader(f)}
     titles = {u['id']: u['title'] for chapter in chapters for u in chapter['units']}
     bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
-    packet = bank['ma247-9-13-14-a-01'][0]
-    assert hashlib.sha256(json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == (
-        '0ded5cb2266ed47ceaff242df5d0b48877052f8ea39835f90aa5d5891f0cc806')
-    for trace in load('docs/retake-v10/a3-transfer-label-trace-p1gx.json')['questionMap']:
-        key = trace['questionId']
-        if key.startswith('ma247-9-13-14-a-') and int(key[-2:]) <= 7:
-            q = bank[key][1]
-            assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
-            assert trace['key'] == q['answer']
-            review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
-                               citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
-    packet = bank['ma247-9-04-06'][0]
-    assert hashlib.sha256(json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == (
-        '69247e6ccfa777bfe9755476baefcc2237a192272d50e71e927c305c8d3968a1')
-    for trace in load('docs/retake-v10/a3-ma247-9-04-trace.json')['questionMap']:
-        key = trace['questionId']
-        if key[-2:] in ('06', '16', '17', '20'):
+    # Bind reviewed legacy traces to the exact original sets and option keys.
+    for set_id, digest, file in (
+        ('ma247-9-13-14-a', '0ded5cb2266ed47ceaff242df5d0b48877052f8ea39835f90aa5d5891f0cc806', 'transfer-label-trace-p1gx'),
+        ('ma247-9-14-b', '490f4a51edc385a5f5ac4b6f5a50a3ee8a3fede3d6353b066c50ccca72a06700', 'transfer-label-trace-p1gx'),
+        ('ma247-9-04', '69247e6ccfa777bfe9755476baefcc2237a192272d50e71e927c305c8d3968a1', 'ma247-9-04-trace'),
+    ):
+        packet = bank[set_id + '-01'][0]
+        assert hashlib.sha256(json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == digest
+        for trace in load(f'docs/retake-v10/a3-{file}.json')['questionMap']:
+            if trace['setId'] != set_id:
+                continue
+            key = trace['questionId']
+            if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
+                continue
+            if set_id.endswith('9-04') and key[-2:] not in ('06', '16', '17', '20'):
+                continue
             q = bank[key][1]
             assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
             assert trace['key'] == q['answer'] == trace['reviewedExpectedKey']
@@ -124,8 +123,8 @@ def build_operations(chapters, cards, load, emit):
 <div id="order">{lesson}</div>
 <label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
 <section id="memorize"><h2>Memorize the decision</h2><table><thead><tr><th>Trigger</th><th>Response</th></tr></thead><tbody>{table}</tbody></table></section>
-<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All cards</button>
-<p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
+<section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All cards</button>
+<p id="card" aria-live="polite">Loading recall…</p><button id="reveal" disabled>Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Practice · {count} worked questions</h2>
 <p>{origin} Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>

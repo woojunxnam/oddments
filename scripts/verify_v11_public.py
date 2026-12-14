@@ -1,5 +1,6 @@
 """Compare deployed study pages against the checked-out commit, then navigate in a fresh browser."""
 import hashlib
+import os
 import sys
 import subprocess
 from pathlib import Path
@@ -7,7 +8,7 @@ from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright, expect
 
-base = 'https://woojunxnam.github.io/oddments/'
+base = os.environ.get('PAGE_URL', 'https://woojunxnam.github.io/oddments/').rstrip('/') + '/'
 site = Path('site')
 commit = subprocess.check_output(['git', 'rev-parse', '--verify', sys.argv[1] if len(sys.argv) > 1 else 'HEAD'], text=True).strip()
 paths = ['index.html', 'assets/course.css', 'assets/course.js', 'assets/unit.mjs', 'retake/app.js']
@@ -32,6 +33,7 @@ with sync_playwright() as pw:
         page.fill('#unit-search', uid)
         page.locator(f'[data-unit="{uid}"] a[href="{path}"]').click()
         expect(page.locator('.eyebrow').first).to_contain_text('STUDY PREVIEW')
+        expect(page.locator('#card')).not_to_be_empty(timeout=20000)
         page.click('#reveal')
         expect(page.locator('#answer p')).not_to_be_empty()
         page.locator('nav a[href="../#learn"]').first.click()

@@ -97,5 +97,6 @@ async function start() {
     };
   });
   select('all');
+  for (const id of ['due', 'all', 'reveal']) $(id).disabled = false;
 }
 start().catch(() => { $('recall').textContent = 'Recall data unavailable or revised. Use the original recall page.'; });

@@ -153,8 +153,8 @@ emit('site/' + url, f"""<!doctype html>
 {body}
 <label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
 <section id="memorize"><h2>Memorize by trigger</h2><table><thead><tr><th>Decision</th><th>What changes?</th></tr></thead><tbody>{table}</tbody></table></section>
-<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All eight cards</button>
-<p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
+<section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All eight cards</button>
+<p id="card" aria-live="polite">Loading recall…</p><button id="reveal" disabled>Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Apply the rule</h2><p id="scope"></p><p id="storage-warning" role="status" hidden></p>
 <label>Show <select id="practice-mode"><option value="all">All selected questions</option><option value="review">Incorrect or uncertain</option></select></label>
@@ -167,7 +167,7 @@ emit('site/' + url, f"""<!doctype html>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
 <p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>
 <p>Related decisions · <a href="#order">C03.02 Order</a> · <a href="#record">C07.09 Records</a> · <a href="#interchange">C04.06 Interchange</a></p>
-<nav><a href="../retake/controlled-pathways.html">← C04.03 Transfer reference</a> · <a href="../#learn">All chapters</a> · <a href="../retake/packaging.html">C04.05 Packaging reference →</a></nav></section>
+<nav><a href="C04.03.html">← C04.03 Transfers</a> · <a href="../#learn">All chapters</a> · <a href="../retake/packaging.html">C04.05 Packaging reference →</a></nav></section>
 <script type="application/json" id="unit-map">{json.dumps(dict(routes=routes, deck=deck))}</script>
 </main></body></html>
 """)
