@@ -47,8 +47,13 @@ def static(site):
             if url.fragment and not url.fragment.startswith('/') and '/' not in url.fragment and target.suffix=='.html':
                 other=Elements();other.feed(target.read_text());assert url.fragment in other.ids,f'Missing anchor {link}'
     checks.append('All retake page IDs, local assets, note routes and static anchors resolve')
-    assert 'retake/' not in (site/'index.html').read_text()
-    checks.append('No retake link in main homepage')
+    hub=(site/'index.html').read_text()
+    learn=hub.split('<!-- course-learn -->')[1].split('<!-- end-course -->')[0]
+    assert 'retake/' not in hub.replace(learn, '')
+    assert all(f'href="retake/{name}"' in learn for name in
+               ('mock.html','mock-b.html','mock-c.html','diagnostic.html','recall.html'))
+    assert '<script' not in learn and 'oddments.mpje.retake' not in hub
+    checks.append('Learn links to isolated Retake engines without loading them on Home')
     assert 'oddments.mpje.retake.v1' in (base/'app.js').read_text()
     assert 'localStorage.clear' not in (base/'app.js').read_text()
     checks.append('Dedicated progress namespace; no global storage clearing')

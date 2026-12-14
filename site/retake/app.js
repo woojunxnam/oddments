@@ -2,10 +2,11 @@
 (() => {
   const STORAGE_KEY = 'oddments.mpje.retake.v1';
   const $ = id => document.getElementById(id);
+  const unitMap = $('unit-map') ? JSON.parse($('unit-map').textContent) : null;
   const emptyState = () => ({schema:1,read:{},attempts:[],notes:{}});
   const escapeHTML = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let state=emptyState(), storageAvailable=true, data, currentId, selected=[], confidence='', displayedAttempt=null;
-  try { const raw=localStorage.getItem(STORAGE_KEY); if(raw) state=validateState(JSON.parse(raw)); localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+  try { const raw=localStorage.getItem(STORAGE_KEY); if(raw) state=validateState(JSON.parse(raw)); if(!unitMap)localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
   catch { storageAvailable=false; }
   function validateState(value) {
     if(!value||value.schema!==1||!Array.isArray(value.attempts)||value.attempts.length>20000) throw Error('This is not a retake progress backup.');
@@ -20,7 +21,27 @@
     if(value.notes&&typeof value.notes==='object')for(const [id,n] of Object.entries(value.notes))if(ids.test(id)&&n&&typeof n==='object')result.notes[id]={reason:typeof n.reason==='string'?n.reason.slice(0,40):'',text:typeof n.text==='string'?n.text.slice(0,1000):''};
     return result;
   }
-  function save() { if(storageAvailable)try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{storageAvailable=false;} storageMessage(); }
+  function syncAttempts() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw && state.attempts.length) throw Error('Storage changed');
+    if (raw) state = validateState(JSON.parse(raw));
+  }
+  function save(noteId) {
+    if(storageAvailable) try {
+      if(unitMap) {
+        const note = state.notes[noteId], attempt = state.attempts.at(-1);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw) {
+          const latest = validateState(JSON.parse(raw));
+          if(noteId) latest.notes[noteId] = note;
+          else latest.attempts.push(attempt);
+          state = validateState(latest);
+        }
+      }
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    } catch { storageAvailable=false; }
+    storageMessage();
+  }
   function storageMessage(){const el=$('storage-warning');if(el){el.hidden=storageAvailable;el.textContent='Progress is available for this visit only because browser storage is unavailable. Export a backup before closing this page.';}}
   function attempts(q){return state.attempts.filter(a=>a.questionId===q.id&&a.revision===q.revision);}
   function correct(q,a){return !!a&&a.selected.length===q.answer.length&&q.answer.every(id=>a.selected.includes(id));}
@@ -60,15 +81,43 @@
     const ok=correct(q,a),f=$('feedback');f.hidden=false;f.className=`feedback ${ok?'correct':'incorrect'}`;
     document.querySelectorAll('.choice').forEach(el=>{const id=el.dataset.option;if(q.answer.includes(id))el.classList.add('is-correct');else if(a.selected.includes(id))el.classList.add('is-wrong');});
     f.innerHTML=`<h3 id="feedback-heading" tabindex="-1">${ok?'Correct':'Review this rule'}</h3><p><strong>Answer: ${q.answer.join(', ')}.</strong> ${escapeHTML(q.explanation)}</p>${ok&&a.confidence!=='sure'?'<div class="callout">Correct with uncertainty: this question stays in your review list.</div>':''}<div class="source-links">${sourceLinks(q.sourceIds)}</div><div class="rationale"><strong>Every option, explained</strong>${q.options.map(o=>`<p><span class="verdict ${q.answer.includes(o.id)?'yes':'no'}">${o.id} · ${q.answer.includes(o.id)?'Correct':'Incorrect'}</span><br>${escapeHTML(o.explanation)}</p>`).join('')}</div><div class="note-fields"><label for="error-reason">What should you revisit?</label><select id="error-reason"><option value="">Choose a reason (optional)</option value="knowledge">The rule itself</option><option value="jurisdiction">Federal vs. Massachusetts</option><option value="document">Order vs. record vs. label</option><option value="exception">An exception or condition</option><option value="clock">A number or triggering event</option><option value="wording">Question or option wording</option></select><label for="personal-note">Your takeaway</label><textarea id="personal-note" maxlength="1000" placeholder="Write the rule you want to remember. Saved only in this browser."></textarea><p class="smallprint">Notes save automatically. Repeating this question is practice, not a new unseen assessment.</p></div>`;
+    if (unitMap) {
+      const link = document.createElement('a');
+      link.href = '#' + unitMap.routes[q.id][0];
+      link.className = 'back';
+      link.textContent = 'Review this exact rule';
+      const count = document.createElement('p');
+      count.textContent = 'First attempt: ' + (correct(q, attempts(q)[0]) ? 'correct' : 'incorrect') +
+        ' · Repeats: ' + (attempts(q).length - 1);
+      f.querySelector('h3').after(count, link);
+    }
     const note=state.notes[q.id]||{};$('error-reason').value=note.reason||'';$('personal-note').value=note.text||'';
-    const saveNote=()=>{state.notes[q.id]={reason:$('error-reason').value,text:$('personal-note').value};save();};$('error-reason').addEventListener('change',saveNote);$('personal-note').addEventListener('input',saveNote);
+    const saveNote=()=>{state.notes[q.id]={reason:$('error-reason').value,text:$('personal-note').value};save(q.id);};$('error-reason').addEventListener('change',saveNote);$('personal-note').addEventListener('input',saveNote);
   }
   function renderEmpty(){$('question-host').innerHTML='<div class="empty"><p class="eyebrow">Review list</p><h2>No review items yet</h2><p>Missed answers and answers marked uncertain or guessed appear here. This does not establish mastery.</p><button type="button" class="button" id="open-all">Open all labeling checks</button></div>';$('open-all').addEventListener('click',()=>{$('practice-mode').value='all';showQuestion(data.questions[0].id);});updateStats();renderNavigator();}
   function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
   function setupBackup(){document.querySelectorAll('[data-import]').forEach(b=>b.addEventListener('click',()=>$('import-progress')?.click()));document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>download('ma-mpje-retake-progress.json',JSON.stringify(state,null,2),'application/json')));document.querySelectorAll('[data-export-csv]').forEach(b=>b.addEventListener('click',()=>{const quote=v=>'"'+String(v).replaceAll('"','""')+'"';const rows=[['Question ID','Topic','First answer','Correct answer','First result','First confidence','Latest result','Needs review','Takeaway']];for(const q of data.questions){const a=attempts(q),first=a[0],last=a.at(-1);if(!first)continue;rows.push([q.id,q.topic,first.selected.join(' '),q.answer.join(' '),correct(q,first)?'Correct':'Incorrect',first.confidence,correct(q,last)?'Correct':'Incorrect',needsReview(q)?'Yes':'No',state.notes[q.id]?.text||'']);}download('ma-mpje-retake-review.csv','\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');}));
     $('import-progress')?.addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const status=$('backup-status');try{if(file.size>5*1024*1024)throw Error('Backup exceeds the 5 MB limit.');const incoming=validateState(JSON.parse(await file.text()));const merged=[...state.attempts,...incoming.attempts];const seen=new Set();state.attempts=merged.filter(a=>{const key=[a.questionId,a.revision,a.at,a.selected.join(''),a.confidence].join('|');if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.at.localeCompare(b.at));state.read={...incoming.read,...state.read};state.notes={...incoming.notes,...state.notes};save();updateStats();if($('question-host'))showQuestion(currentId||data.questions[0].id);status.textContent='Backup restored. Different content revisions are kept in history and excluded from current results.';}catch(err){status.textContent='Import did not complete: '+err.message;}e.target.value='';});
   }
-  fetch('content.json').then(r=>{if(!r.ok)throw Error('Content could not load.');return r.json();}).then(d=>{
+  fetch(unitMap ? '../retake/content.json' : 'content.json').then(r=>{if(!r.ok)throw Error('Content could not load.');return r.json();}).then(d=>{
+    if (unitMap) {
+      const params = new URLSearchParams(location.search);
+      const scope = params.get('scope') || 'mixed';
+      const selected = Object.entries(unitMap.routes).filter(([, [, owner]]) =>
+        scope === 'mixed' || scope === owner || scope === owner.slice(0,3));
+      if (!selected.length) throw Error('No verified selection');
+      d.questions = selected.map(([id, [, , revision]]) => {
+        const q = d.questions.find(item => item.id === id && item.revision === revision);
+        if (!q) throw Error('Revised item requires review');
+        return q;
+      });
+      $('scope').textContent = (scope === 'mixed' ? 'Mixed' : scope) + ' · ' + selected.length + ' reused checks · author preview';
+      window.addEventListener('storage', event => {
+        if (event.key !== STORAGE_KEY || !storageAvailable) return;
+        try { syncAttempts(); updateStats(); renderNavigator(); }
+        catch { storageAvailable=false; storageMessage(); }
+      });
+    }
     data=d;storageMessage();updateStats();setupBackup();
     $('read-module')?.addEventListener('change',e=>{if(e.target.checked)state.read[data.id]=new Date().toISOString();else delete state.read[data.id];save();updateStats();});
     if($('question-host')){const params=new URLSearchParams(location.search);if(params.get('mode')==='review')$('practice-mode').value='review';$('practice-mode').addEventListener('change',()=>{const qs=visibleQuestions();if(qs.length)showQuestion(qs[0].id);else renderEmpty();});const qs=visibleQuestions();const requested=qs.find(q=>q.id===params.get('q'));if(qs.length)showQuestion((requested||qs[0]).id);else renderEmpty();}

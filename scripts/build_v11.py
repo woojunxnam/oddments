@@ -1,0 +1,150 @@
+"""Generate the Learn directory and the scoped MA labeling reader."""
+import argparse
+import hashlib
+import json
+import re
+from html import escape as e
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--write', action='store_true')
+args = parser.parse_args()
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf8'))
+
+
+def emit(path, text):
+    target = Path(path)
+    if args.write:
+        target.write_text(text, encoding='utf8', newline='\n')
+    elif target.read_text(encoding='utf8') != text:
+        raise SystemExit('Stale ' + path)
+
+
+chapters = load('docs/retake-v10/curriculum.json')['chapters']
+unit = load('docs/retake-v11/units/C04.04.json')
+rev = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
+sections = unit['sections']
+bank = load('site/retake/content.json')
+sources = {x['id']: x['url'] for x in bank['sources']}
+questions = {x['id']: x for x in bank['questions']}
+cards = {x['id']: x for x in load('site/retake/study-data.json')['cards']}
+routes = {}
+deck = []
+body = table = ''
+for item in sections:
+    anchor, owner = item['anchor'], item['owner']
+    if item['question']:
+        q = questions[item['question']]
+        assert q['revision'] == item['questionRevision']
+        routes[q['id']] = [anchor, owner, q['revision']]
+    if item['card']:
+        card = cards[item['card']]
+        assert card['status'] == 'study' and card['revision'] == item['cardRevision']
+        deck.append([card['id'], card['revision'], anchor])
+    body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
+<p>{e(item['intro'])}</p><p>{e(item['detail'])}</p>
+<a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>
+<a class="back" href="#quiz">Return to quiz</a></section>\n"""
+    table += f'<tr><th scope="row"><a href="#{anchor}">{e(item["title"])}</a></th><td>{e(item["memory"])}</td></tr>\n'
+assert len(routes) == len(deck) == 7
+cases = ''
+for case in unit['cases']:
+    note = next(x for x in sections if x['anchor'] == case['anchor'])
+    assert case['rule'] in note['refs'] and case['status'] == 'AUDIT_PENDING'
+    assert [c[0] for c in case['choices']] == list('ABCD') and case['answer'] in 'ABCD'
+    options = ''.join(f'<li>{e(text)}</li>' for _, text, _ in case['choices'])
+    why = ''.join(f'<li>{e(reason)}</li>' for _, _, reason in case['choices'])
+    cases += f'''<article id="{case['id']}"><h3>{e(case['stem'])}</h3><ol type="A">{options}</ol>
+<details><summary>Check your reasoning</summary><p>Proposed answer · {case['answer']}</p>
+<ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
+url = 'learn/C04.04.html'
+
+
+def link(scope, label):
+    return f'<a href="{url}?scope={scope}#quiz">{e(label)}</a>'
+
+
+toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · 9 CHAPTERS / 60 UNITS</p>
+<h2>Study by decision</h2><p>Start with the patient label. Other units show their scope and any available draft reading. No unit has final independent approval.</p>
+<div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
+<label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
+<p role="status" id="unit-count">60 units</p>"""
+practice = '<div class="course"><h2>Practice by decision</h2><p>Learning preview · Reused questions with immediate feedback. Unit and chapter selections share progress. A dash means no integrated drill yet.</p>'
+practice += link('mixed', 'Mixed · Orders, dispensing records and labels (7)')
+for chapter in chapters:
+    cid = chapter['id']
+    title = cid + ' · ' + e(chapter['title'])
+    toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
+    practice += f'<details><summary>{title}</summary>'
+    count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
+    if count:
+        practice += link(cid, f'All available in {cid} ({count})')
+    for u in chapter['units']:
+        uid = u['id']
+        label = uid + ' · ' + e(u['title'])
+        count = sum(owner == uid for _, owner, _ in routes.values())
+        practice += '<p>' + (link(uid, f'{uid} · {u["title"]} ({count})') if count else label + ' —') + '</p>'
+        if uid == 'C04.04':
+            entry = f'<a href="{url}">{label} · Preview</a>'
+        elif cid in ('C01', 'C02', 'C03'):
+            entry = label + f' · <a href="retake/v10-{cid.lower()}.html">Chapter draft</a>'
+        else:
+            entry = label + ' · Planned'
+        toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small></div>'
+    practice += '</details>'
+    toc += '</details>'
+toc += """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
+<a href="retake/diagnostic.html">Baseline 60</a><a href="retake/mock.html">Retake A</a>
+<a href="retake/mock-b.html">Retake B</a><a href="retake/mock-c.html">Retake C</a></div>
+<h3>Review &amp; memorization</h3><div class="launch"><a href="learn/C04.04.html#recall">Label recall</a>
+<a href="retake/recall.html">All recall</a><a href="retake/master-tables.html">Master tables</a>
+<a href="retake/drug-schedule-lab.html">Drug lab</a><a href="retake/speed-run/">Speed Run</a></div>
+<h2>Original notes by topic</h2></div>"""
+review = '<div class="course"><h2>Return to a missed decision</h2><a href="learn/C04.04.html?mode=review#quiz">Incorrect or uncertain · Labeling preview</a> · <a href="learn/C04.04.html#recall">Due recall</a></div>'
+hub = Path('site/index.html').read_text(encoding='utf8')
+if 'assets/course.css' not in hub:
+    hub = hub.replace('</head>', '<link rel="stylesheet" href="assets/course.css"><script defer src="assets/course.js"></script></head>')
+hub = re.sub(r'(<h1 id="learn-heading">).*?</div>', r'\1Massachusetts MPJE course</h1></div>', hub, count=1)
+for name, html in [('learn', toc), ('practice', practice + '</div>'), ('review', review)]:
+    marker = f'<!-- course-{name} -->'
+    hub = re.sub(marker + '.*?<!-- end-course -->', '', hub, flags=re.S)
+    pos = hub.index('</div>', hub.index(f'id="{name}-heading"')) + 6
+    hub = hub[:pos] + marker + html + '<!-- end-course -->' + hub[pos:]
+emit('site/index.html', hub)
+emit('site/' + url, f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient labels · C04.04 · Massachusetts MPJE</title>
+<link rel="stylesheet" href="../retake/styles.css"><link rel="stylesheet" href="../assets/course.css">
+<script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script></head>
+<body><main class="course reader" data-revision="{rev}">
+<nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
+<p class="eyebrow">C04.04 · AUTHOR PREVIEW · {unit['checked']}</p>
+<h1>What belongs on the patient’s label?</h1>
+<p>Start with the ordinary Massachusetts container. Add requirements only after identifying the product, the pharmacy and the person receiving it.</p>
+<p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. Federal overlays, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>
+<nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Quiz &amp; review</a> · <a href="#sources">Sources</a></nav>
+{body}
+<label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
+<section id="memorize"><h2>Memorize by trigger</h2><table><thead><tr><th>Decision</th><th>What changes?</th></tr></thead><tbody>{table}</tbody></table></section>
+<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All seven cards</button>
+<p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
+<div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
+<section id="quiz"><h2>Apply the rule</h2><p id="scope"></p><p id="storage-warning" role="status" hidden></p>
+<label>Show <select id="practice-mode"><option value="all">All selected questions</option><option value="review">Incorrect or uncertain</option></select></label>
+<p id="practice-first"></p><div id="question-dots"></div><div id="question-host" aria-live="polite"></div>
+<p><a href="?scope=mixed#quiz">All seven boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
+<noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
+<section id="cases"><h2>Try two new situations</h2>
+<p>Unscored author drafts awaiting independent review. Choose before opening the explanation.</p>{cases}</section>
+<section id="sources"><h2>Check the scope</h2>
+<p>Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
+<p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>
+<p>Related decisions · <a href="#order">C03.02 Order</a> · <a href="#record">C07.09 Records</a> · <a href="#interchange">C04.06 Interchange</a></p>
+<nav><a href="../retake/controlled-pathways.html">← C04.03 Transfer reference</a> · <a href="../#learn">All chapters</a> · <a href="../retake/packaging.html">C04.05 Packaging reference →</a></nav></section>
+<script type="application/json" id="unit-map">{json.dumps(dict(routes=routes, deck=deck))}</script>
+</main></body></html>
+""")
+

@@ -1,0 +1,117 @@
+"""Run with Python UTF-8 mode and Playwright Chromium. Synthetic data only."""
+import functools
+import http.server
+import threading
+from playwright.sync_api import sync_playwright, expect
+from verify_study_hub_browser import verify
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def test(base):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        ctx = browser.new_context(reduced_motion='reduce')
+        p = ctx.new_page()
+        p.set_default_timeout(4500)
+        errors = []
+        p.on('pageerror', lambda exc: errors.append(str(exc)))
+        p.goto(base + '#learn')
+        expect(p.locator('[data-unit]')).to_have_count(60)
+        expect(p.locator('[data-chapter]')).to_have_count(9)
+        p.fill('#unit-search', 'C04.04')
+        expect(p.locator('#unit-count')).to_have_text('1 unit')
+        p.focus('[data-unit="C04.04"] a')
+        p.keyboard.press('Enter')
+        p.wait_for_selector('#question-title')
+        for width in (390, 768, 1440):
+            p.set_viewport_size({'width': width, 'height': 900})
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        p.check('#read-unit')
+        p.click('a[href="#memorize"]')
+        expect(p.locator('tbody tr')).to_have_count(9)
+        p.click('a[href="#recall"]')
+        p.click('#reveal')
+        p.click('[data-rating="again"]')
+        p.click('#due')
+        expect(p.locator('#card')).not_to_contain_text('End of this selection')
+        expect(p.locator('#card')).not_to_be_empty()
+        p.click('a[href="#quiz"]')
+        p.check('[name=answer][value=A]')
+        p.check('[name=confidence][value=sure]')
+        p.click('#check-answer')
+        expect(p.locator('#feedback-heading')).to_have_text('Review this rule')
+        p.click('#feedback .back')
+        assert p.url.endswith('#order')
+        p.go_back()
+        p.go_forward()
+        p.reload()
+        expect(p.locator('#read-unit')).to_be_checked()
+        p.click('#order .back')
+        p.click('#retry-question')
+        p.check('[name=answer][value=B]')
+        p.check('[name=confidence][value=unsure]')
+        p.click('#check-answer')
+        expect(p.locator('#feedback-heading')).to_have_text('Correct')
+        expect(p.locator('#feedback')).to_contain_text('Repeats: 1')
+        p.goto(base + '#review')
+        p.click('#review .course a:first-of-type')
+        expect(p.locator('#feedback')).to_contain_text('First attempt: incorrect')
+        p.goto(base + '#practice')
+        p.locator('#practice .course summary').nth(3).click()
+        p.click('a[href*="scope=C04.04"]')
+        expect(p.locator('#question-dots button')).to_have_count(5)
+        for value in 'ACDE':
+            p.check('[name=answer][value=' + value + ']')
+        p.check('[name=confidence][value=sure]')
+        p.click('#check-answer')
+        expect(p.locator('#feedback-heading')).to_have_text('Correct')
+        p.goto(base + 'retake/practice.html?q=MA-RETAKE-LABEL-001')
+        expect(p.locator('#feedback-heading')).to_have_text('Correct')
+        p.goto(base + 'learn/C04.04.html?scope=C04#quiz')
+        expect(p.locator('#question-dots button')).to_have_count(6)
+        p.goto(base + '#learn')
+        expect(p.locator('#resume')).to_contain_text('Continue')
+        p.click('#resume')
+        expect(p.locator('#question-dots button')).to_have_count(7)
+        other = ctx.new_page()
+        other.goto(base + 'learn/C04.04.html?scope=C04.01#quiz')
+        other.check('[name=answer][value=C]')
+        other.check('[name=confidence][value=sure]')
+        other.click('#check-answer')
+        expect(p.locator('#practice-first')).to_contain_text('2/3 correct')
+        other.fill('#personal-note', 'synthetic')
+        other.reload()
+        expect(other.locator('#personal-note')).to_have_value('synthetic')
+        for case in p.locator('#cases details').all():
+            case.locator('summary').click()
+            expect(case.locator('li')).to_have_count(4)
+        for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
+            expect(p.locator(href)).to_have_count(1)
+        assert not errors, errors
+        print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
+        offline = browser.new_page(java_script_enabled=False)
+        offline.goto(base + 'learn/C04.04.html')
+        expect(offline.locator('#container')).to_be_visible()
+        expect(offline.locator('tbody tr')).to_have_count(9)
+        blocked = browser.new_page()
+        blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})")
+        blocked.goto(base + 'learn/C04.04.html')
+        expect(blocked.locator('#storage-warning')).to_be_visible()
+        expect(blocked.locator('#question-title')).to_be_visible()
+        print('PASS no-JS reading and denied storage')
+        browser.close()
+
+
+if __name__ == '__main__':
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory='site')) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_port}/'
+        try:
+            test(base)
+            verify(base)
+        finally:
+            server.shutdown()

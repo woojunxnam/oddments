@@ -1,0 +1,23 @@
+.course{background:var(--surface,var(--om-surface));border:1px solid var(--line,var(--om-border));padding:clamp(1rem,3vw,2rem);margin:1rem auto;border-radius:18px;overflow-wrap:anywhere;line-height:1.6}
+.course h2,.course h3{line-height:1.25;margin:1.4rem 0 .65rem}
+.course summary{cursor:pointer;font-weight:700;padding:1rem 0}
+.course details,.course [data-unit]{border-top:1px solid var(--line,var(--om-border))}
+.course [data-unit]{padding:.85rem .5rem}.course small{display:block;color:var(--muted);margin-top:.3rem}
+.course .launch{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
+.course .launch a,.reader .back,.reader button:not(.button){display:inline-block;border-radius:.6rem;padding:.7rem .95rem;background:var(--soft,var(--om-soft,#e5eff9));color:var(--accent,#124c88);border:1px solid currentColor;font-weight:650;cursor:pointer}
+.course a{text-decoration:underline;text-underline-offset:.2em}
+.course input[type=search],.reader select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;max-width:100%;border-radius:.5rem;padding:.55rem}
+.reader{max-width:50rem;margin:1rem auto;font-size:1.06rem}
+.reader h1{font:700 clamp(2rem,5vw,3rem)/1.12 Georgia,serif;letter-spacing:-.025em}
+.reader section{border-top:1px solid var(--om-border);margin:1.6rem 0;padding-top:.6rem}
+.reader section:target,.reader .notice{border-left:4px solid var(--om-primary);padding-left:1rem}
+.reader table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0}
+.reader th,.reader td{padding:.6rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--om-border);white-space:normal}
+.reader th:first-child{width:37%}.reader .cite{display:block;margin-bottom:.7rem}
+.reader #question-dots{display:flex;gap:.35rem;flex-wrap:wrap;margin-block:1rem}
+.reader #question-dots button[aria-current]{background:#124c88;color:white}
+.reader #question-dots button.review{border-bottom:4px solid #b65c00}
+.reader fieldset{min-width:0}.reader [hidden],.course [hidden]{display:none!important}
+.reader #answer button{margin-top:.5rem}.reader .back,.reader .cite{font-size:.94rem}
+.reader :focus-visible,.course :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
