@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_10_READERS",
+      "status": "PARTIAL_11_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개본 확인 후 main 순차 반영, C04.03 추가",
+  "next": "C04 잔여 단원 및 배포 대기열 확인",
   "history": [
     {
       "date": "2026-12-14",
@@ -486,6 +486,53 @@
         "site/retake/v10-c02.html",
         "site/retake/v10-c03.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "d0c9d1809ea378ecbd7060ee38a269ecb1fffe40",
+      "sha": "9770f88edc9d1622e095422511b40d1a47bea469",
+      "action": "C04.03 본문과 기존 31개·신규 2개 사례, 로드 지연 회귀 검사 및 실제 Pages 검증 추가",
+      "counts": {
+        "publicReaders": 8,
+        "addedReaders": 1,
+        "newUnscored": 2,
+        "xmlHashes": 9
+      },
+      "checks": {
+        "chromium": "PASS",
+        "dock": "PASS",
+        "xmlHashes": "PASS",
+        "firstDeployment": "PASS",
+        "firstPostDeployCI": "IN_PROGRESS",
+        "thisDeployment": "NOT_TESTED"
+      },
+      "blockers": "First workflow post-publication checks running. Second pending. New reader awaits main. Formal review open.",
+      "next": "C04 잔여 단원 및 배포 대기열 확인",
+      "evidence": "INVENTORY.md, hold-review.json, scripts/verify_v11_public.py",
+      "paths": [
+        ".github/workflows/pages.yml",
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/units/C04.03.json",
+        "scripts/build_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_public.py",
+        "scripts/verify_v11_sources.py",
+        "site/assets/unit.mjs",
+        "site/index.html",
+        "site/learn/C04.01.html",
+        "site/learn/C04.02.html",
+        "site/learn/C04.03.html",
+        "site/learn/C04.04.html",
+        "site/learn/C04.07.html",
+        "site/learn/C05.05.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html",
+        "site/learn/C07.07.html",
+        "site/learn/C07.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -504,7 +551,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 10,
+    "partialReaders": 11,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 34,
     "legacyQuestionsAuthorTraced": 680,
@@ -513,14 +560,15 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 138,
-    "newUnscored": 10,
+    "workedExamples": 169,
+    "newUnscored": 12,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 4,
-    "remainingAuthorHolds": 359
+    "authorScopedHoldFindings": 6,
+    "remainingAuthorHolds": 357,
+    "publicReadersVerified": 8
   },
   "exam": {
     "month": "2027-01",
@@ -528,5 +576,21 @@
     "freeze": "HOLD",
     "blueprint": "PRE_2027_03_01",
     "source": "https://nabp.pharmacy/programs/examinations/mpje/competency-statements/"
-  }
+  },
+  "deployments": [
+    {
+      "sha": "9e2caac05e608cb2aed7474f374ca7d369755035",
+      "run": 49370221044,
+      "public": "PASS",
+      "readers": 8,
+      "assets": 13,
+      "ci": "IN_PROGRESS"
+    },
+    {
+      "sha": "4d59e4e67446567a72b1183fb47107d16c73cbd4",
+      "run": 49371472026,
+      "public": "NOT_TESTED",
+      "ci": "PENDING"
+    }
+  ]
 }
