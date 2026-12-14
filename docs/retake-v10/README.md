@@ -206,3 +206,11 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - 1566 → 1613 candidates (+47, all federal); 13 source records; 7 explicit HOLDs. [Product-source ledger](census/federal-product-a2mf05b-core.json).
 - Selected PPPA, Medication Guides, PPIs, FDCA adulteration/misbranding, drug samples, REMS and recall classification. Independent legal acceptance zero. Prior ledgers, lessons and question banks unchanged. New ledger structural checks PASS; full all-ledger audit and CI pending.
 - Next: A2-FED-05B residual: remaining FDCA/PDMA statutory provisions, PPPA drug thresholds and exceptions, Part 208/310, REMS and recall procedures (7.40–7.59); then HIPAA/Part 2, DEA Pharmacist's Manual, remaining B10 and MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions.
+
+
+### A2-FED-05B residual — FDA numeric and procedural rules (2026-12-14)
+
+- Baseline: `61afd9723489d5d59442a0b0a252983233a61a96` (1613 candidates). Added 39 federal candidates from 9 source records; cumulative 1652. Explicit new legal HOLDs: 6. Independent acceptance: 0.
+- Added specific packaging thresholds, 30-day institutional PPI frequency, FDA approval, recall procedures and sample-distribution duties. Earlier general candidates retained; semantic reconciliation pending. Original learning content unchanged.
+- Ledger: [`federal-product-a2mf05b-residual.json`](census/federal-product-a2mf05b-residual.json).
+- Next: A2-FED-06: HIPAA and 42 CFR Part 2, DSCSA and current DEA Pharmacist's Manual crosswalk; continue residual B09-B20 (including device misbranding and full PPPA/product-specific REMS), remaining B10, MA 105 CMR/standing orders, January effective-date conflicts and USP. No silent exclusions; independent acceptance remains open.
