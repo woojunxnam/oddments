@@ -4,7 +4,7 @@
   "activePlan": "docs/retake-v10/README.md",
   "baseline": "e2c3b6769bbca8fadece7ffd43b06c44d20da03d",
   "stage": "V10-A2",
-  "next": "A2-FED-06: HIPAA and 42 CFR Part 2, DSCSA and current DEA Pharmacist's Manual crosswalk; continue residual B09-B20 (including device misbranding and full PPPA/product-specific REMS), remaining B10, MA 105 CMR/standing orders, January effective-date conflicts and USP. No silent exclusions; independent acceptance remains open.",
+  "next": "A2-FED-07 + MA residual: finish core HIPAA use/disclosure/authorization, NPP and administrative/security clauses; full Part 2 residual (consent fields, minors, court orders, notices), DSCSA scope and residual FDCA/FDA device misbranding, full PPPA exemptions/product-specific REMS; remaining B10, B11 DEA manual chapter crosswalk, B08 and B21 source dispositions; MA 105 CMR 700/720/721/722 and residual Board/DCP policies. Then full USP and January 2027 effective-date check; all independent acceptance and A3/B/C/D gates remain open.",
   "stages": [
     {
       "id": "V10-A1",
@@ -27,7 +27,7 @@
       "title": "Full source census and atomic requirement ledger",
       "status": "IN_PROGRESS",
       "gate": "Every Board source family has dated document/section census, with no silent exclusions; begin requirement extraction and rule ownership pilot. Count undisposed sections and inaccessible text.",
-      "evidence": "1652 cumulative source-specific candidates; FED-05B residual numeric and procedural provisions added; independent acceptance zero."
+      "evidence": "107 listed statutory headings dispositioned; 1731 source-specific candidate rows, 79 new in A2-FED-06 including 72 federal and 7 MA supplemental. Full census and independent acceptance open."
     },
     {
       "id": "V10-A3",
@@ -78,7 +78,8 @@
     "FED-05A: January applicability, state/federal OTC and vaccination scope, seasonal order exact official file pin and page-image verification, EMS/LTCF crosswalk, exemption/product scope and residual full source census; independent acceptance pending.",
     "FED-05A supplemental: 105 CMR and seasonal first/final page image access resolved; policy 2023-02 visual-version mismatch and under-five state/PREP authority, product-specific schedules, January operative law and independent review remain open.",
     "A2-FED-05B-PRODUCT-CORE: residual product provisions, supervised-setting Medication Guide scope, product REMS, MA crosswalk and January effective-date review remain open.",
-    "FED-05B residual: scope and semantic reconciliation, remaining PPPA exemptions, current product-specific REMS, device-labeling reference, DSCSA and independent acceptance remain open."
+    "FED-05B residual: scope and semantic reconciliation, remaining PPPA exemptions, current product-specific REMS, device-labeling reference, DSCSA and independent acceptance remain open.",
+    "A2-FED-06: privacy future final rule 2027-01-19 effective/2027-07-19 compliance, Part 2 accounting date, remaining HIPAA/Part 2 and MA §93H scope, DSCSA exemptions and sunset, full DEA manual crosswalk; independent acceptance and complete clause denominator remain open."
   ],
   "validation": {
     "status": "PASS_PLANNING_ONLY",
@@ -106,7 +107,8 @@
       "FED-05A preliminary structural PASS: pinned baseline 1520 and last 76 contiguous ledger rows verified; 42 sequential unique new IDs, owners and source records validated; exact new-tuple uniqueness and comparison with last 76 rows. Earlier ledgers unchanged. All-ledger semantic reconciliation and independent review pending.",
       "FED-05A supplemental structural PASS: exact source URL corrected for 105 CMR 700 and US Code; 105 CMR 700 pages 20–21 and seasonal order first/final pages re-accessed and visually inspected; 4 sequential IDs added, previous IDs retained. Independent scope and full schedule review pending.",
       "A2-FED-05B-PRODUCT-CORE: baseline progress count and family status checked, new sequential IDs, unique new citations, valid document and owner references. All-ledger duplicate audit pending.",
-      "A2-FED-05B-RESIDUAL: pinned 61afd97; 39 sequential new IDs, 9 source records, valid owner/source links and exact new tuple uniqueness; full independent QA pending."
+      "A2-FED-05B-RESIDUAL: pinned 61afd97; 39 sequential new IDs, 9 source records, valid owner/source links and exact new tuple uniqueness; full independent QA pending.",
+      "A2-FED-06 new ledger structural PASS: 79 sequential IDs after 1652, unique new exact tuples, valid unit/source-family/document references. Prior ledger range review across 22 files; semantic duplicate and independent review remain open."
     ],
     "counts": {
       "chapters": 9,
@@ -118,7 +120,7 @@
       "cmr247Headings": 124,
       "cmr105Headings": 4,
       "competencies": 22,
-      "atomicRequirements": 1652,
+      "atomicRequirements": 1731,
       "verifiedCompleteChapters": 0,
       "statuteHeadings": 107,
       "repealedStatuteHeadings": 5,
@@ -168,7 +170,10 @@
       "maSeasonalA2MF05ASupplementCandidates": 4,
       "maSeasonalA2MF05ASupplementSourceRecords": 2,
       "federalProductA2MF05BCoreCandidates": 47,
-      "federalProductA2MF05BCoreSourceRecords": 13
+      "federalProductA2MF05BCoreSourceRecords": 13,
+      "federalPrivacySupplyA2MF06Candidates": 72,
+      "maPrivacyA2MF06Candidates": 7,
+      "privacySupplyA2MF06SourceRecords": 18
     },
     "chapterStats": [
       {
@@ -626,6 +631,23 @@
       "independentAccepted": 0,
       "qa": "New ledger structural checks passed; original learning content preserved; all-ledger and independent QA pending.",
       "next": "A2-FED-06: HIPAA and 42 CFR Part 2, DSCSA and current DEA Pharmacist's Manual crosswalk; continue residual B09-B20 (including device misbranding and full PPPA/product-specific REMS), remaining B10, MA 105 CMR/standing orders, January effective-date conflicts and USP. No silent exclusions; independent acceptance remains open."
+    },
+    {
+      "date": "2026-12-14",
+      "stage": "V10-A2",
+      "batch": "A2-FED-06",
+      "result": "PARTIAL_FEDERAL_AND_MA_SUPPLEMENTAL_SOURCE_CENSUS",
+      "baseline": "723e5450e905e6b44317949c19d17027d61cf5c9",
+      "priorCandidateRows": 1652,
+      "addedCandidateRows": 79,
+      "totalCandidateRows": 1731,
+      "sourceSectionRecords": 18,
+      "ma": 7,
+      "federal": 72,
+      "explicitLegalHolds": 19,
+      "independentAccepted": 0,
+      "qa": "New ledger structural checks PASS. Prior ID ranges checked, preserve existing ledgers and study/assessment content. Deployment separately checked.",
+      "next": "A2-FED-07 + MA residual: finish core HIPAA use/disclosure/authorization, NPP and administrative/security clauses; full Part 2 residual (consent fields, minors, court orders, notices), DSCSA scope and residual FDCA/FDA device misbranding, full PPPA exemptions/product-specific REMS; remaining B10, B11 DEA manual chapter crosswalk, B08 and B21 source dispositions; MA 105 CMR 700/720/721/722 and residual Board/DCP policies. Then full USP and January 2027 effective-date check; all independent acceptance and A3/B/C/D gates remain open."
     }
   ]
 }
