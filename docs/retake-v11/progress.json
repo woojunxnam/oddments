@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Remaining nine legacy packets",
+  "next": "Check Pages, resolve scoped facility conflicts",
   "history": [
     {
       "date": "2026-12-14",
@@ -800,6 +800,33 @@
         "site/learn/C08.07.html",
         "site/learn/C08.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "d67e6ce580121f96bf975872ee0e56e201170320",
+      "sha": "8bd1184c5192097b5348662e64f8cfcc9b6cd695",
+      "action": "Speed Run 전체 기존 노트 대조 완료",
+      "counts": {
+        "legacyTrace": 180,
+        "held": 111
+      },
+      "checks": {
+        "audit": "PASS",
+        "build": "PASS",
+        "independent": "HOLD"
+      },
+      "blockers": "Independent verification and 204 V11 item holds. Earlier 9e2caac study CI failed global dock. Fix included in d67e6ce.",
+      "next": "Check Pages, resolve scoped facility conflicts",
+      "evidence": "operations.csv, pending.csv, INVENTORY.md",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/pending.csv",
+        "scripts/audit_v11.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -820,9 +847,9 @@
   "currentCounts": {
     "partialReaders": 21,
     "independentAccepted": 0,
-    "legacySetsAuthorTraced": 45,
-    "legacyQuestionsAuthorTraced": 900,
-    "legacyQuestionsRemaining": 180,
+    "legacySetsAuthorTraced": 54,
+    "legacyQuestionsAuthorTraced": 1080,
+    "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
     "legalHolds": 363,
     "labelQuiz": 8,
@@ -836,7 +863,11 @@
     "authorScopedHoldFindings": 16,
     "remainingAuthorHolds": 347,
     "publicReadersVerified": 8,
-    "legacySetsRemaining": 9
+    "legacySetsRemaining": 0,
+    "legacyNotesAnswerable": 513,
+    "legacyNotesPartial": 209,
+    "legacyNotesMissing": 358,
+    "operationsHeld": 204
   },
   "exam": {
     "month": "2027-01",
@@ -863,6 +894,24 @@
     {
       "sha": "7cd2fbad16c7193c068d2b034bf908d0928c3973",
       "run": 49375049890,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "c369301f201fb571ac58aa8e163e6b9bc918cc01",
+      "run": 49377682903,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "b24e16342b8fcdf1d5e484c26342bc1ddcf0f0b5",
+      "run": 49378220997,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "d67e6ce580121f96bf975872ee0e56e201170320",
+      "run": 49378667055,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
