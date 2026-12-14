@@ -24,7 +24,9 @@ def emit(path, text):
         raise SystemExit('Stale ' + path)
 
 
-chapters = load('docs/retake-v10/curriculum.json')['chapters']
+curriculum = load('docs/retake-v10/curriculum.json')
+chapters = curriculum['chapters']
+topics = load('docs/retake-v11/asset-crosswalk.json')['topics']
 unit = load('docs/retake-v11/units/C04.04.json')
 rev = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
 sections = unit['sections']
@@ -73,7 +75,7 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Start with patient labels or explore three pharmacy operations previews. Other units show scope and available drafts. No unit has final independent approval.</p>
+<h2>Study by decision</h2><p>Start with patient labels, returns or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
@@ -85,8 +87,8 @@ for chapter in chapters:
     toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
-    if cid == 'C07':
-        practice += f'<p>{sum(operations.values())} unscored worked examples across the available units.</p>'
+    if cid in ('C04', 'C07'):
+        practice += f'<p>{sum(n for u, n in operations.items() if u.startswith(cid))} unscored worked examples across the available units.</p>'
     if count:
         practice += link(cid, f'All available in {cid} ({count})')
     for u in chapter['units']:
@@ -101,10 +103,21 @@ for chapter in chapters:
         elif uid == 'C04.04':
             entry = f'<a href="{url}">{label} · Preview</a>'
         elif cid in ('C01', 'C02', 'C03'):
-            entry = label + f' · <a href="retake/v10-{cid.lower()}.html">Chapter draft</a>'
+            section = {'C02.01':'#c02-foundations', 'C02.03':'#c02-chemicals',
+                       'C03.03':'#c03-legitimacy'}.get(uid, '')
+            if cid == 'C01':
+                section = '#' + uid.lower().replace('.', '-')
+            entry = label + f' · <a href="retake/v10-{cid.lower()}.html{section}">Chapter draft</a>'
         else:
             entry = label + ' · Planned'
-        toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small></div>'
+        originals = [(f"retake/{x['originalGuide']}", x['title']) for x in curriculum['legacySessions']
+                     if uid == x['owner']]
+        originals.extend((t['englishHref'], t['title']) for t in topics
+                         if t['englishHref'] and uid in t['candidateUnits'])
+        resources = ' · '.join(f'<a href="{e(path)}">{e(title)}</a>' for path, title in originals)
+        if resources:
+            resources = '<small>Original references · ' + resources + '</small>'
+        toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small>{resources}</div>'
     practice += '</details>'
     toc += '</details>'
 toc += """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
@@ -148,7 +161,7 @@ emit('site/' + url, f"""<!doctype html>
 <p id="practice-first"></p><div id="question-dots"></div><div id="question-host" aria-live="polite"></div>
 <p><a href="?scope=mixed#quiz">All eight boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
 <noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
-<section id="cases"><h2>Try two new situations</h2>
+<section id="cases"><h2>Try three new situations</h2>
 <p>Unscored author drafts awaiting independent review. Choose before opening the explanation.</p>{cases}</section>
 <section id="sources"><h2>Check the scope</h2>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>

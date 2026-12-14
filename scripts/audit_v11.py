@@ -152,6 +152,18 @@ for packet in bank['sets']:
 assert operations.keys() <= speed_ids
 assert len(speed_ids) == 1080 and len(traces) == 500 and traces.keys() <= speed_ids
 
+manual = {x['recordId']: x for x in csv.DictReader(io.StringIO(read(out / 'item-candidates.csv')))}
+assert len(manual) == 848
+validated = set()
+
+
+def reviewed_candidate(obj):
+    key = obj.get('id') or obj['question_id']
+    assert fingerprint(obj) == manual[key]['sha256'], f'Recheck candidate {key}'
+    validated.add(key)
+    return [manual[key]['candidateUnit']]
+
+
 for path in sorted(retake.glob('*.json')):
     packet = load(path)
     by_id = {x['id']: x for x in packet.get('rules', [])}
@@ -162,11 +174,19 @@ for path in sorted(retake.glob('*.json')):
             guide = obj.get('guide', rule.get('guide', ''))
             candidates = ([session['owner'], *session['related']] if session else
                           ['C04.04'] if path.name == 'content.json' else guides[guide.split('#')[0]])
+            if guide.startswith('master-tables.html#'):
+                legacy_id = guide.split('#')[1]
+                candidates = [manual[legacy_id]['candidateUnit']]
+                if field == 'rules' and path.name == 'diagnostic-data.json':
+                    assert reviewed_candidate(obj) == candidates
             index(kind, path, obj['id'], obj, candidates, parent=obj.get('session', ''),
                   refs=[obj.get('ruleId')], anchor=guide, revision=obj.get('revision', packet.get('version', '')),
                   status=obj.get('status', packet.get('reviewStatus', '')),
                   disposition='REFERENCE_ONLY' if obj.get('status') == 'reference-only' else 'UNINSPECTED')
 
+legacy = load(out / 'legacy-candidates.json')
+assert {x for x in legacy if not x.startswith(('MA-', 'FED-'))} == ({x['section_id'] for x in load('data/study_guide/index.json')['sections']} |
+                       {x['key'] for x in load(main / 'topic-inventory.json')['topic_counts']})
 membership = defaultdict(list)
 for path in [main / 'mock-forms.js', main / 'mixed-forms.js', *sorted(main.glob('form-*-manifest.js'))]:
     packet = load(path)
@@ -180,11 +200,51 @@ for path in sorted(main.glob('*questions.js')):
         key = q['id']
         assert key not in seen and key in membership
         seen.add(key)
-        index('main', path, key, q, topics.get(q.get('topicKey'), {}).get('candidateUnits', []),
+        owners = reviewed_candidate(q) if key in manual else legacy[q['topicKey']]
+        index('main', path, key, q, owners,
               parent=join(membership[key] + ([f"set/{q['set']}"] if 'set' in q else [])),
               status='HOLD' if q.get('legalHold') else q.get('reviewStatus', ''), evidence=q.get('citation'))
 assert len(seen) == 960 and seen == membership.keys()
 
+history = main / 'bank-revisions.js'
+for key, q in load(history)['snapshots'].items():
+    assert key in seen and q['id'] == key
+    index('archivedMain', history, key, q, parent=join(membership[key]),
+          disposition='HISTORY_ONLY', status=q.get('reviewStatus'))
+
+# Use real canonical guide links, not topic keywords, for these source candidates.
+question_units = defaultdict(list)
+rule_units = defaultdict(list)
+live_guide = {s['section_id']: s for s in load('site/generated/study_guide.json')['sections']}
+for path in sorted(Path('data/study_guide/sections').glob('*.json')):
+    guide = load(path)
+    key = guide['section_id']
+    owners = legacy[key]
+    if key in live_guide:
+        assert guide['content_hash'] == live_guide[key]['content_hash']
+    index('legacyGuide', path, key, guide, owners, refs=guide['rule_ids'],
+          revision=guide['content_hash'], status=guide['verification_status'],
+          evidence='site/generated/study_guide.json' if key in live_guide else '')
+    for qid in guide['practice_question_ids']:
+        question_units[qid].extend(owners)
+    for rid in guide['rule_ids']:
+        rule_units[rid].extend(owners)
+    for field in ('worked_examples', 'retrieval_prompts', 'quick_review', 'comparison_tables',
+                  'exceptions', 'common_traps', 'timing_deadlines', 'forms_records', 'role_duties'):
+        for i, part in enumerate(guide[field]):
+            for j, item in enumerate(part.get('rows', [part]) if isinstance(part, dict) else [part]):
+                obj = item if isinstance(item, dict) else {'text': item}
+                text = next((obj[k] for k in ('prompt', 'scenario', 'text', 'cells', 'title') if k in obj), '')
+                index('guidePart', path, f'{key}/{field}/{i}/{j}', obj, owners, parent=key,
+                      decision=str(text), refs=obj.get('rule_ids', []), revision=guide['content_hash'])
+for path in sorted(Path('data/rules').glob('*.json')):
+    rule = load(path)
+    key = rule['rule_id']
+    index('canonicalRule', path, key, rule, rule_units[key] or legacy[key], revision=rule['content_hash'],
+          status=rule['status'], decision=rule['title'],
+          evidence=join([a.get('section') for a in rule['authority']]))
+delivered = {x['question_id']: x for x in load('site/generated/questions.json')['questions']}
+assert set(delivered) == set(load('site/generated/preview_allowlist.json')['question_ids'])
 verified = Path('site/verified-law')
 holds = {q['question_id'] for q in load(verified / 'delivery-holds.json')['holds']}
 collections = defaultdict(list)
@@ -194,7 +254,15 @@ for group in load(verified / 'sets.json')['sets']:
 for path in sorted(Path('data/questions').glob('ma-q-*.json')):
     q = load(path)
     key = q['question_id']
-    index('canonical', path, key, q, refs=q['rule_ids'], status=q['lifecycle_status'],
+    packet = delivered.get(key)
+    if packet:
+        assert all(packet[k] == v for k, v in q.items()), key
+    candidates = question_units[key] or [u for rid in q['rule_ids'] for u in rule_units[rid]]
+    if key in manual:
+        candidates = reviewed_candidate(q)
+    index('canonical', path, key, q, candidates, refs=q['rule_ids'], status=q['lifecycle_status'],
+          revision=packet['question_content_hash'] if packet else '',
+          evidence='site/generated/questions.json' if packet else '',
           parent=join(collections[key]), disposition='DELIVERY_HOLD' if key in holds else 'UNINSPECTED')
 notes = Path('site/notes/content.js')
 note_units = {}
@@ -208,12 +276,16 @@ for chapter in load(notes)['chapters']:
         note_units[item['id']] = candidates
         index('korean', notes, item['id'], item, candidates, parent=slug,
               anchor='#chapter/' + slug + '/' + item['id'], revision=item['body_sha256'], status=join(item['flags']))
+assert all(delivered[q['question_id']]['question_content_hash'] == q['question_content_hash']
+           for q in load(verified / 'delivery-holds.json')['holds'])
 for path in [Path('site/draft-practice/questions.json'), *sorted(Path('practice_expansion').rglob('questions.json'))]:
     packet = load(path)
     for q in packet['questions']:
         refs = [x['unit_id'] for x in q.get('note_evidence', [])]
+        owners = (reviewed_candidate(q) if q.get('id') in manual else
+                  [u for ref in refs for u in note_units.get(ref, [])])
         index('draft' if path.parts[0] == 'site' else 'expansion', path, q.get('question_id', q.get('id')), q,
-              [u for ref in refs for u in note_units.get(ref, [])], parent=join(refs),
+              owners, parent=join(refs),
               status=q.get('review_status', packet.get('publication_status')), revision=packet.get('edition'))
 
 
@@ -230,23 +302,58 @@ for path in [Path('site/notes/study-data.js'), Path('site/notes/refresh-data.js'
                   ['C02.02'] if kind == 'drugs' else candidates, parent=join(refs),
                   revision=data.get('edition', ''), decision=item.get('generic', item.get('term', '')))
 
+assert validated == manual.keys()
 pages = {Path('site') / t['englishHref'] / 'index.html': t['candidateUnits']
          for t in topics.values() if t['englishHref']}
+# Chapter 28 reuses the 270 original HTML exercises and adds three levels.
+# Use source locations as locators only. Do not assign new bank or learner IDs.
+def exercise(path, slug, level, i, payload, stem, citation=''):
+    index('cumulative', path, f'{slug}/{level}/{i}', payload, topics[slug]['candidateUnits'],
+          parent=slug, decision=stem, evidence=citation,
+          anchor='quiz' if level == 'original' else '')
+    rows[-1]['optionIds'] = 'A|B|C|D'
+
+
+for path in sorted(main.parent.glob('*reviewed*.js')):
+    content = read(path)
+    literal = content.split('= {}), ', 1)[1] if '= {}), ' in content else content.split(' = ', 1)[1]
+    groups = json.JSONDecoder().raw_decode(literal)[0]
+    for slug, levels in groups.items():
+        if isinstance(levels, list):
+            levels = {'supplemental': levels}
+        for level, questions in levels.items():
+            for i, q in enumerate(questions, 1):
+                assert len(q['choices']) == len(q['explanations']) == 4 and q['answer'] in 'ABCD'
+                exercise(path, slug, level, i, q, q['question'], q['citation'])
+path = main.parent / 'practice-review.js'
+literal = read(path).split('const manuallyAuthored = [', 1)[1].split('\n  ];', 1)[0]
+for i, block in enumerate(literal.split('question: ')[1:], 1):
+    exercise(path, 'nonsterile-compounding', 'supplemental', i, block, block.splitlines()[0])
 pages[main.parent / 'cumulative-practice/index.html'] = []
 for path in sorted(retake.glob('*.html')):
     pages[path] = guides[path.name]
 for path, base in pages.items():
     soup = BeautifulSoup(read(path), 'html.parser')
+    for i, question in enumerate(soup.select('section.quiz > details'), 1):
+        if path.parent.parent == main.parent:
+            assert len(question.select('.answer ol.answers > li')) == 4
+            assert re.search(r'Correct(?:\s+answer)?:\s*[A-D]\b', question.select_one('.answer p strong').text, re.I)
+            exercise(path, path.parent.name, 'original', i, str(question), question.summary.text)
     for i, block in enumerate(soup.select('h2,h3,tr,p,li,details > summary'), 1):
         tag = block if block.has_attr('id') else block.find_parent(id=True)
         anchor = tag['id'] if tag else ''
         candidates = base
         if path.parent.name == 'label-interchange' and re.fullmatch('unit[0-9]+', anchor):
             candidates = ['C04.04'] if int(anchor[4:]) <= 4 else ['C04.06']
+        if anchor in manual:
+            candidates = [manual[anchor]['candidateUnit']]
         kind = {'tr': 'table', 'summary': 'prompt', 'h2': 'section', 'h3': 'section'}.get(block.name, 'paragraph')
         text = block.get_text(' ', strip=True)
         if text:
             index(kind, path, f'{block.name}@{i}', str(block), candidates, anchor=anchor, decision=text)
+locators = [row['recordId'] for row in rows if row['kind'] == 'cumulative']
+assert len(locators) == len(set(locators)) == 1080
+assert Counter(x.split('/')[1] for x in locators) == dict(original=270, supplemental=270, moderate=270, hard=270)
 for path in sorted((v10 / 'drafts').glob('*.md')):
     for i, line in enumerate(read(path).splitlines(), 1):
         if line.strip():
@@ -279,6 +386,7 @@ for row in rows:
         row['disposition'] = 'HOLD_OWNER_REVIEW'
     row['matchCount'] = matches[row['match']]
 assert all(x['recordId'] for x in rows)
+assert all(x['candidates'] for x in rows if x['kind'] in ('main', 'retake', 'recall', 'speed', 'expansion', 'canonical'))
 coverage = []
 for uid, unit in units.items():
     owned = {k for k, r in rules.items() if r['ownerUnit'] == uid}
@@ -288,7 +396,7 @@ for uid, unit in units.items():
     coverage.append(dict(unit=uid, title=unit['title'], requirements=len(owned),
                          holds=sum(rules[k]['legalStatus'] == 'HOLD' for k in owned),
                          speedTraceRefs=len(hits | added), noSpeedTrace=len(owned - hits - added),
-                         **{k: candidates[k] for k in ['section', 'korean', 'table', 'recall', 'retake', 'speed']},
+                         **{k: candidates[k] for k in ['section', 'korean', 'table', 'recall', 'retake', 'speed', 'main', 'expansion', 'canonical', 'cumulative']},
                          teaching='UNVERIFIED', assessment='NEEDS_DECISION_REVIEW', independent='PENDING',
                          publication='NOT_TESTED'))
 

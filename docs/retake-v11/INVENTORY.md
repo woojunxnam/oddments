@@ -39,3 +39,12 @@ P1은 MA 원문 및 C01/C03, P2는 연방 및 C02/C04/C06, P3은 기술·제품�
 [247 CMR 9.00](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download) 9.13(1)(b), 9.19, 9.22, 9.23, [247 CMR 20.00](https://www.mass.gov/doc/247-cmr-20-reporting/download) 20.02, 20.05의 2024-12-06 게시본과 [Policy 2020-05](https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download) 2020-10-23 개정본 I–XV를 2026-12-14 대조했다. 출처별 정답 키 일치와 실제 시험일 적용 여부는 별개다. 9.19(13)–(14)는 정확한 V10 ID가 없어 새 번호를 임의로 부여하지 않았다. 9.23 임시관리 기간과 정책 2022-02의 경계, 통지 기한 충돌, 근무 공백, 비거주·기관 예외, 제상 승인, 최신 CDC 및 USP는 HOLD를 유지한다. 냉동고 범위 출처는 기존 집중 노트의 III.A 대신 III.B를 적용한다.
 
 28개는 HOLD, 52개는 AUDIT_PENDING이다. C07.02/03/04에는 후자 중 48개만 무점수 예제로 연결했다. 나머지 4개의 주 소유자는 C09.03(회수), C01.06(고용), C07.09(폐기물·등록), C07.07(중상 보고)이다. [C07.json](units/C07.json) items는 ma247-9- 접두어 뒤 세트 식별자와 원본 순번이다. 세트 버전 및 각 문항 지문이 다르면 생성을 중단한다. 원래 읽음 표시와 동일한 방식으로 각 단원·버전별 읽음 상태를 구분하며 고정 시험과 Speed Run 점수를 쓰지 않는다. 단원별 기존 recall 카드는 study-engine.mjs를 그대로 사용한다. 원본의 약한 오답지와 답 위치 패턴은 독립 검토 전 개선 과제다.
+
+## 2026-12-14 기존 은행·원문 대조 확장
+
+[legacy-candidates.json](legacy-candidates.json)은 Chapter 30 기본 58개 분류, 기존 study guide 43개 섹션과 직접 소유자 검토가 필요한 규칙 70개의 단원 후보를 보관한다. [item-candidates.csv](item-candidates.csv)는 C–H 720개, master-tables 기준 규칙 60개, guide 연결이 부족한 canonical 40개와 초안 28개를 본문 지문과 연결한다. C–H는 주제 및 인용 위치 중심으로 분류했다. 실제 정답과 모든 선택지 검증, 의미 중복 판정 및 최종 소유권은 미완료다.
+
+- MA 원규칙 528개, 기존 학습 가이드 43개와 표·연습·회상 등 4879개 부분을 분리했다. 생성본 397문항의 모든 원본 필드와 allowlist ID 집합, 19개 제공 보류 해시가 일치한다. 439개 canonical 문항과 11개 Main 과거 스냅샷은 별도로 유지한다. MA-Q-0380은 제공 보류를 해제하지 않았다. 판단 맥락이 빠졌다는 검토 사유를 반영하여 C04.04에 실제 용기의 두 누락 필드를 찾는 별도 무점수 예제를 넣었다.
+- Chapter 28의 1080개는 원본 270, supplemental 270, moderate 270, hard 270이다. 원본 HTML의 summary 행과 별개로 details 전체를 연결했다. 동적 ID가 없는 경우 slug/level/index는 위치 표시에만 쓴다. Speed Run 1080과 서로 다른 은행이다.
+- original 33개 주제, 41개 session의 후보를 Learn에서 관련 자료로 제공한다. 60개 모두 하나 이상의 실제 경로가 있다는 의미이고 60개 교재가 완성되었다는 뜻은 아니다. Part D 및 MassHealth 관련 MA-DRAFT33-005/007/018/029/033은 현 TOC의 교육 범위와 법적 시점 결정을 기다린다.
+- 재현 환경은 Python 3.14, beautifulsoup4 4.14.3, Playwright Chromium, Node 24다. scripts/verify_v11.py는 60개 단원의 연결 대상, 내부 앵커, C04 채점·예제의 HOLD 차단과 브라우저 동작을 점검한다.

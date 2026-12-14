@@ -2,6 +2,10 @@
 import functools
 import http.server
 import threading
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, expect
 from verify_study_hub_browser import verify
 
@@ -9,6 +13,43 @@ from verify_study_hub_browser import verify
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def static_checks():
+    site = Path('site')
+    hub = BeautifulSoup((site / 'index.html').read_text(encoding='utf8'), 'html.parser')
+    assert len(hub.select('[data-unit]')) == 60
+    assert all(u.select_one('a') for u in hub.select('[data-unit]'))
+    for link in hub.select('[data-unit] a'):
+        url = urlsplit(link['href'])
+        path = site / url.path
+        if path.is_dir():
+            path /= 'index.html'
+        assert path.exists(), path
+        if url.fragment:
+            assert f'id="{url.fragment}"' in path.read_text(encoding='utf8'), url
+    requirements = {r['requirementId']: r for p in Path('docs/retake-v10/census').glob('*.json')
+                    for r in json.loads(p.read_text(encoding='utf-8-sig')).get('requirements', [])}
+    for uid in ('C04.04', 'C04.07'):
+        unit = json.loads(Path(f'docs/retake-v11/units/{uid}.json').read_text(encoding='utf8'))
+        for section in unit['sections']:
+            ids = [r if isinstance(r, str) else f'MA10-R-{r:06d}' for r in section['refs']]
+            assert all(r in requirements for r in ids)
+            if section.get('question') or section.get('items'):
+                assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' for r in ids)
+    for path in (site / 'learn').glob('*.html'):
+        soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
+        ids = [x['id'] for x in soup.select('[id]')]
+        assert len(ids) == len(set(ids))
+        for a in soup.select('a[href]'):
+            url = urlsplit(a['href'])
+            if url.scheme or url.netloc:
+                continue
+            if url.path:
+                assert (path.parent / url.path).exists(), url
+            elif url.fragment:
+                assert url.fragment in ids, url
+    print('PASS all 60 unit references and local reader anchors')
 
 
 def test(base):
@@ -103,7 +144,7 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
-        for uid, size in [('C07.02', 8), ('C07.03', 15), ('C07.04', 25)]:
+        for uid, size in [('C04.07', 7), ('C07.02', 8), ('C07.03', 15), ('C07.04', 25)]:
             p.goto(base + 'learn/' + uid + '.html')
             for width in (390, 768, 1440):
                 p.set_viewport_size({'width': width, 'height': 900})
@@ -118,7 +159,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS C07 partial readers, 48 worked examples, recall, retry and resume')
+        print('PASS returns and C07 partial readers, 55 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         offline = browser.new_page(java_script_enabled=False)
@@ -135,6 +176,7 @@ def test(base):
 
 
 if __name__ == '__main__':
+    static_checks()
     with http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory='site')) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'

@@ -8,11 +8,23 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
+    units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     catalog = load('site/retake/speed-run/catalog.json')
     with Path('docs/retake-v11/operations.csv').open(encoding='utf8') as f:
         review = {row['questionId']: row for row in csv.DictReader(f)}
     titles = {u['id']: u['title'] for chapter in chapters for u in chapter['units']}
     bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
+    packet = bank['ma247-9-13-14-a-01'][0]
+    assert hashlib.sha256(json.dumps(packet, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == (
+        '0ded5cb2266ed47ceaff242df5d0b48877052f8ea39835f90aa5d5891f0cc806')
+    for trace in load('docs/retake-v10/a3-transfer-label-trace-p1gx.json')['questionMap']:
+        key = trace['questionId']
+        if key.startswith('ma247-9-13-14-a-') and int(key[-2:]) <= 7:
+            q = bank[key][1]
+            assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
+            assert trace['key'] == q['answer']
+            review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
+                               citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
     counts = {}
     covered = set()
     for uid, unit in units.items():
@@ -48,9 +60,11 @@ def build_operations(chapters, cards, load, emit):
 <a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
 </details></article>\n'''
         counts[uid] = count
-        links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid)
+        links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid and u[:3] == uid[:3])
+        if uid == 'C04.07':
+            links = '<a href="C04.04.html">Patient labels</a> · <a href="../notes/#chapter/packaging-returns/return-pathways">Korean original</a>'
         sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
-                             for k in ['cmr9', 'cmr20', 'cold2020'])
+                             for k in (['cmr9'] if uid == 'C04.07' else ['cmr9', 'cmr20', 'cold2020']))
         revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
         emit(f'site/learn/{uid}.html', f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
