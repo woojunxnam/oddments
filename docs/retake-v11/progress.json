@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_8_READERS",
+      "status": "PARTIAL_10_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "배포 결과 확인 및 C04 통합",
+  "next": "공개본 확인 후 main 순차 반영, C04.03 추가",
   "history": [
     {
       "date": "2026-12-14",
@@ -434,6 +434,58 @@
         "site/index.html",
         "site/learn/C05.05.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "4d59e4e67446567a72b1183fb47107d16c73cbd4",
+      "sha": "f5fd745f9ac8bee439be783cc6f6bc5f4ce338de",
+      "action": "C04.01·02 추가 및 기존 11개 화면 공통 학습 도구 누락 수정",
+      "counts": {
+        "addedReaders": 2,
+        "existingExamples": 4,
+        "newUnscored": 4,
+        "xmlHashes": 7,
+        "htmlPages": 160
+      },
+      "checks": {
+        "chromium": "PASS",
+        "hub": "PASS",
+        "dock": "PASS",
+        "refreshWindows": "BLOCKED_FCNTL",
+        "audit": "PASS",
+        "build": "PASS",
+        "xmlHashes": "PASS",
+        "public": "NOT_TESTED"
+      },
+      "blockers": "두 번째 배포 49371472026 대기 중. GitHub Pages 대기 빌드가 교체되지 않도록 순차 배포. 1047 1049 1303 2261 HOLD.",
+      "next": "공개본 확인 후 main 순차 반영, C04.03 추가",
+      "evidence": "INVENTORY.md, hold-review.json, scripts/verify_v11_sources.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/units/C04.01.json",
+        "docs/retake-v11/units/C04.02.json",
+        "scripts/build_retake_v10_c02_c03.mjs",
+        "scripts/build_retake_v10_preview.mjs",
+        "scripts/build_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_sources.py",
+        "site/index.html",
+        "site/learn/C04.01.html",
+        "site/learn/C04.02.html",
+        "site/learn/C04.04.html",
+        "site/learn/C04.07.html",
+        "site/learn/C05.05.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html",
+        "site/learn/C07.07.html",
+        "site/learn/C07.08.html",
+        "site/retake/v10-c01.html",
+        "site/retake/v10-c02.html",
+        "site/retake/v10-c03.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -452,7 +504,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 8,
+    "partialReaders": 10,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 34,
     "legacyQuestionsAuthorTraced": 680,
@@ -461,14 +513,14 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 134,
-    "newUnscored": 6,
+    "workedExamples": 138,
+    "newUnscored": 10,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 2,
-    "remainingAuthorHolds": 361
+    "authorScopedHoldFindings": 4,
+    "remainingAuthorHolds": 359
   },
   "exam": {
     "month": "2027-01",
