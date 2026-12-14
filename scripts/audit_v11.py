@@ -94,7 +94,7 @@ for path in sorted(v10.glob('a3-*trace*.json')):
 catalog = retake / 'speed-run/catalog.json'
 bank = load(catalog)
 # The author review is a separate layer. Never change V10 history or score eligibility.
-# Preserve V10 status. Restrict scoped author findings to the reviewed C05.05 operation.
+# Preserve V10 status. Require exact hashes for scoped findings.
 findings = load(out / 'hold-review.json')
 for ref, finding in findings.items():
     assert fingerprint(rules[ref]) == finding['sha256']
@@ -409,6 +409,74 @@ for row in rows:
     row['matchCount'] = matches[row['match']]
 assert all(x['recordId'] for x in rows)
 assert all(x['candidates'] for x in rows if x['kind'] in ('main', 'retake', 'recall', 'speed', 'expansion', 'canonical'))
+# Explicit links, never legal release or evidence of mastery.
+lessons = load(out / 'units/C07.json')
+for path in sorted((out / 'units').glob('C??.??.json')):
+    assert path.stem not in lessons
+    lessons[path.stem] = load(path)
+assert lessons.keys() == units.keys()
+notes_by_rule = defaultdict(list)
+originals_by_rule = defaultdict(list)
+speed_by_rule = defaultdict(list)
+for question_id, trace in [(k, v[1]) for k, v in traces.items()] + list(operations.items()):
+    for rid in trace.get('requirementIds', []):
+        assert rid in rules
+        speed_by_rule[rid].append(question_id)
+
+
+def rule_id(value):
+    return value if isinstance(value, str) else f'MA10-R-{value:06d}'
+
+
+anchors = []
+originals = []
+case_ids = set()
+for uid in units:
+    lesson = lessons[uid]
+    parts = {s['anchor']: s for s in lesson['sections']}
+    assert len(parts) == len(lesson['sections'])
+    for anchor, section in parts.items():
+        target = f'learn/{uid}.html#{anchor}'
+        refs = [rule_id(r) for r in section.get('refs', [])]
+        for rid in refs:
+            assert rid in rules
+            notes_by_rule[rid].append(target)
+        recall = [c[0] for c in section.get('recall', [])]
+        anchors.append(dict(unit=uid, target=target, sha256=fingerprint(section),
+                            ruleRefs=join(refs), citation=section['citation'],
+                            legacyCards=join(section.get('cards', []) + [section.get('card')]),
+                            addedRecall=join(recall), mapping='LINKED' if refs else 'REVIEW_MAPPING'))
+    for case in lesson['cases']:
+        key = case['id']
+        assert key not in case_ids and key not in speed_ids and case['status'] == 'AUDIT_PENDING'
+        case_ids.add(key)
+        rid = rule_id(case['rule'])
+        section = parts[case['anchor']]
+        assert rid in [rule_id(r) for r in section['refs']]
+        assert rules[rid]['legalStatus'] == 'SOURCE_CHECKED' or rid in findings
+        originals_by_rule[rid].append(key)
+        originals.append(dict(unit=uid, questionId=key, revision=case['revision'],
+                              sha256=fingerprint(case), noteHash=fingerprint(section),
+                              target=f"learn/{uid}.html#{case['anchor']}", ruleRef=rid,
+                              ruleHash=fingerprint(rules[rid]), family=case.get('family', ''),
+                              scope=findings.get(rid, {}).get('scope', ''),
+                              status=case['status'], scoring='EXCLUDED', mock='EXCLUDED'))
+matrix = []
+for rid, rule in sorted(rules.items()):
+    scope = findings.get(rid, {}).get('scope', '')
+    linked = notes_by_rule[rid]
+    speed = sorted(speed_by_rule[rid])
+    drafts = originals_by_rule[rid]
+    action = ('REVIEW_SCOPED_HOLD' if scope else 'RESOLVE_HOLD' if rule['legalStatus'] == 'HOLD'
+              else 'WRITE_NOTE' if not linked else 'CHECK_OTHER_BANKS' if not speed and not drafts
+              else 'REVIEW_ANSWERABILITY')
+    matrix.append(dict(requirementId=rid, ownerUnit=rule['ownerUnit'], legalStatus=rule['legalStatus'],
+                       scopedFinding=scope, noteTargets=join(linked), speedRefs=join(speed),
+                       originalRefs=join(drafts), nextAction=action))
+print('Rule triage', Counter(row['nextAction'] for row in matrix))
+print('Sections', len(anchors), 'originals', len(originals), 'new recall',
+      sum(len(s.get('recall', [])) for u in lessons.values() for s in u['sections']))
+
 coverage = []
 for uid, unit in units.items():
     owned = {k for k, r in rules.items() if r['ownerUnit'] == uid}
@@ -453,7 +521,8 @@ print('Pending', Counter(x['route'] for x in pending))
 parser = argparse.ArgumentParser()
 parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
-for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending)]:
+for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending),
+                      ('lesson-map', anchors), ('original-cases', originals), ('rule-matrix', matrix)]:
     buffer = io.StringIO()
     fields = (['questionId', 'revision', 'sha256', 'source', 'url', 'section', 'target',
                'sameUrlRules', 'sectionCandidates', 'heldCandidates', 'route', 'disposition']

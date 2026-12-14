@@ -153,3 +153,11 @@ Checked MGL c.112 §§39D and 39F–J, 21 USC §353a, Board policies 2026-03 and
 
 ### Introduce vaccination, prescribing, overdose, drug quality, tracing, recall and privacy previews · 2026-12-14
 C05.03/.04/.06 and C09.01–04. Checked policy 2023-02 III–IV, c.94C §§19B,19F, 21 USC §§351,352,360eee and eCFR 7.3/164.522 linked in the lessons. No inference on repeat interval, age scope, DSCSA exemptions or state override. 60 partial previews, 14 new unscored cases. Local Chromium, build, audit, hub and 33 eCFR section comparisons passed. Public 8477b58 confirmed 25 payloads plus six assets and Chromium routes.
+
+### Existing units and coverage evidence · 2026-12-14
+C04.07 and the five grouped C07 units now have twelve additional original cases. Compared the case decisions against the Massachusetts Board texts for 247 CMR 9.01(7), 9.13, 9.19(2),(5),(21),(22), 9.23, 14.01(2),(5), and 15.03(2)–(3). Manager transition clocks remain excluded. The other two early readers have original cases in their own files. Browser QA covers 538 worked examples plus the three C04.04 drafts, separate from the existing eight scored items.
+
+Run `py -X utf8 scripts/audit_v11.py` at the root to verify the CSV exports. Use `--write` to regenerate after author edits. The new files describe only explicit references.
+- [Lesson sections](lesson-map.csv) includes citation, exact anchor, content fingerprint, recall IDs and eight mapping gaps.
+- [Original drafts](original-cases.csv) binds each draft to its note and source-ledger hashes. All are excluded from scoring and mock assembly. Two rely on scoped findings only, with the scope in the row.
+- [Rule matrix](rule-matrix.csv) distinguishes missing note links from missing Speed Run and new case links. Speed Run references include held questions. Check all other banks and question families before declaring a true assessment gap. A link never certifies answerability or coverage. The master census remains unchanged.
