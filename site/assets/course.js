@@ -33,3 +33,4 @@
   window.addEventListener('pageshow', resume);
   window.addEventListener('storage', resume);
 })();
+if (document.getElementById('workshop')) import('./workshop.mjs');

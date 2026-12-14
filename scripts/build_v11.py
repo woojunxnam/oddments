@@ -80,6 +80,22 @@ toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREV
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
 practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Reused questions with immediate feedback. Unit and chapter selections share progress. A dash means no integrated drill yet.</p>'
+options = ''
+for chapter in chapters:
+    available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
+    if available:
+        options += f'<option value="{chapter["id"]}">{chapter["id"]} · {e(chapter["title"])}</option>'
+        for u in available:
+            options += f'<option value="{u["id"]}">{u["id"]} · {e(u["title"])}</option>'
+practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
+<p>Choose your response before revealing the proposed answer. Mark a miss or uncertainty for another pass. Review flags stay on this device. No scores or exam history change.</p>
+<label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
+<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
+<label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original drafts</option>
+<option value="missed">Missed</option><option value="unsure">Uncertain</option></select></label>
+<button id="round-start">Start round</button>
+<p role="status" id="round-status"></p><div id="round-item"></div>
+<button id="round-next" hidden>Next case</button></section>'''
 practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})')
 for chapter in chapters:
     cid = chapter['id']
@@ -127,7 +143,7 @@ toc += """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practic
 <a href="retake/recall.html">All recall</a><a href="retake/master-tables.html">Master tables</a>
 <a href="retake/drug-schedule-lab.html">Drug lab</a><a href="retake/speed-run/">Speed Run</a></div>
 <h2>Original notes by topic</h2></div>"""
-review = '<div class="course"><h2>Return to a missed decision</h2><a href="learn/C04.04.html?mode=review#quiz">Incorrect or uncertain · Labeling preview</a> · <a href="learn/C04.04.html#recall">Due recall</a></div>'
+review = '<div class="course"><h2>Return to a missed decision</h2><a href="learn/C04.04.html?mode=review#quiz">Incorrect or uncertain · Labeling preview</a> · <a href="learn/C04.04.html#recall">Due recall</a><p><a href="#practice" data-review="missed">Missed study cases</a> · <a href="#practice" data-review="unsure">Uncertain study cases</a></p></div>'
 hub = Path('site/index.html').read_text(encoding='utf8')
 if 'assets/course.css' not in hub:
     hub = hub.replace('</head>', '<link rel="stylesheet" href="assets/course.css"><script defer src="assets/course.js"></script></head>')

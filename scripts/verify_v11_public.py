@@ -12,6 +12,9 @@ base = os.environ.get('PAGE_URL', 'https://woojunxnam.github.io/oddments/').rstr
 site = Path('site')
 commit = subprocess.check_output(['git', 'rev-parse', '--verify', sys.argv[1] if len(sys.argv) > 1 else 'HEAD'], text=True).strip()
 paths = ['index.html', 'assets/course.css', 'assets/course.js', 'assets/unit.mjs', 'retake/app.js']
+workshop = subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/assets/workshop.mjs'])
+if workshop:
+    paths.append('assets/workshop.mjs')
 readers = [p.removeprefix('site/') for p in subprocess.check_output(
     ['git', 'ls-tree', '-r', '--name-only', commit, 'site/learn'], text=True).splitlines() if p.endswith('.html')]
 assert readers
@@ -38,6 +41,14 @@ with sync_playwright() as pw:
         expect(page.locator('#answer p')).not_to_be_empty()
         page.locator('nav a[href="../#learn"]').first.click()
         expect(page.locator('#resume')).to_contain_text(uid)
+    if workshop:
+        page.goto(base + '#practice')
+        page.select_option('#round-filter', 'new')
+        page.click('#round-start')
+        expect(page.locator('#round-status')).to_contain_text('1 of 5', timeout=30000)
+        page.locator('#round-item summary').first.click()
+        page.locator('#round-item summary').last.click()
+        expect(page.locator('#round-item details details p').first).to_be_visible()
     page.goto(base + 'learn/C04.04.html?scope=mixed#quiz')
     expect(page.locator('#question-title')).not_to_be_empty()
     browser.close()

@@ -100,3 +100,4 @@ async function start() {
   for (const id of ['due', 'all', 'reveal']) $(id).disabled = false;
 }
 start().catch(() => { $('recall').textContent = 'Recall data unavailable or revised. Use the original recall page.'; });
+import './workshop.mjs';
