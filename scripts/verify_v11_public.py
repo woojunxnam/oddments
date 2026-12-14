@@ -1,5 +1,6 @@
 """Compare deployed study pages against the checked-out commit, then navigate in a fresh browser."""
 import hashlib
+import sys
 import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -8,9 +9,10 @@ from playwright.sync_api import sync_playwright, expect
 
 base = 'https://woojunxnam.github.io/oddments/'
 site = Path('site')
-commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+commit = subprocess.check_output(['git', 'rev-parse', '--verify', sys.argv[1] if len(sys.argv) > 1 else 'HEAD'], text=True).strip()
 paths = ['index.html', 'assets/course.css', 'assets/course.js', 'assets/unit.mjs', 'retake/app.js']
-readers = sorted(p.relative_to(site).as_posix() for p in (site / 'learn').glob('*.html'))
+readers = [p.removeprefix('site/') for p in subprocess.check_output(
+    ['git', 'ls-tree', '-r', '--name-only', commit, 'site/learn'], text=True).splitlines() if p.endswith('.html')]
 assert readers
 for path in paths + readers:
     expected = subprocess.check_output(['git', 'show', f'{commit}:site/{path}'])

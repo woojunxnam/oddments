@@ -30,8 +30,7 @@ def build_operations(chapters, cards, load, emit):
     for key, digest in units['C05.05']['sourceChecks'].items():
         packet, q = bank[key]
         assert q.get('source', packet['source']) == 'medCDTM'
-        review[key] = dict(revision=packet['revision'], expected=q['answer'], gate='AUDIT_PENDING',
-                           citation=q['section'], sha256=digest)
+        assert review[key]['sha256'] == digest
     counts = {}
     covered = set()
     for uid, unit in units.items():
@@ -51,7 +50,7 @@ def build_operations(chapters, cards, load, emit):
             for group in filter(None, part['items'].split(';')):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
-                    prefix = 'ma247-' if suffix in ('14-a', '15-a', '16-b', '16-c') else 'ma247-9-'
+                    prefix = 'ma247-' if suffix in ('14-a', '15-a', '16-a', '16-b', '16-c') else 'ma247-9-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
                     packet, q = bank[key]
@@ -67,14 +66,31 @@ def build_operations(chapters, cards, load, emit):
 <p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(q['explanation'])}</p>
 <a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
 </details></article>\n'''
+        originals = unit.get('cases', [])
+        for case in originals:
+            part = next(x for x in unit['sections'] if x['anchor'] == case['anchor'])
+            assert case['status'] == 'AUDIT_PENDING' and case['rule'] in part['refs']
+            assert case['id'] not in covered and case['id'] not in bank
+            covered.add(case['id'])
+            assert [k for k, _, _ in case['choices']] == list('ABCD') and case['answer'] in 'ABCD'
+            count += 1
+            choices = ''.join(f'<li>{escape(text)}</li>' for _, text, _ in case['choices'])
+            reasons = ''.join(f'<li>{escape(reason)}</li>' for _, _, reason in case['choices'])
+            checks += f'''<article id="{case['id']}"><h3>{count}. New case · {escape(case['stem'])}</h3>
+<ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
+<p>Proposed key · {case['answer']}</p><ol type="A">{reasons}</ol>
+<a href="#{part['anchor']}">Review {escape(part['citation'])}</a> · <a href="#{case['id']}">Try again</a>
+</details></article>'''
         counts[uid] = count
+        origin = (f'{count - len(originals)} reused Speed Run examples and {len(originals)} original author drafts.'
+                  if originals else 'Reused Speed Run author previews.')
         links = ' · '.join(f'<a href="{u}.html">{u}</a>' for u in units if u != uid and u[:3] == uid[:3])
         if uid == 'C05.05':
             links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
         if uid == 'C04.07':
             links = '<a href="C04.04.html">Patient labels</a> · <a href="../notes/#chapter/packaging-returns/return-pathways">Korean original</a>'
         sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
-                             for k in {'C05.05': ['medCDTM', 'cmr16'], 'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
+                             for k in {'C05.05': ['medCDTM', 'cmr16', 'ma24bhalf', 'ce2021'], 'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
                                        'C07.08': ['cmr14', 'waiverGuide'], 'C07.04': ['cmr9', 'cold2020']
                                        }.get(uid, ['cmr9', 'cmr20']))
         revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
@@ -95,7 +111,7 @@ def build_operations(chapters, cards, load, emit):
 <p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Practice · {count} worked questions</h2>
-<p>Reused Speed Run author previews. Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>
+<p>{origin} Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>
 <section id="sources"><h2>Official texts</h2>{sources}<p><a href="../retake/recall.html">Original recall and backup</a> · <a href="../#learn">All chapters</a></p></section>
 <script type="application/json" id="unit-map">{json.dumps(dict(deck=deck))}</script>
 </main></body></html>

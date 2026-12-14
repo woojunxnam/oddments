@@ -94,6 +94,12 @@ for path in sorted(v10.glob('a3-*trace*.json')):
 catalog = retake / 'speed-run/catalog.json'
 bank = load(catalog)
 # The author review is a separate layer. Never change V10 history or score eligibility.
+# Preserve V10 status. Restrict scoped author findings to the reviewed C05.05 operation.
+findings = load(out / 'hold-review.json')
+for ref, finding in findings.items():
+    assert fingerprint(rules[ref]) == finding['sha256']
+    assert rules[ref]['legalStatus'] == 'HOLD' and finding['author'] == 'SOURCE_CHECKED'
+    assert finding['independent'] == 'PENDING' and finding['examDate'] == 'HOLD'
 operations = {}
 packets = {s['id']: s for s in bank['sets']}
 for line in read(out / 'operations-review.txt').splitlines():
@@ -107,7 +113,12 @@ for line in read(out / 'operations-review.txt').splitlines():
     qid = set_id + '-' + suffix
     assert qid not in operations and qid not in traces
     refs = [] if ids == '-' else ['MA10-R-%06d' % int(x) for x in ids.split(',')]
-    held = not refs or any(rules[k]['legalStatus'] == 'HOLD' for k in refs)
+    scoped = findings if set_id == 'ma247-16-b' else {}
+    held = not refs or any(rules[k]['legalStatus'] == 'HOLD' and k not in scoped for k in refs)
+    # No corresponding V10 ID for these two decisions. Keep the mapping gap explicit.
+    if qid in ('ma247-16-c-17', 'ma247-16-c-18'):
+        assert not refs and qid in load(out / 'units/C05.05.json')['sourceChecks']
+        held = False
     note = ''
     if guide not in ('-', 'focused'):
         filename, prefix = {'INSPECT': ('inspection-quality', 'R3'), 'FAC': ('facility-lifecycle', 'R3'),
@@ -120,7 +131,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 120
+assert len(operations) == 180
 speed_ids = set()
 review = []
 for packet in bank['sets']:
