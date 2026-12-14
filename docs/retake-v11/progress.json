@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "법령 충돌 검토 및 공개 버전 검증",
+  "next": "독립 검토 대기, 법령 보류 항목 및 배포 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1190,6 +1190,38 @@
         "docs/retake-v11/rule-matrix.csv",
         "scripts/audit_v11.py"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "526d1394e64fff37d9ba5dceacc6018947f4c3d0",
+      "sha": "cde05bfd8484ac986153fb70a32e0f052d9fd223",
+      "action": "백신과 이상사례 보고 근거 7건 대조, 본문 8개와 새 문항 4개 추가",
+      "counts": {
+        "enhancedUnits": 2,
+        "originals": 4,
+        "newRecall": 8
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Source conflicts, missing coverage, independent review and January date hold",
+      "next": "독립 검토 대기, 법령 보류 항목 및 배포 검증",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/units/C05.03.json",
+        "docs/retake-v11/units/C09.03.json",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C05.03.html",
+        "site/learn/C09.03.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1218,26 +1250,26 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 123,
+    "newUnscored": 127,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 21,
-    "remainingAuthorHolds": 342,
+    "authorScopedHoldFindings": 28,
+    "remainingAuthorHolds": 335,
     "publicReadersVerified": 25,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 50,
+    "newRecall": 58,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 235,
+    "lessonSections": 243,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 1457,
-    "linkedWithoutSpeedOrDraft": 148,
-    "sourceCheckedWithLessonLink": 558
+    "sourceCheckedWithoutLessonLink": 1453,
+    "linkedWithoutSpeedOrDraft": 151,
+    "sourceCheckedWithLessonLink": 562
   },
   "exam": {
     "month": "2027-01",
@@ -1337,7 +1369,7 @@
       "sha": "fdeb1a9965e735fe7426d164e4d899a18573160e",
       "run": 49387622544,
       "public": "PENDING",
-      "ci": "PENDING"
+      "ci": "SUPERSEDED"
     }
   ]
 }
