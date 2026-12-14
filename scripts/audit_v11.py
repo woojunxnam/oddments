@@ -138,7 +138,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 320
+assert len(operations) == 360
 speed_ids = set()
 review = []
 for packet in bank['sets']:
