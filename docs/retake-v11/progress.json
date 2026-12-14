@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_41_READERS",
+      "status": "PARTIAL_47_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Reconcile remaining specialty, clinical and distribution scopes",
+  "next": "Specialty pharmacy scopes",
   "history": [
     {
       "date": "2026-12-14",
@@ -1005,6 +1005,47 @@
         "site/learn/C03.04.html",
         "site/learn/C03.05.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "a2e3ec4a73cae48ed33e2ec53794e56a39c06104",
+      "sha": "bf2853a5e7829a78bb833250bf67c9758c7e96dd",
+      "action": "C06 6개 단원 추가 및 C03.05 근거 위치 수정",
+      "counts": {
+        "newPartial": 6,
+        "originals": 12
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Remaining source conflicts, independent review and January date hold",
+      "next": "Specialty pharmacy scopes",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/units/C03.05.json",
+        "docs/retake-v11/units/C06.02.json",
+        "docs/retake-v11/units/C06.04.json",
+        "docs/retake-v11/units/C06.05.json",
+        "docs/retake-v11/units/C06.06.json",
+        "docs/retake-v11/units/C06.07.json",
+        "docs/retake-v11/units/C06.08.json",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_sources.py",
+        "site/index.html",
+        "site/learn/C03.05.html",
+        "site/learn/C06.01.html",
+        "site/learn/C06.02.html",
+        "site/learn/C06.03.html",
+        "site/learn/C06.04.html",
+        "site/learn/C06.05.html",
+        "site/learn/C06.06.html",
+        "site/learn/C06.07.html",
+        "site/learn/C06.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1023,7 +1064,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 41,
+    "partialReaders": 47,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -1033,13 +1074,13 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 73,
+    "newUnscored": 85,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 20,
-    "remainingAuthorHolds": 343,
+    "authorScopedHoldFindings": 21,
+    "remainingAuthorHolds": 342,
     "publicReadersVerified": 8,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
@@ -1115,6 +1156,12 @@
     {
       "sha": "ad768872c95665c139bd53d7b0bb11c2b1ec77b3",
       "run": 49382443350,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "a2e3ec4a73cae48ed33e2ec53794e56a39c06104",
+      "run": 49384309482,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
