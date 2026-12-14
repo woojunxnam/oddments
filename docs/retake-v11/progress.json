@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_C04.04_ONLY",
+      "status": "PARTIAL_C04.04_C07.02_C07.03_C07.04",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "247 CMR 운영 단원 추적 및 남은 소유자 검토",
+  "next": "나머지 25세트 및 단원별 소유권, Federal 현행성 대조",
   "history": [
     {
       "date": "2026-12-14",
@@ -162,6 +162,48 @@
         "site/learn/C04.04.html",
         "site/retake/app.js"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "1e22cb0de0de8eafb2dd98fead8f5a2e320fa0cf",
+      "sha": "60c725a82985c059d39ebe8554666fc692de2e0c",
+      "action": "운영 4세트 문항별 추적 및 C07.02–04 영어 본문과 회상 연결",
+      "counts": {
+        "traced": 80,
+        "answerable": 46,
+        "partial": 16,
+        "missing": 18,
+        "held": 28,
+        "workedExamples": 48
+      },
+      "checks": {
+        "Chromium": "PASS",
+        "freshness": "PASS",
+        "independent": "HOLD",
+        "deployment": "NOT_TESTED"
+      },
+      "blockers": "9.19(13)–(14) 원장 연결 누락, 9.23 기간 충돌, CDC/USP 및 독립 검토 대기",
+      "next": "나머지 25세트 및 단원별 소유권, Federal 현행성 대조",
+      "evidence": "INVENTORY.md, operations.csv, operations-review.txt, units/C07.json",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/units/C07.json",
+        "scripts/audit_v11.py",
+        "scripts/build_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/assets/course.js",
+        "site/assets/unit.mjs",
+        "site/index.html",
+        "site/learn/C04.04.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -178,5 +220,14 @@
     "externalReferencesNew": 8,
     "practiceExpansionStatus": "PARTIAL_PREVIEW",
     "codexSkillDiscovery": "READ_DIRECTLY"
+  },
+  "currentCounts": {
+    "partialReaders": 4,
+    "independentAccepted": 0,
+    "legacySetsAuthorTraced": 29,
+    "legacyQuestionsAuthorTraced": 580,
+    "legacyQuestionsRemaining": 500,
+    "sourceChecked": 2015,
+    "legalHolds": 363
   }
 }
