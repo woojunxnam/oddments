@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Check Pages, resolve scoped facility conflicts",
+  "next": "Verify public workshop and navigation",
   "history": [
     {
       "date": "2026-12-14",
@@ -826,6 +826,33 @@
         "docs/retake-v11/operations.csv",
         "docs/retake-v11/pending.csv",
         "scripts/audit_v11.py"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "8ecdacb14a5b7677632b4d8a2a8798afbd3b145d",
+      "sha": "4d2f511eab8273500971a8a2f101d0ee9e171b44",
+      "action": "21개 단원 비채점 혼합 연습과 다시 보기",
+      "counts": {
+        "worked": 403,
+        "originals": 32,
+        "scoredAdded": 0
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED"
+      },
+      "blockers": "Self-review only. No independent or exam-day acceptance.",
+      "next": "Verify public workshop and navigation",
+      "evidence": "scripts/verify_v11.py, site/assets/workshop.mjs",
+      "paths": [
+        "scripts/build_v11.py",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_public.py",
+        "site/assets/course.js",
+        "site/assets/unit.mjs",
+        "site/assets/workshop.mjs",
+        "site/index.html"
       ]
     }
   ],
