@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_23_READERS",
+      "status": "PARTIAL_25_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Verify latest public payload and source conflicts",
+  "next": "Verify deployed pages and history",
   "history": [
     {
       "date": "2026-12-14",
@@ -882,6 +882,42 @@
         "site/learn/C05.01.html",
         "site/learn/C05.02.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "17cef2684f95714a4ca797751d52ada5277fd9ae",
+      "sha": "9374f6cd543a402a727249df7ac5c9d651aa6525",
+      "action": "C06.03, C09.05 도매업과 지역사회 약국 안전",
+      "counts": {
+        "worked": 4,
+        "originals": 5,
+        "scoped": 2
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Wholesale MCSR and DSCSA implementation, independent and exam-date checks",
+      "next": "Verify deployed pages and history",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/units/C06.03.json",
+        "docs/retake-v11/units/C09.05.json",
+        "scripts/audit_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C06.01.html",
+        "site/learn/C06.03.html",
+        "site/learn/C09.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -900,7 +936,7 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 23,
+    "partialReaders": 25,
     "independentAccepted": 0,
     "legacySetsAuthorTraced": 54,
     "legacyQuestionsAuthorTraced": 1080,
@@ -909,20 +945,20 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 414,
-    "newUnscored": 36,
+    "workedExamples": 418,
+    "newUnscored": 41,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 16,
-    "remainingAuthorHolds": 347,
+    "authorScopedHoldFindings": 18,
+    "remainingAuthorHolds": 345,
     "publicReadersVerified": 8,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
-    "operationsHeld": 204
+    "operationsHeld": 200
   },
   "exam": {
     "month": "2027-01",
@@ -973,6 +1009,12 @@
     {
       "sha": "0ba81baa1212c3576eec25596459bfd5adaec921",
       "run": 49379704278,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED_BEFORE_DEPLOY"
+    },
+    {
+      "sha": "17cef2684f95714a4ca797751d52ada5277fd9ae",
+      "run": 49380430081,
       "public": "NOT_TESTED",
       "ci": "QUEUED"
     }
