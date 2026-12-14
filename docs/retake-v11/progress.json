@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "단원별 근거와 누락 범위 확인 및 공개 검증",
+  "next": "법령별 본문과 연습문제 누락 범위 계산",
   "history": [
     {
       "date": "2026-12-14",
@@ -1133,6 +1133,37 @@
         "site/learn/C09.04.html",
         "site/learn/C09.05.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "22c11f04b914806d0def190db2707fed72a55b1d",
+      "sha": "bb72b3008db61cc8f4c32e48104b2bb27716f729",
+      "action": "기존 6개 단원에 반품, 약국 관리 및 품질관리 사례 12개와 근거 연결을 추가",
+      "counts": {
+        "enhancedUnits": 6,
+        "originals": 12
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Independent review, incomplete scope and January exam date",
+      "next": "법령별 본문과 연습문제 누락 범위 계산",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/units/C04.07.json",
+        "docs/retake-v11/units/C07.json",
+        "scripts/build_v11.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C04.07.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html",
+        "site/learn/C07.07.html",
+        "site/learn/C07.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1161,7 +1192,7 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 111,
+    "newUnscored": 123,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -1174,7 +1205,8 @@
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 50
+    "newRecall": 50,
+    "unitsWithOriginalCases": 60
   },
   "exam": {
     "month": "2027-01",
@@ -1261,6 +1293,12 @@
     {
       "sha": "8690ff9b1cddadfcf07b1a3f653ddcb0a013241a",
       "run": 49386050244,
+      "public": "NOT_TESTED",
+      "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "22c11f04b914806d0def190db2707fed72a55b1d",
+      "run": 49387043540,
       "public": "NOT_TESTED",
       "ci": "PENDING"
     }
