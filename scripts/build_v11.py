@@ -87,7 +87,7 @@ for chapter in chapters:
     toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())
-    if cid in ('C04', 'C05', 'C07'):
+    if any(u.startswith(cid) for u in operations):
         practice += f'<p>{sum(n for u, n in operations.items() if u.startswith(cid))} unscored worked examples across the available units.</p>'
     if count:
         practice += link(cid, f'All available in {cid} ({count})')

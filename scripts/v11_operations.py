@@ -8,10 +8,10 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
-    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.05', 'C04.06', 'C04.08', 'C07.05'):
-        units[uid] = load(f'docs/retake-v11/units/{uid}.json')
-    units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
-    units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
+    for path in sorted(Path('docs/retake-v11/units').glob('C??.??.json')):
+        if path.stem != 'C04.04':
+            assert path.stem not in units
+            units[path.stem] = load(path.as_posix())
     catalog = load('site/retake/speed-run/catalog.json')
     with Path('docs/retake-v11/operations.csv').open(encoding='utf8') as f:
         review = {row['questionId']: row for row in csv.DictReader(f)}
@@ -67,7 +67,7 @@ def build_operations(chapters, cards, load, emit):
             for group in filter(None, part['items'].split(';')):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
-                    prefix = 'ma247-' if suffix in ('14-a', '15-a', '16-a', '16-b', '16-c') else 'ma247-9-'
+                    prefix = 'ma247-' if suffix in ('14-a', '15-a', '16-a', '16-b', '16-c', '20-a', '20-b') else 'ma247-9-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
                     packet, q = bank[key]
@@ -108,6 +108,8 @@ def build_operations(chapters, cards, load, emit):
             links = '<a href="../retake/prescriber-authority-master.html#MA-RT-V9-CDTM-01">Prescriber guide</a>'
         if uid == 'C04.07':
             links = '<a href="C04.04.html">Patient labels</a> · <a href="../notes/#chapter/packaging-returns/return-pathways">Korean original</a>'
+        if not links:
+            links = '<a href="../#review">Review</a>'
         sources = ' · '.join(f'<a href="{escape(catalog["sources"][k]["url"])}">{escape(catalog["sources"][k]["title"])}</a>'
                              for k in {'C05.05': ['medCDTM', 'cmr16', 'ma24bhalf', 'ce2021'], 'C04.07': ['cmr9'], 'C07.07': ['cmr15', 'def2025', 'cmr20'],
                                        'C07.08': ['cmr14', 'waiverGuide'], 'C07.04': ['cmr9', 'cold2020']
