@@ -341,3 +341,12 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - [Ledger](census/federal-p2a-registration-supplement.json) · [Evidence](census/federal-p2a-registration-evidence.json) · [Gap index](census/source-gap-index-p2a-supplement.json) · [English draft](drafts/c01-07-discipline-reporting-supplement.md).
 - Eight macro packages remain open (P1/P2 partially advanced). Baseline 2149 preflight IDs; 16 sequential unique noncolliding additions, valid source and owner references, within-batch tuple uniqueness; 4 previously unlinked federal headings; question trace 220 preserved, not counted again. Full combined ledger semantic audit and independent approval not performed.
 - Next: P1-D + P2-B: finish the remaining two C01-owned sets ma247-9-01 and ma247-2-a, policy/circular active-status inventory, BORIM full body, 105 CMR 700 final filing and MLID product scope; continue high-priority Part 1301 and 1306 leads and parallel English teaching. Preserve all eight macro gates until met; no duplicate counts.
+
+
+## V10-P1-D + P2-B — 2026-12-14
+
+- 43 additional candidates, 2208 cumulative, rebased on prior concurrent federal supplement. Four policy PDFs (10 pages) verified, two access HOLDs. 0 federal material links and 7 context dispositions; 264 pending.
+- 60 existing questions traced (35 sufficient, 9 partial, 16 missing); 280 unique across 14 sets. [English supplement](drafts/naloxone-packaging-research-registration-supplement.md).
+- [Ledger](census/ma-fed-p1d-policy-registration.json) · [Evidence](census/ma-fed-p1d-source-evidence.json) · [Gap index](census/source-gap-index-p1d.json) · [Trace](a3-naloxone-packaging-trace.json).
+- Eight macro gates remain. Baseline 2165 distinct IDs; 43 contiguous unique new IDs, valid source and owner refs and within-batch unique exact tuples; 60 distinct actual item IDs and expected keys checked, all rule links resolve. 0 new section links, 7 context dispositions; 4 policies linked, 2 inaccessible held. No combined semantic/independent audit.
+- Next: P1-E + P2-B: remaining Board/DCP policy aliases and full bodies, BORIM/MLID and 700 promulgation; finish C01-owned general practice and definitions sets, then controlled dispensing and federal registration/scheduling. Begin consolidated chapter integration from reviewed drafts in parallel; preserve all eight macro gates until satisfied.
