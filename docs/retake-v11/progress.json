@@ -55,7 +55,7 @@
     },
     {
       "id": "V11-03",
-      "status": "PARTIAL_5_READERS",
+      "status": "PARTIAL_7_READERS",
       "gate": "60 integrated units, applicable law/exception explanation, explicit holds"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "9.09–12 등 25세트, 원장 누락과 HOLD 및 교재 공백을 검토",
+  "next": "남은 460문항의 공식 출처 및 조문 후보 대조",
   "history": [
     {
       "date": "2026-12-14",
@@ -279,6 +279,47 @@
         "site/learn/C04.04.html",
         "site/learn/C04.07.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "e19521136602fb41f44974df9aec6e8e7b582668",
+      "sha": "67f85d9935608ec0b6a0f66b65ffefc712063e41",
+      "action": "CQI 및 waiver 40문항 대조, C07.07과 C07.08 본문 및 회상 학습 추가",
+      "counts": {
+        "answerable": 24,
+        "partial": 8,
+        "missing": 8,
+        "held": 2,
+        "authorTraced": 620
+      },
+      "checks": {
+        "audit": "PASS",
+        "build": "PASS",
+        "chromium": "PASS",
+        "independent": "HOLD",
+        "pages": "NOT_TESTED"
+      },
+      "blockers": "Waiver guidance items 18–19, date and independent review open",
+      "next": "남은 460문항의 공식 출처 및 조문 후보 대조",
+      "evidence": "INVENTORY.md, operations.csv, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/units/C07.json",
+        "scripts/audit_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/assets/course.js",
+        "site/index.html",
+        "site/learn/C07.02.html",
+        "site/learn/C07.03.html",
+        "site/learn/C07.04.html",
+        "site/learn/C07.07.html",
+        "site/learn/C07.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -297,16 +338,16 @@
     "codexSkillDiscovery": "READ_DIRECTLY"
   },
   "currentCounts": {
-    "partialReaders": 5,
+    "partialReaders": 7,
     "independentAccepted": 0,
-    "legacySetsAuthorTraced": 29,
-    "legacyQuestionsAuthorTraced": 580,
-    "legacyQuestionsRemaining": 500,
+    "legacySetsAuthorTraced": 31,
+    "legacyQuestionsAuthorTraced": 620,
+    "legacyQuestionsRemaining": 460,
     "sourceChecked": 2015,
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 55,
+    "workedExamples": 94,
     "newUnscored": 3,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
