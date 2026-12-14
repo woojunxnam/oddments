@@ -128,3 +128,8 @@ Checked [247 CMR 13](https://www.mass.gov/doc/247-cmr-13-registration-requiremen
 The remaining 180 focused-note comparisons (2-b, 6-a through 6-e, 7-a/b, 9-s1-review) add 65 answerable, 32 partial and 83 missing. These are note sufficiency and key traces, not a new legal opinion. All Chapter 7 questions stay held pending authority reconciliation. An empty pending.csv retains its header.
 
 Across all 54 packets, 513 answers can be derived from reviewed legacy notes (including eight combined), 209 are partial and 358 lack needed detail. Of 580 V11 operations comparisons, 204 have a mapping or legal hold and 376 await audit. The original 500 retain their V10 dispositions. A mapped ID alone does not authorize reuse. Distinct IDs linked to items (696) are not a measure of textbook completeness.
+
+### C05.01 / C05.02 · 2026-12-14
+Checked [§21A](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section21A) with [247 CMR 9.16–9.18](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download). Paired 43 V10 scoped examples with profile, DUR and counseling sections. Omitted checklist comparison and cross-topic assessment. Four unscored drafts. Clinical program addenda and inspections remain open. Corrected the RT-CARE-09 revision in the new map before validation.
+
+The unscored workshop reads existing Learn articles on demand. Flags use oddments.mpje.learn.flag.<articleId>@<readerRevision> on this device only, outside scored histories and backups. Shuffling samples available units without replacement within each pass. The round stops at the available item count. No inference of question mastery or mock readiness.

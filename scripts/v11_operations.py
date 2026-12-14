@@ -19,6 +19,9 @@ def build_operations(chapters, cards, load, emit):
     bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
     # Bind reviewed legacy traces to the exact original sets and option keys.
     for set_id, digest, file in (
+        ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
+        ('ma247-9-17', '972d550550f492e74fd91673cc516833c611477d0cf43dfb4e4a602754db4bca', 'ma247-9-17-18-trace'),
+        ('ma247-9-18', '4cc80221a87b4ba9354518dca5703bb2d570b0bfeaa7be296f87635a42e92f9f', 'ma247-9-17-18-trace'),
         ('ma247-9-13-14-a', '0ded5cb2266ed47ceaff242df5d0b48877052f8ea39835f90aa5d5891f0cc806', 'transfer-label-trace-p1gx'),
         ('ma247-9-14-b', '490f4a51edc385a5f5ac4b6f5a50a3ee8a3fede3d6353b066c50ccca72a06700', 'transfer-label-trace-p1gx'),
         ('ma247-9-02-03-05', '518063e5bfb13c4523b49d585f356b2d115b01e1ad70038580152aaa75826651', 'ma247-9-02-03-05-trace'),
@@ -39,8 +42,14 @@ def build_operations(chapters, cards, load, emit):
             q = bank[key][1]
             status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
                       else 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT')
-            assert trace['keyReview'] == status
-            assert trace['key'] == q['answer'] == trace['reviewedExpectedKey']
+            if set_id == 'ma247-9-15-16':
+                if key[-2:] not in ('16', '17', '18', '19', '20'):
+                    continue
+                assert trace['keyReview'] == 'AUTHOR_SOURCE_CONSISTENT_WITH_SCOPED_STEM; NOT_INDEPENDENT'
+                assert trace['key'] == q['answer']
+            else:
+                assert trace['keyReview'] == status
+                assert trace['key'] == q['answer'] == trace['reviewedExpectedKey']
             review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
                                citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
     # Four physician-side checks have primary-text support but no V10 requirement trace.
