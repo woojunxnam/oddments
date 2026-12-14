@@ -16,7 +16,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 paired = [f'C{chapter:02}.{unit:02}' for chapter, count in [(1, 7), (2, 4), (3, 5)]
-          for unit in range(1, count + 1)]
+          for unit in range(1, count + 1)] + ['C06.02','C06.04','C06.05','C06.06','C06.07','C06.08']
 
 
 def static_checks():
@@ -44,7 +44,7 @@ def static_checks():
                 assert ids and all(requirements[r]['legalStatus'] == 'SOURCE_CHECKED' or (
                     r in {'C04.02': ('MA10-R-001297', 'MA10-R-001530'), 'C04.03': ('MA10-R-000970', 'MA10-R-001041'), 'C04.08': ('MA10-R-000961',), 'C07.05': ('MA10-R-000964',),
                     'C07.01': ('MA10-R-000823', 'MA10-R-000926'), 'C07.09': ('MA10-R-001021',),
-                    'C06.03': ('MA10-R-000646', 'MA10-R-000650'), 'C06.01': ('MA10-R-000696',), 'C08.07': ('MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069')}.get(uid, ())
+                    'C06.02': ('MA10-R-001257',), 'C06.03': ('MA10-R-000646', 'MA10-R-000650'), 'C06.01': ('MA10-R-000696',), 'C08.07': ('MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069')}.get(uid, ())
                     and findings[r]['author'] == 'SOURCE_CHECKED') for r in ids)
     for path in (site / 'learn').glob('*.html'):
         soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
@@ -216,7 +216,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 488 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 500 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()
