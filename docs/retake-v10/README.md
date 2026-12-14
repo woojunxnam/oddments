@@ -194,3 +194,8 @@ Added 42 source-specific candidates (3 MA, 39 federal/supplemental), 27 source-s
 Selected Parts 1301, 1304, 1306, 1307 and 1308, statutory purchaser limit, covered-vaccine VIS duties and 105 CMR vaccine residual. Seasonal order research not counted until exact document pin and visual evidence are resolved. Vaccine version, state scope, January law, remaining clause census and independent review remain open. No changes to learning content. Author structural validation only; CI and public deployment separate.
 
 Next: A2-FED-05B: FDCA/FDA, adulteration/misbranding, PPPA, PDMA, Medication Guides, oral contraceptive and estrogen inserts, REMS and recalls; then HIPAA/Part 2, DEA Pharmacist's Manual crosswalk, remaining B10 sections, MA 105 CMR/standing orders, January effective-date conflicts, USP and independent acceptance. No silent exclusions.
+
+
+### 2026-12-14 — FED-05A source-link and seasonal supplement
+
+Corrected the official 105 CMR 700 and US Code source URLs; successfully reopened the vaccine regulation pages 20–21 and both seasonal orders' first/final pages. Added four MA standing-order candidates (two HOLD), total 1566; [seasonal supplement](census/ma-seasonal-orders-a2mf05a-supplement.json). The order references, dates, adverse-event reporting and scope distinction are now pinned. Under-five authority, revised policy version and intermediate product schedules remain open. No independent release approval or learner-content changes.
