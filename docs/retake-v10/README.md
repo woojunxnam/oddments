@@ -325,3 +325,11 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - [Ledger](census/ma-p1b-personnel.json) · [Evidence](census/ma-p1b-personnel-evidence.json) · [Gap index](census/source-gap-index-p1b.json) · [100-question trace](a3-ma247-8-a-e-trace.json).
 - Eight macro packages still open (P1 partially advanced; 45 sets/900 questions remain). Baseline preflight 2102 distinct IDs; 20 sequential noncolliding IDs, valid source/owner references, within-batch exact tuple uniqueness; all 100 actual question IDs, explicit author-expected keys and requirement links validated. Prior source/quiz files preserved by scoped tree update. Full all-ledger semantic and independent QA not performed.
 - Next: P1-C + P2-A parallel: reconcile remaining Massachusetts active/superseded policy inventory, C01 discipline and C03 prescription/administration conflicts; recover BORIM 2023 text and 105 CMR 700 final filing/effective date, confirm MLID scope. In parallel triage highest-priority federal 276 pending section leads and trace additional legacy sets. Continue canonical Korean notes/registry reconciliation and English drafts. Keep all eight macro gates open until evidence satisfies each gate.
+
+
+### 2026-12-14 — P1-C / P2-A partial
+
+- 27 source-specific candidates added (3 explicit HOLD), 2149 cumulative; 1801 source-checked, 348 HOLD, zero independent acceptance.
+- Two discipline sets / 40 actual questions traced: 17 answerable, 12 partial, 11 missing on the reviewed teaching path; 220/1,080 across 11/54 sets. Original bank unchanged.
+- 10.03 versus 20.03 reporting overlap preserved; Canadian 2020-03 direct PDF access held; one 1301.11 federal pending heading dispositioned (275 remaining).
+- [Ledger](census/ma-fed-p1c-discipline-registration.json) · [Evidence](census/ma-fed-p1c-source-evidence.json) · [Trace](a3-ma247-10-a-b-trace.json) · [English draft](drafts/c01-07-discipline-reporting-supplement.md) · [Gap index](census/source-gap-index-p1c.json). All eight macro packages remain open.
