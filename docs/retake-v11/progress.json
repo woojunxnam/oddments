@@ -50,7 +50,7 @@
     },
     {
       "id": "V11-02",
-      "status": "PARTIAL_LOCAL_FLOW_PASS",
+      "status": "PARTIAL_PUBLIC_FLOW_PASS",
       "gate": "Real C04.04 pilot and main Learn shell, actual end-to-end and compatibility tests"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "id": "V11-04",
-      "status": "PARTIAL_FILTERED_PRACTICE",
+      "status": "PARTIAL_PUBLIC_PRACTICE",
       "gate": "All question/card crosswalks, 1080 author traces, targeted gap questions and review"
     },
     {
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 60단원 검사",
+  "next": "누락 법령의 설명과 예외를 보강하고 문항별 독립 검토 진행",
   "history": [
     {
       "date": "2026-12-14",
@@ -1353,6 +1353,31 @@
         "docs/retake-v11/delivery.csv",
         "scripts/audit_v11.py"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "b4192c0b14fb13dc40db7259b3f37024ce24d595",
+      "sha": "91725f9e3400c8dec77278a026005b4964b2f7b0",
+      "action": "공개 배포와 60개 단원, 127개 신규 사례, 챕터 및 혼합 복습을 검증함",
+      "counts": {
+        "readers": 60,
+        "siteFiles": 66,
+        "chapters": 9,
+        "originals": 127
+      },
+      "checks": {
+        "pages": "PASS",
+        "publicPayload": "PASS",
+        "publicChromium": "PASS",
+        "publishedHistory": "PASS",
+        "independent": "HOLD"
+      },
+      "blockers": "1453 source-checked requirements without explicit lesson link, 363 holds (32 scoped checks), date and independent acceptance pending",
+      "next": "누락 법령의 설명과 예외를 보강하고 문항별 독립 검토 진행",
+      "evidence": "scripts/verify_v11_public.py 5f28701, scripts/verify_v11_rounds.py --public, deployments[].checks",
+      "paths": [
+        "docs/retake-v11/progress.json"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1388,7 +1413,7 @@
     "sourceKeysRetrieved": 38,
     "authorScopedHoldFindings": 32,
     "remainingAuthorHolds": 331,
-    "publicReadersVerified": 25,
+    "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
@@ -1526,8 +1551,25 @@
     {
       "sha": "5f28701df583f5c4ad578f22242dae563cc3133a",
       "run": 49390206388,
-      "public": "NOT_TESTED",
-      "ci": "PENDING"
+      "public": "PASS",
+      "ci": "PASS",
+      "readers": 60,
+      "assets": 66,
+      "completedAt": "2026-12-14T22:01:45Z",
+      "independent": "PENDING",
+      "siteTree": "d906fe03ba25c5aeaa0e9fd5c7928a388bb6e163",
+      "checks": {
+        "pages": 49390206388,
+        "publicPractice": 49390206475,
+        "refresh": 49390206758,
+        "practiceDraft": 49389538340,
+        "practiceQuality": 49389538261,
+        "draft33": 49389538508,
+        "notes": 49389538475,
+        "examStudy": 49389538253,
+        "publishedExamStudy": 49403815913,
+        "publishedHistory": 49403815990
+      }
     }
   ]
 }
