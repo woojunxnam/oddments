@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "독립 검토 대기, 법령 보류 항목 및 배포 검증",
+  "next": "Pages 전체 회귀 검사 및 공개 경로 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1222,6 +1222,28 @@
         "site/learn/C05.03.html",
         "site/learn/C09.03.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "5f307464566f9a0d8b72dc20ee0810cf50c3ea53",
+      "sha": "0e7aab6b7a08a22a1ec24dae797a58374bd80a7f",
+      "action": "홈과 보관함의 공개 연습 문제 진입 경로 모두 검사",
+      "counts": {
+        "linksTested": 2
+      },
+      "checks": {
+        "chromium": "PASS",
+        "public": "NOT_TESTED",
+        "independent": "HOLD"
+      },
+      "blockers": "Source conflicts, missing coverage, independent review and January date hold",
+      "next": "Pages 전체 회귀 검사 및 공개 경로 검증",
+      "evidence": "INVENTORY.md, scripts/verify_v11.py",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "scripts/verify_public_practice.py",
+        "site/index.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1370,6 +1392,12 @@
       "run": 49387622544,
       "public": "PENDING",
       "ci": "SUPERSEDED"
+    },
+    {
+      "sha": "5f307464566f9a0d8b72dc20ee0810cf50c3ea53",
+      "run": 49388713981,
+      "public": "NOT_TESTED",
+      "ci": "PENDING"
     }
   ]
 }
