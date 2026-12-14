@@ -74,13 +74,13 @@ def link(scope, label):
     return f'<a href="{url}?scope={scope}#quiz">{e(label)}</a>'
 
 
-toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · 9 CHAPTERS / 60 UNITS</p>
+toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
 <h2>Study by decision</h2><p>Start with patient labels, returns, collaborative care or pharmacy operations. Other units show scope and available drafts. No unit has final independent approval.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
-practice = '<div class="course"><h2>Practice by decision</h2><p>Learning preview · Reused questions with immediate feedback. Unit and chapter selections share progress. A dash means no integrated drill yet.</p>'
-practice += link('mixed', 'Mixed · Orders, dispensing records and labels (7)')
+practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Reused questions with immediate feedback. Unit and chapter selections share progress. A dash means no integrated drill yet.</p>'
+practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})')
 for chapter in chapters:
     cid = chapter['id']
     title = cid + ' · ' + e(chapter['title'])
@@ -145,7 +145,7 @@ emit('site/' + url, f"""<!doctype html>
 <script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script></head>
 <body><main class="course reader" data-unit-id="C04.04" data-revision="{rev}">
 <nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
-<p class="eyebrow">C04.04 · AUTHOR PREVIEW · {unit['checked']}</p>
+<p class="eyebrow">C04.04 · STUDY PREVIEW · AUTHOR REVIEW · {unit['checked']}</p>
 <h1>What belongs on the patient’s label?</h1>
 <p>Start with the ordinary Massachusetts container. Add requirements only after identifying the product, the pharmacy and the person receiving it.</p>
 <p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. State institutional exceptions, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>

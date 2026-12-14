@@ -84,7 +84,7 @@ def build_operations(chapters, cards, load, emit):
 <link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script></head>
 <body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
 <nav><a href="../#learn">← Learn</a> · {links} · <a href="../#practice">Practice</a></nav>
-<p class="eyebrow">{uid} · PARTIAL AUTHOR PREVIEW · 2026-12-14</p>
+<p class="eyebrow">{uid} · PARTIAL STUDY PREVIEW · AUTHOR REVIEW · 2026-12-14</p>
 <h1>{escape(titles[uid])}</h1><p>{escape(unit['intro'])}</p>
 <p class="notice">{escape(unit['limits'])} Independent and exam-date review pending.</p>
 <nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Practice</a> · <a href="#sources">Sources</a></nav>
