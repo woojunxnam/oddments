@@ -45,12 +45,15 @@ for item in sections:
         card = cards[item['card']]
         assert card['status'] == 'study' and card['revision'] == item['cardRevision']
         deck.append([card['id'], card['revision'], anchor])
+    extra = ''
+    if anchor in ('central-fill', 'institution'):
+        extra = f' · <a href="{sources["FED-1306-24"]}">§1306.24</a> · <a href="{sources["FED-1306-14"]}">§1306.14</a>'
     body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
 <p>{e(item['intro'])}</p><p>{e(item['detail'])}</p>
-<a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>
+<a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>{extra}
 <a class="back" href="#quiz">Return to quiz</a></section>\n"""
     table += f'<tr><th scope="row"><a href="#{anchor}">{e(item["title"])}</a></th><td>{e(item["memory"])}</td></tr>\n'
-assert len(routes) == len(deck) == 7
+assert len(routes) == len(deck) == 8
 cases = ''
 for case in unit['cases']:
     note = next(x for x in sections if x['anchor'] == case['anchor'])
@@ -132,23 +135,23 @@ emit('site/' + url, f"""<!doctype html>
 <p class="eyebrow">C04.04 · AUTHOR PREVIEW · {unit['checked']}</p>
 <h1>What belongs on the patient’s label?</h1>
 <p>Start with the ordinary Massachusetts container. Add requirements only after identifying the product, the pharmacy and the person receiving it.</p>
-<p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. Federal overlays, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>
+<p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. State institutional exceptions, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>
 <nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Quiz &amp; review</a> · <a href="#sources">Sources</a></nav>
 {body}
 <label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
 <section id="memorize"><h2>Memorize by trigger</h2><table><thead><tr><th>Decision</th><th>What changes?</th></tr></thead><tbody>{table}</tbody></table></section>
-<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All seven cards</button>
+<section id="recall"><h2>Recall without looking</h2><button id="due">Due only</button> <button id="all">All eight cards</button>
 <p id="card" aria-live="polite"></p><button id="reveal">Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Apply the rule</h2><p id="scope"></p><p id="storage-warning" role="status" hidden></p>
 <label>Show <select id="practice-mode"><option value="all">All selected questions</option><option value="review">Incorrect or uncertain</option></select></label>
 <p id="practice-first"></p><div id="question-dots"></div><div id="question-host" aria-live="polite"></div>
-<p><a href="?scope=mixed#quiz">All seven boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
+<p><a href="?scope=mixed#quiz">All eight boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
 <noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
 <section id="cases"><h2>Try two new situations</h2>
 <p>Unscored author drafts awaiting independent review. Choose before opening the explanation.</p>{cases}</section>
 <section id="sources"><h2>Check the scope</h2>
-<p>Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
+<p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
 <p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>
 <p>Related decisions · <a href="#order">C03.02 Order</a> · <a href="#record">C07.09 Records</a> · <a href="#interchange">C04.06 Interchange</a></p>
 <nav><a href="../retake/controlled-pathways.html">← C04.03 Transfer reference</a> · <a href="../#learn">All chapters</a> · <a href="../retake/packaging.html">C04.05 Packaging reference →</a></nav></section>

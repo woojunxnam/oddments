@@ -15,3 +15,11 @@
 저장소 루트에서 UTF-8 모드로 python scripts/build_v11.py --write 실행 후 인수 없이 재검증한다. python scripts/verify_v11.py 는 임시 로컬 서버와 Playwright Chromium으로 열람·회상·정답·오답·복습·재시도·기존 화면 공유, 두 탭 순차 저장과 비활성 저장소를 확인한다. 기존 verify_retake.py --browser, verify_guided_retake.py, check_study_hub.py와 Node 엔진 테스트를 함께 실행한다. 기존 홈페이지의 전면 링크 금지 검사는 Learn 안의 링크만 허용하며 Home에서 엔진을 불러오지 않는지 확인하도록 바꿨다.
 
 신규 저장은 oddments.mpje.learn.resume.v1의 단계와 oddments.mpje.learn.read.C04.04@내용해시의 가역 읽음 표시다. 원래 회상과 문제는 각 기존 엔진의 백업에 포함된다. 두 신규 표시의 별도 백업, 동시 쓰기 경쟁, Safari, 시험일 확정과 실제 배포 검증은 남아 있다.
+
+## 2026-12-14 연방 후속 대조
+
+[Title 21 날짜 정보](https://www.ecfr.gov/api/versioner/v1/titles.json)의 최신 제공일 2026-12-10을 적용했다. 사이트 일반 페이지의 접근 확인과 XML의 HTTP 406은 별개의 문제였다. 공식 API의 요구대로 응답 압축을 허용한 뒤 [§1306.14](https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-21.xml?section=1306.14), [§1306.24](https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-21.xml?section=1306.24), [§290.5](https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-21.xml?section=290.5)의 XML 본문과 조항 경계를 확인했다. python scripts/verify_v11_sources.py로 세 본문의 SHA-256을 재확인한다. 이후 개정 또는 시험일 효력까지 검증하는 도구는 아니다.
+
+기존 LABEL-010과 RT-LABEL-07을 복귀시켜 8문제와 8카드로 확장했다. 1306.14(c)의 기관 조제 예외는 주법과 결합한 적용 판단을 계속 HOLD로 둔다. 290.5는 직접 근거를 본문에 표시하되 기존 원장 ID 연결 전 채점·카드에서 제외했다. 201.100은 인체용 처방약의 별도 면제 조건이며 일반 약국 용기 목록으로 전용하지 않았다. 1월 중 정확한 날짜는 미정이다. [NABP](https://nabp.pharmacy/programs/examinations/mpje/competency-statements/)가 안내한 2027-03-01 전 기준을 사용한다.
+
+Branch QA 49363635516에서 기존 메인 화면의 초안 상태 링크가 예상 2개와 달리 1개라 실패했다. Home 빠른 접근에 상태 링크를 복원하고 기존 Archive 링크를 보존했다. 실제 이동, DRAFT 표기, 스크립트 경계, 320/390/768/1440 폭과 돌아오기를 로컬 Chromium에서 확인했다.
