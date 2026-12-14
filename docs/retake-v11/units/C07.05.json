@@ -1,0 +1,135 @@
+{
+  "intro": "Locate the machine before deciding what it may do. Pharmacy processing automation (PPA) assists preparation. An automated dispensing device (ADD) stores and releases medication to professionals in a healthcare facility. A patient-facing automated pharmacy system (APS) is a different pathway covered in C04.08.",
+  "limits": "These sections address technical functions and routine facility controls. Facility-specific approval, emergency access, special staffing exceptions, registration and central fill require additional review. Do not infer authority for a site or role from a device name.",
+  "sources": {
+    "247 CMR 9.00": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "Policy 2019-02 revised 2025": "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download",
+    "Policy 2023-08": "https://www.mass.gov/doc/2023-08-pharmacy-technician-stocking-of-automated-dispensing-devices-pdf/download"
+  },
+  "sections": [
+    {
+      "anchor": "technical",
+      "title": "Separate preparation from final validation",
+      "intro": "A pharmacy may use processing automation to count medication, fill vials or compliance packs and label them. Use technology to verify the correct medication. Examples include a barcode, electronic matching, weight verification and radio-frequency identification (RFID). A licensed pharmacist remains responsible for final dispensing validation.",
+      "detail": "Maintain procedures for operation and maintenance, security, controlled drug accountability, quality assurance, stocking and returns. If a single cell mixes different lot numbers, the recall procedure must quarantine all lots mixed in that cell when one is recalled. Do not wait for a second recall or impose an additional test of whether the lots look different.",
+      "memory": "PPA assists preparation. One recalled lot in a mixed cell → quarantine every lot mixed there.",
+      "citation": "247 CMR 9.04(1), 9.11(1)–(2)",
+      "refs": [
+        964,
+        473
+      ],
+      "cards": [
+        "RT-SYSTEM-07@53350ef8"
+      ],
+      "items": "11-12:1,2,3,4"
+    },
+    {
+      "anchor": "ownership",
+      "title": "Follow medication from the pharmacy to the cabinet",
+      "intro": "In an ordinary licensed healthcare facility, the pharmacy retains ownership of the ADD and its contents until dispensing for administration. For medicines to be administered, use the manufacturer’s original sealed package or appropriate repackaging for one dose or one person.",
+      "detail": "The licensing body’s loss-reporting requirements still apply. Recording an inventory variance inside the machine alone does not satisfy a separate report. Keep the machine location and each movement of stock traceable.",
+      "memory": "Ownership stays with the pharmacy until dispensing for administration. Check packaging and loss reporting separately.",
+      "citation": "Joint Policy 2019-02 items 3, 8 and 9, revised January 9, 2025",
+      "refs": [
+        1194,
+        1199
+      ],
+      "cards": [],
+      "items": "11-12:8,13"
+    },
+    {
+      "anchor": "records",
+      "title": "Reconstruct each cabinet event",
+      "intro": "Keep readily accessible records on site at the pharmacy for at least two years. Include applicable use and placement approvals, all device locations, delivery manifests or equivalent electronic transport records, and evidence of cleaning and maintenance.",
+      "detail": "For each event capture who accessed the contents, which device location, the transaction type and timestamp, drug name, strength, dosage form, quantity and patient identifier. Reconcile all inventory activity. An end-of-shift total alone cannot identify which transaction caused a discrepancy.",
+      "memory": "Two years on site at the pharmacy. Capture people, device, event, product, patient and reconciliation.",
+      "citation": "Joint Policy 2019-02 item 7",
+      "refs": [
+        1197,
+        1198
+      ],
+      "cards": [],
+      "items": "11-12:10,11,12"
+    },
+    {
+      "anchor": "qa",
+      "title": "Audit technician stocking in the specified setting",
+      "intro": "For this policy example assume a licensed Massachusetts facility with an on-site pharmacy and a patient-care ADD at the facility’s controlled substance registration address. Assume site and training prerequisites are met. A licensed healthcare professional verifies the product electronically when removing it or administering it, or at both stages.",
+      "detail": "A designated Board licensee verifies transactions against stock sent and expected back, monitors access and tracks accuracy and compliance trends. Include random audits at different points. For example, compare selected physical counts with electronic movements, including expired stock returned to the pharmacy.",
+      "memory": "Verify movements in both directions, monitor access, review trends and sample actual stock.",
+      "citation": "Joint Policy 2023-08, general requirements and quality assurance",
+      "refs": [
+        1099,
+        1100
+      ],
+      "cards": [],
+      "items": "11-12:17"
+    }
+  ],
+  "cases": [
+    {
+      "id": "V11-AUTO-1",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "technical",
+      "rule": 964,
+      "family": "mixed-cell-scope",
+      "stem": "A robot holds lots 5 and 6 in cell A and only lot 7 in cell B. A recall affects lot 5. Which lots does the mixed-cell requirement place in quarantine?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Only lot 5 because it is named.",
+          "The rule extends to every lot mixed with it."
+        ],
+        [
+          "B",
+          "Lots 5 and 6.",
+          "They share the affected cell."
+        ],
+        [
+          "C",
+          "Only lot 6 while the pharmacy confirms lot 5.",
+          "The recalled lot itself also belongs in quarantine."
+        ],
+        [
+          "D",
+          "All three solely because they share the robot.",
+          "The mixing condition concerns the affected cell."
+        ]
+      ]
+    },
+    {
+      "id": "V11-AUTO-2",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "records",
+      "rule": 1197,
+      "family": "add-audit-location",
+      "stem": "A pharmacy keeps its cabinet maintenance and transport records only at a vendor warehouse. Staff can request copies for delivery next week. What would satisfy the location and access requirement?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "Keep the required records readily available on site at the pharmacy for at least two years.",
+          "The policy specifies place, availability and minimum time."
+        ],
+        [
+          "B",
+          "Extend vendor storage to four years without changing access.",
+          "Longer storage alone leaves the access problem."
+        ],
+        [
+          "C",
+          "Keep only an annual totals report at the pharmacy.",
+          "The event records and supporting documentation are required."
+        ],
+        [
+          "D",
+          "Move the sole copy to the facility administrator’s home.",
+          "That still leaves the records unavailable on site at the pharmacy."
+        ]
+      ]
+    }
+  ]
+}

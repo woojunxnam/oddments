@@ -8,7 +8,7 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
-    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.05', 'C04.06', 'C04.08'):
+    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.05', 'C04.06', 'C04.08', 'C07.05'):
         units[uid] = load(f'docs/retake-v11/units/{uid}.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     units['C05.05'] = load('docs/retake-v11/units/C05.05.json')

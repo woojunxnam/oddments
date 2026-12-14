@@ -114,6 +114,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     assert qid not in operations and qid not in traces
     refs = [] if ids == '-' else ['MA10-R-%06d' % int(x) for x in ids.split(',')]
     scoped = {'ma247-16-b': ('MA10-R-000903', 'MA10-R-000908'),
+              'ma247-9-11-12': ('MA10-R-000964',),
               'ma247-9-09-10': ('MA10-R-000961',)}.get(set_id, ())
     assert set(scoped) <= findings.keys()
     held = not refs or any(rules[k]['legalStatus'] == 'HOLD' and k not in scoped for k in refs)
@@ -133,7 +134,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 200
+assert len(operations) == 220
 speed_ids = set()
 review = []
 for packet in bank['sets']:
