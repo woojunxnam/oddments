@@ -8,7 +8,7 @@ from pathlib import Path
 
 def build_operations(chapters, cards, load, emit):
     units = load('docs/retake-v11/units/C07.json')
-    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.08'):
+    for uid in ('C04.01', 'C04.02', 'C04.03', 'C04.05', 'C04.06', 'C04.08'):
         units[uid] = load(f'docs/retake-v11/units/{uid}.json')
     units['C04.07'] = load('docs/retake-v11/units/C04.07.json')
     units['C05.05'] = load('docs/retake-v11/units/C05.05.json')
@@ -21,6 +21,9 @@ def build_operations(chapters, cards, load, emit):
     for set_id, digest, file in (
         ('ma247-9-13-14-a', '0ded5cb2266ed47ceaff242df5d0b48877052f8ea39835f90aa5d5891f0cc806', 'transfer-label-trace-p1gx'),
         ('ma247-9-14-b', '490f4a51edc385a5f5ac4b6f5a50a3ee8a3fede3d6353b066c50ccca72a06700', 'transfer-label-trace-p1gx'),
+        ('ma247-9-02-03-05', '518063e5bfb13c4523b49d585f356b2d115b01e1ad70038580152aaa75826651', 'ma247-9-02-03-05-trace'),
+        ('ma247-9-07-08-a', '06b43c792437dd411d109d7aa9870ebe9c1a46361b1cba83ee6409c291638184', 'naloxone-packaging-trace'),
+        ('ma247-9-08-b', '31144f55f6a415588eeedada2da61278d4404b75f8d1ca511b4f1f689d5cc21e', 'naloxone-packaging-trace'),
         ('ma247-9-04', '69247e6ccfa777bfe9755476baefcc2237a192272d50e71e927c305c8d3968a1', 'ma247-9-04-trace'),
     ):
         packet = bank[set_id + '-01'][0]
@@ -34,7 +37,9 @@ def build_operations(chapters, cards, load, emit):
             if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '16', '17', '20'):
                 continue
             q = bank[key][1]
-            assert trace['keyReview'] == 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT'
+            status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
+                      else 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT')
+            assert trace['keyReview'] == status
             assert trace['key'] == q['answer'] == trace['reviewedExpectedKey']
             review[key] = dict(revision=trace['revision'], expected=trace['key'], gate='AUDIT_PENDING',
                                citation=trace['section'], sha256=hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest())

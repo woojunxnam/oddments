@@ -167,7 +167,7 @@ emit('site/' + url, f"""<!doctype html>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
 <p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>
 <p>Related decisions · <a href="#order">C03.02 Order</a> · <a href="#record">C07.09 Records</a> · <a href="#interchange">C04.06 Interchange</a></p>
-<nav><a href="C04.03.html">← C04.03 Transfers</a> · <a href="../#learn">All chapters</a> · <a href="../retake/packaging.html">C04.05 Packaging reference →</a></nav></section>
+<nav><a href="C04.03.html">← C04.03 Transfers</a> · <a href="../#learn">All chapters</a> · <a href="C04.05.html">C04.05 Packaging →</a></nav></section>
 <script type="application/json" id="unit-map">{json.dumps(dict(routes=routes, deck=deck))}</script>
 </main></body></html>
 """)
