@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 SHA 대조 및 C05.05 문항 검토",
+  "next": "배포 결과 확인 및 C04 통합",
   "history": [
     {
       "date": "2026-12-14",
@@ -395,6 +395,45 @@
         "site/learn/C07.07.html",
         "site/learn/C07.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "de912d5c88f2af30f7ab07a5708d107cda005a0b",
+      "sha": "4598a5b6772f4da8bcd3814671495854fc31f588",
+      "action": "C05.05 본문 10절, CDTM 60문항, 신규 비채점 3문항, 원장 903 및 908의 한정된 범위 확인",
+      "counts": {
+        "authorTraced": 680,
+        "missing": 13,
+        "partial": 29,
+        "answerable": 18,
+        "held": 13,
+        "newUnscored": 3
+      },
+      "checks": {
+        "chromium": "PASS",
+        "audit": "PASS",
+        "independent": "HOLD",
+        "pages": "QUEUED"
+      },
+      "blockers": "900, 906, 907 pending. No independent or exam-date release. First Pages build queued.",
+      "next": "배포 결과 확인 및 C04 통합",
+      "evidence": "hold-review.json, operations.csv, INVENTORY.md",
+      "paths": [
+        "docs/retake-v11/INVENTORY.md",
+        "docs/retake-v11/gaps.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/inventory.csv",
+        "docs/retake-v11/operations-review.txt",
+        "docs/retake-v11/operations.csv",
+        "docs/retake-v11/pending.csv",
+        "docs/retake-v11/units/C05.05.json",
+        "scripts/audit_v11.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "scripts/verify_v11_public.py",
+        "site/index.html",
+        "site/learn/C05.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -415,19 +454,21 @@
   "currentCounts": {
     "partialReaders": 8,
     "independentAccepted": 0,
-    "legacySetsAuthorTraced": 31,
-    "legacyQuestionsAuthorTraced": 620,
-    "legacyQuestionsRemaining": 460,
+    "legacySetsAuthorTraced": 34,
+    "legacyQuestionsAuthorTraced": 680,
+    "legacyQuestionsRemaining": 400,
     "sourceChecked": 2015,
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 98,
-    "newUnscored": 3,
+    "workedExamples": 134,
+    "newUnscored": 6,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
-    "sourceKeysRetrieved": 38
+    "sourceKeysRetrieved": 38,
+    "authorScopedHoldFindings": 2,
+    "remainingAuthorHolds": 361
   },
   "exam": {
     "month": "2027-01",
