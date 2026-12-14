@@ -352,3 +352,14 @@ Corrected the official 105 CMR 700 and US Code source URLs; successfully reopene
 - Next: P1-E + P2-B: remaining Board/DCP policy aliases and full bodies, BORIM/MLID and 700 promulgation; finish C01-owned general practice and definitions sets, then controlled dispensing and federal registration/scheduling. Begin consolidated chapter integration from reviewed drafts in parallel; preserve all eight macro gates until satisfied.
 
 - Quiz-quality HOLD: All three reviewed sets repeat the same B-A-D-C answer-position sequence five times; answer position predictability is a legacy quiz-quality issue. Preserve existing bank; address during P4/P8 quiz QA and do not infer exam readiness from key agreement.
+
+
+## P1-E + P2-C — C01 set trace closure and targeted source recovery — 2026-12-14
+
+20 additional candidates (3 new HOLD), 2228 cumulative; 40 new questions traced, 320 cumulative across 16 sets; all 12 C01 primary-owned sets traced. 2 DEA headings and 1 policy body recovered.
+
+[Ledger](census/ma-fed-p1e-definitions.json) · [Updated source index](census/source-gap-index-p1e.json) · [40-item trace](a3-c01-definitions-practice-trace.json) · [English supplement](drafts/c01-01-general-practice-definitions-supplement.md).
+
+2208 distinct baseline preflight IDs, 20 sequential noncolliding candidates, valid owners/source references, within-batch exact tuple uniqueness, 40 actual distinct question IDs and requirement links, 2 federal heading links and 1 policy recovery. No full semantic or independent audit. All eight macro gates remain open. PHC December 9 docket still listed, latest minutes November 10; no verified 700 effective date. BORIM index current 2023 document, body not retrieved. All 2024-01, 2023-01 PDF pages rechecked without duplicating prior candidates.
+
+Next: P1-F/P2-C continuation: remaining Board/DCP policy and circular bodies/aliases, BORIM, MLID and 700 final promulgation; federal 1301 administrative review/security plus remaining priority parts. Trace controlled dispensing sets and build integrated C01 study preview from drafted supplements. Preserve all eight macro gates; 12 C01 primary-owned sets traced does not certify complete chapter.
