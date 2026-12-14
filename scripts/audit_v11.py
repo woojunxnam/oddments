@@ -138,7 +138,7 @@ for line in read(out / 'operations-review.txt').splitlines():
     operations[qid] = dict(expected=expected, requirementIds=refs, note=note,
                            status={'A':'ANSWERABLE','M':'MISSING','P':'PARTIAL'}[quality],
                            gate='HOLD' if held else 'AUDIT_PENDING', reason=reason)
-assert len(operations) == 400
+assert len(operations) == 580
 speed_ids = set()
 review = []
 for packet in bank['sets']:
@@ -454,7 +454,10 @@ parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
 for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending)]:
     buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=list(records[0]), lineterminator='\n')
+    fields = (['questionId', 'revision', 'sha256', 'source', 'url', 'section', 'target',
+               'sameUrlRules', 'sectionCandidates', 'heldCandidates', 'route', 'disposition']
+              if name == 'pending' else list(records[0]))
+    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator='\n')
     writer.writeheader()
     writer.writerows(records)
     path = out / (name + '.csv')

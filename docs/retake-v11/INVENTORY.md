@@ -123,3 +123,8 @@ Compared both Chapter 21 packets with [247 CMR 21](https://www.mass.gov/doc/247-
 
 ### C08.05 · 2026-12-14
 Checked [247 CMR 13](https://www.mass.gov/doc/247-cmr-13-registration-requirements-and-minimal-professional-standards-for-nuclear-pharmacies/download) against both Chapter 13 sets and RT-NUC-01 through 07. Focused notes alone answer 13, partially answer five and miss 22. Kept equipment, bulk, ambiguous duplicate numbering and four unmapped items out of 29 reused examples. Added two original cases. Fixed duplicate order anchor found by static QA and reran browser tests. No USP, independent or exam-date clearance.
+
+### Speed Run reconciliation · 2026-12-14
+The remaining 180 focused-note comparisons (2-b, 6-a through 6-e, 7-a/b, 9-s1-review) add 65 answerable, 32 partial and 83 missing. These are note sufficiency and key traces, not a new legal opinion. All Chapter 7 questions stay held pending authority reconciliation. An empty pending.csv retains its header.
+
+Across all 54 packets, 513 answers can be derived from reviewed legacy notes (including eight combined), 209 are partial and 358 lack needed detail. Of 580 V11 operations comparisons, 204 have a mapping or legal hold and 376 await audit. The original 500 retain their V10 dispositions. A mapped ID alone does not authorize reuse. Distinct IDs linked to items (696) are not a measure of textbook completeness.
