@@ -165,9 +165,12 @@ def legal_dispositions(root, load, rules, findings):
     results = adjudicate(rules, findings, manifest, packets)
     amendments = manifest.get('amendments', [])
     assert len({r['session'] for r in amendments}) == len({r['instance'] for r in amendments}) == len(amendments)
+    votes = []
     for meta in amendments:
-        adjudicate_revisions(results, rules, manifest, meta, load(reviews / meta['review']),
+        packet = load(reviews / meta['review'])
+        adjudicate_revisions(results, rules, manifest, meta, packet,
                              {name: load(reviews / name) for name in meta['inputs']})
+        votes.extend(packet['items'])
     counts = Counter(row['currentLegalStatus'] for row in results.values())
     tracker = load(root / 'progress.json')
     progress = tracker['currentCounts']
@@ -177,5 +180,18 @@ def legal_dispositions(root, load, rules, findings):
     assert progress['legalHolds'] == counts['REVISE'] + counts['HOLD']
     assert progress['independentRuleKeeps'] == counts['INDEPENDENT_KEEP']
     assert progress['independentRulesReviewed'] == sum(bool(row['review']) for row in results.values())
+    audit = tracker['legalReview']
+    assert audit['openIncludingRevisions'] == progress['legalHolds']
+    assert audit['examDate'] == 'HOLD' and audit['formalHoldsCleared'] == 0
+    assert tracker['evidenceCounts']['remainingFormalHolds'] == len(results)
+    assert audit['auditors'] == len(packets)
+    revised = {vote['id'] for vote in votes}
+    assert audit['proposedRevisions'] == len(revised)
+    assert audit['heldRevisions'] == len(revised.intersection(results))
+    assert audit['revisionReview'] == dict(
+        reviews=len(votes), distinctPropositions=len(revised), independentInstances=len(amendments),
+        votes=dict(Counter(v['verdict'] for v in votes)),
+        heldRevisionsCleared=sum(r.get('revisionEditor') == 'KEEP' for r in results.values()),
+        linkedOutsideDenominator=sum(v['id'] not in results for v in votes))
     print('Current rule decisions (no exam-date or release approval)', counts)
     return results
