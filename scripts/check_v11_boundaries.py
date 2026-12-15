@@ -89,6 +89,21 @@ def verify():
         assert not matrix[key]['speedRefs'] and not matrix[key]['originalRefs']
         assert drills['V11-APPLY-'+key]['q'] == item['q']
     assert sum(i['kind']=='Practice decisions' for i in drills.values()) == 24
+    if '--worksheet' not in sys.argv:
+        audit = load(reviews/'independent-six.json')
+        proof = load(root/'progress.json')['legalReview']['candidateAudit']
+        assert proof['reportHash'] == digest(audit)
+        assert proof['instance'] == audit['auditor_instance'] and audit['method']
+        assert proof['publication'] == proof['mock'] == proof['scoring'] == 'EXCLUDED'
+        assert proof['examDate'] == 'HOLD'
+        votes = {i['id']:i for i in audit['items']}
+        assert len(votes) == len(audit['items']) == len(worksheet)
+        for question, prompt in zip(packet['items'], worksheet):
+            vote = votes[prompt['id']]
+            assert vote['hash'] == question['questionHash'] and vote['worksheetHash'] == digest(prompt)
+            assert vote['blindAnswer'] == ''.join(sorted(question['question']['answer']))
+            assert vote['solvable'] == 'YES' and vote['verdict'] == 'KEEP'
+            assert vote['reason'] and vote['sources'] and vote['citation']
     return worksheet
 
 
