@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "이전 복습 표시와 누적 공개 배포 검증",
+  "next": "공개 검증과 C03.05 법령 확인",
   "history": [
     {
       "date": "2026-12-14",
@@ -1642,6 +1642,30 @@
         "site/index.html",
         "site/learn/C03.02.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "53901acf9db1616397e0cc9eec8d43c49675de28",
+      "sha": "fe131dfe713ad8b4f6e21c1e79983d9d49aca629",
+      "action": "이전 버전 표시 분리, 통합 복습 및 동일 설명 연습",
+      "counts": {
+        "practiceFilters": 2,
+        "lessonPractice": 1
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "공개 검증과 C03.05 법령 확인",
+      "evidence": "scripts/verify_v11_rounds.py, site/assets/workshop.mjs",
+      "paths": [
+        "scripts/build_v11.py",
+        "scripts/verify_v11_rounds.py",
+        "site/assets/workshop.mjs",
+        "site/index.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1868,12 +1892,18 @@
     {
       "sha": "9a5463f7548f6bb65f016fb9b2f86d74f95fb525",
       "run": 49437641990,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "53901acf9db1616397e0cc9eec8d43c49675de28",
+      "run": 49438045284,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "262105d35e38ef50c3238c5c229a684d9d6766ca",
+    "site": "fe131dfe713ad8b4f6e21c1e79983d9d49aca629",
     "public": "PENDING"
   },
   "firstBlindPass": {
