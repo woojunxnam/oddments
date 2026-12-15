@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Integrate source-supported worked examples and retain six ambiguous legacy questions outside the reader.",
+  "next": "Audit previously linked explanations and remaining primary-source conflicts. Require separate acceptance before mock or scoring.",
   "history": [
     {
       "date": "2026-12-14",
@@ -2954,6 +2954,47 @@
         "site/learn/C08.04.html",
         "site/learn/C08.05.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "32d5b20ba1d46a67deb2d407c94b61b77ac4f726",
+      "sha": "8a4a919bd1fed1f34ed097e581b066b04be8b43e",
+      "action": "Integrate fourteen verified-path examples and isolate six proposed repairs",
+      "counts": {
+        "links": 2015,
+        "speed": 742,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 225
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Audit previously linked explanations and remaining primary-source conflicts. Require separate acceptance before mock or scoring.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/blind-C01-credit-check.csv",
+        "docs/retake-v11/reviews/blind-C04-return-check.csv",
+        "docs/retake-v11/reviews/original-current-123.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/partial-revisions.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C01.03.json",
+        "docs/retake-v11/units/C04.01.json",
+        "docs/retake-v11/units/C04.07.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C01.03.html",
+        "site/learn/C04.01.html",
+        "site/learn/C04.07.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -2981,7 +3022,7 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 728,
+    "workedExamples": 742,
     "newUnscored": 251,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
@@ -3006,21 +3047,23 @@
     "lexicalComparisonRows": 2259,
     "readerChecks": 3180,
     "integratedLegacyRecall": 138,
-    "integratedSpeed": 728,
-    "unlinkedSpeed": 352,
-    "integratedUnscored": 979,
+    "integratedSpeed": 742,
+    "unlinkedSpeed": 338,
+    "integratedUnscored": 993,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
     "noteOnlyAnswerable": 1074,
     "noteOnlyPartial": 6,
     "noteOnlyMissing": 0,
-    "notInReaderDispositioned": 352,
+    "notInReaderDispositioned": 338,
     "comparisonOnly": 16,
     "originalNoteOnlySupported": 251,
     "baselineGapAuthorLinked": 1437,
     "legacyGapNowAnswerable": 564,
-    "integratedNoteSupported": 728,
-    "candidateOnlySupported": 346
+    "integratedNoteSupported": 742,
+    "candidateOnlySupported": 332,
+    "proposedRepairsExcluded": 6,
+    "exactQuizReturnsVerified": 993
   },
   "exam": {
     "month": "2027-01",
@@ -3380,12 +3423,18 @@
     {
       "sha": "e94769066ce140e27be7876f4e840700e9a7a213",
       "run": 49460701141,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "32d5b20ba1d46a67deb2d407c94b61b77ac4f726",
+      "run": 49461027052,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "ec02cb9831bd305fb726078eaa71cab883e1aa92",
+    "site": "8a4a919bd1fed1f34ed097e581b066b04be8b43e",
     "public": "PENDING",
     "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b"
   },
