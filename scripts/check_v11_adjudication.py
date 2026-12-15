@@ -55,18 +55,22 @@ def main():
             continue
         raise AssertionError(attack)
     print('PASS 9 invalid reviews rejected. Exam date, scoring and mock remain gated.')
+    result = deepcopy(baseline)
     for index, meta in enumerate(manifest.get('amendments', [])):
         review = load(root/'reviews'/meta['review'])
         proposals = {name: load(root/'reviews'/name) for name in meta['inputs']}
-        result = deepcopy(baseline)
+        preceding = deepcopy(result)
         adjudicate_revisions(result, all_rules, manifest, meta, review, proposals)
         assert set(result) == set(baseline)
         for k, row in result.items():
             assert row['reviewerVerdict'] == baseline[k]['reviewerVerdict']
             assert row['examDate'] == 'HOLD' and row['scoring'] == row['mock'] == 'EXCLUDED'
-            if row['currentLegalStatus'] != baseline[k]['currentLegalStatus']:
+            if row['currentLegalStatus'] == 'INDEPENDENT_KEEP' and row['revisionFile']:
                 assert row['revisionVerdict'] == row['revisionEditor'] == 'KEEP'
-        for attack in ('new text', 'old hash', 'new reviewer', 'release'):
+        attacks = ['new text', 'old hash', 'new reviewer', 'release']
+        if any('previousHash' in i for p in proposals.values() for i in p['items']):
+            attacks.append('skip prior rejection')
+        for attack in attacks:
             m, p, rev = deepcopy((manifest, proposals, review))
             altered = m['amendments'][index]
             name = next(iter(p))
@@ -79,15 +83,17 @@ def main():
                 altered['sha256'] = digest(rev)
             elif attack == 'new reviewer':
                 rev['auditor_instance'] += ' changed'
+            elif attack == 'skip prior rejection':
+                preceding = deepcopy(baseline)
             else:
                 p[name]['scoring'] = 'APPROVED'
                 altered['inputs'][name] = digest(p[name])
             try:
-                adjudicate_revisions(deepcopy(baseline), all_rules, m, altered, rev, p)
+                adjudicate_revisions(deepcopy(preceding), all_rules, m, altered, rev, p)
             except AssertionError:
                 continue
             raise AssertionError(attack)
-        print('PASS 4 revision attacks rejected. Original votes preserved.')
+        print(f'PASS {len(attacks)} revision attacks rejected. Original votes preserved.')
 
 
 if __name__ == '__main__':

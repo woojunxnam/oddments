@@ -116,14 +116,23 @@ def adjudicate_revisions(results, rules, manifest, meta, review, proposals):
             continue
         row = results[key]
         assert row['reviewerVerdict'] == 'REVISE' and row['currentLegalStatus'] == 'REVISE'
+        if row.get('revisionHash'):
+            assert row['revisionVerdict'] == 'REVISE' and row['revisionHash'] == draft['previousHash']
+            assert row['revisionReviewHash'] == draft['previousReportHash']
+        else:
+            assert 'previousHash' not in draft and 'previousReportHash' not in draft
         row.update(revisionFile=name, revisionHash=item['hash'], revisionVerdict=item['verdict'],
+                   revisionReviewHash=digest(item), revisionReviewer=meta['instance'],
                    revisionEditor=decisions.get(key, {}).get('decision', ''))
         if accepted:
             row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='REVISED_TEXT_ONLY_EXAM_DATE_RECHECK')
         else:
+            if item['verdict'] == 'HOLD' or row['revisionEditor'] == 'HOLD':
+                row['currentLegalStatus'] = 'HOLD'
             row['nextStep'] = item['remaining'] or decisions[key]['reason']
     for row in results.values():
-        for field in ('revisionFile', 'revisionHash', 'revisionVerdict', 'revisionEditor'):
+        for field in ('revisionFile', 'revisionHash', 'revisionVerdict', 'revisionReviewHash',
+                      'revisionReviewer', 'revisionEditor'):
             row.setdefault(field, '')
 
 
