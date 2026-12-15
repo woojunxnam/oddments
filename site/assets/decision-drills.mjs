@@ -15,9 +15,36 @@ function saved(key) {
   if (temporary.has(key)) return temporary.get(key);
   try { return localStorage.getItem(key); } catch { return null; }
 }
-function keyPoint(text) {
-  const box = el('aside', '', 'decision-point');
-  box.append(el('strong', 'Key decision'), el('mark', text));
+// Mark the existing prose in place. A revised page that no longer matches
+// must never have a rule pasted in from an older packet.
+function emphasize(target, sentence) {
+  const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode;
+    if (!text.parentElement.closest('p:not(.cite)')) continue;
+    const index = text.data.indexOf(sentence);
+    if (index < 0) continue;
+    const selected = text.splitText(index);
+    selected.splitText(sentence.length);
+    const mark = el('mark', '', 'decision-point');
+    selected.replaceWith(mark);
+    mark.append(selected);
+    return true;
+  }
+  return false;
+}
+
+function inlineCheck(topic) {
+  const challenge = topic.items.find(item => item.kind === 'What changes?');
+  const items = challenge ? [challenge] : topic.items.filter(item => item.kind === 'Recall');
+  if (!items.length) return null;
+  const box = el('aside', '', 'apply-rule');
+  box.append(el('strong',challenge ? 'What changes?' : 'Check yourself'));
+  for (const item of items) {
+    const reveal = el('details');
+    reveal.append(el('summary','Show reasoning'),el('p',item.a));
+    box.append(el('p',item.q), reveal);
+  }
   return box;
 }
 function shuffle(list) {
@@ -95,8 +122,11 @@ function mount(host, all) {
         }
       }));
     }
-    solution.append(el('strong','Compare your answer'), answer, keyPoint(r.topic.memory),
-      lesson, el('small',r.topic.cite), controls);
+    const passage = el('details', '', 'drill-passage');
+    const context = el('p',r.topic.context);
+    emphasize(context, r.topic.focus);
+    passage.append(el('summary','See the rule in context'), context, lesson, el('small',r.topic.cite));
+    solution.append(el('strong','Compare your answer'), answer, passage, controls);
     const reveal = action('Show reasoning', () => {
       reveal.replaceWith(solution);
       answer.focus();
@@ -115,6 +145,8 @@ function mount(host, all) {
     tools.replaceChildren();
     if (rows.length > 10) tools.append(action('Quick 10', () => start(shuffle(rows.slice()).slice(0,10))));
     if (cases.length) tools.append(action('Short cases (' + cases.length + ')', () => start(shuffle(cases.slice()))));
+    const variations = rows.filter(x => x.kind === 'What changes?');
+    if (variations.length) tools.append(action('What changes? (' + variations.length + ')', () => start(shuffle(variations))));
     tools.append(action('Practice all (' + rows.length + ')', () => start(shuffle(rows.slice()))), revisit);
     update();
   }
@@ -148,7 +180,6 @@ async function install() {
     panel.id = 'decision-practice';
     panel.append(el('h2','Test yourself · ' + id),
       el('p','Study Preview · Try without notes, compare the reasoning, then flag any gaps. Self-review only. Typed answers are not saved.'));
-    const table = reader.querySelector('#memorize');
     const launch = el('div','','drill-tools');
     const jump = el('a','Practice first ↓');
     jump.href = '#decision-practice';
@@ -160,13 +191,11 @@ async function install() {
     toggle.setAttribute('aria-pressed','true');
     launch.append(jump, toggle);
     reader.querySelector('nav a[href="#memorize"]').closest('nav').after(launch);
-    for (const row of table.querySelectorAll('tbody tr')) {
-      const anchor = row.querySelector('a').hash.slice(1);
-      const topic = packet[id][anchor];
+    for (const [anchor, topic] of Object.entries(packet[id])) {
       const target = document.getElementById(anchor);
-      if (topic && target && row.querySelector('td').textContent.trim() === topic.memory.trim()) {
-        target.querySelector('h2').after(keyPoint(topic.memory));
-      }
+      if (!target || !emphasize(target,topic.focus)) continue;
+      const check = inlineCheck(topic);
+      if (check) target.append(check);
     }
     (reader.querySelector('#cases') || reader.querySelector('#quiz')).after(panel);
     if (location.hash === '#decision-practice') panel.scrollIntoView({behavior:'instant'});

@@ -21,10 +21,15 @@
 .reader #answer button{margin-top:.5rem}.reader .back,.reader .cite{font-size:.94rem}
 .reader :focus-visible,.course :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-.decision-point{margin:.85rem 0 1rem;border-inline-start:4px solid #db9a24;padding:.3rem .85rem;line-height:1.65}
-.decision-point strong{display:block;font-size:.79rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.22rem}
-.decision-point mark{color:#392907;background:#ffedab;padding:.1em .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hide-decisions section:not(.drill)>.decision-point{display:none}
+.course mark.decision-point{color:#332600;background:#ffec9f;padding:.06em .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.course.hide-decisions mark.decision-point{color:inherit;background:none;padding:0}
+.course .apply-rule{margin:1rem 0;padding:.85rem 1rem .5rem;border-left:.25rem solid #4481bd;background:#eef6ff;color:#163960;border-radius:0 .65rem .65rem 0}
+.course .apply-rule>strong{font-size:.84rem;text-transform:uppercase;letter-spacing:.05em}
+.course .apply-rule p{margin:.35rem 0 .65rem}
+.course .apply-rule summary,.course .drill-passage summary{font-size:.97rem;padding:.55rem 0}
+.course .apply-rule details[open] summary{padding-bottom:.22rem}
+.course .apply-rule details p{padding-top:.25rem}
+.course .drill-passage{margin:1rem 0}
 .course .drill{margin:1.1rem 0;padding:1.05rem;border:1px solid var(--om-border,#a3bbd9);border-radius:.85rem;overflow-wrap:anywhere}
 .drill-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.85rem 0}
 .course .drill-tools button,.course .drill button{font:inherit;font-weight:650;color:#174579;background:#edf5ff;border:1px solid #94b8df;cursor:pointer;padding:.6rem .88rem;min-height:44px;border-radius:.65rem;margin:.12rem}

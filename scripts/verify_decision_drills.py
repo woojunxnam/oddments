@@ -39,6 +39,7 @@ def verify(base):
                 expect(deck.locator('.drill-solution')).to_have_count(0)
                 deck.locator('textarea').fill('synthetic answer only')
                 deck.get_by_text('Show reasoning').click()
+                deck.get_by_text('See the rule in context').click()
                 link = deck.locator('.drill-solution a')
                 assert link.get_attribute('href').startswith(base+'learn/'+chapter)
                 assert deck.locator('mark').inner_text()
@@ -74,13 +75,29 @@ def verify(base):
         for j,(uid,topics) in enumerate(data.items()):
             p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
             p.goto(base+'learn/'+uid+'.html')
-            expect(p.locator('section > .decision-point mark')).to_have_count(len(topics))
+            marks = p.locator('section > p mark.decision-point')
+            expect(marks).to_have_count(len(topics))
+            actual = marks.evaluate_all('''nodes=>nodes.map(m=>[
+                m.closest("section").id, m.textContent, m.parentElement.textContent
+            ])''')
+            for anchor, selected, paragraph in actual:
+                assert selected == topics[anchor]['focus'] and paragraph == topics[anchor]['context'], (uid,anchor)
+            assert not p.locator('aside.decision-point').count()
+            variant, = [i for t in topics.values() for i in t['items'] if i['kind']=='What changes?']
+            box = p.locator('aside.apply-rule').filter(has_text=variant['q'])
+            expect(box.locator('details p')).to_be_hidden()
+            box.locator('summary').press('Enter')
+            expect(box.locator('details p')).to_have_text(variant['a'])
             p.get_by_text('Hide highlights',exact=True).click()
-            expect(p.locator('section > .decision-point').first).to_be_hidden()
+            expect(marks.first).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
+            expect(marks.first).to_be_visible()
             p.get_by_text('Show highlights',exact=True).click()
             p.get_by_text('Practice first ↓',exact=True).click()
-            host.get_by_text('Practice all',exact=False).click()
+            host.get_by_role('button',name='What changes?').click()
+            expect(host.locator('.drill-question')).to_have_text(variant['q'])
             host.get_by_text('Show reasoning').click()
+            host.get_by_text('See the rule in context').click()
+            expect(host.locator('mark')).to_be_visible()
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),uid
             assert host.locator('.drill-solution a').get_attribute('href').startswith(base+'learn/'+uid+'.html#'), (uid, p.url, host.locator('.drill-solution a').get_attribute('href'))
         print('PASS 60 unit drills, highlights and viewport widths',sum(map(len,data.values())))

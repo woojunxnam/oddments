@@ -173,8 +173,9 @@ for chapter in chapters:
     checks = [i for uid, topics in drills.items() if uid.startswith(cid)
               for topic in topics.values() for i in topic['items']]
     n_cases = sum(i['kind'] == 'Case' for i in checks)
+    n_variants = sum(i['kind'] == 'What changes?' for i in checks)
     control = (f'<div class="drill" data-drill="{cid}"><strong>Test yourself · {cid}</strong>'
-               f'<p>{n_cases} new short cases + {len(checks)-n_cases} recall prompts · Unscored Study Preview</p>'
+               f'<p>{n_cases} short cases · {n_variants} decision checks · {len(checks)-n_cases-n_variants} recall prompts · Unscored Study Preview</p>'
                f'<a href="learn/{chapter["units"][0]["id"]}.html#quiz">Open first unit quiz</a></div>')
     practice += control
     toc += control

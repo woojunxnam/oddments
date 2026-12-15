@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from v11_focus import select_focus
 
 
 def build_drills(load, emit):
@@ -27,6 +28,8 @@ def build_drills(load, emit):
     proposals = load(root/'reviews/decision-drills.json')
     assert proposals['mock'] == proposals['scoring'] == 'EXCLUDED'
     assert proposals['status'] == 'AUDIT_PENDING'
+    contrasts = load(root/'reviews/decision-contrasts.json')
+    assert contrasts.keys() == units.keys()
     seen, prompts = set(), set()
     packet = {}
 
@@ -50,10 +53,19 @@ def build_drills(load, emit):
             refs = row['ruleRefs'].split('|')
             if not set(refs) <= checked:
                 continue
+            comparison = contrasts[uid] if contrasts[uid]['anchor'] == anchor else None
+            focus = select_focus(s, comparison)
+            assert focus != s['memory'] and (focus in s['intro'] or focus in s['detail'])
             packet[uid][anchor] = dict(hash=row['sha256'], title=s['title'], cite=s['citation'],
-                                      memory=s['memory'], items=[])
+                                      focus=focus, context=s['intro'] if focus in s['intro'] else s['detail'],
+                                      items=[])
+            if comparison:
+                assert comparison['sourceHash'] == row['sha256'] and comparison['citation'] == s['citation']
+                add(uid, anchor, 'V11-CONTRAST-'+uid, comparison['q'], comparison['a'], 'What changes?')
             for key, q, a in s.get('recall', []):
                 add(uid, anchor, key, q, a, 'Recall')
+    assert sum(i['kind'] == 'What changes?' for topics in packet.values()
+               for topic in topics.values() for i in topic['items']) == len(units)
     for item in proposals['items']:
         add(item['unit'], item['anchor'], item['id'], item['q'], item['a'], 'Case')
     assert len(packet) == 60 and all(any(s['items'] for s in x.values()) for x in packet.values())
