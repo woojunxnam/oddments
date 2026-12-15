@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "7e2c99d 공개 검증과 C01 추가 보강",
+  "next": "C01의 남은 설명과 기존 문제 연결, 보류 사유 검토 및 최신 배포 확인",
   "history": [
     {
       "date": "2026-12-14",
@@ -1904,7 +1904,8 @@
       "checks": {
         "local": "PASS",
         "browser": "PASS",
-        "independent": "PENDING"
+        "independent": "PENDING",
+        "sourceRetrieval": "65/66. VAERS table returned 403."
       },
       "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
       "next": "7e2c99d 공개 검증과 C01 추가 보강",
@@ -1923,6 +1924,33 @@
         "scripts/check_v11_hold_sources.py",
         "scripts/verify_v11_rounds.py",
         "site/learn/C03.03.html"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "ff7e3977d0227f962c5bcfd6a78f4295b77b14a3",
+      "sha": "8dae1ad39feae6e539d6a7cf02d9bc490dccf975",
+      "action": "기준일 1,453개 대조와 현재 신규 165개 해시·본문 검토",
+      "counts": {
+        "originalsRechecked": 165,
+        "legacyRechecked": 1080,
+        "baselineReconciled": 1453
+      },
+      "checks": {
+        "hashCheck": "PASS",
+        "baseline": "PASS",
+        "public7e2c99d": "PASS_60",
+        "independent": "PENDING",
+        "publicRounds": "PASS 158 on 7e2c99d"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C01의 남은 설명과 기존 문제 연결, 보류 사유 검토 및 최신 배포 확인",
+      "evidence": "scripts/audit_v11_solvability.py --check-baseline --check-originals, reviews/original-current-*.csv, scripts/verify_v11_release.py",
+      "paths": [
+        "docs/retake-v11/reviews/original-current-123.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "scripts/audit_v11_solvability.py"
       ]
     }
   ],
@@ -1985,7 +2013,12 @@
     "noteOnlyPartial": 52,
     "noteOnlyMissing": 420,
     "notInReaderDispositioned": 646,
-    "comparisonOnly": 5
+    "comparisonOnly": 5,
+    "originalNoteOnlySupported": 165,
+    "baselineGapAuthorLinked": 234,
+    "legacyGapNowAnswerable": 278,
+    "integratedNoteSupported": 434,
+    "candidateOnlySupported": 174
   },
   "exam": {
     "month": "2027-01",
@@ -2175,8 +2208,10 @@
     {
       "sha": "7e2c99d9ff8522b2363d92b296d3a6dea838dcec",
       "run": 49439177519,
-      "public": "PENDING",
-      "ci": "IN_PROGRESS"
+      "public": "PASS 60 readers, hub and five assets, navigation, recall, quiz, 158 cases, chapter and mixed rounds, lesson targeting, prior revision isolation and review flags",
+      "ci": "IN_PROGRESS",
+      "integratedSpeed": 418,
+      "newUnscored": 158
     },
     {
       "sha": "4dfadf891c001f3f01df19108dc25289fd4135ec",
@@ -2199,13 +2234,21 @@
     {
       "sha": "9714d89b82814ea11f8b189c1c2d23ad4ed841ee",
       "run": 49441041023,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "a0ce6689c054613a628f32a88221b3fd3dbce82c",
+      "run": 49441672653,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
     "site": "103d09dc5eebb07697f2e6459a6f13a112ac58e8",
-    "public": "PENDING"
+    "run": 49441672653,
+    "public": "PENDING",
+    "lastVerifiedPublic": "7e2c99d9ff8522b2363d92b296d3a6dea838dcec"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -2223,5 +2266,19 @@
     "retrievedOnly": 65,
     "failed": "MA10-R-001464 VAERS table HTTP 403",
     "release": false
+  },
+  "evidenceCounts": {
+    "before": {
+      "MISSING": 203,
+      "PARTIAL": 22,
+      "DUPLICATED": 10,
+      "EXPLAINED": 4
+    },
+    "after": {
+      "AUTHOR_LINKED": 234,
+      "COMPARISON_ONLY": 5
+    },
+    "priorLinkedUnauditedInThisPass": 562,
+    "originals": "Evidence recheck only. Never counted as scored or mock accepted."
   }
 }
