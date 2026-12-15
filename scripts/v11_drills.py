@@ -81,6 +81,20 @@ def build_drills(load, emit):
         assert all(extra.values()) and extra['yes'] != extra['no']
         assert extra['url'].startswith(('https://www.ecfr.gov/', 'https://malegislature.gov/'))
         item.update(extra, revision=digest(case)[:16])
+    numbers = load(root/'reviews/decision-numbers.json')
+    assert numbers['mock'] == numbers['scoring'] == 'EXCLUDED' and numbers['status'] == 'AUDIT_PENDING'
+    for case in numbers['items']:
+        uid, anchor = case['unit'], case['anchor']
+        topic = packet[uid][anchor]
+        assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
+        if 'related' in case:
+            assert packet[uid][case['related']]['hash'] == case['relatedHash']
+        assert len(case['compare']) == 2 and all(len(pair) == 2 and all(pair) for pair in case['compare'])
+        assert case['sources'] and all(url.startswith(('https://www.ecfr.gov/', 'https://malegislature.gov/',
+                                                       'https://www.mass.gov/')) for url in case['sources'].values())
+        add(uid, anchor, f'V11-NUM-{uid}-{anchor}', case['q'], case['a'], 'Numbers & deadlines')
+        topic['items'][-1].update(compare=case['compare'], sources=case['sources'],
+                                  related=case.get('related'), revision=digest(case)[:16])
     assert len(packet) == 60 and all(any(s['items'] for s in x.values()) for x in packet.values())
     emit('site/assets/decision-drills.json', json.dumps(packet, ensure_ascii=False, indent=2)+'\n')
     return packet

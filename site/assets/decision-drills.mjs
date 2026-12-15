@@ -59,6 +59,24 @@ function trapChoices(item, onReveal) {
   return box;
 }
 
+function numberGuide(item, uid) {
+  const guide = el('div','','number-guide');
+  const pairs = el('dl');
+  for (const [name,rule] of item.compare) pairs.append(el('dt',name),el('dd',rule));
+  guide.append(pairs);
+  function reference(label, url) {
+    const link = el('a',label+' ↗');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    guide.append(link);
+  }
+  if (item.related) reference('Compare the related lesson',
+    new URL('../learn/'+uid+'.html#'+item.related, import.meta.url));
+  for (const [label,url] of Object.entries(item.sources)) reference(label,url);
+  return guide;
+}
+
 function inlineCheck(topic) {
   const challenge = topic.items.find(item => item.kind === 'What changes?');
   const items = challenge ? [challenge] : topic.items.filter(item => item.kind === 'Recall');
@@ -151,7 +169,9 @@ function mount(host, all) {
     const context = el('p',r.topic.context);
     emphasize(context, r.topic.focus);
     passage.append(el('summary','See the rule in context'), context, lesson, el('small',r.topic.cite));
-    solution.append(el('strong','Compare your answer'), answer, passage, controls);
+    solution.append(el('strong','Compare your answer'), answer);
+    if (r.compare) solution.append(numberGuide(r,r.unit));
+    solution.append(passage, controls);
     const reveal = action('Show reasoning', () => {
       reveal.replaceWith(solution);
       answer.focus();
@@ -174,6 +194,8 @@ function mount(host, all) {
     tools.replaceChildren();
     const traps = rows.filter(x => x.kind === 'Find the trap');
     if (traps.length) tools.append(action('Find the trap (' + traps.length + ')', () => start(shuffle(traps))));
+    const numbers = rows.filter(x => x.compare);
+    if (numbers.length) tools.append(action('Numbers & deadlines (' + numbers.length + ')', () => start(shuffle(numbers))));
     if (rows.length > 10) tools.append(action('Quick 10', () => start(shuffle(rows.slice()).slice(0,10))));
     if (cases.length) tools.append(action('Short cases (' + cases.length + ')', () => start(shuffle(cases.slice()))));
     const variations = rows.filter(x => x.kind === 'What changes?');
@@ -227,6 +249,14 @@ async function install() {
       if (!target || !emphasize(target,topic.focus)) continue;
       const check = inlineCheck(topic);
       if (check) target.append(check);
+      const number = topic.items.find(item => item.compare);
+      if (number) {
+        const exercise = el('aside','','apply-rule number-inline');
+        const reveal = el('details');
+        reveal.append(el('summary','Show the calculation and compare'),el('p',number.a),numberGuide(number,id));
+        exercise.append(el('strong','Numbers & deadlines · Unscored'),el('p',number.q),reveal);
+        target.append(exercise);
+      }
       const trap = topic.items.find(item => item.kind === 'Find the trap');
       if (trap) {
         const exercise = el('aside','','apply-rule trap-inline');

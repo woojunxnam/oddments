@@ -3161,7 +3161,30 @@
       "cite": "21 CFR 1306.22(a) · 247 CMR 9.04(13)",
       "focus": "For federal Schedule III and IV prescriptions, no initial fill or refill is allowed more than six months after issue.",
       "context": "For federal Schedule III and IV prescriptions, no initial fill or refill is allowed more than six months after issue. An authorized prescription can have at most five refills. The original dispensing is separate from the refill count. Massachusetts applies both ceilings to Schedule V as well.",
-      "items": []
+      "items": [
+        {
+          "id": "V11-NUM-C04.01-limits",
+          "q": "A Massachusetts Schedule V prescription authorizes five refills. Four months after issue, the record shows five dispensings including the original. Does the next dispensing exceed either ceiling?",
+          "a": "No. Subtract the original from the five dispensings. Four refills have been used, so the next would be refill five. Four months is within the time limit. Check all other conditions separately.",
+          "kind": "Numbers & deadlines",
+          "revision": "493b14d3ca4ca4d6",
+          "compare": [
+            [
+              "Federal III–IV",
+              "Count up to five authorized refills after the original. The six months run from issue, even for a late first fill."
+            ],
+            [
+              "Massachusetts V",
+              "The state applies both ceilings to V. A sixth refill fails even if it is requested in the first month."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1306.22": "https://www.ecfr.gov/current/title-21/section-1306.22",
+            "247 CMR 9.04(13) · p. 4": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+          },
+          "related": null
+        }
+      ]
     },
     "additional": {
       "hash": "31ec2cc06065e56420c94d4de81e7a508a40c29cc61c0ed2e5164bdbaa9e7641",
@@ -3326,6 +3349,27 @@
           "follow": "Would notification alone permit supplying the balance at hour 90?",
           "answer": "No. Beyond 72 hours from the first partial fill, further supply under this route requires a new prescription.",
           "url": "https://www.ecfr.gov/current/title-21/section-1306.13"
+        },
+        {
+          "id": "V11-NUM-C04.02-shortage",
+          "q": "A written Schedule II prescription was partially filled for shortage at 6 p.m. Wednesday. Stock arrives Saturday at 5 p.m., but dispensing cannot occur until Sunday morning. Does the Saturday delivery preserve the balance under the federal shortage rule?",
+          "a": "No. Saturday at 6 p.m. is hour 72. The stock arrived at hour 71, but the balance cannot be supplied within the window. Notify the prescriber. Further supply after the deadline requires a new prescription.",
+          "kind": "Numbers & deadlines",
+          "revision": "474aa2409336a8af",
+          "compare": [
+            [
+              "Start event",
+              "Use the first partial dispensing on Wednesday evening. Count elapsed hours, including the weekend."
+            ],
+            [
+              "Completion event",
+              "Receiving stock does not fill the remaining portion. Check when the pharmacy can actually supply the balance."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1306.13": "https://www.ecfr.gov/current/title-21/section-1306.13"
+          },
+          "related": null
         }
       ]
     },
@@ -3355,6 +3399,27 @@
           "follow": "Would a call from a sibling with no such designation qualify solely because of kinship?",
           "answer": "No. For an adult representative the federal rule identifies a caregiver named in a medical power of attorney.",
           "url": "https://www.ecfr.gov/current/title-21/section-1306.13"
+        },
+        {
+          "id": "V11-NUM-C04.02-request",
+          "q": "A practitioner requests Schedule II partial fills of no more than 12 tablets each on an order for 30. The patient has received 12 and 10. Can the next request for 10 fit the federal quantity limits?",
+          "a": "No. Only eight tablets remain. A request for ten passes the individual limit but would bring the total to 32. Eight is the ceiling here if all other federal and state conditions are met.",
+          "kind": "Numbers & deadlines",
+          "revision": "d4f85d5b6c28b093",
+          "compare": [
+            [
+              "Each portion",
+              "The prescriber’s limit applies to a single supply. A patient cannot raise it by asking."
+            ],
+            [
+              "All portions together",
+              "Subtract every prior portion from the written quantity. Use the smaller of the remaining balance and the per-portion limit."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1306.13": "https://www.ecfr.gov/current/title-21/section-1306.13"
+          },
+          "related": null
         }
       ]
     },
@@ -5787,6 +5852,27 @@
           "a": "No. The original order date controls.",
           "kind": "Recall",
           "revision": "a264037ef905ed33"
+        },
+        {
+          "id": "V11-NUM-C06.02-csos-receive",
+          "q": "A supplier plans a second electronic Schedule II shipment three months after execution. Compare a community pharmacy order with qualifying Defense Supply Center procurement for a US armed services establishment. Can either fit the federal time limit?",
+          "a": "Only the qualifying defense order can fit. Three months exceeds the ordinary 60 days but falls within the special six months. A prior shipment does not start a fresh period.",
+          "kind": "Numbers & deadlines",
+          "revision": "57b5fa9ab71dca13",
+          "compare": [
+            [
+              "Ordinary order",
+              "Count 60 days from execution by the purchaser. An unfilled balance does not extend validity."
+            ],
+            [
+              "Special procurement",
+              "For designated qualifying defense shipments, count up to six months from the order date. A routine pharmacy order does not qualify."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1305.22": "https://www.ecfr.gov/current/title-21/section-1305.22"
+          },
+          "related": null
         }
       ]
     },
@@ -6317,6 +6403,27 @@
           "a": "No. Each involved pharmacist signs each day under that alternative.",
           "kind": "Recall",
           "revision": "2caaa2aafb49c509"
+        },
+        {
+          "id": "V11-NUM-C06.04-refill-evidence",
+          "q": "A pharmacy uses the daily printout method for computerized Schedule IV refills. It receives the daily sheet after 60 hours. The central system also needs 60 hours to send a requested history. Which timing test fails?",
+          "a": "The central system fails. Sixty hours fits the 72-hour daily printout window but exceeds the 48-hour transmission capability by 12 hours. Timely delivery alone does not verify the daily sheet.",
+          "kind": "Numbers & deadlines",
+          "revision": "0164d8962ba89e8d",
+          "compare": [
+            [
+              "Daily dispensing sheet",
+              "Provide it within 72 hours of dispensing. Each participating pharmacist verifies, dates and signs. A separate daily attestation method also exists."
+            ],
+            [
+              "Requested refill history",
+              "The central location must be able to send this printout to the pharmacy within 48 hours. Identify the document before choosing a clock."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1306.22": "https://www.ecfr.gov/current/title-21/section-1306.22"
+          },
+          "related": null
         }
       ]
     },
@@ -6700,6 +6807,27 @@
           "follow": "What if the manager intends to file Form 106 on day 20 and skips the initial notice?",
           "answer": "The initial written notice is separately due within one business day of discovery. A day-20 filing cannot cure that omission.",
           "url": "https://www.ecfr.gov/current/title-21/section-1301.76"
+        },
+        {
+          "id": "V11-NUM-C06.06-clocks",
+          "q": "A confirmed controlled drug theft is discovered on Monday. The pharmacy sends written DEA notice on Wednesday, the second business day after discovery, and files a complete electronic Form 106 on day 30. Which step was late?",
+          "a": "The written notice was late. Filing Form 106 on day 30 satisfies its own time limit but cannot repair the missed first deadline. Both periods start at discovery.",
+          "kind": "Numbers & deadlines",
+          "revision": "29b74af937b5a7f1",
+          "compare": [
+            [
+              "Local DEA Field Division Office",
+              "Send written notice within one business day of discovery of theft or significant loss."
+            ],
+            [
+              "DEA Form 106",
+              "File the complete, accurate form through the secure DEA application within 45 days of discovery. Do not add the notice period."
+            ]
+          ],
+          "sources": {
+            "21 CFR 1301.76": "https://www.ecfr.gov/current/title-21/section-1301.76"
+          },
+          "related": null
         }
       ]
     },
@@ -8539,6 +8667,28 @@
           "a": "The quorum is met but the action requires three affirmative votes.",
           "kind": "Recall",
           "revision": "007cc9acc2ee7339"
+        },
+        {
+          "id": "V11-NUM-C07.08-permit-hearing",
+          "q": "Four Board members attend an ordinary Massachusetts §40 permit revocation hearing. Two vote in favor, one opposes and one abstains. Is the attendance sufficient, and does the revocation pass?",
+          "a": "Attendance is sufficient. Revocation fails because only two members voted yes. An abstention adds no affirmative vote, even if more members voted yes than no.",
+          "kind": "Numbers & deadlines",
+          "revision": "d0bf53e8d2a48aab",
+          "compare": [
+            [
+              "Attendance",
+              "Three members form a quorum, the minimum attendance needed for this hearing."
+            ],
+            [
+              "Decision",
+              "At least three affirmative votes are needed for suspension or revocation under §40. Count actual yes votes."
+            ]
+          ],
+          "sources": {
+            "MGL c.112 §40": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section40",
+            "MGL c.112 §42A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section42A"
+          },
+          "related": null
         }
       ]
     },
@@ -8568,6 +8718,28 @@
           "follow": "If two violations were corrected on time and one lasted two extra days, what changes?",
           "answer": "Only one violation contributes overdue days. The continuing ceiling falls to $2,000.",
           "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section42D"
+        },
+        {
+          "id": "V11-NUM-C07.08-civil-assessment",
+          "q": "Counsel proposes sending a written hearing request on the twelfth business day after a Massachusetts §42D civil assessment. Has the seven-day hearing rule already cut off the request?",
+          "a": "No. A written request on business day 12 is within the 15-business-day period. The seven-day duty concerns the Board after qualifying summary action. It does not shorten this request period.",
+          "kind": "Numbers & deadlines",
+          "revision": "2e21e2bc5a43416c",
+          "compare": [
+            [
+              "Civil assessment · §42D(c)",
+              "The licensee requests a hearing in writing within 15 business days of assessment."
+            ],
+            [
+              "Summary action · §42A",
+              "After qualifying summary suspension or refusal to renew, the Board must offer a hearing opportunity within seven days of action."
+            ]
+          ],
+          "sources": {
+            "MGL c.112 §42D": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section42D",
+            "MGL c.112 §42A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section42A"
+          },
+          "related": "permit-hearing"
         }
       ]
     },
@@ -9110,6 +9282,27 @@
           "a": "No. Write immediately and use the specific patient-name procedure.",
           "kind": "Recall",
           "revision": "4b72a48664c66801"
+        },
+        {
+          "id": "V11-NUM-C08.05-nuclear-order",
+          "q": "A nuclear pharmacy receives an order Monday at 8 a.m. without the patient’s name and dispenses Tuesday at noon. The name is determined and recorded Friday at 10 a.m. Does that meet the Massachusetts §39B naming deadline?",
+          "a": "Yes for the name alone. From Tuesday noon to Friday noon is 72 hours. Recording at 10 a.m. takes 70 hours. Counting from receipt would give a different and incorrect result.",
+          "kind": "Numbers & deadlines",
+          "revision": "61a7509d01dba9e6",
+          "compare": [
+            [
+              "At receipt",
+              "Identify whether the patient’s name is unknown when the order arrives. The exception concerns that missing information."
+            ],
+            [
+              "At dispensing",
+              "For this exception the nuclear pharmacist has up to 72 hours after dispensing to determine and record the name. Other order duties still apply."
+            ]
+          ],
+          "sources": {
+            "MGL c.112 §39B": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39B"
+          },
+          "related": null
         }
       ]
     },
@@ -9531,6 +9724,27 @@
           "a": "No. The restriction reaches sterile distribution in either direction.",
           "kind": "Recall",
           "revision": "bc4bdb17beeb0239"
+        },
+        {
+          "id": "V11-NUM-C08.08-outsourcing-entry",
+          "q": "Two §503B facilities apply in Massachusetts. Each has a qualifying FDA inspection from 25 months before application and meets the other entry criteria. One is resident and one nonresident. Who may qualify for the statutory provisional route?",
+          "a": "Only the resident applicant may qualify. Both inspections fall outside the preceding two years. Registration is discretionary. The resident cannot distribute sterile preparations even locally until the required inspection.",
+          "kind": "Numbers & deadlines",
+          "revision": "55671600dc7784a2",
+          "compare": [
+            [
+              "Resident · §36E(b)",
+              "With current FDA registration and the required controlled substance application and eligibility, provisional compounding may be allowed while awaiting inspection."
+            ],
+            [
+              "Nonresident · §36E(c)",
+              "The same two-year inspection test applies. This subsection supplies no matching provisional exception."
+            ]
+          ],
+          "sources": {
+            "MGL c.112 §36E": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36E"
+          },
+          "related": null
         }
       ]
     },
