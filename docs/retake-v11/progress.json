@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "공개 검증과 C03.05 법령 확인",
+  "next": "C03.03 남은 보완 및 배포 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1666,6 +1666,39 @@
         "site/assets/workshop.mjs",
         "site/index.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7b48e024d38823fe4e3026adeb7aecb4ba755321",
+      "sha": "329fa23d33cb1fb13cd63518214f9ac21694c21b",
+      "action": "C03.05 PMP, 지시서, 원격처방 경로 분리",
+      "counts": {
+        "enhancedUnits": 1,
+        "originals": 3,
+        "newlyLinked": 20,
+        "newRecall": 7
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C03.03 남은 보완 및 배포 검증",
+      "evidence": "reviews/C03-source-checks-c.json, scripts/verify_v11_transition.py",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C03-gap-resolution.csv",
+        "docs/retake-v11/reviews/C03-source-checks-c.json",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/units/C03.05.json",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C03.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1694,7 +1727,7 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 152,
+    "newUnscored": 155,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -1707,22 +1740,22 @@
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 105,
+    "newRecall": 112,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 305,
+    "lessonSections": 312,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 1306,
-    "linkedWithoutSpeedOrDraft": 264,
-    "sourceCheckedWithLessonLink": 709,
+    "sourceCheckedWithoutLessonLink": 1286,
+    "linkedWithoutSpeedOrDraft": 281,
+    "sourceCheckedWithLessonLink": 729,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1368,
-    "readerChecks": 2657,
+    "lexicalComparisonRows": 1395,
+    "readerChecks": 2667,
     "integratedLegacyRecall": 138,
     "integratedSpeed": 418,
     "unlinkedSpeed": 662,
-    "integratedUnscored": 570,
+    "integratedUnscored": 573,
     "teachingComplete": 0,
-    "baselineGapReviewed": 147,
+    "baselineGapReviewed": 167,
     "noteOnlyAnswerable": 592,
     "noteOnlyPartial": 65,
     "noteOnlyMissing": 423,
@@ -1898,12 +1931,18 @@
     {
       "sha": "53901acf9db1616397e0cc9eec8d43c49675de28",
       "run": 49438045284,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "7b48e024d38823fe4e3026adeb7aecb4ba755321",
+      "run": 49438266326,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "fe131dfe713ad8b4f6e21c1e79983d9d49aca629",
+    "site": "329fa23d33cb1fb13cd63518214f9ac21694c21b",
     "public": "PENDING"
   },
   "firstBlindPass": {
