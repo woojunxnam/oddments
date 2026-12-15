@@ -56,6 +56,18 @@ def verify(public):
         expect(p.locator('#score')).to_have_text('119 / 120 correct')
         assert p.evaluate("localStorage.getItem('oddments.mpje.retake.mock-a.v1')") == 'unchanged'
         assert p.locator('#review details a:first-of-type').evaluate_all('(a)=>a.map(x=>x.getAttribute("href"))') == [x[2] for x in manifest]
+        # Review-only study paths must not alter the primary manifest or scoring.
+        extra = p.locator('#review details').evaluate_all("""rows => rows.map(row =>
+            [...row.querySelectorAll('a[href^="learn/"]')].slice(1).map(a=>a.getAttribute('href')))""")
+        links = {q: urls for (q, _, _), urls in zip(manifest, extra) if urls}
+        assert len(links) == 11 and sum(map(len, links.values())) == 13
+        assert links['MA-Q-0024'] == ['learn/C03.02.html#supply']
+        assert links['MA-Q-0120'] == ['learn/C04.03.html#six', 'learn/C04.03.html#certified']
+        for urls in links.values():
+            for url in urls:
+                page, anchor = url.split('#')
+                assert f'id="{anchor}"' in (Path('site') / page).read_text(encoding='utf8'), url
+        print('PASS 13 extra review links for 11 cases')
         p.check('#priority')
         expect(p.locator('#review details:visible')).to_have_count(2)
         p.locator('#review summary').first.click()

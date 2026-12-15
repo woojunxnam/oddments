@@ -6,6 +6,22 @@ const form = document.querySelector('form');
 const usable = MpjeSessions.isReleaseUsable;
 const element = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const link = (url, text) => Object.assign(element('a', text), {href:url});
+// Review aids only. Keep the scored manifest and saved attempts stable.
+const followUp = new Map([
+  ['MA-Q-0019', [['C04.03#integrity', 'Keep the electronic prescription intact']]],
+  ['MA-Q-0021', [['C04.02#state', 'Find the deadline for the remainder']]],
+  ['MA-Q-0024', [['C03.02#supply', 'Compare opioid use disorder treatment with other supply limits']]],
+  ['MA-Q-0092', [['C04.04#supervision', 'Compare supervised administration and take-home use'],
+                 ['C04.04#guide-request', 'Check an individual withholding direction']]],
+  ['MA-Q-0094', [['C04.02#state', 'Contrast a patient request with a stock shortage']]],
+  ['MA-Q-0120', [['C04.03#six', 'Check Schedule VI refill authority'],
+                 ['C04.03#certified', 'Check who may handle the transfer']]],
+  ['MA-Q-0158', [['C04.01#authority', 'Separate prescription validity from the earliest fill date']]],
+  ['MA-Q-0160', [['C04.01#authority', 'Check Massachusetts validity separately']]],
+  ['MA-Q-0169', [['C04.05#single', 'Compare single-drug packaging']]],
+  ['MA-Q-0403', [['C04.04#supervision', 'Compare a take-home pickup with clinic administration']]],
+  ['MA-Q-0427', [['C04.07#recall-check', 'Trace a product after return to stock']]]
+]);
 let packet, state, timer, storage = true;
 function check(ok) {
   if (!ok) throw Error('This edition requires review. No substitute questions will be loaded.');
@@ -129,8 +145,12 @@ function review() {
       const status = q.answer.includes(o.id) ? 'Correct' : 'Incorrect';
       row.append(element('strong',o.label+'. '+o.text+' — '+status+picked),element('p',o.rationale));
     }
-    row.append(element('p',rule.text),link(rule.guide,'Related Learn section'),
-      element('p',q.id+' · Original legal review '+rule.date));
+    row.append(element('p',rule.text),link(rule.guide,'Related Learn section'));
+    for (const [target, label] of followUp.get(q.id) || []) {
+      const [unit, anchor] = target.split('#');
+      row.append(document.createElement('br'), link('learn/'+unit+'.html#'+anchor, label));
+    }
+    row.append(element('p',q.id+' · Original legal review '+rule.date));
     for (const s of rule.sources) {
       if (/^https?:\/\//.test(s.url)) row.append(link(s.url,s.name+' '+(s.section || '')),document.createElement('br'));
     }
