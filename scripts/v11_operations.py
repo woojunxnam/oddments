@@ -19,6 +19,7 @@ def build_operations(chapters, cards, load, emit):
     bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
     # Bind reviewed legacy traces to the exact original sets and option keys.
     for set_id, digest, file in (
+        ('ma247-8-a', 'ac8f2a30fadb6fd35753ce011b2b8c7aa66987e1c3b77b596777f46e800015e5', 'ma247-8-a-e-trace'),
         ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
         ('ma247-9-17', '972d550550f492e74fd91673cc516833c611477d0cf43dfb4e4a602754db4bca', 'ma247-9-17-18-trace'),
         ('ma247-9-18', '4cc80221a87b4ba9354518dca5703bb2d570b0bfeaa7be296f87635a42e92f9f', 'ma247-9-17-18-trace'),
@@ -35,6 +36,8 @@ def build_operations(chapters, cards, load, emit):
             if trace['setId'] != set_id:
                 continue
             key = trace['questionId']
+            if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
+                continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
                 continue
             if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '16', '17', '20'):
@@ -86,6 +89,8 @@ def build_operations(chapters, cards, load, emit):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
                     prefix = 'ma247-' if suffix in ('11-a', '11-b', '14-a', '15-a', '16-a', '16-b', '16-c', '20-a', '20-b', '21-a', '21-b', '13-a', '13-b', '7-a') else 'ma247-9-'
+                    if suffix == '8-a':
+                        prefix = 'ma247-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
                     packet, q = bank[key]
@@ -98,9 +103,10 @@ def build_operations(chapters, cards, load, emit):
                     assert [o['id'] for o in q['options']] == list('ABCD')
                     context = unit.get('contexts', {}).get(key, '')
                     prompt = ' '.join(filter(None, (context, q['stem'])))
+                    rationale = unit.get('teachingExplanations', {}).get(key, q['explanation'])
                     checks += f'''<article id="{key}"><h3>{count}. {escape(prompt)}</h3>
 <ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
-<p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(q['explanation'])}</p>
+<p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(rationale)}</p>
 <a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
 </details></article>\n'''
         originals = unit.get('cases', [])
