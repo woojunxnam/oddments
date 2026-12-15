@@ -3,6 +3,8 @@ import argparse
 import csv
 import functools
 import http.server
+import io
+import subprocess
 import threading
 from collections import defaultdict
 from contextlib import contextmanager
@@ -32,9 +34,18 @@ def site_url(public):
             thread.join()
 
 
-def verify(base):
+def verify(base, commit=None):
     cases = defaultdict(dict)
-    with Path('docs/retake-v11/original-cases.csv').open(encoding='utf8') as stream:
+    manifest = Path('docs/retake-v11/original-cases.csv')
+    if commit:
+        sha = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options', commit + '^{commit}'],
+                                      text=True).strip()
+        stream = io.StringIO(subprocess.check_output(
+            ['git', 'show', f'{sha}:{manifest.as_posix()}'], encoding='utf8'))
+        print('Testing deployed case manifest', sha, flush=True)
+    else:
+        stream = manifest.open(encoding='utf8')
+    with stream:
         for row in csv.DictReader(stream):
             assert row['scoring'] == row['mock'] == 'EXCLUDED'
             cases[row['unit']][row['questionId']] = row['target']
@@ -128,5 +139,9 @@ def verify(base):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--public', action='store_true')
-    with site_url(parser.parse_args().public) as url:
-        verify(url)
+    parser.add_argument('--commit', help='Use the deployed revision of the case manifest')
+    args = parser.parse_args()
+    if args.commit and not args.public:
+        parser.error('--commit requires --public')
+    with site_url(args.public) as url:
+        verify(url, args.commit)
