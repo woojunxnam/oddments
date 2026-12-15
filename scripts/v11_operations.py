@@ -19,6 +19,10 @@ def build_operations(chapters, cards, load, emit):
     bank = {q['id']: (packet, q) for packet in catalog['sets'] for q in packet['questions']}
     # Bind reviewed legacy traces to the exact original sets and option keys.
     for set_id, digest, file in (
+        ('ma247-8-b', '23a6c518c3af302ec74b6565c4bbd565bd7060dea998a2571a10dd61a8b37124', 'ma247-8-a-e-trace'),
+        ('ma247-8-c', '53a85f2f5e93c20033525cecab19793250dac38b9aca8c4f668d0556d3309525', 'ma247-8-a-e-trace'),
+        ('ma247-8-d', '6229cea6a738cd1bed910a4213b7718eefd2360e200dbd6776aa5d2a658ada13', 'ma247-8-a-e-trace'),
+        ('ma247-8-e', 'aaa5d3754703c6b30bb83021ff7cc78ddf548facb2276f5431074065fe8d6e05', 'ma247-8-a-e-trace'),
         ('ma247-8-a', 'ac8f2a30fadb6fd35753ce011b2b8c7aa66987e1c3b77b596777f46e800015e5', 'ma247-8-a-e-trace'),
         ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
         ('ma247-9-17', '972d550550f492e74fd91673cc516833c611477d0cf43dfb4e4a602754db4bca', 'ma247-9-17-18-trace'),
@@ -36,6 +40,14 @@ def build_operations(chapters, cards, load, emit):
             if trace['setId'] != set_id:
                 continue
             key = trace['questionId']
+            if set_id == 'ma247-8-b' and int(key[-2:]) not in [1, 2, 3, 5, 6, 7, 8, 10, 11, 17, 18, 19]:
+                continue
+            if set_id == 'ma247-8-c' and int(key[-2:]) not in [2, 4, 6, 7, 8, 11, 19]:
+                continue
+            if set_id == 'ma247-8-d' and int(key[-2:]) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19]:
+                continue
+            if set_id == 'ma247-8-e' and int(key[-2:]) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]:
+                continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
@@ -89,7 +101,7 @@ def build_operations(chapters, cards, load, emit):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
                     prefix = 'ma247-' if suffix in ('11-a', '11-b', '14-a', '15-a', '16-a', '16-b', '16-c', '20-a', '20-b', '21-a', '21-b', '13-a', '13-b', '7-a') else 'ma247-9-'
-                    if suffix == '8-a':
+                    if suffix in ('8-a', '8-b', '8-c', '8-d', '8-e'):
                         prefix = 'ma247-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
