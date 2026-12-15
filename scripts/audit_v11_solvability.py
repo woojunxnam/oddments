@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import subprocess
 from pathlib import Path
 
 root = Path('docs/retake-v11')
@@ -17,6 +18,33 @@ def read(name):
 
 def digest(data):
     return hashlib.sha256(data.encode()).hexdigest()
+
+
+def check_lesson_reviews():
+    baseline = subprocess.check_output(
+        ['git', 'show', 'bdb6cd5:docs/retake-v11/rule-matrix.csv'], encoding='utf8')
+    initial = {r['requirementId'] for r in csv.DictReader(io.StringIO(baseline))
+               if r['nextAction'] == 'WRITE_NOTE'}
+    assert len(initial) == 1453
+    matrix = {r['requirementId']: r for r in read('rule-matrix.csv')}
+    remaining = {key for key, r in matrix.items() if r['nextAction'] == 'WRITE_NOTE'}
+    reviews = {}
+    for path in sorted((root / 'reviews').glob('C??-gap-resolution.csv')):
+        for row in read(path.relative_to(root)):
+            key = row['requirementId']
+            assert key not in reviews and key in initial, key
+            assert matrix[key]['legalStatus'] == 'SOURCE_CHECKED'
+            targets = set(row['target'].split('|'))
+            assert '' not in targets and targets <= set(matrix[key]['noteTargets'].split('|')), key
+            assert row['before'] in {'EXPLAINED', 'PARTIAL', 'MISSING', 'DUPLICATED'}
+            assert row['after'] in {'AUTHOR_LINKED', 'COMPARISON_ONLY'}
+            if row['before'] == 'DUPLICATED':
+                other = row['overlapWith']
+                assert other != key and other in matrix and matrix[other]['noteTargets'], key
+            reviews[key] = row
+    assert set(reviews).isdisjoint(remaining) and set(reviews) | remaining == initial
+    print('Lesson links from baseline', collections.Counter(r['after'] for r in reviews.values()),
+          'unlinked', len(remaining))
 
 
 def build():
@@ -81,13 +109,17 @@ def build():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--check-baseline', action='store_true', help='Requires git history through bdb6cd5')
+    args = parser.parse_args()
+    if args.check_baseline:
+        check_lesson_reviews()
     records = build()
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(records[0]), lineterminator='\n')
     writer.writeheader()
     writer.writerows(records)
     target = root / 'solvability.csv'
-    if parser.parse_args().write:
+    if args.write:
         target.write_text(buf.getvalue(), encoding='utf8')
     assert target.read_text(encoding='utf8') == buf.getvalue(), 'Refresh solvability after reviewing changes'
     for column in ('noteOnly', 'nextAction'):
