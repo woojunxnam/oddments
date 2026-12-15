@@ -1,11 +1,18 @@
 {
   "intro": "Before a vaccination, check who is holding the syringe, what training is documented and which orders cover the visit.",
-  "limits": "State policy pathway. Current age limits, product-specific recommendations, special orders, travel vaccines and additional primary care duties require separate checks. See C09.03 for VAERS.",
+  "limits": "Check vaccine-specific age, product, training and order requirements. These examples address selected duties under the cited authorities.",
   "sources": {
     "Policy 2023-02": "https://www.mass.gov/doc/2023-02-vaccine-administration-pdf/download",
     "CDC VIS required use": "https://www.cdc.gov/vaccines/hcp/vis/about/required-use-instructions.pdf",
     "MGL c.111 §24M": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section24m",
-    "105 CMR 222": "https://www.mass.gov/doc/105-cmr-222-massachusetts-immunization-information-system/download"
+    "105 CMR 222": "https://www.mass.gov/doc/105-cmr-222-massachusetts-immunization-information-system/download",
+    "MGL c.112 §24G": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section24G",
+    "CDC instructions": "https://www.cdc.gov/vaccines/hcp/about-vis/instructions.html",
+    "Order 2026-05": "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-covid-19-vaccine-2026-27/download",
+    "Order 2026-06": "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-influenza-vaccine-2026-27/download",
+    "45 CFR 164.512": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-45.xml?section=164.512",
+    "c.112 §265": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section265",
+    "DCP 16-12-664": "https://www.mass.gov/files/documents/2017/09/28/cma-circular-17-8-102.pdf"
   },
   "sections": [
     {
@@ -129,12 +136,14 @@
     {
       "anchor": "information",
       "title": "Give information before the dose",
-      "intro": "The federal Vaccine Information Statement (VIS) instructions cover diphtheria, tetanus, pertussis, measles, mumps, rubella, polio, hepatitis A and B, Hib, influenza, pneumococcal conjugate, meningococcal, rotavirus, HPV and varicella. Before each dose provide the current statement to keep. Use all component statements if there is no single one for the combination.",
+      "intro": "The federal Vaccine Information Statement (VIS) instructions cover diphtheria, tetanus, pertussis, measles, mumps, rubella, polio, hepatitis A and B, Hib, influenza, pneumococcal conjugate, meningococcal, rotavirus, HPV and varicella. Before each dose provide the current statement to keep. Use all component statements if there is no single one for the combination. Supplement the statement with a visual or spoken explanation as appropriate.",
       "detail": "Give it to the adult recipient or the child’s parent or authorized representative. For an adult legally unable to consent, use the legal representative. For such an adult living in long-term care, all relevant statements may be provided at admission or later consent if later than admission. Record the edition date and delivery date in the permanent medical record when provided. Separately record administrator name, address and title, administration date, manufacturer and lot in that record or a permanent office log.",
       "memory": "Edition, delivery and administration can have three different dates.",
       "citation": "Policy 2023-02 IV.D · CDC VIS Required Use §§1–2 and footnotes",
       "refs": [
-        1458
+        1458,
+        1561,
+        1562
       ],
       "cards": [],
       "items": "",
@@ -205,6 +214,88 @@
           "RT-V11-VISIT-07",
           "Does forwarding the form finish the provider’s task?",
           "No. Update the sharing status in the MIIS interface too."
+        ]
+      ]
+    },
+    {
+      "anchor": "intern-vaccine",
+      "title": "Check both qualifications",
+      "intro": "Before an immunization designated by DPH, an intern must complete an ACPE-accredited immunization training program. The pharmacist must meet all Board immunization qualifications and supervise directly.",
+      "detail": "An intern trained yesterday still cannot rely on a supervisor who has not qualified to immunize. Check vaccine authority, patient eligibility and order separately.",
+      "memory": "Intern training + qualified direct supervisor + designated vaccine.",
+      "citation": "MGL c.112 §24G and Policy 2023-02",
+      "refs": [
+        78
+      ],
+      "cards": [],
+      "items": "8-c:12,13",
+      "recall": [
+        [
+          "RT-V11-INTERN-VACCINE",
+          "Does the intern’s course cure the supervisor’s missing qualification?",
+          "No. Check both people."
+        ]
+      ]
+    },
+    {
+      "anchor": "order-followup",
+      "title": "Read the standing order through reporting",
+      "intro": "For qualified personnel using the 2026–27 Massachusetts orders, document vaccination and stay prepared for medical emergencies. COVID-19 order 2026-05 directs adverse event reporting to the Vaccine Adverse Event Reporting System (VAERS).",
+      "detail": "Influenza order 2026-06 expressly directs reporting all adverse events after influenza vaccination to VAERS. Apply that wording to the specific order. Do not extend it automatically to every vaccine setting.",
+      "memory": "Order 05 COVID-19 • order 06 influenza specifies all events.",
+      "citation": "DPH 2026-05 steps 5–7 and 2026-06 steps 6–8",
+      "refs": [
+        1564,
+        1566
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ORDER-FOLLOWUP",
+          "Which order expressly says all adverse events?",
+          "Influenza order 2026-06. Both require documentation and emergency readiness."
+        ]
+      ]
+    },
+    {
+      "anchor": "school-proof",
+      "title": "Limit the school disclosure",
+      "intro": "Under the HIPAA school provision first confirm the school must have immunization proof by law before admitting a current or prospective student. Limit disclosure to that proof. A full chart exceeds this permission.",
+      "detail": "Obtain and document agreement. For an unemancipated minor use a parent, guardian or person acting in the parent’s place. An adult or emancipated minor agrees personally. School preference alone does not satisfy the legal prerequisite.",
+      "memory": "Legal admission requirement + documented agreement + proof only.",
+      "citation": "45 CFR 164.512(b)(1)(vi)",
+      "refs": [
+        1781
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SCHOOL-PROOF",
+          "Who agrees for an emancipated minor?",
+          "The student. Document agreement and send only proof."
+        ]
+      ]
+    },
+    {
+      "anchor": "primary-care",
+      "title": "Distinguish office delegation from pharmacy supervision",
+      "intro": "Within the primary care provider’s own clinical and prescribing scope, a provider responsible for general care, referrals and continuity may delegate an immunization to a certified medical assistant employed in that practice. Verify graduation from the specified accredited postsecondary medical assisting program or another commissioner-approved program, specific authorization and documented qualifications.",
+      "detail": "The provider stays in the facility immediately available throughout, though the same room is unnecessary. The provider may narrow or decline delegation and remains responsible for reporting to the Massachusetts Immunization Information System under 105 CMR 222. This provision does not license assistants or create pharmacy technician authority.",
+      "memory": "In facility and immediately available • provider may decline • MIIS reporting remains.",
+      "citation": "MGL c.112 §265 and DCP 16-12-664",
+      "refs": [
+        2346,
+        2349
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PRIMARY-CARE",
+          "Can an off-site provider satisfy this rule by phone?",
+          "No. The provider must be in the facility."
         ]
       ]
     }
@@ -367,6 +458,70 @@
           "D",
           "Potential costs and the free primary care option",
           "The pharmacy does not use the program supply."
+        ]
+      ]
+    },
+    {
+      "id": "V11-SCHOOL-AGREEMENT",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "school-proof",
+      "rule": 1781,
+      "family": "school-agreement",
+      "stem": "An emancipated student seeks admission where state law requires vaccination proof. The school requests the entire chart. What fits the HIPAA school provision?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Send everything if the principal signs",
+          "The principal cannot authorize the chart."
+        ],
+        [
+          "B",
+          "Send proof without documenting agreement",
+          "Document agreement first."
+        ],
+        [
+          "C",
+          "Require only parental permission",
+          "The emancipated student agrees personally."
+        ],
+        [
+          "D",
+          "Document the student’s agreement and send only proof",
+          "Scope and agreement both matter."
+        ]
+      ]
+    },
+    {
+      "id": "V11-OFFICE-PRESENCE",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "primary-care",
+      "rule": 2346,
+      "family": "office-presence",
+      "stem": "A qualified primary care provider delegates immunization to an eligible medical assistant. Which arrangement meets the direct supervision location test?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "Provider at home on video",
+          "The provider must remain in the facility."
+        ],
+        [
+          "B",
+          "Provider in another clinic with a pager",
+          "A pager does not meet the location test."
+        ],
+        [
+          "C",
+          "Provider in the next room and immediately available throughout",
+          "The same room is unnecessary."
+        ],
+        [
+          "D",
+          "Provider on site but unavailable during the procedure",
+          "Presence without availability is insufficient."
         ]
       ]
     }

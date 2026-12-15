@@ -27,6 +27,7 @@ def build_operations(chapters, cards, load, emit):
         ('ma247-4-b', '2ef43a4a54bc29205d505d5664fd0cdcca9594c52faef982bdcaf4ded4a4d485', 'ma247-4-trace'),
         ('ma247-10-a', '607c30a3b8601ee41b1a00830bbdb96cfc335e61c2ab23fa21e30acc5404585d', 'ma247-10-a-b-trace'),
         ('ma247-10-b', '5d4c3d95707673b151208cabe2e22f391e77201feadd5a2ec6de006fc3933345', 'ma247-10-a-b-trace'),
+        ('ma247-9-06', '3fea22459f37332864253e6050129bee2c7e066d1c595c5d6cf6e7fc909f3f07', 'naloxone-packaging-trace'),
         ('ma247-3', 'd8b80d9d01b8917fc81ef8d3fe3039d1a08256523335907a9c96344f25ece0c1', 'ma247-3-trace'),
         ('ma247-8-a', 'ac8f2a30fadb6fd35753ce011b2b8c7aa66987e1c3b77b596777f46e800015e5', 'ma247-8-a-e-trace'),
         ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
@@ -47,7 +48,7 @@ def build_operations(chapters, cards, load, emit):
             key = trace['questionId']
             if set_id == 'ma247-8-b' and int(key[-2:]) not in [1, 2, 3, 5, 6, 7, 8, 10, 11, 17, 18, 19]:
                 continue
-            if set_id == 'ma247-8-c' and int(key[-2:]) not in [2, 4, 6, 7, 8, 11, 19]:
+            if set_id == 'ma247-8-c' and int(key[-2:]) not in [2, 4, 6, 7, 8, 11, 12, 13, 19]:
                 continue
             if set_id == 'ma247-8-d' and int(key[-2:]) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19]:
                 continue
@@ -56,6 +57,8 @@ def build_operations(chapters, cards, load, emit):
             if set_id == 'ma247-10-a' and key[-2:] in ('18', '19'):
                 continue
             if set_id == 'ma247-10-b' and int(key[-2:]) not in {*range(1, 12), 14, 15, 20}:
+                continue
+            if set_id == 'ma247-9-06' and key[-2:] not in ('01', '02', '03', '04', '05', '06', '07', '09', '10', '11', '12', '14', '20'):
                 continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
