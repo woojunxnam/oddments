@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "project": "MA MPJE V11 Integrated Learn",
   "baseline": "f372da5c88d5e40a9712208b0e9e3042358e9be6",
   "status": "PARTIAL_AUTHOR_PREVIEW",
@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Verify latest Pages run, resolve 757 and 2182, expand assessment coverage and route eligible work for independent review.",
+  "next": "Check public Mixed 120 and CI. Review V11 decision coverage against other banks. Preserve formal HOLD for a fresh assessment.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3599,6 +3599,33 @@
         "site/learn/C08.07.html",
         "site/learn/C08.08.html"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "d7bd041243336382e2ce0a177a1ae9ed8aec986a",
+      "sha": "04f4bf62f03e1fb846c90c732535f19dd839cced",
+      "action": "Mixed 120 uses released revisions with independent audits and no delivery holds. No new item releases.",
+      "counts": {
+        "reused": 120,
+        "new": 0
+      },
+      "checks": {
+        "bank": "validate_all PASS on LF checkout, 0 errors 9 warnings",
+        "local": "PASS 119/120, review, resume, expiry, hold, denied storage, early finish",
+        "priorPublic": "PASS 60 readers and practice rounds 4e01a31"
+      },
+      "blockers": "Independent review of new items, legal holds and unknown exam date",
+      "next": "Check public Mixed 120 and CI. Review V11 decision coverage against other banks. Preserve formal HOLD for a fresh assessment.",
+      "evidence": "scripts/verify_mixed_120.py",
+      "paths": [
+        ".github/workflows/pages.yml",
+        "scripts/build_v11.py",
+        "scripts/verify_mixed_120.py",
+        "site/assets/mixed-120.mjs",
+        "site/index.html",
+        "site/mixed-120.html",
+        "site/mixed-120.json"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3673,7 +3700,9 @@
     "priorComparison": 5,
     "authorExplanationLinks": 1992,
     "allComparisonOnly": 21,
-    "priorMissing": 0
+    "priorMissing": 0,
+    "mixed120Reused": 120,
+    "freshHoldoutReleased": 0
   },
   "exam": {
     "month": "2027-01",
@@ -4065,8 +4094,8 @@
     {
       "sha": "eea615ab874cadb5f743cee0a17e88e21dc185c9",
       "run": 49464529776,
-      "public": "PENDING",
-      "ci": "QUEUED"
+      "public": "PASS deployed browser checks",
+      "ci": "SUCCESS"
     },
     {
       "sha": "dc84dfbc6a90b7260b458aac78382b71d5e95d8e",
@@ -4089,20 +4118,23 @@
     {
       "sha": "4e01a31c726f9ec95184f17a79dac076e3740a26",
       "run": 49466426238,
+      "public": "PASS deployed browser checks",
+      "ci": "SUCCESS"
+    },
+    {
+      "sha": "04f4bf62f03e1fb846c90c732535f19dd839cced",
+      "run": 49541923184,
       "public": "PENDING",
-      "ci": "PENDING"
+      "ci": "IN_PROGRESS"
     }
   ],
   "currentRelease": {
-    "site": "4e01a31c726f9ec95184f17a79dac076e3740a26",
+    "site": "04f4bf62f03e1fb846c90c732535f19dd839cced",
+    "run": 49541923184,
     "public": "PENDING",
-    "lastVerifiedPublic": "bea3ec3155044e8f82d790c5bc17646b08a7fad8",
-    "run": 49466426238,
-    "ci": "PENDING",
-    "priorRun": 49464529776,
-    "priorState": "QUEUED ubuntu-24.04 without runner assignment",
-    "lastVerifiedPublicCI": "FAIL post-deploy locator timeout. Separate workstation public browser checks passed twice.",
-    "lastSuccessfulCI": "b4a5addb76d872bc7e3e690975308896010be11b"
+    "ci": "IN_PROGRESS",
+    "lastVerifiedPublic": "4e01a31c726f9ec95184f17a79dac076e3740a26",
+    "lastSuccessfulCI": "4e01a31c726f9ec95184f17a79dac076e3740a26"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -4150,5 +4182,29 @@
       "MA10-R-002182"
     ],
     "labelContinuity": "C04.04 kept prior choices on 23 Speed and seven original cases. Target evidence compared against the prior version. Consultation text changed, label evidence unchanged. No new blind credit."
+  },
+  "mixed120": {
+    "type": "FIXED_REUSED_PRACTICE",
+    "path": "site/mixed-120.json",
+    "url": "https://woojunxnam.github.io/oddments/mixed-120.html",
+    "canonicalReleased": 397,
+    "deliveryHolds": 19,
+    "selected": 120,
+    "families": 120,
+    "areaCounts": [
+      26,
+      40,
+      29,
+      25
+    ],
+    "SBA": 88,
+    "SATA": 32,
+    "minutes": 150,
+    "unseen": false,
+    "independentFormReview": "NOT_CLAIMED",
+    "examDate": "January 2027 day unknown",
+    "cutoff": "2027-03-01",
+    "freshMock": "HOLD",
+    "unitLinks": "Related study sections only, not evidence of note-only solvability."
   }
 }
