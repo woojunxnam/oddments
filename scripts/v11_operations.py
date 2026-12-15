@@ -123,7 +123,7 @@ def build_operations(chapters, cards, load, emit):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
                     prefix = 'ma247-' if suffix in ('11-a', '11-b', '14-a', '15-a', '16-a', '16-b', '16-c', '20-a', '20-b', '21-a', '21-b', '13-a', '13-b', '7-a') else 'ma247-9-'
-                    if suffix in ('10-a', '10-b', '4-a', '4-b', '3', '8-a', '8-b', '8-c', '8-d', '8-e'):
+                    if suffix in ('2-b', '10-a', '10-b', '4-a', '4-b', '3', '8-a', '8-b', '8-c', '8-d', '8-e'):
                         prefix = 'ma247-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
