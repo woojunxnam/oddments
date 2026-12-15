@@ -97,7 +97,8 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
 <label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original drafts</option>
-<option value="missed">Missed</option><option value="unsure">Uncertain</option></select></label>
+<option value="missed">Missed</option><option value="unsure">Uncertain</option>
+<option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
 <button id="round-start">Start round</button>
 <p role="status" id="round-status"></p><div id="round-item"></div>
 <button id="round-next" hidden>Next case</button></section>'''

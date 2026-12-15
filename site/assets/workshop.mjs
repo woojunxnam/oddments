@@ -1,6 +1,22 @@
 // Only self-review flags. Scored attempts stay in the original engines.
 const get = id => document.getElementById(id);
-const key = (article, revision) => 'oddments.mpje.learn.flag.' + article.id + '@' + revision;
+const flagPrefix = 'oddments.mpje.learn.flag.';
+const key = (article, revision) => flagPrefix + article.id + '@' + revision;
+function reviewIndex() {
+  const flags = new Map();
+  for (let i = 0; i < localStorage.length; i++) {
+    const name = localStorage.key(i);
+    if (!name?.startsWith(flagPrefix)) continue;
+    const value = localStorage.getItem(name);
+    if (!['missed', 'unsure'].includes(value)) continue;
+    const split = name.lastIndexOf('@');
+    if (split <= flagPrefix.length || split === name.length - 1) continue;
+    const id = name.slice(flagPrefix.length, split);
+    if (!flags.has(id)) flags.set(id, new Map());
+    flags.get(id).set(name.slice(split + 1), value);
+  }
+  return flags;
+}
 function button(text, click) {
   const node = document.createElement('button');
   node.type = 'button';
@@ -76,7 +92,7 @@ if (reader) {
     }
     return list;
   }
-  let round = [], index = 0;
+  let round = [], index = 0, earlier = null;
   function show() {
     const {id, article, revision, doc} = round[index];
     const item = article.cloneNode(true);
@@ -95,6 +111,15 @@ if (reader) {
     note.append(summary);
     source.querySelectorAll('p').forEach(p => note.append(p.cloneNode(true)));
     note.append(link);
+    const related = cache.get(id).filter(row => row.article.id !== article.id &&
+      row.article.querySelector('details a').hash === anchor);
+    if (related.length) note.append(' ', button('Practice this decision (' + related.length + ')', () => {
+      round = shuffle(related);
+      index = 0;
+      earlier = null;
+      show();
+      host.querySelector('input').focus();
+    }));
     details.append(note, button('Retry', () => {
       note.open = false;
       reset(item);
@@ -104,6 +129,11 @@ if (reader) {
     enhance(item, revision);
     host.replaceChildren(item);
     status.textContent = id + ' · ' + (index+1) + ' of ' + round.length + ' · Study Preview';
+    if (earlier) {
+      const old = [...earlier.get(article.id)].filter(([rev]) => rev !== revision);
+      status.textContent += ' · Earlier flags: ' + [...new Set(old.map(([, value]) => value))].join(', ') +
+        '. Showing the current case. Flag changes affect this revision only.';
+    }
     next.hidden = false;
     next.textContent = index + 1 === round.length ? 'Finish round' : 'Next case';
     status.scrollIntoView({block:'nearest'});
@@ -124,10 +154,16 @@ if (reader) {
     status.textContent = 'Loading study cases…';
     try {
       const groups = await Promise.all(units.filter(id => id.startsWith(scope.value)).map(load));
+      earlier = filter.value === 'earlier' ? reviewIndex() : null;
       const pools = groups.map(rows => shuffle(rows.filter(({article, revision}) => {
         if (!filter.value) return true;
         if (filter.value === 'new') return /^(MA-)?V11-/.test(article.id);
-        return localStorage.getItem(key(article, revision)) === filter.value;
+        if (earlier) {
+          const flags = earlier.get(article.id);
+          return flags && (flags.size > 1 || !flags.has(revision));
+        }
+        const value = localStorage.getItem(key(article, revision));
+        return filter.value === 'flagged' ? ['missed','unsure'].includes(value) : value === filter.value;
       })));
       round = [];
       index = 0;
