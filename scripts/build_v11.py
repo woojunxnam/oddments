@@ -97,11 +97,26 @@ practice += """<div class="drill" data-drill="topics" hidden>
 <option value="C02 C03 C05 C09">Pharmacist practice</option>
 <option value="C">All chapters</option>
 </select></label></div>"""
+priorities = {'C04': '★★', 'C06': '★★', 'C07': '★★', 'C08': '★'}
+focus_labels = {'★★': 'Study first', '★': 'Review next'}
+
+
+def priority_badge(stars):
+    return (f'<span class="study-stars" role="img" aria-label="{focus_labels[stars]}">'
+            f'{stars}</span>')
+
+
+legend = ('<p class="study-key"><strong>Study priority</strong> ' +
+          ' '.join(f'<span>{priority_badge(stars)} {label}</span>' for stars, label in focus_labels.items()) +
+          '</p>')
+toc += legend
 options = ''
 for chapter in chapters:
     available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
     if available:
-        options += f'<option value="{chapter["id"]}">{chapter["id"]} · {e(chapter["title"])}</option>'
+        stars = priorities.get(chapter['id'], '')
+        label = ' '.join(filter(None, [chapter['id'], stars]))
+        options += f'<option value="{chapter["id"]}">{label} · {e(chapter["title"])}</option>'
         for u in available:
             options += f'<option value="{u["id"]}">{u["id"]} · {e(u["title"])}</option>'
 practice += '''<a class="hub-card" href="mixed-120.html"><strong>Mixed 120 · Timed practice exam</strong>
@@ -116,10 +131,11 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <button id="round-start">Start round</button>
 <p role="status" id="round-status"></p><div id="round-item"></div>
 <button id="round-next" hidden>Next case</button></section>'''
-practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})')
+practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})') + legend
 for chapter in chapters:
     cid = chapter['id']
-    title = cid + ' · ' + e(chapter['title'])
+    stars = priorities.get(cid)
+    title = cid + (' ' + priority_badge(stars) if stars else '') + ' · ' + e(chapter['title'])
     toc += f'<details data-chapter{" open" if cid == "C04" else ""}><summary>{title}</summary>'
     practice += f'<details><summary>{title}</summary>'
     count = sum(owner.startswith(cid) for _, owner, _ in routes.values())

@@ -18,6 +18,16 @@ def verify(base):
             assert res.ok and res.text().replace('\r\n','\n') == (Path('site/assets')/asset).read_text(encoding='utf8')
         p.goto(base+'#learn')
         expect(p.locator('[data-chapter] .drill-tools')).to_have_count(9)
+        priority = {'C04':'★★', 'C06':'★★', 'C07':'★★', 'C08':'★'}
+        for tab in ('learn', 'practice'):
+            expect(p.locator(f'#{tab} .study-key')).to_have_count(1)
+            labels = p.locator(f'#{tab} summary .study-stars').evaluate_all(
+                "nodes=>nodes.map(n=>[n.closest('summary').textContent.slice(0,3),n.textContent])")
+            assert [tuple(row) for row in labels] == list(priority.items()), labels
+        for opt in p.locator('#round-scope option').all():
+            value = opt.get_attribute('value')
+            assert opt.inner_text().count('★') == len(priority.get(value, ''))
+        print('PASS Learn, Practice and chapter selector priorities')
         for i in range(1,10):
             chapter = f'C{i:02}'
             deck = p.locator(f'[data-chapter] [data-drill="{chapter}"]')
