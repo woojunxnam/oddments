@@ -14,7 +14,8 @@ def digest(value):
 def official(url):
     parsed = urlsplit(url)
     return (parsed.scheme == 'https' and parsed.hostname and parsed.path.strip('/') and
-            parsed.hostname.endswith(('.gov', '.usp.org')))
+            (parsed.hostname.endswith(('.gov', '.usp.org')) or
+             parsed.hostname == 'masscannabiscontrol.com'))
 
 
 def adjudicate(rules, findings, manifest, packets):
@@ -72,11 +73,70 @@ def adjudicate(rules, findings, manifest, packets):
     return output
 
 
+def adjudicate_revisions(results, rules, manifest, review, proposals):
+    """Adjudicate replacement text only. Never overwrite a vote on the original."""
+    meta = manifest['amendments']
+    assert meta['auditor'] == 'GPT' and meta['fork'] == 'none'
+    assert meta['session'] not in {r['session'] for r in manifest['reviews'].values()}
+    assert re.fullmatch(r'/root/[a-z0-9_]+', meta['session']) and meta['session'] != manifest['editor']
+    assert review['auditor_instance'] == meta['instance'] and review['auditor_instance']
+    assert meta['instance'] not in {r['instance'] for r in manifest['reviews'].values()}
+    assert digest(review) == meta['sha256'] and review['method']
+    assert re.fullmatch('[0-9a-f]{40}', review['base'])
+    assert date.fromisoformat(review['checked']) <= date.fromisoformat(manifest['checked'])
+    assert {name: digest(p) for name, p in proposals.items()} == meta['inputs']
+    drafts = {}
+    for name, packet in proposals.items():
+        assert packet['scoring'] == packet['mock'] == packet['publication'] == 'EXCLUDED'
+        assert packet['examDate'] == 'HOLD'
+        for draft in packet['items']:
+            key = draft['id']
+            assert key not in drafts and draft['baseHash'] == digest(rules[key])
+            assert draft['proposedText'].strip() and draft['boundary'].strip()
+            drafts[key] = (name, draft)
+    votes = {item['id']: item for item in review['items']}
+    assert len(votes) == len(review['items']) and set(drafts) == set(votes)
+    decisions = meta['decisions']
+    assert set(decisions) == {k for k, v in votes.items() if v['verdict'] == 'KEEP'}
+    for key, item in votes.items():
+        name, draft = drafts[key]
+        assert digest(draft) == item['hash'], key
+        assert item['verdict'] in ('KEEP', 'HOLD', 'REVISE')
+        assert item['reason'].strip() and item['citation'].strip()
+        assert item['sources'] and all(official(s) for s in item['sources']), key
+        assert bool(item['remaining'].strip()) == (item['verdict'] != 'KEEP')
+        accepted = False
+        if key in decisions:
+            record = decisions[key]
+            assert digest(item) == record['reviewHash'] and record['reason'].strip()
+            assert record['decision'] in ('KEEP', 'HOLD', 'REVISE')
+            accepted = record['decision'] == 'KEEP'
+        # A linked source-checked correction is outside the 363 denominator.
+        if key not in results:
+            assert rules[key]['legalStatus'] == 'SOURCE_CHECKED'
+            continue
+        row = results[key]
+        assert row['reviewerVerdict'] == 'REVISE' and row['currentLegalStatus'] == 'REVISE'
+        row.update(revisionFile=name, revisionHash=item['hash'], revisionVerdict=item['verdict'],
+                   revisionEditor=decisions.get(key, {}).get('decision', ''))
+        if accepted:
+            row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='REVISED_TEXT_ONLY_EXAM_DATE_RECHECK')
+        else:
+            row['nextStep'] = item['remaining'] or decisions[key]['reason']
+    for row in results.values():
+        for field in ('revisionFile', 'revisionHash', 'revisionVerdict', 'revisionEditor'):
+            row.setdefault(field, '')
+
+
 def legal_dispositions(root, load, rules, findings):
     reviews = root / 'reviews'
     manifest = load(reviews / 'hold-adjudication.json')
     packets = {name: load(reviews / name) for name in manifest['reviews']}
     results = adjudicate(rules, findings, manifest, packets)
+    if 'amendments' in manifest:
+        meta = manifest['amendments']
+        adjudicate_revisions(results, rules, manifest, load(reviews / meta['review']),
+                             {name: load(reviews / name) for name in meta['inputs']})
     counts = Counter(row['currentLegalStatus'] for row in results.values())
     progress = load(root / 'progress.json')['currentCounts']
     assert progress['v10LegalHolds'] == len(results)

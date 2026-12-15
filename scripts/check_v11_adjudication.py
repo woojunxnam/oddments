@@ -3,7 +3,7 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from v11_adjudication import adjudicate, digest
+from v11_adjudication import adjudicate, adjudicate_revisions, digest
 
 
 def load(path):
@@ -12,8 +12,9 @@ def load(path):
 
 def main():
     root = Path('docs/retake-v11')
-    rules = {r['requirementId']: r for f in (root.parent/'retake-v10/census').glob('*.json')
-             for r in load(f).get('requirements', []) if r['legalStatus'] == 'HOLD'}
+    all_rules = {r['requirementId']: r for f in (root.parent/'retake-v10/census').glob('*.json')
+                 for r in load(f).get('requirements', [])}
+    rules = {k:r for k,r in all_rules.items() if r['legalStatus'] == 'HOLD'}
     findings = load(root/'hold-review.json')
     manifest = load(root/'reviews/hold-adjudication.json')
     packets = {name: load(root/'reviews'/name) for name in manifest['reviews']}
@@ -54,6 +55,39 @@ def main():
             continue
         raise AssertionError(attack)
     print('PASS 9 invalid reviews rejected. Exam date, scoring and mock remain gated.')
+    if 'amendments' in manifest:
+        meta = manifest['amendments']
+        review = load(root/'reviews'/meta['review'])
+        proposals = {name: load(root/'reviews'/name) for name in meta['inputs']}
+        result = deepcopy(baseline)
+        adjudicate_revisions(result, all_rules, manifest, review, proposals)
+        assert set(result) == set(baseline)
+        for k, row in result.items():
+            assert row['reviewerVerdict'] == baseline[k]['reviewerVerdict']
+            assert row['examDate'] == 'HOLD' and row['scoring'] == row['mock'] == 'EXCLUDED'
+            if row['currentLegalStatus'] != baseline[k]['currentLegalStatus']:
+                assert row['revisionVerdict'] == row['revisionEditor'] == 'KEEP'
+        for attack in ('new text', 'old hash', 'new reviewer', 'release'):
+            m, p, rev = deepcopy((manifest, proposals, review))
+            name = next(iter(p))
+            item = p[name]['items'][0]
+            if attack == 'new text':
+                item['proposedText'] += ' changed'
+                m['amendments']['inputs'][name] = digest(p[name])
+            elif attack == 'old hash':
+                rev['items'][0]['hash'] = item['baseHash']
+                m['amendments']['sha256'] = digest(rev)
+            elif attack == 'new reviewer':
+                rev['auditor_instance'] += ' changed'
+            else:
+                p[name]['scoring'] = 'APPROVED'
+                m['amendments']['inputs'][name] = digest(p[name])
+            try:
+                adjudicate_revisions(deepcopy(baseline), all_rules, m, rev, p)
+            except AssertionError:
+                continue
+            raise AssertionError(attack)
+        print('PASS 4 revision attacks rejected. Original votes preserved.')
 
 
 if __name__ == '__main__':
