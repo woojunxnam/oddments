@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "누락 법령의 설명과 예외를 보강하고 문항별 독립 검토 진행",
+  "next": "공개 경로 검사 및 본문만으로 풀이 검증",
   "history": [
     {
       "date": "2026-12-14",
@@ -1378,6 +1378,49 @@
       "paths": [
         "docs/retake-v11/progress.json"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "bdb6cd500e719e604e66e6bc3131ee3954b1eb87",
+      "sha": "b22ed351c277198e962e10cc3ae60c6f13e0a8c1",
+      "action": "C04 포장·분할조제·이전·반품 설명과 응용문항 보강",
+      "counts": {
+        "enhancedUnits": 4,
+        "originals": 7,
+        "newRecall": 13,
+        "priorLinksMissing": 29
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "공개 경로 검사 및 본문만으로 풀이 검증",
+      "evidence": "reviews/C04-gap-resolution.csv, reviews/C04-source-checks.json",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C04-gap-resolution.csv",
+        "docs/retake-v11/reviews/C04-source-checks.json",
+        "docs/retake-v11/reviews/C04.03.md",
+        "docs/retake-v11/reviews/C04.07.md",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/units/C04.02.json",
+        "docs/retake-v11/units/C04.03.json",
+        "docs/retake-v11/units/C04.05.json",
+        "docs/retake-v11/units/C04.07.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C04.02.html",
+        "site/learn/C04.03.html",
+        "site/learn/C04.05.html",
+        "site/learn/C04.07.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1406,33 +1449,35 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 418,
-    "newUnscored": 127,
+    "newUnscored": 134,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 32,
-    "remainingAuthorHolds": 331,
+    "authorScopedHoldFindings": 35,
+    "remainingAuthorHolds": 328,
     "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 58,
+    "newRecall": 71,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 243,
+    "lessonSections": 256,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 1453,
-    "linkedWithoutSpeedOrDraft": 151,
-    "sourceCheckedWithLessonLink": 562,
+    "sourceCheckedWithoutLessonLink": 1424,
+    "linkedWithoutSpeedOrDraft": 173,
+    "sourceCheckedWithLessonLink": 591,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1143,
-    "readerChecks": 2585,
+    "lexicalComparisonRows": 1206,
+    "readerChecks": 2605,
     "integratedLegacyRecall": 138,
     "integratedSpeed": 418,
     "unlinkedSpeed": 662,
-    "integratedUnscored": 545
+    "integratedUnscored": 552,
+    "teachingComplete": 0,
+    "baselineGapReviewed": 29
   },
   "exam": {
     "month": "2027-01",
@@ -1571,5 +1616,9 @@
         "publishedHistory": 49403815990
       }
     }
-  ]
+  ],
+  "currentRelease": {
+    "site": "b22ed351c277198e962e10cc3ae60c6f13e0a8c1",
+    "public": "PENDING"
+  }
 }
