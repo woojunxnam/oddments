@@ -1,5 +1,13 @@
 # Codex execution handoff — MA MPJE V11
 
+## 2026-12-15 독립 법률 판정
+
+현행법 검토 대기열은 [legal-dispositions.csv](legal-dispositions.csv)의 `currentLegalStatus`를 기준으로 읽는다. `progress.json`의 `currentCounts.legalHolds`는 미검토·보류와 `REVISE`를 합산한다. 세부 사유 및 다음 확인 대상은 각 행의 `nextStep`과 `reviews/` 아래 해당 검토 파일에 있다. V10과 `rule-matrix.csv`의 `legalStatus`는 검토 전의 원본 상태다. `hold-review.json`은 작성자가 남긴 과거 근거이며 독립 판정은 별도로 보존한다.
+
+사용자가 위임한 새 검토 세션은 작성 대화를 상속하지 않았다. [편집 판정](reviews/hold-adjudication.json)은 각 감사 파일의 해시와 세션을 기록한다. 개별 KEEP에는 원문, 작성자 범위, 별도 검토 기록의 해시와 편집 사유가 필요하다. 검토자가 반대한 원문은 수정 후 새 해시로 다시 검토한다. `INDEPENDENT_KEEP`는 해당 시점과 인용 범위의 원문 명제에만 적용한다. 1월 실제 시험일의 시행·경과 규정, 교재 설명, 문항과 선택지의 독립 검토, 점수 및 모의고사 편입은 각각 별도 확인한다. `evidenceCounts.remainingFormalHolds`는 정식 공개 기준이다.
+
+재현할 때 저장소 루트에서 `python scripts/audit_v11.py`와 `python scripts/check_v11_adjudication.py`를 실행한다. 검토 자료와 진행 수치를 함께 갱신한 경우에만 전자에 `--write`를 붙여 CSV를 다시 만든다. 원본·감사 기록·판정 중 하나라도 변경하면 연결된 검증을 다시 받아야 한다.
+
 Owner request 2026-12-14: merge Retake into Main Learn as a genuinely integrated, improved course, not a collection of moved links. Save all planning and explanations in GitHub for Codex. Owner-facing status reports concise (what changed, evidence, blocker, next); internal plans/checklists detailed. This is documentation-only authorization in this commit; implementation begins when owner asks Codex to proceed.
 
 ## Start here (fresh Codex session)

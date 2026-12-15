@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Check the 1194 remaining other-bank candidates. Adjudicate 3 Mixed 120 lesson gaps, 9 proposed pickup revisions, 2 transfer clarifications and 6 prior partial cases. Preserve independent and exam-date gates.",
+  "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Check the 1194 remaining other-bank candidates. Adjudicate 3 Mixed 120 lesson gaps, 9 proposed pickup revisions, 2 transfer clarifications and 6 prior partial cases. Preserve independent and exam-date gates.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3727,7 +3727,7 @@
     "legacyQuestionsAuthorTraced": 1080,
     "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
-    "legalHolds": 363,
+    "legalHolds": 337,
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
@@ -3779,7 +3779,10 @@
     "allComparisonOnly": 21,
     "priorMissing": 0,
     "mixed120Reused": 120,
-    "freshHoldoutReleased": 0
+    "freshHoldoutReleased": 0,
+    "v10LegalHolds": 363,
+    "independentRuleKeeps": 26,
+    "independentRulesReviewed": 53
   },
   "exam": {
     "month": "2027-01",
@@ -4529,5 +4532,27 @@
     "scope": "Study sequence only. No weighting or eligibility change.",
     "local": "PASS",
     "public": "PASS"
+  },
+  "legalReview": {
+    "checked": "2026-12-15",
+    "source": "reviews/hold-adjudication.json",
+    "output": "legal-dispositions.csv",
+    "auditors": 1,
+    "reviewerVotes": {
+      "PENDING": 310,
+      "KEEP": 26,
+      "REVISE": 12,
+      "HOLD": 15
+    },
+    "currentRuleDecisions": {
+      "HOLD": 325,
+      "INDEPENDENT_KEEP": 26,
+      "REVISE": 12
+    },
+    "openIncludingRevisions": 337,
+    "examDate": "HOLD",
+    "formalHoldsCleared": 0,
+    "scope": "Current scoped V10 propositions only. Excludes lesson, assessment, exam-date and release approvals. Original HOLD count and author findings retained as historical evidence.",
+    "revisionQueue": "reviews/level-iv-revisions.json"
   }
 }

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urldefrag
 
 from bs4 import BeautifulSoup
+from v11_adjudication import legal_dispositions
 
 v10 = Path('docs/retake-v10')
 out = Path('docs/retake-v11')
@@ -465,6 +466,7 @@ for uid in units:
                               ruleHash=fingerprint(rules[rid]), family=case.get('family', ''),
                               scope=findings.get(rid, {}).get('scope', ''),
                               status=case['status'], scoring='EXCLUDED', mock='EXCLUDED'))
+dispositions = legal_dispositions(out, load, rules, findings)
 matrix = []
 for rid, rule in sorted(rules.items()):
     scope = findings.get(rid, {}).get('scope', '')
@@ -474,6 +476,9 @@ for rid, rule in sorted(rules.items()):
     action = ('REVIEW_SCOPED_HOLD' if scope else 'RESOLVE_HOLD' if rule['legalStatus'] == 'HOLD'
               else 'WRITE_NOTE' if not linked else 'CHECK_OTHER_BANKS' if not speed and not drafts
               else 'REVIEW_ANSWERABILITY')
+    if rid in dispositions:
+        action = {'INDEPENDENT_KEEP': 'VERIFY_TEACHING_AND_EXAM_DATE',
+                  'REVISE': 'REVISE_AND_REAUDIT'}.get(dispositions[rid]['currentLegalStatus'], action)
     matrix.append(dict(requirementId=rid, ownerUnit=rule['ownerUnit'], legalStatus=rule['legalStatus'],
                        scopedFinding=scope, noteTargets=join(linked), speedRefs=join(speed),
                        originalRefs=join(drafts), nextAction=action))
@@ -641,6 +646,7 @@ parser.add_argument('--write', action='store_true')
 args = parser.parse_args()
 for name, records in [('inventory', rows), ('gaps', coverage), ('operations', review), ('pending', pending),
                       ('lesson-map', anchors), ('original-cases', originals), ('rule-matrix', matrix),
+                      ('legal-dispositions', list(dispositions.values())),
                       ('draft-neighbors', overlap), ('delivery', delivery)]:
     buffer = io.StringIO()
     fields = (['questionId', 'revision', 'sha256', 'source', 'url', 'section', 'target',
