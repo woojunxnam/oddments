@@ -53,6 +53,8 @@ jobs:
       - name: Upload built site
         uses: actions/upload-pages-artifact@v4
         with:
+          # Retries share the run's artifact listing with earlier attempts.
+          name: github-pages-${{ github.run_attempt }}
           path: /tmp/mpje-public-site
       # GitHub's artifact listing may lag a successful upload in the same run.
       - name: Allow uploaded Pages artifact to become visible
@@ -60,6 +62,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify published UMPJE Study Preview pages
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
