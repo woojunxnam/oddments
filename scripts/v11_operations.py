@@ -65,20 +65,18 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id == 'ma247-9-21-b' and int(key[-2:]) not in {*range(1, 7), *range(8, 21)}:
                 continue
-            if set_id == 'ma247-9-01' and key[-2:] not in ('05', '12', '15', '16', '17', '18', '19', '20'):
+            if set_id == 'ma247-9-01' and key[-2:] not in ('01', '04', '05', '06', '07', '12', '15', '16', '17', '18', '19', '20'):
                 continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
                 continue
-            if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '15', '16', '17', '20'):
+            if set_id.endswith('9-04') and int(key[-2:]) not in {*range(1, 9), *range(10, 14), *range(15, 21)}:
                 continue
             q = bank[key][1]
             status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
                       else 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT')
             if set_id in ('ma247-9-01', 'ma247-4-a', 'ma247-4-b'):
-                if set_id == 'ma247-4-b' and key[-2:] in ('09', '10'):
-                    continue
                 assert trace['keyReview'] == (status if set_id == 'ma247-9-01' else 'AUTHOR_PRIMARY_SOURCE_CONSISTENT')
                 assert trace['key'] == q['answer']
             elif set_id == 'ma247-3':
