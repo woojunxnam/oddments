@@ -161,3 +161,47 @@ for change in proposals['changes']:
             assert drafts[qid]['status'] == 'AUDIT_PENDING'
             assert fingerprint(drafts[qid]) == evidence['hash']
 print('PASS pinned partial-rule proposals and dependent questions')
+
+# A released question can still point to a lesson that needs more teaching.
+boundaries = read(root/'reviews/C04-mixed-boundaries.json')
+assert boundaries['scoring'] == boundaries['publication'] == 'EXCLUDED'
+assert boundaries['independent'] == 'PENDING' and boundaries['examDate'] == 'HOLD'
+sources = read(root/'reviews/C04-hold-texts.json')['sha256']
+assert len(boundaries['officialFiles']) == 3
+for url, digest in boundaries['officialFiles'].items():
+    assert sources[url] == digest
+assert len(boundaries['reviews']) == 3
+for row in boundaries['reviews']:
+    qid = row['questionId']
+    assert manifest[qid] == (row['hash'], row['target'])
+    assert qid not in blocked and row['hash'] == canonical[qid]['question_content_hash']
+    assert canonical[qid]['independent_audit_status'] == 'PASSED'
+    assert canonical[qid]['lifecycle_status'] == 'RELEASED'
+    assert row['finding'] == 'INCOMPLETE_AT_TARGET'
+    assert fingerprint(notes[row['target']]) == row['noteHash']
+    assert row['holdIds'] and all(current[rid]['legalStatus'] == 'HOLD' for rid in row['holdIds'])
+    assert all(row[k].strip() for k in ('missing', 'candidate', 'changedFact', 'requiredReview'))
+print('PASS separate teaching gaps on released items', len(boundaries['reviews']))
+
+pickup = read(root/'reviews/C04-pickup-proposals.json')
+assert pickup['status'] == 'AUTHOR_PROPOSAL' and pickup['independent'] == 'PENDING'
+assert all(pickup[key] == 'EXCLUDED' for key in ('publication', 'mock', 'scoring'))
+assert all(anchor in notes for anchor in pickup['anchors'])
+expected_ids = {f'MA-CASE-{i:04}' for i in range(208, 217)}
+assert len({record['stem'] for record in pickup['proposals']}) == len(expected_ids)
+for proposal in pickup['proposals']:
+    qid = proposal['questionId']
+    expected_ids.remove(qid)
+    original = inventory['expansion', qid]
+    base = packets[original['path']][1][qid]
+    assert proposal['baseHash'] == fingerprint(base)
+    assert proposal['baseEdition'] == original['revision']
+    assert qid not in manifest and 'A agent' not in proposal['stem']
+    assert [proposal['proposedKey']] == base['correct_choice_ids']
+    options = proposal['options']
+    assert set(options) == {choice['id'] for choice in base['choices']}
+    for field in ('text', 'reason'):
+        assert len({option[field].strip() for option in options.values()}) == 4
+    assert proposal.pop('proposalHash') == fingerprint(proposal)
+assert not expected_ids
+print('PASS nine separate pickup revisions with unchanged base IDs and keys')
