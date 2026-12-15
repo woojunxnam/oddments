@@ -59,15 +59,13 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id == 'ma247-10-a' and key[-2:] in ('18', '19'):
                 continue
-            if set_id == 'ma247-10-b' and int(key[-2:]) not in {*range(1, 12), 14, 15, 20}:
-                continue
             if set_id == 'ma247-9-06' and key[-2:] not in ('01', '02', '03', '04', '05', '06', '07', '09', '10', '11', '12', '14', '17', '18', '19', '20'):
                 continue
-            if set_id == 'ma247-9-21-a' and int(key[-2:]) not in {*range(3, 12), *range(15, 19)}:
+            if set_id == 'ma247-9-21-a' and int(key[-2:]) not in {*range(3, 12), *range(15, 21)}:
                 continue
             if set_id == 'ma247-9-21-b' and int(key[-2:]) not in {*range(1, 7), *range(8, 21)}:
                 continue
-            if set_id == 'ma247-9-01' and key[-2:] not in ('16', '17', '18', '19'):
+            if set_id == 'ma247-9-01' and key[-2:] not in ('12', '16', '17', '18', '19'):
                 continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
@@ -89,7 +87,7 @@ def build_operations(chapters, cards, load, emit):
                 assert trace['keyReview'] == 'AUTHOR_PRIMARY_SOURCE_CONSISTENT'
                 assert trace['key'] == q['answer']
             elif set_id == 'ma247-9-15-16':
-                if key[-2:] not in ('01', '07', '08', '16', '17', '18', '19', '20'):
+                if key[-2:] not in ('01', '07', '08', '14', '16', '17', '18', '19', '20'):
                     continue
                 assert trace['keyReview'] == 'AUTHOR_SOURCE_CONSISTENT_WITH_SCOPED_STEM; NOT_INDEPENDENT'
                 assert trace['key'] == q['answer']
