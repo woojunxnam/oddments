@@ -1,0 +1,807 @@
+{
+  "checked": "2026-12-15",
+  "status": "AUDIT_PENDING",
+  "scoring": "EXCLUDED",
+  "mock": "EXCLUDED",
+  "examDate": "HOLD",
+  "scope": "Unscored Study Preview. No direct Speed Run or original case mapping and no link in the two screened cross-bank rosters. No whole-bank novelty claim.",
+  "lessons": [
+    {
+      "unit": "C04.02",
+      "anchor": "document",
+      "refs": [
+        577
+      ],
+      "sourceHash": "3c9d47344e35161a2233ab0ba49fc523d80045ee21622ea2545f59b054469cf6",
+      "heading": "One order, two pickups",
+      "principle": "The request explains why the amount changed. Each dispensing entry shows what the patient actually received.",
+      "example": "Mia requests part of a Schedule II prescription for 20 tablets. She takes 6 today and the remaining 14 later. Under the Massachusetts patient-request pathway the same pharmacy dispenses the remainder on request, subject to federal limits and no later than 30 days after issue. These are two portions of the original quantity.",
+      "rows": [
+        [
+          "First pickup",
+          "The pharmacist or designee marks the partial fill and records 6 in the pharmacy’s patient record."
+        ],
+        [
+          "Second pickup",
+          "Record the partial-fill history and 14 for this visit. Keep the record available to the prescriber on request."
+        ],
+        [
+          "Different state on the order",
+          "For a prescriber location outside MA as shown on the prescription, present it for the initial partial fill no later than five calendar days after issue."
+        ]
+      ],
+      "probe": "Does filling the last portion restart the clock?",
+      "response": "No. Count from issue. Check the federal pathway separately, especially for an emergency oral order.",
+      "sources": {
+        "105 CMR 721.055 (C)": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
+        "105 CMR 721.055(A)–(C)": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download"
+      }
+    },
+    {
+      "unit": "C04.03",
+      "anchor": "refill",
+      "refs": [
+        1137
+      ],
+      "sourceHash": "3bb4dfce41f6f7579e7393e1d8c42e14a25e86f6305e7e3126f1c9f7785ad243",
+      "heading": "Has the patient already received a fill?",
+      "principle": "An electronic prescription can reach the next pharmacy by different legal routes. The fill history determines which route you need.",
+      "example": "A Schedule IV order has already been filled. The patient moves across town. Ask whether there has already been a refill transfer and whether the pharmacies actually share a live record.",
+      "rows": [
+        [
+          "Unfilled electronic II–V",
+          "For initial dispensing, one patient-requested transfer between retail pharmacies if applicable law allows. Preserve the original electronic format and contents. Authorized III–V refills travel with the order."
+        ],
+        [
+          "III–V refill",
+          "Ordinarily one transfer of refill information. With a shared real-time online database the ceiling is the refills still authorized by both law and prescriber."
+        ],
+        [
+          "Both routes",
+          "Use direct communication between licensed pharmacists. Apply the record duties for that route."
+        ]
+      ],
+      "probe": "Does a nightly export qualify as real-time sharing?",
+      "response": "No. An overnight copy can miss a refill made this morning. Common ownership alone does not change that.",
+      "sources": {
+        "21 CFR 1306.08 (i)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.08",
+        "21 CFR 1306.08(e)–(i), 1306.25": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      }
+    },
+    {
+      "unit": "C04.04",
+      "anchor": "central-fill",
+      "refs": [
+        1305,
+        1531
+      ],
+      "sourceHash": "327b4a5ea4f0281b40159eceb4dadabb58da58330f40d0a949c0c3ac64d30e8e",
+      "heading": "Read the return package like a receipt",
+      "principle": "Keep the patient-facing retail pharmacy and the pharmacy that prepared the package identifiable.",
+      "example": "Harbor Pharmacy sends an order to Ridge Central Fill. Ridge prepares it and sends the labeled package back. The federal label identifies Harbor by name and address and Ridge by its own DEA registration number. Those identifiers supplement the ordinary label fields.",
+      "rows": [
+        [
+          "Written II",
+          "Use the date filled. The date the prescriber signed the order can be earlier."
+        ],
+        [
+          "III–V refill",
+          "Preserve the initial filling date even when the latest dispensing date is later."
+        ],
+        [
+          "Before release",
+          "Check serial number, patient, practitioner, directions and applicable cautions. Check the state dispensing label separately."
+        ]
+      ],
+      "probe": "Ridge prints Harbor’s DEA number instead of its own. Which fact is now missing?",
+      "response": "The required identifier of the central fill pharmacy. Having the retail address does not fix that omission.",
+      "sources": {
+        "21 CFR 1306.14 (b)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.14",
+        "21 CFR 1306.24 (a)–(b)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.24"
+      }
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "equivalence",
+      "refs": [
+        793,
+        794
+      ],
+      "sourceHash": "5768ed2e7bf5d973ad5db1dc09b37603d71a5fb895bfd22ab242ef4d6be12db8",
+      "heading": "Match the product before comparing the price",
+      "principle": "Pharmaceutical equivalence is a product comparison. Therapeutic equivalence asks for additional evidence about performance and quality.",
+      "example": "Two products can deliver the same milligrams by mouth yet differ in dosage form. Stop at that first mismatch. If the basic features match, you still need the evidence and list checks below.",
+      "rows": [
+        [
+          "Product",
+          "Compare active ingredients, strength or concentration, dosage form and route."
+        ],
+        [
+          "Performance",
+          "Check quality, purity, identity, strength, labeling and manufacturing standards. With a known or potential bioequivalence issue, look for evidence addressing rate and extent of absorption."
+        ],
+        [
+          "Permitted selection",
+          "Check the current Massachusetts list and exclusions, then the prescriber’s instruction and applicable selection priority."
+        ]
+      ],
+      "probe": "Why is a lab test alone sometimes insufficient?",
+      "response": "When a bioequivalence problem is known or possible, evidence must address that problem. The simpler acceptable in vitro standard is for products without such a concern.",
+      "sources": {
+        "105 CMR 720.020": "https://www.mass.gov/doc/105-cmr-720-list-of-interchangeable-drug-products/download"
+      }
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "midstream",
+      "refs": [
+        1836,
+        1838,
+        1839
+      ],
+      "sourceHash": "e386f4b0a09c426e5ab649f3419e9700e23b1e60caf1d4a6d4c218914b6b71bd",
+      "heading": "Three dates decide a midstream switch",
+      "principle": "A prescription can predate a listing even if the patient has never presented it before.",
+      "example": "For an otherwise eligible retail order, imagine a prescription written March 2. The drug moves from sole source to multiple sources on March 8. The pharmacy implements the change on March 20. The first interchangeable fill on March 22 is midstream.",
+      "rows": [
+        [
+          "Date written",
+          "Compare it with the listing date. It must be earlier for this policy’s midstream definition."
+        ],
+        [
+          "Listing date",
+          "For a qualifying Orange Book update use the earlier postmark or electronic posting. For MA Additional or Exception List changes use Massachusetts Register publication."
+        ],
+        [
+          "Implementation",
+          "The pharmacist may start sooner and has at most 90 days after listing. Apply the requirement to new orders and refills once in effect."
+        ]
+      ],
+      "probe": "What changes if the order was written March 10?",
+      "response": "The prescription postdates listing. Regular interchange rules may still apply, but this is outside the policy’s midstream definition.",
+      "sources": {
+        "DPH Policy on drug interchangeability and midstream interchange I, definition of midstream interchange": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+        "DPH Policy on drug interchangeability and midstream interchange I.2–3": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+        "DPH Policy on drug interchangeability and midstream interchange I effective-date definition and Summary": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange"
+      }
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "communication",
+      "refs": [
+        1841,
+        1843
+      ],
+      "sourceHash": "aa28d428cb508699772d72abf9f652504e0f73af4ebe02d560e4c6810ab06bca",
+      "heading": "Notice, response and a new order",
+      "principle": "For ordinary midstream communication, decide whether a message is needed for this patient. Then separate giving notice from getting permission.",
+      "example": "A patient identifies each medicine by color. The switch may disrupt correct use. When communication is reasonably indicated for care, notify both patient and prescriber. DPH recommends retaining a copy or notation. The policy does not require a reply.",
+      "rows": [
+        [
+          "Patient-specific risk",
+          "The published list tells the public about the change. It cannot explain a particular patient’s concern."
+        ],
+        [
+          "Preventing the switch",
+          "The prescriber issues a new prescription indicating no substitution."
+        ],
+        [
+          "Separate statutory notice",
+          "For a MassHealth patient prescribed a narrow therapeutic index immunosuppressant for an organ or tissue transplant, notify the prescribing physician when substituting to such a drug for that purpose."
+        ]
+      ],
+      "probe": "Does silence from the prescriber count as a new no-substitution order?",
+      "response": "No. Neither silence nor a response substitutes for the required new prescription.",
+      "sources": {
+        "DPH Policy on drug interchangeability and midstream interchange III first operative paragraph": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+        "DPH Policy on drug interchangeability and midstream interchange Summary final paragraphs": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+        "MGL c.112 §12D": "https://malegislature.gov/laws/generallaws/parti/titlexvi/chapter112/section12d"
+      }
+    },
+    {
+      "unit": "C06.04",
+      "anchor": "refill-evidence",
+      "refs": [
+        1527,
+        1528
+      ],
+      "sourceHash": "9426952680beb6f443cf22960624f89f9ab0a252d150594cbae7d54ed4ba8425",
+      "heading": "Which refill report is due?",
+      "principle": "For computerized refills of original paper, fax or oral III–IV orders, the daily check and a requested history serve different purposes.",
+      "example": "Two pharmacists refill orders on Monday. Each must verify their own work. A single shift supervisor’s signature does not document both pharmacists’ review.",
+      "rows": [
+        [
+          "Daily printout",
+          "Provide it to each pharmacy within 72 hours of dispensing. Each involved pharmacist verifies, dates and signs. File separately at the pharmacy for two years from dispensing."
+        ],
+        [
+          "Daily alternative",
+          "Each involved pharmacist reviews and signs a correctness statement each day in a bound log or separate file. Retain at the pharmacy for two years."
+        ],
+        [
+          "Refill audit trail",
+          "A central record location must be capable of sending it to the pharmacy within 48 hours. Document that capability if the DEA agent or investigator requests proof."
+        ]
+      ],
+      "probe": "The system crashes. Can staff wait until tomorrow to check refill authority?",
+      "response": "No. Use an auxiliary procedure to confirm the original authority and remaining allowance before dispensing. Preserve the data for entry as soon as service returns.",
+      "sources": {
+        "21 CFR 1306.22 (f)(1)–(3)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.22",
+        "21 CFR 1306.22 (f)(4)–(5)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.22"
+      }
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-partners",
+      "refs": [
+        1343,
+        1289,
+        2007,
+        2008
+      ],
+      "sourceHash": "c08153c03eedc9e588e9e43b4baf0b0ee80d8539b015bea3098f09ddb95f67ce",
+      "heading": "Who can fill for whom?",
+      "principle": "In central fill the retail pharmacy keeps the patient relationship and another authorized pharmacy prepares the package. This is different from transferring an order to a new dispensing pharmacy.",
+      "example": "The originating retail pharmacy sends a valid prescription to an authorized partner. The partner returns the labeled package to retail for patient delivery. Being nearby or using the same software does not establish authorization.",
+      "rows": [
+        [
+          "Relationship",
+          "Confirm state permission and either common ownership or a contract covering central filling."
+        ],
+        [
+          "Registration",
+          "Each side verifies the other’s DEA registration. Each retains every authorized partner’s name, address and DEA number for DEA inspection."
+        ],
+        [
+          "Emergency oral II",
+          "The central site cannot prepare a Schedule II prescription under this emergency oral pathway, whether the call comes from the retail pharmacist or the practitioner."
+        ]
+      ],
+      "probe": "Does a signed contract replace the registration check?",
+      "response": "No. It addresses the relationship. Both sites still have verification and record duties.",
+      "sources": {
+        "21 CFR 1300.01 Central fill pharmacy": "https://www.ecfr.gov/current/title-21/chapter-II/part-1300#p-1300.01",
+        "21 CFR 1306.11 (d)(5)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.11",
+        "21 CFR 1304.05 (a)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+        "21 CFR 1304.05 (b)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304"
+      }
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "refs": [
+        1145,
+        1146,
+        1148,
+        1149,
+        1154
+      ],
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "heading": "Reconstruct the round trip",
+      "principle": "The retail pharmacy documents what it sent and what came back. The central site documents what it received, prepared and delivered.",
+      "example": "Imagine a missing package. The transmission date proves when the order left retail. The filling record identifies who prepared it. The return receipt identifies who accepted the finished package. Those events can occur on different days.",
+      "rows": [
+        [
+          "Retail sends",
+          "Transmit all required prescription information. Record central name, address and DEA number, sending pharmacist and date. For III–V include refills used and remaining."
+        ],
+        [
+          "Central receives",
+          "Keep the fax copy or electronic record with retail name, address and DEA number. Record receipt date, filling pharmacist and fill date, including refill dates for III–V."
+        ],
+        [
+          "Central delivers",
+          "Record delivery date and method. Distinguish private delivery, common carrier and contract carrier."
+        ],
+        [
+          "Retail accepts",
+          "Record receipt date, method and the employee who accepted the package."
+        ]
+      ],
+      "probe": "Can the retail pharmacist’s transmission signature identify the receiving employee?",
+      "response": "Only if the same person actually accepted it. Keep the receiving employee’s name in the receipt record.",
+      "sources": {
+        "21 CFR 1306.15 (a) introductory sentence": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+        "21 CFR 1306.15 (a)(1)–(2)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+        "21 CFR 1306.15 (a)(4)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+        "21 CFR 1306.15 (b)(1)–(3)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+        "21 CFR 1306.27 (b)(1)–(3)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.27"
+      }
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "record-custody",
+      "refs": [
+        1147,
+        1152
+      ],
+      "sourceHash": "eca496b4409b5a09d52625721a9a8789240268ccf448f2b7f5f382ccfa7111c1",
+      "heading": "Which date starts the two years?",
+      "principle": "The central pharmacy’s copy does not replace the retail original. First identify the schedule, then the event that starts the federal retention clock.",
+      "example": "A retail pharmacy sends two prescriptions on May 4. Central fills the written II on May 5. The IV is last refilled on July 9. Filing both under the May 4 transmission date would start both clocks too early.",
+      "rows": [
+        [
+          "Schedule II",
+          "Retail keeps the original for two years from filling. In this example start with May 5."
+        ],
+        [
+          "Schedules III–V with a refill",
+          "Retail keeps the original for two years from the last refill. Start with July 9 in this example."
+        ]
+      ],
+      "probe": "Has the retail pharmacy met every retention duty when this period ends?",
+      "response": "Check for other applicable duties or longer periods before disposing of records. This comparison covers only the two central fill provisions.",
+      "sources": {
+        "21 CFR 1306.15 (a)(3)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+        "21 CFR 1306.27 (a)(4)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.27"
+      }
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "filing-groups",
+      "refs": [
+        1189,
+        1346
+      ],
+      "sourceHash": "2d5985da73a95dcb449bc9467ac5b87a56ac29958071aecd134b249358985463",
+      "heading": "Separate files and searchable records",
+      "principle": "The test is whether the required records can actually be isolated. A database backup alone tells you nothing about retrieval.",
+      "example": "At a Massachusetts retail pharmacy, keep the state paper groups separate even where federal law offers filing options. Think about the difference between locating a prescription number and recovering the original document.",
+      "rows": [
+        [
+          "Federal II paper",
+          "Keep a dedicated file at the registered site. Separate I–II inventories and records from other pharmacy records."
+        ],
+        [
+          "Federal III–V paper",
+          "A dedicated III–V file is one route. For the federal ready-retrieval option, a computer can waive the red C mark only if it identifies by prescription number and retrieves originals by prescriber, patient, drug and fill date."
+        ],
+        [
+          "MA paper groups",
+          "Maintain separate II, III–V and VI groups. A federal marking waiver does not remove the state filing requirement."
+        ]
+      ],
+      "probe": "A computer retrieves the patient profile but cannot pull original prescriptions by drug. Does that establish the federal marking waiver?",
+      "response": "No. Check every required retrieval field and test retrieval of the document itself.",
+      "sources": {
+        "21 CFR 1304.04 (h)(1)–(2)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304/section-1304.04",
+        "21 CFR 1300.01 Readily retrievable": "https://www.ecfr.gov/current/title-21/chapter-II/part-1300#p-1300.01",
+        "21 CFR 1304.04(h)(1)–(5)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304/section-1304.04",
+        "247 CMR 9.16": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      }
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "fill-ledger",
+      "refs": [
+        1304
+      ],
+      "sourceHash": "c085064fe96bb8eabb2bcf05fec28c38f1e27e692f3cf81bb29476db07d83c45",
+      "heading": "Check the running balance before the next dose",
+      "principle": "A Schedule II partial fill for a long-term care facility resident or a patient with a documented terminal illness changes the remaining quantity immediately.",
+      "example": "For a qualifying prescription for 30 units, staff dispense 8 and then 7. After the first partial the record must show 22 left. After the next it must show 15. A nightly total can hide a second transaction during the day.",
+      "rows": [
+        [
+          "Original order",
+          "Make the order number, issue date, prescriber, patient, relevant address and complete drug, dose, form, strength and quantity details available to display or print."
+        ],
+        [
+          "Each portion",
+          "Keep the qualifying status, date, quantity supplied, remaining amount and dispensing pharmacist. Update in real time and keep the history retrievable."
+        ]
+      ],
+      "probe": "What if the correct final balance is visible only the following morning?",
+      "response": "The computerized pathway requires an immediate update after each partial. This example assumes eligibility and addresses recordkeeping only. It does not decide an MA last-fill date.",
+      "sources": {
+        "21 CFR 1306.13 (d)": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.13"
+      }
+    }
+  ],
+  "items": [
+    {
+      "unit": "C04.02",
+      "anchor": "document",
+      "requirementId": "MA10-R-000577",
+      "sourceHash": "3c9d47344e35161a2233ab0ba49fc523d80045ee21622ea2545f59b054469cf6",
+      "citation": "105 CMR 721.055(C) · 21 CFR 1306.13(b)(3),(5) · MGL c.94C §18(d¾)",
+      "url": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
+      "q": "A patient requested 8 of 24 Schedule II tablets. The same pharmacy now supplies the remaining 16 on time. Which entry completes the MA patient record?",
+      "yes": "Note the partial fill and record 16 dispensed today.",
+      "no": "Close the original request with 24 dispensed today.",
+      "a": "Each dispensing has its own quantity. Today’s 16 plus the earlier 8 account for the 24 authorized.",
+      "why": "The prescription total is useful for reconciliation, but it misstates what changed hands today.",
+      "follow": "Who may make the MA patient-record entry?",
+      "answer": "The pharmacist or the pharmacist’s designee. Keep the record accessible to the prescriber on request."
+    },
+    {
+      "unit": "C04.03",
+      "anchor": "refill",
+      "requirementId": "MA10-R-001137",
+      "sourceHash": "3bb4dfce41f6f7579e7393e1d8c42e14a25e86f6305e7e3126f1c9f7785ad243",
+      "citation": "21 CFR 1306.08(i), 1306.25(a),(b)(1),(d),(e) · 21 CFR 1306.25(b)(3)–(4)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.08",
+      "q": "A Schedule IV electronic prescription was filled once. Its refill information was then transferred once. Two refills remain. The next store gets nightly copies only. What controls?",
+      "yes": "Apply the one-transfer refill rule and stop a second transfer.",
+      "no": "Use the initial electronic transfer option for this move.",
+      "a": "The first dispensing has happened. The electronic refill route is §1306.25 and the first refill transfer has already been used.",
+      "why": "The original format can be electronic without making this an initial dispensing.",
+      "follow": "What if the pharmacies share a real-time online database?",
+      "answer": "Transfer up to the lawful authorized refills still available, subject to applicable law and required history."
+    },
+    {
+      "unit": "C04.04",
+      "anchor": "central-fill",
+      "requirementId": "MA10-R-001305",
+      "sourceHash": "327b4a5ea4f0281b40159eceb4dadabb58da58330f40d0a949c0c3ac64d30e8e",
+      "citation": "21 CFR 1306.14(a)–(b) and 1306.24(a)–(b)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.14",
+      "q": "A central site packages a written Schedule II prescription. The label already names the retail pharmacy and gives its address. Which DEA number identifies the preparer?",
+      "yes": "The central fill pharmacy’s registration number.",
+      "no": "The retail pharmacy’s registration number.",
+      "a": "The return package needs the central site’s DEA number in addition to the retail identity and routine fields.",
+      "why": "Retail received the prescription, but that registration would identify the wrong site for this field.",
+      "follow": "Would the central site’s national provider identifier be enough?",
+      "answer": "No. The specified identifier is the central site’s DEA registration number."
+    },
+    {
+      "unit": "C04.04",
+      "anchor": "central-fill",
+      "requirementId": "MA10-R-001531",
+      "sourceHash": "327b4a5ea4f0281b40159eceb4dadabb58da58330f40d0a949c0c3ac64d30e8e",
+      "citation": "21 CFR 1306.14(a)–(b) and 1306.24(a)–(b)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.24",
+      "q": "A centrally prepared Schedule III prescription was first filled April 2 and refilled May 1. Which date belongs in the federal initial-fill field on the refill?",
+      "yes": "April 2",
+      "no": "May 1",
+      "a": "The federal III–V field preserves the first filling date. Keep the retail identity and the central fill identifier too.",
+      "why": "May 1 describes the refill. It does not replace the initial filling date.",
+      "follow": "How does the federal written Schedule II label describe its date?",
+      "answer": "It calls for the date of filling. Check the applicable MA dispensing-date requirement separately."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "equivalence",
+      "requirementId": "MA10-R-000793",
+      "sourceHash": "5768ed2e7bf5d973ad5db1dc09b37603d71a5fb895bfd22ab242ef4d6be12db8",
+      "citation": "105 CMR 720.020",
+      "url": "https://www.mass.gov/doc/105-cmr-720-list-of-interchangeable-drug-products/download",
+      "q": "Two oral products contain the same active ingredient and dose. One is a capsule and the other a tablet. What can the pharmacist conclude under MA’s pharmaceutical equivalence definition?",
+      "yes": "The dosage forms fail the match.",
+      "no": "The same oral route completes the match.",
+      "a": "Route and dosage form are separate checks. A capsule and a tablet differ in form.",
+      "why": "The same route answers only how the medication is given.",
+      "follow": "Would matching the form establish therapeutic equivalence?",
+      "answer": "No. Performance, quality, labeling and manufacturing requirements remain."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "equivalence",
+      "requirementId": "MA10-R-000794",
+      "sourceHash": "5768ed2e7bf5d973ad5db1dc09b37603d71a5fb895bfd22ab242ef4d6be12db8",
+      "citation": "105 CMR 720.020",
+      "url": "https://www.mass.gov/doc/105-cmr-720-list-of-interchangeable-drug-products/download",
+      "q": "A manufacturer identifies a potential absorption problem in a product pair that matches in form and strength. The file has only a routine in vitro result. What evidence is needed?",
+      "yes": "Evidence addressing rate and extent of absorption.",
+      "no": "The routine result alone because the forms match.",
+      "a": "A potential bioequivalence problem calls for the appropriate evidence on both dimensions of absorption.",
+      "why": "The simpler laboratory route assumes no known or potential problem.",
+      "follow": "Does a rate difference always have clinical significance?",
+      "answer": "No. Evaluate medical significance and the applicable bioequivalence standard."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "midstream",
+      "requirementId": "MA10-R-001836",
+      "sourceHash": "e386f4b0a09c426e5ab649f3419e9700e23b1e60caf1d4a6d4c218914b6b71bd",
+      "citation": "DPH midstream policy I–III and summary",
+      "url": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+      "q": "A prescription predates a drug’s move to multiple sources. The pharmacy has implemented the listing. The first interchangeable product is dispensed on the patient’s first visit. Is it midstream?",
+      "yes": "Yes, the order predates the listing.",
+      "no": "No, a previous refill is required.",
+      "a": "The test is the first interchangeable dispensing under the earlier order.",
+      "why": "Prior dispensing is an easy proxy for an older order, but the prescription date is decisive.",
+      "follow": "What if the order was written the day after listing?",
+      "answer": "It falls outside this midstream definition even if interchange is required."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "midstream",
+      "requirementId": "MA10-R-001838",
+      "sourceHash": "e386f4b0a09c426e5ab649f3419e9700e23b1e60caf1d4a6d4c218914b6b71bd",
+      "citation": "DPH midstream policy I–III and summary",
+      "url": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+      "q": "A Massachusetts Additional List change was discussed Monday and published in the Massachusetts Register Friday. Which event sets the policy listing date?",
+      "yes": "Friday’s publication",
+      "no": "Monday’s discussion",
+      "a": "The state list route uses Massachusetts Register publication.",
+      "why": "A discussion does not establish the date of publication.",
+      "follow": "What if an Orange Book supplement was posted electronically before its postmark?",
+      "answer": "For a qualifying supplement the earlier electronic posting is the policy date."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "midstream",
+      "requirementId": "MA10-R-001839",
+      "sourceHash": "e386f4b0a09c426e5ab649f3419e9700e23b1e60caf1d4a6d4c218914b6b71bd",
+      "citation": "DPH midstream policy I–III and summary",
+      "url": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+      "q": "A retail pharmacy has completed all changes for an eligible interchange 30 days after listing. Must it delay implementation?",
+      "yes": "It can implement now.",
+      "no": "It must wait until day 90.",
+      "a": "The 90 days are the maximum implementation interval. An earlier transition is permitted.",
+      "why": "An outside deadline is different from a waiting period.",
+      "follow": "Could a pharmacy start its 90 days on the first refill request?",
+      "answer": "No. The policy measures the interval from listing."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "communication",
+      "requirementId": "MA10-R-001841",
+      "sourceHash": "aa28d428cb508699772d72abf9f652504e0f73af4ebe02d560e4c6810ab06bca",
+      "citation": "DPH midstream policy III and summary",
+      "url": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+      "q": "A tablet changes color at the first midstream interchange. The pharmacist determines communication is needed to prevent a dosing mix-up. Who should receive notice under the policy?",
+      "yes": "Both the patient and prescriber.",
+      "no": "Only the patient who uses the tablet.",
+      "a": "Once communication is reasonably indicated for proper care, the policy names both recipients.",
+      "why": "The immediate confusion concerns the patient, but the care team also needs notice.",
+      "follow": "Does public listing itself give this patient-specific notice?",
+      "answer": "No. Publication gives general notice only."
+    },
+    {
+      "unit": "C04.06",
+      "anchor": "communication",
+      "requirementId": "MA10-R-001843",
+      "sourceHash": "aa28d428cb508699772d72abf9f652504e0f73af4ebe02d560e4c6810ab06bca",
+      "citation": "DPH midstream policy III and summary",
+      "url": "https://www.mass.gov/info-details/policy-on-drug-interchangeability-and-midstream-interchange",
+      "q": "Both parties were notified of an ordinary midstream change. Neither replied. What is the next communication step under DPH policy?",
+      "yes": "Keep a copy or notation as recommended. No acknowledgement is required.",
+      "no": "Wait for written acknowledgement from the prescriber.",
+      "a": "The policy recommends documenting the notice and requires no response.",
+      "why": "Receiving confirmation might be useful, but it is not a condition imposed by this policy.",
+      "follow": "What must a prescriber issue to prevent the switch?",
+      "answer": "A new prescription indicating no substitution."
+    },
+    {
+      "unit": "C06.04",
+      "anchor": "refill-evidence",
+      "requirementId": "MA10-R-001527",
+      "sourceHash": "9426952680beb6f443cf22960624f89f9ab0a252d150594cbae7d54ed4ba8425",
+      "citation": "21 CFR 1306.22(f)(3)–(5)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.22",
+      "q": "Two pharmacists refilled original paper Schedule IV orders yesterday. Their system uses daily printouts. One verifies and signs for the whole shift. Is the record complete?",
+      "yes": "Each participating pharmacist must verify, date and sign.",
+      "no": "One pharmacist can attest for the entire shift.",
+      "a": "The duty follows the pharmacist who made the refill. The daily printout must reach the pharmacy within 72 hours of dispensing.",
+      "why": "One report can cover a whole shift without making one signature sufficient.",
+      "follow": "Is there an alternative to the daily printout?",
+      "answer": "Yes. Each participant can review and sign a daily correctness statement in a bound log or separate file maintained for two years."
+    },
+    {
+      "unit": "C06.04",
+      "anchor": "refill-evidence",
+      "requirementId": "MA10-R-001528",
+      "sourceHash": "9426952680beb6f443cf22960624f89f9ab0a252d150594cbae7d54ed4ba8425",
+      "citation": "21 CFR 1306.22(f)(3)–(5)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.22",
+      "q": "A central record office can send an individual III–IV refill history to the pharmacy in 60 hours. Does that meet the federal transmission-capability test?",
+      "yes": "No. It must be able to send it within 48 hours.",
+      "no": "Yes. It is inside the 72-hour interval.",
+      "a": "The requested refill history tests a 48-hour capability. A DEA request can also require proof of transmission capability.",
+      "why": "The 72-hour clock is for supplying the daily refill printout.",
+      "follow": "How should the pharmacy handle a system outage?",
+      "answer": "Use backup controls to confirm refill authority and limits, retain data and enter them as soon as the system returns."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-partners",
+      "requirementId": "MA10-R-001343",
+      "sourceHash": "c08153c03eedc9e588e9e43b4baf0b0ee80d8539b015bea3098f09ddb95f67ce",
+      "citation": "21 CFR 1300.01, 1304.05, 1306.11(d)(5) • Policy 2021-02 IV",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1300#p-1300.01",
+      "q": "Two separately owned pharmacies share a dispensing platform. Both hold the needed licenses. What relationship still needs to be established for federal central fill?",
+      "yes": "A contract covering this central fill service.",
+      "no": "A shared software subscription covering both locations.",
+      "a": "Without common ownership the pharmacies need a contractual relationship for the service.",
+      "why": "A technology agreement alone may say nothing about who prepares prescriptions for whom.",
+      "follow": "Where does the labeled prescription go?",
+      "answer": "Back to the originating retail pharmacy for patient delivery under this model."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-partners",
+      "requirementId": "MA10-R-001289",
+      "sourceHash": "c08153c03eedc9e588e9e43b4baf0b0ee80d8539b015bea3098f09ddb95f67ce",
+      "citation": "21 CFR 1300.01, 1304.05, 1306.11(d)(5) • Policy 2021-02 IV",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.11",
+      "q": "A retail pharmacist receives an emergency oral Schedule II authorization. The regular central partner offers to prepare it immediately. Which route is allowed under that emergency provision?",
+      "yes": "Keep preparation out of central fill.",
+      "no": "Forward the pharmacist’s oral authorization to central fill.",
+      "a": "The emergency oral pathway specifically excludes central preparation on this authority.",
+      "why": "A standing contract does not override this restriction.",
+      "follow": "Would a direct oral call from the individual practitioner to central fill fix it?",
+      "answer": "No. Both sources of oral authorization are excluded under this provision."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-partners",
+      "requirementId": "MA10-R-002007",
+      "sourceHash": "c08153c03eedc9e588e9e43b4baf0b0ee80d8539b015bea3098f09ddb95f67ce",
+      "citation": "21 CFR 1300.01, 1304.05, 1306.11(d)(5) • Policy 2021-02 IV",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "q": "A retail pharmacy adds a second central partner. It knows the first site’s DEA number and has a signed agreement with the new site. What must retail do for the second site?",
+      "yes": "Verify its registration and retain its name, address and DEA number.",
+      "no": "Retain the agreement and rely on the first site’s verification.",
+      "a": "The retail list covers every authorized central partner. Each registration must be verified.",
+      "why": "A related site’s number does not establish the second site’s registration.",
+      "follow": "Who can request these records for inspection?",
+      "answer": "DEA."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-partners",
+      "requirementId": "MA10-R-002008",
+      "sourceHash": "c08153c03eedc9e588e9e43b4baf0b0ee80d8539b015bea3098f09ddb95f67ce",
+      "citation": "21 CFR 1300.01, 1304.05, 1306.11(d)(5) • Policy 2021-02 IV",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "q": "Three retail pharmacies authorize one central site to fill for them. Their corporate office says all stores verified the central site. Is the central site finished?",
+      "yes": "Verify each retail pharmacy and retain its identifiers.",
+      "no": "Rely on the retail pharmacies’ completed verifications.",
+      "a": "Central fill must verify each retail registration and maintain each store’s name, address and DEA number.",
+      "why": "Retail’s verification runs in the opposite direction.",
+      "follow": "Does common ownership remove that duty?",
+      "answer": "No. It can establish the relationship but does not replace verification."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "requirementId": "MA10-R-001145",
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "citation": "21 CFR 1306.15 and 1306.27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+      "q": "Retail holds a valid written Schedule II prescription. May it use fax to send prescription information to its authorized central fill partner under the federal central fill rule?",
+      "yes": "Yes, with the required information and records.",
+      "no": "No, this route requires physically sending the original.",
+      "a": "Section 1306.15 permits electronic transmission including fax for this relationship.",
+      "why": "The retail original must be retained. That duty does not require mailing it to the preparer.",
+      "follow": "Does this make every fax from a prescriber an original Schedule II prescription?",
+      "answer": "No. This is a retail-to-central communication for an existing order."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "requirementId": "MA10-R-001146",
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "citation": "21 CFR 1306.15 and 1306.27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+      "q": "A retail pharmacy transmits a paper Schedule II prescription to central fill. The transmission log identifies both sites. What belongs on the face of the original?",
+      "yes": "The words CENTRAL FILL.",
+      "no": "The receiving employee’s signature.",
+      "a": "The paper original gets the central fill marking. Keep the central site details, sending pharmacist and transmittal date too.",
+      "why": "The receiving employee is part of a later delivery record.",
+      "follow": "How is the sending information handled for an electronic II prescription?",
+      "answer": "Add the required central identifiers, transmitting pharmacist and date to the electronic prescription record."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "requirementId": "MA10-R-001148",
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "citation": "21 CFR 1306.15 and 1306.27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+      "q": "The retail file shows the date and carrier for a Schedule II package returned from central fill. Which name completes that receipt entry?",
+      "yes": "The retail employee accepting delivery.",
+      "no": "The pharmacist who originally transmitted the order.",
+      "a": "The receiving event needs the employee who actually accepted the package.",
+      "why": "The sending pharmacist identifies a different event even if the same person sometimes performs both.",
+      "follow": "What if the package returns by private delivery?",
+      "answer": "Record that method together with receipt date and accepting employee."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "requirementId": "MA10-R-001149",
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "citation": "21 CFR 1306.15 and 1306.27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+      "q": "An authorized central pharmacy receives a Schedule II fax on Tuesday and fills it Wednesday. It has the fax with retail identifiers. Which dates belong in its preparation trail?",
+      "yes": "Tuesday as receipt and Wednesday as filling.",
+      "no": "Wednesday as both, because that is when the product was prepared.",
+      "a": "Central records receipt date, filling pharmacist and actual filling date separately.",
+      "why": "The fill date cannot reconstruct when the order arrived.",
+      "follow": "Which delivery details must central retain when the package goes back?",
+      "answer": "The date delivered to retail and the delivery method."
+    },
+    {
+      "unit": "C07.05",
+      "anchor": "fill-trail",
+      "requirementId": "MA10-R-001154",
+      "sourceHash": "3e5834a72ee963ff2c8c9a9bb04d11b1f33297ab53cf67efa3217d35fe68057f",
+      "citation": "21 CFR 1306.15 and 1306.27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.27",
+      "q": "Central fill prepares a Schedule IV refill. The original transmission and initial fill date are stored. Which preparation record still needs updating?",
+      "yes": "The refill date and the pharmacist responsible for filling it.",
+      "no": "The original issue date, replacing it with the refill date.",
+      "a": "Keep the retail identifiers, incoming date, filling pharmacist and the dates of filling or refilling.",
+      "why": "Changing the original issue date destroys history instead of recording the new event.",
+      "follow": "What two refill counts should retail send?",
+      "answer": "The number already dispensed and the number remaining."
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "record-custody",
+      "requirementId": "MA10-R-001147",
+      "sourceHash": "eca496b4409b5a09d52625721a9a8789240268ccf448f2b7f5f382ccfa7111c1",
+      "citation": "247 CMR 9.16, 6.13(5) • MGL c.112 §39J(b)(3) • 21 CFR 1301.52(e), 1306.15, .27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.15",
+      "q": "A written II prescription is issued Monday, sent to central Tuesday and filled Wednesday. Which event starts the retail original’s two-year federal central fill period?",
+      "yes": "Wednesday’s filling",
+      "no": "Tuesday’s transmission",
+      "a": "Use the actual filling date under §1306.15.",
+      "why": "Transmission has its own date field, but the prescription might be filled later.",
+      "follow": "Does a copy kept by central replace the retail original?",
+      "answer": "No. Each pharmacy keeps its own required records."
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "record-custody",
+      "requirementId": "MA10-R-001152",
+      "sourceHash": "eca496b4409b5a09d52625721a9a8789240268ccf448f2b7f5f382ccfa7111c1",
+      "citation": "247 CMR 9.16, 6.13(5) • MGL c.112 §39J(b)(3) • 21 CFR 1301.52(e), 1306.15, .27",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.27",
+      "q": "Retail sends a Schedule IV prescription to central fill in March. It is first filled in March and last refilled in June. Which event starts the two years under §1306.27?",
+      "yes": "The June refill",
+      "no": "The March initial fill",
+      "a": "Retail retains the original for two years from the last refill under this provision.",
+      "why": "The date of first filling belongs on the federal III–V label. It is not this retention trigger.",
+      "follow": "Which event would start the Schedule II central fill period?",
+      "answer": "The filling date."
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "filing-groups",
+      "requirementId": "MA10-R-001189",
+      "sourceHash": "2d5985da73a95dcb449bc9467ac5b87a56ac29958071aecd134b249358985463",
+      "citation": "247 CMR 9.16(2)–(4) • 21 CFR 1300.01, 1304.04(h)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304/section-1304.04",
+      "q": "A retail pharmacy scans its Schedule II paper prescriptions. It proposes placing the originals with its Schedule III–V paper file at the registered site. What should it do?",
+      "yes": "Keep the separate Schedule II prescription file.",
+      "no": "Combine the files if the scans are searchable.",
+      "a": "The federal II paper originals require a separate file at the registered location.",
+      "why": "A retrieval option for III–V does not eliminate the II paper file.",
+      "follow": "May staff store II inventories among unrelated ordinary invoices?",
+      "answer": "No. Keep I–II inventories and records separate from all other pharmacy records."
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "filing-groups",
+      "requirementId": "MA10-R-001346",
+      "sourceHash": "2d5985da73a95dcb449bc9467ac5b87a56ac29958071aecd134b249358985463",
+      "citation": "247 CMR 9.16(2)–(4) • 21 CFR 1300.01, 1304.04(h)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1300#p-1300.01",
+      "q": "A pharmacy can back up all electronic records but cannot separate relevant controlled records for review in a reasonable time. Is the backup enough for federal ready retrieval?",
+      "yes": "No. The relevant entries must be separable in a reasonable time.",
+      "no": "Yes. The complete backup preserves the individual data.",
+      "a": "Recovery after a failure and retrieval for review are different tests.",
+      "why": "Having every record does not show that staff can isolate the requested ones.",
+      "follow": "How can a paper system support visual identification?",
+      "answer": "Distinct markings can identify entries. Also apply any specific prescription filing requirements."
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "fill-ledger",
+      "requirementId": "MA10-R-001304",
+      "sourceHash": "c085064fe96bb8eabb2bcf05fec28c38f1e27e692f3cf81bb29476db07d83c45",
+      "citation": "21 CFR 1306.13(c)–(d), .22(b)–(d)",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306#p-1306.13",
+      "q": "A qualifying long-term care Schedule II computer file updates all partials at midnight. It can print a complete history the next day. Which change is needed?",
+      "yes": "Update the prescription record as each partial is filled.",
+      "no": "Keep the nightly update if yesterday’s report is printable.",
+      "a": "Immediate updating and printable or displayable history are separate federal capabilities.",
+      "why": "A complete later report cannot protect the remaining balance between two fills today.",
+      "follow": "What remains after portions of 4 and 9 from a quantity of 25?",
+      "answer": "12 units. Keep each partial’s date, actual quantity, remainder and dispensing pharmacist."
+    }
+  ]
+}
