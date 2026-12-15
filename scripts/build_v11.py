@@ -89,6 +89,7 @@ toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREV
 practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Every unit includes original unscored cases. Mix chapters or focus on one unit. The separate label quiz uses existing questions and saves its own results.</p>'
 practice += """<div class="drill" data-drill="topics" hidden>
 <h3>Practice across chapters</h3>
+<p>For MA vs Federal, name the federal rule, check the Massachusetts requirement, then decide what the pharmacy can do. Choose All chapters to mix dispensing and operations.</p>
 <p>Try a short answer before reading the explanation. Flag a miss or an uncertain answer to revisit it here. These overlapping study groups are unscored Study Previews.</p>
 <label>Focus <select>
 <option value="C02.03 C03.02 C03.03 C03.04 C04.01 C04.02 C04.03 C04.04 C04.05 C04.07 C05.01 C09.01">Dispensing requirements</option>

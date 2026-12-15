@@ -1,0 +1,261 @@
+{
+  "checked": "2026-12-15",
+  "scope": "Author review of current text. Recheck operative versions for January 2027. No HOLD disposition.",
+  "status": "AUDIT_PENDING",
+  "mock": "EXCLUDED",
+  "scoring": "EXCLUDED",
+  "items": [
+    {
+      "unit": "C04.01",
+      "anchor": "authority",
+      "sourceHash": "a47c7ba0fd53c9cf40e301a87868f75bafb5ec61aebe56e3b877588ab17cd9f2",
+      "citation": "MGL c.94C §23(a),(b),(d),(f) · 21 CFR 1306.12(a) · MGL c.94C §23(b)–(c)",
+      "sources": {
+        "21 CFR 1306.12": "https://www.ecfr.gov/current/title-21/section-1306.12",
+        "MGL c.94C §23": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23"
+      },
+      "q": "A Massachusetts patient presents an electronic Schedule II prescription marked “one refill.” The original quantity was dispensed yesterday. Can the pharmacy rely on that notation while the prescription is still recent?",
+      "a": "No. The patient already received the entire quantity. A new supply would be a refill. The prescriber’s notation cannot authorize that transaction.",
+      "compare": [
+        [
+          "Federal",
+          "§1306.12(a) bars a Schedule II refill. A separately issued prescription would be evaluated on its own."
+        ],
+        [
+          "Massachusetts",
+          "Section 23 also bars refilling this order. Its 30-day validity rule for a written or electronic order never creates a second dispensing authorization."
+        ]
+      ],
+      "follow": "Would a lawful balance from an earlier partial fill require the same analysis?",
+      "answer": "First identify why the order was split. A remainder follows the applicable partial-fill rules."
+    },
+    {
+      "unit": "C04.01",
+      "anchor": "earliest",
+      "sourceHash": "71228bd4e3e2d9ae4a20a181b46d1f4db3171bfbf4df53a3b8b089c5f21ae916",
+      "citation": "21 CFR 1306.12(b), 1306.14(e) · MGL c.94C §23(a)",
+      "sources": {
+        "21 CFR 1306.12": "https://www.ecfr.gov/current/title-21/section-1306.12",
+        "21 CFR 1306.14(e)": "https://www.ecfr.gov/current/title-21/section-1306.14",
+        "MGL c.94C §23": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23"
+      },
+      "q": "A Massachusetts Schedule II electronic order issued 35 days ago says the earliest fill is today. Assume the federal multiple-prescription conditions were otherwise satisfied. Can it be filled today?",
+      "a": "No. Today meets the earliest-date instruction, but the prescription has already become invalid in Massachusetts. Check both ends of the window before filling.",
+      "compare": [
+        [
+          "Federal",
+          "The later date restricts when dispensing can begin. The federal multiple-prescription provision also requires compliance with state law."
+        ],
+        [
+          "Massachusetts",
+          "A written or electronic Schedule II prescription becomes invalid 30 days after issue. A later start date cannot revive it."
+        ]
+      ],
+      "follow": "What if the order is only ten days old but the earliest fill is tomorrow?",
+      "answer": "Today is too early. Passing the state age check alone cannot authorize early dispensing.",
+      "related": "authority",
+      "relatedHash": "a47c7ba0fd53c9cf40e301a87868f75bafb5ec61aebe56e3b877588ab17cd9f2"
+    },
+    {
+      "unit": "C04.01",
+      "anchor": "limits",
+      "sourceHash": "c683a890f1d8953d18e0cdfa55863d2b96e7110eacdd939dfa45e7d6c7fb57a1",
+      "citation": "21 CFR 1306.22(a) · 247 CMR 9.04(13)",
+      "sources": {
+        "21 CFR 1306.22(a)": "https://www.ecfr.gov/current/title-21/section-1306.22",
+        "247 CMR 9.04(13) · p. 4": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "MGL c.94C §23": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23"
+      },
+      "q": "A patient brings a seven-month-old Schedule V prescription to a Massachusetts pharmacy for its first fill. A colleague points out that §1306.22(a) names III and IV. Is the first fill allowed?",
+      "a": "No. Even with zero refills used, the Massachusetts time limit bars this first fill. Identify the schedule and the issue date before counting refills.",
+      "compare": [
+        [
+          "Federal",
+          "The six-month and five-refill limits in this federal subsection address III and IV. Its silence about V cannot establish permission."
+        ],
+        [
+          "Massachusetts",
+          "Under 247 CMR 9.04(13), Schedule V also has a six-month window for filling or refilling and a five-refill cap."
+        ]
+      ],
+      "follow": "Would a fresh Schedule V order with no refill authorization allow five refills?",
+      "answer": "No. Massachusetts requires original refill authorization and a specified count. A cap supplies neither.",
+      "related": "authority",
+      "relatedHash": "a47c7ba0fd53c9cf40e301a87868f75bafb5ec61aebe56e3b877588ab17cd9f2"
+    },
+    {
+      "unit": "C04.02",
+      "anchor": "document",
+      "sourceHash": "3c9d47344e35161a2233ab0ba49fc523d80045ee21622ea2545f59b054469cf6",
+      "citation": "105 CMR 721.055(C) · 21 CFR 1306.13(b)(3),(5) · MGL c.94C §18(d¾)",
+      "sources": {
+        "21 CFR 1306.13(b)(5)": "https://www.ecfr.gov/current/title-21/section-1306.13",
+        "105 CMR 721.055(C) · p. 4": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download"
+      },
+      "q": "A Massachusetts patient requests a lawful Schedule II partial fill. The pharmacist completes the federal prescription and dispensing entries. The pharmacy’s patient record still shows only the original full quantity. What is missing?",
+      "a": "Record that a partial fill occurred and the amount actually supplied in the patient record. A system can serve both purposes if it captures the required information in the right records.",
+      "compare": [
+        [
+          "Federal",
+          "Keep the request notation and dispensing details. For an electronic prescription, link the quantity, date and dispenser information to that prescription."
+        ],
+        [
+          "Massachusetts",
+          "Under 105 CMR 721.055(C), the pharmacist or designee documents the partial fill and quantity in the pharmacy patient record. The prescriber can request access."
+        ]
+      ],
+      "follow": "Does the patient-record duty disappear when the remaining portion is supplied?",
+      "answer": "No. Document that dispensing too. The original entry cannot show what was supplied later."
+    },
+    {
+      "unit": "C04.03",
+      "anchor": "service",
+      "sourceHash": "4e514dee0e3017c195827099f35bea4cebd1987b858ea0b1de0ee99c54ec85c7",
+      "citation": "247 CMR 9.14(1)–(3) · 21 CFR 1306.08(e),(g)",
+      "sources": {
+        "21 CFR 1306.08(e)–(g)": "https://www.ecfr.gov/current/title-21/section-1306.08",
+        "247 CMR 9.14 · p. 9": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      },
+      "q": "A patient requests an otherwise permissible initial electronic Schedule IV transfer between two retail pharmacies. To avoid a delay, an intermediary proposes sending a fax and retyping it at the destination. Can the receiving pharmacy accept that workaround?",
+      "a": "No. The prescription would lose its electronic form during transmission. Retyping every field correctly cannot undo the conversion. Arrange a compliant electronic transfer without delaying therapy.",
+      "compare": [
+        [
+          "Federal",
+          "Under §1306.08(f), even the intermediary must keep the prescription electronic. The required prescription contents must remain intact."
+        ],
+        [
+          "Massachusetts",
+          "Under 247 CMR 9.14, the pharmacy must handle a permissible transfer promptly enough to avoid delaying treatment. A pharmacy can help as the patient’s agent."
+        ]
+      ],
+      "follow": "Could the pharmacy charge an expedited transfer fee if the patient agrees?",
+      "answer": "No. The state rule prohibits charging a transfer fee.",
+      "related": "integrity",
+      "relatedHash": "42cf1593ed8029aad208c07b55dff9ee6394b08f3129a91c9c1bae826d18bcf2"
+    },
+    {
+      "unit": "C06.04",
+      "anchor": "inventory-pa",
+      "sourceHash": "604428942790bf4d7f1b939a055fb9c5a0fc99fbb9a4dd651c24e566ba90842f",
+      "citation": "247 CMR 9.21(8)–(11) · 21 CFR 1304.21(a)",
+      "sources": {
+        "21 CFR 1304.21(a)": "https://www.ecfr.gov/current/title-21/section-1304.21",
+        "247 CMR 9.21(8),(11) · p. 15": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      },
+      "q": "A resident Massachusetts pharmacy keeps accurate receipts and dispensing records for Schedule II but no running balance. Its software vendor cites the federal continuing-record rule. Is that enough?",
+      "a": "No. The federal provision explains the vendor’s reasoning. Massachusetts separately requires a running balance for each Schedule II substance received, dispensed or disposed of at this pharmacy.",
+      "compare": [
+        [
+          "Federal",
+          "Section 1304.21(a) requires current, complete, accurate records. That section itself does not mandate perpetual inventory."
+        ],
+        [
+          "Massachusetts",
+          "A perpetual inventory tracks the expected amount after transactions. Under 247 CMR 9.21(8), a written hard copy or electronic record can serve that function."
+        ]
+      ],
+      "follow": "What if this is a nonresident pharmacy?",
+      "answer": "Section 9.21(11) excludes nonresident pharmacies. Recheck the other applicable duties before deciding what records to keep."
+    },
+    {
+      "unit": "C06.05",
+      "anchor": "duty-security",
+      "sourceHash": "d5f0ee970e4332def6b96b09104c7ebe91ed408b0915f913944c251166520453",
+      "citation": "247 CMR 9.01(8) and 9.21(1)–(2),(6)–(7)",
+      "sources": {
+        "21 CFR 1301.75(b)": "https://www.ecfr.gov/current/title-21/section-1301.75",
+        "247 CMR 9.21(1)–(2) · p. 14": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      },
+      "q": "A resident Massachusetts community pharmacy plans to disperse Schedule IV stock solely among ordinary nonprescription products outside the secured prescription area. Assume the placement would obstruct diversion. Does the federal dispersal option settle the question?",
+      "a": "No. The proposed location fails the Massachusetts secured-area requirement. Federal permission for a storage method does not approve every location or every mix of products.",
+      "compare": [
+        [
+          "Federal",
+          "For pharmacies, §1301.75(b) permits dispersing II–V among federally noncontrolled stock in a manner that obstructs theft or diversion."
+        ],
+        [
+          "Massachusetts",
+          "Keep all schedules in the secured prescription area. The state dispersal option for II–V refers specifically to Schedule VI stock. Check both descriptions."
+        ]
+      ],
+      "follow": "What other method could satisfy both cabinet provisions for Schedule IV?",
+      "answer": "Use a securely locked, substantially constructed cabinet inside the secured prescription area.",
+      "related": "ordinary",
+      "relatedHash": "695db125afb8d3467a85a0e6b20e03cc70cdd90eed4a31c362435f87f53ad075"
+    },
+    {
+      "unit": "C06.06",
+      "anchor": "dcp-clock",
+      "sourceHash": "28a472fa046a4fdf1ee83b6135da438d8166a42953b970254c3a368d64065dee",
+      "citation": "105 CMR 700.008 and MGL c.94C §15",
+      "sources": {
+        "21 CFR 1301.76(b)": "https://www.ecfr.gov/current/title-21/section-1301.76",
+        "105 CMR 700.008 · p. 31": "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download"
+      },
+      "q": "A Massachusetts pharmacy discovers suspected tampering with a Schedule IV bottle. No theft or significant loss has been established. May the registrant wait for a federal loss determination before contacting the state Drug Control Program?",
+      "a": "No. Suspected tampering independently triggers the state report. Submit the provided or approved form within 24 hours of discovery. Continue investigating the facts for other reporting duties.",
+      "compare": [
+        [
+          "Federal",
+          "Section 1301.76(b) addresses theft or significant loss. Suspicion of tampering alone does not establish either fact."
+        ],
+        [
+          "Massachusetts",
+          "105 CMR 700.008 expressly includes suspected tampering along with theft or loss. The DCP has its own recipient, form and clock."
+        ]
+      ],
+      "follow": "If theft is confirmed, does the DCP submission replace the federal reports?",
+      "answer": "No. Check discovery of the theft for the one-business-day written DEA notice and the 45-day electronic Form 106 deadline.",
+      "related": "clocks",
+      "relatedHash": "dd337b5aebec8f9ab31a10d51c5804165a8be887161f59c591483beb5db1598c"
+    },
+    {
+      "unit": "C07.09",
+      "anchor": "filing-groups",
+      "sourceHash": "2d5985da73a95dcb449bc9467ac5b87a56ac29958071aecd134b249358985463",
+      "citation": "247 CMR 9.16(2)–(4) • 21 CFR 1300.01, 1304.04(h)",
+      "sources": {
+        "21 CFR 1304.04(h)": "https://www.ecfr.gov/current/title-21/section-1304.04",
+        "247 CMR 9.16(2)–(4) · pp. 9–10": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      },
+      "q": "A Massachusetts pharmacy marks Schedule III paper prescriptions with a compliant federal red C and mixes them into the ordinary consecutive noncontrolled file with Schedule VI prescriptions. Is easy retrieval sufficient?",
+      "a": "No. The federal marking method may make the papers readily retrievable, but the Massachusetts paper groups still have to be segregated.",
+      "compare": [
+        [
+          "Federal",
+          "For III–V paper prescriptions, §1304.04(h) allows a separate file or ready retrieval. A properly placed red C is one federal retrieval method."
+        ],
+        [
+          "Massachusetts",
+          "Separate paper prescriptions into II, III–V and VI groups. A dedicated III–V file at the registered pharmacy can satisfy both filing rules."
+        ]
+      ],
+      "follow": "What changes for electronic records under the state rule?",
+      "answer": "The groups must be electronically separable. A physical red stamp is a paper retrieval method."
+    },
+    {
+      "unit": "C08.01",
+      "anchor": "anticipation",
+      "sourceHash": "420aec623cb9fade75d33a9e631f35f1bc8c9e7b5848d3cbb5f5fc7753b369ab",
+      "citation": "21 USC §353a(a)(2) · MGL c.112 §39D(a)",
+      "sources": {
+        "21 USC 353a(a)(2)": "https://uscode.house.gov/us/usc/119-121/t21/s353a/",
+        "MGL c.112 §39D(a)": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D"
+      },
+      "q": "A Massachusetts pharmacist has the required established relationship and valid order history for limited anticipatory compounding. A batch log shows quantities and dates but cannot tie any lot to an individual prescription. Does the federal history alone justify dispensing from this batch?",
+      "a": "No. The history helps explain advance preparation. Before dispensing, the pharmacy needs evidence of receiving the patient-specific prescription and a traceable link to the preparation.",
+      "compare": [
+        [
+          "Federal",
+          "The §503A advance-preparation route involves limited quantities and prior valid orders arising solely from an established relationship with the patient or the prescriber who will write the order. Other conditions still apply."
+        ],
+        [
+          "Massachusetts",
+          "Section 39D(a) requires verifiable routine prescribing patterns. Accountability documentation links the patient order to lot numbers and expiration or beyond-use dates."
+        ]
+      ],
+      "follow": "Would a sales forecast alone establish the federal order history?",
+      "answer": "No. Predicted demand cannot substitute for the required history of valid prescription orders."
+    }
+  ]
+}

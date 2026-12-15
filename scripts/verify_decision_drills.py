@@ -134,43 +134,50 @@ def verify(base):
             deck.get_by_text('Got it',exact=True).click()
             expect(deck.get_by_text('Missed or unsure (0)')).to_be_disabled()
         print('PASS 12 traps, both choices, follow-ups, exact anchors and retry')
-        numbers = {i['q']:(uid,anchor,i) for uid,t in data.items() for anchor,s in t.items()
-                   for i in s['items'] if i.get('compare')}
-        assert len(numbers) == 10
-        focus.locator('select').select_option(value='C')
-        focus.get_by_text('Numbers & deadlines (10)').click()
-        for n in range(10):
-            uid,anchor,item = numbers.pop(focus.locator('.drill-question').inner_text())
-            expect(focus.locator('.number-guide')).to_have_count(0)
-            focus.get_by_text('Show reasoning').press('Enter')
-            expect(focus.locator('.number-guide dd')).to_have_text([row[1] for row in item['compare']])
-            assert focus.locator('.drill-passage a').get_attribute('href').endswith(uid+'.html#'+anchor)
-            if not n:
-                first = uid,anchor,item
-            focus.get_by_text('Unsure' if not n else 'Got it',exact=True).click()
-        uid,anchor,item = first
-        p.goto(base+'learn/'+uid+'.html#'+anchor)
-        host.get_by_text('Missed or unsure (1)').click()
-        expect(host.locator('.drill-question')).to_have_text(item['q'])
-        host.get_by_text('Show reasoning').click()
-        host.get_by_text('Got it',exact=True).click()
-        for j,(uid,t) in enumerate(data.items()):
-            if not any(i.get('compare') for s in t.values() for i in s['items']):
-                continue
-            p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
-            p.goto(base+'learn/'+uid+'.html')
-            for anchor,s in t.items():
-                for item in (i for i in s['items'] if i.get('compare')):
-                    box = p.locator('#'+anchor+' .number-inline')
-                    expect(box.locator('.number-guide')).to_be_hidden()
-                    box.locator('summary').press('Enter')
-                    expect(box.locator('details > p')).to_have_text(item['a'])
-                    for label,url in item['sources'].items():
-                        assert box.get_by_text(label,exact=False).get_attribute('href') == url
-                    if item['related']:
-                        assert box.locator('a').first.get_attribute('href').endswith(uid+'.html#'+item['related'])
-                    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-        print('PASS 10 number comparisons, mixed practice, review, citations and inline disclosures')
+        for kind,style in [('Numbers & deadlines','number'),('MA vs Federal','law')]:
+            p.goto(base+'#practice')
+            numbers = {i['q']:(uid,anchor,i) for uid,t in data.items() for anchor,s in t.items()
+                       for i in s['items'] if i['kind']==kind}
+            assert len(numbers) == 10
+            focus.locator('select').select_option(value='C')
+            focus.get_by_text(kind+' (10)').click()
+            for n in range(10):
+                uid,anchor,item = numbers.pop(focus.locator('.drill-question').inner_text())
+                expect(focus.locator('.number-guide')).to_have_count(0)
+                focus.get_by_text('Show reasoning').press('Enter')
+                expect(focus.locator('.number-guide dd')).to_have_text([row[1] for row in item['compare']])
+                assert focus.locator('.drill-passage a').get_attribute('href').endswith(uid+'.html#'+anchor)
+                if not n:
+                    first = uid,anchor,item
+                focus.get_by_text('Unsure' if not n else 'Got it',exact=True).click()
+            uid,anchor,item = first
+            p.goto(base+'learn/'+uid+'.html#'+anchor)
+            host.get_by_text('Missed or unsure (1)').click()
+            expect(host.locator('.drill-question')).to_have_text(item['q'])
+            host.get_by_text('Show reasoning').click()
+            host.get_by_text('Got it',exact=True).click()
+            for j,(uid,t) in enumerate(data.items()):
+                if not any(i['kind']==kind for s in t.values() for i in s['items']):
+                    continue
+                p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
+                p.goto(base+'learn/'+uid+'.html')
+                for anchor,s in t.items():
+                    for item in (i for i in s['items'] if i['kind']==kind):
+                        box = p.locator('#'+anchor+' .'+style+'-inline')
+                        expect(box.locator('.number-guide')).to_be_hidden()
+                        box.locator(':scope > details > summary').press('Enter')
+                        expect(box.locator(':scope > details > p')).to_have_text(item['a'])
+                        for label,url in item['sources'].items():
+                            assert box.get_by_text(label,exact=False).get_attribute('href') == url
+                        if style == 'law':
+                            expect(box.locator('dt')).to_have_text(['Federal','Massachusetts'])
+                            expect(box.locator('details details p')).to_be_hidden()
+                            box.locator('details details summary').press('Enter')
+                            expect(box.locator('details details p')).to_have_text(item['answer'])
+                        if item['related']:
+                            assert box.locator('a').first.get_attribute('href').endswith(uid+'.html#'+item['related'])
+                        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            print('PASS 10',kind,'mixed practice, review, citations and inline disclosures')
         # Do not infer a successful save or lose a same-page retry when storage fails.
         offline = browser.new_page(viewport={'width':390,'height':790}, reduced_motion='reduce')
         offline.on('pageerror', lambda e: errors.append(str(e)))
