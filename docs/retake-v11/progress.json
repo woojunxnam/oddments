@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "복습 문항 근거 보강 및 공개 검증",
+  "next": "공개 검증, HOLD 근거 확인 및 C01 추가 개선",
   "history": [
     {
       "date": "2026-12-14",
@@ -1847,6 +1847,46 @@
         "site/index.html",
         "site/learn/C01.04.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "7f984eaceedc4de86f18903d83b4cb940410a165",
+      "sha": "b31813f94aa7e3f06cf0200cfa86c1dcf6e205ea",
+      "action": "기존 사례 근거 9건 보완과 지정 단원 재검토",
+      "counts": {
+        "enhancedUnits": 6,
+        "rechecked": 235,
+        "repaired": 9
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "공개 검증, HOLD 근거 확인 및 C01 추가 개선",
+      "evidence": "reviews/cross-unit-repairs.json, reviews/blind-repair-*.csv",
+      "paths": [
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/blind-repair-5.csv",
+        "docs/retake-v11/reviews/blind-repair-67.csv",
+        "docs/retake-v11/reviews/blind-repair-8.csv",
+        "docs/retake-v11/reviews/cross-unit-repairs.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C05.02.json",
+        "docs/retake-v11/units/C05.05.json",
+        "docs/retake-v11/units/C06.01.json",
+        "docs/retake-v11/units/C07.01.json",
+        "docs/retake-v11/units/C08.05.json",
+        "docs/retake-v11/units/C08.08.json",
+        "site/learn/C05.02.html",
+        "site/learn/C05.05.html",
+        "site/learn/C06.01.html",
+        "site/learn/C07.01.html",
+        "site/learn/C08.05.html",
+        "site/learn/C08.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1904,9 +1944,9 @@
     "integratedUnscored": 599,
     "teachingComplete": 0,
     "baselineGapReviewed": 237,
-    "noteOnlyAnswerable": 599,
-    "noteOnlyPartial": 64,
-    "noteOnlyMissing": 417,
+    "noteOnlyAnswerable": 608,
+    "noteOnlyPartial": 52,
+    "noteOnlyMissing": 420,
     "notInReaderDispositioned": 646,
     "comparisonOnly": 5
   },
@@ -2110,12 +2150,18 @@
     {
       "sha": "85e6ba0b45cda4c5c3ebdf4067f83679f3521a27",
       "run": 49440111445,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "7f984eaceedc4de86f18903d83b4cb940410a165",
+      "run": 49440616979,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "f9b8517e7ef43b76157ed1735152c3787a5104d7",
+    "site": "b31813f94aa7e3f06cf0200cfa86c1dcf6e205ea",
     "public": "PENDING"
   },
   "firstBlindPass": {
@@ -2125,7 +2171,7 @@
     "unassessed": 662,
     "independentRelease": false
   },
-  "solvabilityScope": "One reader unit or first candidate only. MISSING does not establish absence across the whole book. Independent release pending.",
+  "solvabilityScope": "One reader unit or first candidate only. Current-hash reassessment includes previously seen items. Nonreader results can differ by reviewer. 434 integrated examples supported, 174 additional with candidate support. No independent release.",
   "repeatReview": "C03 repeat and EPCS review used previously seen legacy items. Evidence checks only. No independent release.",
-  "duplicateWorkBranchChecksCancelled": 19
+  "duplicateWorkBranchChecksCancelled": 20
 }
