@@ -1,0 +1,54 @@
+"""Recheck reviewer evidence and visible scope warnings for the two edited previews."""
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
+
+from v11_adjudication import digest, official
+
+
+root = Path('docs/retake-v11')
+proof = json.loads((root/'progress.json').read_text(encoding='utf8'))['readerCorrections']
+cases = {}
+for source in ('blind-scope-current.csv', 'original-current-scope.csv'):
+    with (root/'reviews'/source).open(encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f):
+            assert row['questionId'] not in cases
+            cases[row['questionId']] = row
+assert len(cases) == 45
+for uid, terms in {
+    'C05.03': {'supervision': ['8.04(4)(e)', '700.004(B)(6)', 'unresolved conflict'],
+               'family': ['under 18', 'only influenza', 'COVID-19']},
+    'C06.03': {'sites': ['without additional Board licensure', 'December 1', 'not been reconciled'],
+               'wh-apply': ['Do not transfer these intervals to a DCP application']},
+}.items():
+    entry = proof['units'][uid]
+    packet = json.loads((root/entry['source']).read_text(encoding='utf8'))
+    assert digest(packet) == entry['reportHash'] and packet['auditor_instance']
+    report = packet['units'][uid]
+    assert report['legal'] and report['legal'] != 'PENDING'
+    assert report['sources'] and all(official(s['official_url'] if isinstance(s, dict) else s)
+                                     for s in report['sources'])
+    page = Path(f'site/learn/{uid}.html').read_text(encoding='utf8')
+    assert hashlib.sha256(page.encode()).hexdigest() == report['siteSha256'] == entry['siteSha256']
+    if '--public' in sys.argv:
+        url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + entry['siteSha256']
+        with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=30) as response:
+            assert response.status == 200 and response.read().decode().replace('\r\n', '\n') == page
+    soup = BeautifulSoup(page, 'html.parser')
+    for anchor, words in terms.items():
+        section = soup.select_one('section#' + anchor)
+        assert section and not section.has_attr('hidden')
+        assert all(word in section.get_text() for word in words)
+    assert len(report['items']) == entry['matches']
+    for vote in report['items']:
+        row = cases.pop(vote['id'])
+        assert row['unit'] == uid and row['siteSha256'] == report['siteSha256']
+        assert row['choice'].replace('|', '') == vote['choice']
+        assert row['reason'] == vote['reason'] and row['verdict'] == vote['verdict']
+    print('PASS', uid, 'scope, page and blind evidence', entry['matches'])
+assert not cases
