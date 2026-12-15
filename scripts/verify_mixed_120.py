@@ -29,6 +29,8 @@ def verify(public):
                 assert res.ok and res.body().decode().replace('\r\n','\n') == (Path('site') / path).read_text(encoding='utf8'), path
         p.goto(base + '#practice')
         p.locator('a[href="mixed-120.html"]').click()
+        expect(p).to_have_url(base + 'mixed-120.html', timeout=30000)
+        expect(p.locator('#start')).to_be_visible(timeout=30000)
         p.wait_for_function("!document.querySelector('#start').disabled || document.querySelector('#notice').textContent")
         assert not p.locator('#notice').inner_text(), p.locator('#notice').inner_text()
         p.evaluate("localStorage.setItem('oddments.mpje.retake.mock-a.v1','unchanged')")
