@@ -3626,6 +3626,31 @@
         "site/mixed-120.html",
         "site/mixed-120.json"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "ae423074cea6d3e2475f83828b7c3f84a599f285",
+      "sha": "c3f393cb1d57bb365f5dd97064d84fdd6d332111",
+      "action": "Check 123 question-to-rule pairs and annotate six excluded alternatives with rationales and source snapshots.",
+      "counts": {
+        "heldProposals": 6,
+        "choiceRationales": 24,
+        "officialPDFs": 5,
+        "distinctDecisionMatches": 26
+      },
+      "checks": {
+        "matrix": "PASS",
+        "candidateHashes": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Proposals are excluded. Original six remain PARTIAL. Repeat reviews are not independent.",
+      "next": "Continue cross-bank decision review, including missed exceptions and uncovered units.",
+      "evidence": "docs/retake-v11/reviews/mixed-120-evidence.csv",
+      "paths": [
+        "docs/retake-v11/reviews/mixed-120-evidence.csv",
+        "docs/retake-v11/reviews/partial-revisions.json",
+        "scripts/check_mixed_coverage.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4181,7 +4206,17 @@
       "MA10-R-000757",
       "MA10-R-002182"
     ],
-    "labelContinuity": "C04.04 kept prior choices on 23 Speed and seven original cases. Target evidence compared against the prior version. Consultation text changed, label evidence unchanged. No new blind credit."
+    "labelContinuity": "C04.04 kept prior choices on 23 Speed and seven original cases. Target evidence compared against the prior version. Consultation text changed, label evidence unchanged. No new blind credit.",
+    "mixed120DecisionAudit": {
+      "originalQueue": 1271,
+      "comparisons": 123,
+      "distinctRequirementsScreened": 101,
+      "relatedOnly": 96,
+      "decisionMatches": 27,
+      "distinctRequirementsTestedInPart": 26,
+      "withoutDecisionMatchInThisPass": 1245,
+      "scope": "Related lesson matches only. No claim of whole-rule testing or coverage across all banks."
+    }
   },
   "mixed120": {
     "type": "FIXED_REUSED_PRACTICE",
