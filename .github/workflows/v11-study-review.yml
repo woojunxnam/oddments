@@ -1,0 +1,47 @@
+name: MA V11 legal evidence and practice
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v11-study-review.yml'
+      - 'docs/retake-v10/census/**'
+      - 'docs/retake-v11/**'
+      - 'scripts/*v11*.py'
+      - 'scripts/verify_decision_drills.py'
+      - 'site/learn/**'
+      - 'site/assets/decision-drills.*'
+      - 'site/assets/course.*'
+      - 'site/assets/unit.mjs'
+      - 'site/assets/workshop.mjs'
+      - 'site/index.html'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-and-practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verification dependencies
+        run: python -m pip install beautifulsoup4==4.14.3 playwright==1.58.0
+      - name: Check original evidence, independent decisions and release exclusions
+        run: |
+          python scripts/audit_v11.py
+          python scripts/check_v11_adjudication.py
+          python scripts/check_v11_boundaries.py
+          python scripts/check_v11_scoped_reports.py
+          python scripts/check_v11_reader_scope.py
+          python scripts/build_v11.py
+      - name: Exercise embedded practice and missed-question retries
+        run: |
+          python -m playwright install --with-deps chromium
+          python scripts/check_v11_focus_practice.py
+          python scripts/verify_decision_drills.py
