@@ -31,6 +31,7 @@ def build_operations(chapters, cards, load, emit):
         ('ma247-9-21-a', 'a2c89d0861fdb4b861d6c1a03bd2fe522f4299c65524d163c36025c9ab2c6ff6', 'ma247-9-21-a-b-trace'),
         ('ma247-9-21-b', 'b5b34035fc61e9c38dadf799cb85ced245cd3b22a524bf5aaf8c3181eca79688', 'ma247-9-21-a-b-trace'),
         ('ma247-3', 'd8b80d9d01b8917fc81ef8d3fe3039d1a08256523335907a9c96344f25ece0c1', 'ma247-3-trace'),
+        ('ma247-9-01', '69ccc8e3d02a77b9860c3bcab79351e1a43f8d93410c86da51520144177601d8', 'c01-definitions-practice-trace'),
         ('ma247-8-a', 'ac8f2a30fadb6fd35753ce011b2b8c7aa66987e1c3b77b596777f46e800015e5', 'ma247-8-a-e-trace'),
         ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
         ('ma247-9-17', '972d550550f492e74fd91673cc516833c611477d0cf43dfb4e4a602754db4bca', 'ma247-9-17-18-trace'),
@@ -66,6 +67,8 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id == 'ma247-9-21-b' and int(key[-2:]) not in {*range(1, 7), *range(8, 21)}:
                 continue
+            if set_id == 'ma247-9-01' and key[-2:] not in ('16', '17'):
+                continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
@@ -75,10 +78,10 @@ def build_operations(chapters, cards, load, emit):
             q = bank[key][1]
             status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
                       else 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT')
-            if set_id in ('ma247-4-a', 'ma247-4-b'):
+            if set_id in ('ma247-9-01', 'ma247-4-a', 'ma247-4-b'):
                 if set_id == 'ma247-4-b' and key[-2:] in ('09', '10'):
                     continue
-                assert trace['keyReview'] == 'AUTHOR_PRIMARY_SOURCE_CONSISTENT'
+                assert trace['keyReview'] == (status if set_id == 'ma247-9-01' else 'AUTHOR_PRIMARY_SOURCE_CONSISTENT')
                 assert trace['key'] == q['answer']
             elif set_id == 'ma247-3':
                 if key.endswith('-20'):
