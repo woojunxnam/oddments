@@ -198,7 +198,8 @@ def recheck_evidence(results, rules, findings, manifest, packets, reports):
             for url in vote['sources']:
                 if not official(url):
                     assert decision['decision'] == 'HOLD' and vote['verdict'] in ('HOLD', 'REVISE')
-                    assert (url.startswith('https://www.sec.state.ma.us/divisions/pubs-regs/') or
+                    assert (url == 'https://www.sec.state.ma.us/divisions/bookstore/agencies/247-pharmacy.htm' or
+                            url.startswith('https://www.sec.state.ma.us/divisions/pubs-regs/') or
                             re.fullmatch(r'https://www\.sec\.state\.ma\.us/reg_pub/pdf/\d{3}/\d{6}\.pdf', url))
             assert bool(vote['remaining'].strip()) == (vote['verdict'] != 'KEEP')
             assert set(vote['newEvidence']) <= set(vote['sources'])
@@ -218,6 +219,60 @@ def recheck_evidence(results, rules, findings, manifest, packets, reports):
             row.setdefault(field, '')
 
 
+def check_manager_correction(results, manifest, reports, proposal, review):
+    """Require the earlier adverse inventory finding and a new, exact-text decision."""
+    key = 'MA10-R-001014'
+    row = results[key]
+    assert row['currentLegalStatus'] == row['reviewerVerdict'] == row['evidenceEditor'] == 'HOLD'
+    assert row['evidenceVerdict'] == 'REVISE' and not row['revisionHash']
+    assert row['evidenceFile'] == 'independent-facility-evidence.json'
+    prior = next(i for i in reports[row['evidenceFile']]['items'] if i['id'] == key)
+    assert prior['verdict'] == 'REVISE' and prior['remaining'].strip()
+    meta = manifest['managerCorrection']
+    assert meta['auditor'] == 'GPT' and meta['fork'] == 'none'
+    assert re.fullmatch(r'/root/[a-z0-9_]+', meta['session'])
+    assert meta['session'] != manifest['editor'] and meta['instance'] == review['auditor_instance']
+    for other in [*manifest['reviews'].values(), *manifest['amendments'],
+                  *manifest['evidenceChecks'].values()]:
+        assert other['session'] != meta['session'] and other['instance'] != meta['instance']
+    assert review['base'] == 'b0fc7d394d642d7f60692eeb014ae8508d550799'
+    assert review['method'].strip() and review['auditor_instance']
+    assert (date.fromisoformat(proposal['checked']) <= date.fromisoformat(review['checked'])
+            <= date.fromisoformat(manifest['checked']))
+    assert proposal['examDate'] == row['examDate'] == 'HOLD'
+    assert proposal['publication'] == proposal['scoring'] == proposal['mock'] == 'EXCLUDED'
+    assert meta['proposalHash'] == digest(proposal) and meta['sha256'] == digest(review)
+    draft, = proposal['items']
+    vote, = review['items']
+    assert vote['id'] == draft['id'] == key
+    assert draft['baseHash'] == row['ruleHash'] and draft['originalHash'] == row['originalReviewHash']
+    assert draft['previousReportHash'] == digest(prior)
+    assert draft['proposedText'].strip() and draft['boundary'].strip()
+    assert vote['hash'] == digest(draft) and meta['voteHash'] == digest(vote)
+    assert vote['verdict'] in ('KEEP', 'REVISE', 'HOLD')
+    assert vote['citation'].strip() and vote['reason'].strip() and meta['reason'].strip()
+    assert bool(vote['remaining'].strip()) == (vote['verdict'] != 'KEEP')
+    archive = 'https://www.sec.state.ma.us/reg_pub/pdf/200/247009.pdf'
+    assert vote['sources'] and all(official(s) or s == archive for s in vote['sources'])
+    assert meta['decision'] in ('KEEP', 'HOLD')
+    if meta['decision'] == 'KEEP':
+        assert vote['verdict'] == 'KEEP' and vote['evidenceResolved'] is True
+        # Both binding text and contrary policy, plus the checklist that cites both.
+        required = {'https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download',
+                    'https://www.mass.gov/doc/retail-pharmacy-inspection-template/download',
+                    'https://www.mass.gov/doc/2022-02-extended-absence-or-departure-of-a-manager-of-record-or-designated-pharmacist-in-charge-pdf/download'}
+        assert required <= set(prior['sources']) & set(draft['sources']) & set(vote['sources'])
+        assert archive in prior['newEvidence']
+        assert 'https://malegislature.gov/laws/generallaws/parti/titleiii/chapter30a/section6' in {
+            s.lower() for s in vote['sources']}
+        row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='REVISED_TEXT_ONLY_EXAM_DATE_RECHECK')
+    else:
+        row['nextStep'] = vote['remaining'] or meta['reason']
+    row.update(revisionFile='manager-correction.json', revisionHash=vote['hash'],
+               revisionVerdict=vote['verdict'], revisionReviewHash=digest(vote),
+               revisionReviewer=meta['instance'], revisionEditor=meta['decision'])
+
+
 def legal_dispositions(root, load, rules, findings):
     reviews = root / 'reviews'
     manifest = load(reviews / 'hold-adjudication.json')
@@ -233,6 +288,11 @@ def legal_dispositions(root, load, rules, findings):
         votes.extend(packet['items'])
     reports = {name: load(reviews / name) for name in manifest['evidenceChecks']}
     recheck_evidence(results, rules, findings, manifest, packets, reports)
+    manager = manifest.get('managerCorrection')
+    if manager:
+        report = load(reviews/'independent-manager-correction.json')
+        check_manager_correction(results, manifest, reports, load(reviews/'manager-correction.json'), report)
+        votes.extend(report['items'])
     counts = Counter(row['currentLegalStatus'] for row in results.values())
     tracker = load(root / 'progress.json')
     progress = tracker['currentCounts']
@@ -254,7 +314,8 @@ def legal_dispositions(root, load, rules, findings):
     assert audit['proposedRevisions'] == len(revised)
     assert audit['heldRevisions'] == len(revised.intersection(results))
     assert audit['revisionReview'] == dict(
-        reviews=len(votes), distinctPropositions=len(revised), independentInstances=len(amendments),
+        reviews=len(votes), distinctPropositions=len(revised),
+        independentInstances=len(amendments) + int(bool(manager)),
         votes=dict(Counter(v['verdict'] for v in votes)),
         heldRevisionsCleared=sum(r.get('revisionEditor') == 'KEEP' for r in results.values()),
         linkedOutsideDenominator=sum(v['id'] not in results for v in votes))

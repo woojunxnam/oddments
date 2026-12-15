@@ -25,7 +25,8 @@ def verify(meta, drafts, sessions, instances, public=None, lessons=None):
     sessions.add(meta['session'])
     instances.add(meta['instance'])
     assert meta['scoring'] == meta['mock'] == 'EXCLUDED' and meta['examDate'] == 'HOLD'
-    by_id = {d.get('requirementId', d.get('id')): d for d in drafts}
+    by_id = {d.get('requirementId', d.get('id', d.get('question', {}).get('id'))): d
+             for d in drafts}
     assert len(by_id) == len(drafts) == len(report['items'])
     for item in report['items']:
         key = item['id']
@@ -35,6 +36,9 @@ def verify(meta, drafts, sessions, instances, public=None, lessons=None):
         assert item['reason'].strip() and item['citation'].strip()
         assert bool(item['remaining'].strip()) == (item['verdict'] != 'KEEP')
         assert item['sources'] and all(official(s) for s in item['sources'])
+        if 'question' in draft:
+            assert item['solvable'] == 'YES'
+            assert sorted(item['choice']) == sorted(draft['question']['answer'])
         if public is not None:
             if lessons is None:
                 assert item['choice'] in ('yes', 'no')
@@ -58,6 +62,8 @@ def main():
     manifest = read('reviews/hold-adjudication.json')
     primary = [*manifest['reviews'].values(), *manifest['amendments'],
                *manifest['evidenceChecks'].values()]
+    if 'managerCorrection' in manifest:
+        primary.append(manifest['managerCorrection'])
     sessions = {m['session'] for m in primary}
     instances = {m['instance'] for m in primary}
     reports = read('progress.json')['legalReview']['supplementalReports']
@@ -86,6 +92,11 @@ def main():
     lessons = {(r['unit'], r['anchor']): r for r in packet['lessons']}
     assert len(lessons) == len(packet['lessons']) == 12
     verify(meta, packet['items'], sessions, instances, decisions, lessons)
+    partial = read('reviews/partial-r2.json')
+    assert partial['status'] == 'LEGAL_HOLD' and partial['publication'] == 'EXCLUDED'
+    assert reports['six']['votes'] == {'KEEP': 6}
+    assert reports['six']['base'] == read(reports['six']['source'])['base']
+    verify(reports['six'], partial['items'], sessions, instances)
 
 
 if __name__ == '__main__':

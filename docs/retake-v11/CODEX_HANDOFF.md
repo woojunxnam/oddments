@@ -14,6 +14,8 @@
 
 `python scripts/check_v11_scoped_reports.py`로 새 문항과 연결 예시의 독립 검토를 재현한다. `python scripts/check_v11_focus_practice.py`는 본문에서 오답을 기록하고 단원에서 재시도하는 과정을 검사한다. `--public`은 실제 배포본을 대상으로 한다.
 
+[관리자 부재 수정안](reviews/manager-correction.json)은 원행을 재검토한 세션이 추가로 지적한 재고조사 절차를 수정한 뒤 다른 세션의 [독립 판정](reviews/independent-manager-correction.json)을 받았다. `managerCorrection`은 MA10-R-001014에만 적용한다. 이전 REVISE, 정반대 경계가 있는 정책, 검사표와 공포 규정, 새 문안 전체와 검토자를 함께 검증한다. [여섯 수정안의 검토](reviews/independent-six-law.json)는 `partial-r2.json`에만 해당한다. 후보가 특정 근거에서 풀려도 원본 6건의 PARTIAL과 새 문항의 채점·모의시험·공개 제외는 유지한다.
+
 재현할 때 저장소 루트에서 `python scripts/audit_v11.py`와 `python scripts/check_v11_adjudication.py`를 실행한다. 검토 자료와 진행 수치를 함께 갱신한 경우에만 전자에 `--write`를 붙여 CSV를 다시 만든다. 원본·감사 기록·판정 중 하나라도 변경하면 연결된 검증을 다시 받아야 한다.
 
 Owner request 2026-12-14: merge Retake into Main Learn as a genuinely integrated, improved course, not a collection of moved links. Save all planning and explanations in GitHub for Codex. Owner-facing status reports concise (what changed, evidence, blocker, next); internal plans/checklists detailed. This is documentation-only authorization in this commit; implementation begins when owner asks Codex to proceed.

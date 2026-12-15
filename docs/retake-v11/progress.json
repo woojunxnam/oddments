@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+  "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
   "history": [
     {
       "date": "2026-12-14",
@@ -4198,6 +4198,35 @@
       "paths": [
         ".github/workflows/v11-study-review.yml"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "b27d92fb00e998d49c252a2c6d90a02f7924f6a5",
+      "sha": "b0fc7d394d642d7f60692eeb014ae8508d550799",
+      "action": "도매업·약국 관리·약무위원회 등 18건을 추가 검토했다. 관리자 부재 수정안을 고정했다.",
+      "counts": {
+        "HOLD": 16,
+        "REVISE": 2
+      },
+      "checks": {
+        "v11": "SUCCESS",
+        "run": 49671451076
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+      "evidence": [
+        "reviews/independent-board-evidence.json",
+        "reviews/independent-facility-evidence.json"
+      ],
+      "paths": [
+        "docs/retake-v11/legal-dispositions.csv",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/hold-adjudication.json",
+        "docs/retake-v11/reviews/independent-board-evidence.json",
+        "docs/retake-v11/reviews/independent-facility-evidence.json",
+        "docs/retake-v11/reviews/manager-correction.json",
+        "scripts/v11_adjudication.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4222,7 +4251,7 @@
     "legacyQuestionsAuthorTraced": 1080,
     "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
-    "legalHolds": 91,
+    "legalHolds": 90,
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
@@ -4276,7 +4305,7 @@
     "mixed120Reused": 120,
     "freshHoldoutReleased": 0,
     "v10LegalHolds": 363,
-    "independentRuleKeeps": 272,
+    "independentRuleKeeps": 273,
     "independentRulesReviewed": 363
   },
   "exam": {
@@ -4804,9 +4833,9 @@
   "currentRelease": {
     "site": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
     "run": 49669599203,
-    "public": "PENDING",
+    "public": "PASS",
     "ci": "PENDING",
-    "lastVerifiedPublic": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd",
+    "lastVerifiedPublic": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
     "lastSuccessfulCI": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd"
   },
   "firstBlindPass": {
@@ -4951,7 +4980,8 @@
       "local": "PASS scripts/check_v11_boundaries.py and unkeyed worksheet, mobile, no-script and keyboard tests",
       "public": "PASS",
       "site": "7ffcfa0b34979df5586c9830807ddcf05e32fa5a",
-      "run": 49640573395
+      "run": 49640573395,
+      "revisionReview": "reviews/independent-six-law.json"
     }
   },
   "mixed120": {
@@ -5060,10 +5090,10 @@
     },
     "currentRuleDecisions": {
       "REVISE": 1,
-      "HOLD": 90,
-      "INDEPENDENT_KEEP": 272
+      "HOLD": 89,
+      "INDEPENDENT_KEEP": 273
     },
-    "openIncludingRevisions": 91,
+    "openIncludingRevisions": 90,
     "examDate": "HOLD",
     "formalHoldsCleared": 0,
     "scope": "Current original or explicitly revised propositions only. Read proposedText with boundary. Published future text, learner material, assessment, exam-date and formal release decisions are separate. V10 HOLD records remain frozen.",
@@ -5076,21 +5106,22 @@
       "reviews/focus-revisions.json",
       "reviews/transfer-evidence.json",
       "reviews/exceptions-revisions.json",
-      "reviews/effective-dates.json"
+      "reviews/effective-dates.json",
+      "reviews/manager-correction.json"
     ],
-    "proposedRevisions": 83,
-    "heldRevisions": 82,
+    "proposedRevisions": 84,
+    "heldRevisions": 83,
     "linkedCorrections": 1,
     "revisionReview": {
-      "reviews": 111,
-      "distinctPropositions": 83,
-      "independentInstances": 11,
+      "reviews": 112,
+      "distinctPropositions": 84,
+      "independentInstances": 12,
       "votes": {
-        "KEEP": 75,
+        "KEEP": 76,
         "REVISE": 28,
         "HOLD": 8
       },
-      "heldRevisionsCleared": 71,
+      "heldRevisionsCleared": 72,
       "linkedOutsideDenominator": 1
     },
     "candidateAudit": {
@@ -5235,6 +5266,23 @@
         "scoring": "EXCLUDED",
         "mock": "EXCLUDED",
         "formalAcceptance": 0
+      },
+      "six": {
+        "source": "reviews/independent-six-law.json",
+        "session": "/root/partial_law",
+        "auditor": "GPT",
+        "fork": "none",
+        "instance": "GPT-partial-law-20261215-3fbfbef8-654a-4812-bbfe-c70e7ca91287",
+        "reportHash": "3ad234b8a51091ee5d709eab4d4ccf39c787a450624ffc1370ebd5f1f7073490",
+        "votes": {
+          "KEEP": 6
+        },
+        "base": "b27d92fb00e998d49c252a2c6d90a02f7924f6a5",
+        "examDate": "HOLD",
+        "mock": "EXCLUDED",
+        "scoring": "EXCLUDED",
+        "publication": "EXCLUDED",
+        "scope": "Candidate revisions only, no change to the six original records or reader eligibility."
       }
     },
     "cmsTransition": {
@@ -5254,18 +5302,20 @@
       "formalRelease": "HOLD"
     },
     "evidenceChecks": {
-      "reports": 5,
-      "checked": 43,
+      "reports": 6,
+      "checked": 53,
       "cleared": 4
     },
     "managerCorrection": {
       "source": "reviews/manager-correction.json",
       "digest": "a235667dcc63b722429059729bbe01644e5c849f48cbacc9dd99a14bace6c796",
-      "status": "PENDING",
+      "status": "REVISED_TEXT_ONLY",
       "examDate": "HOLD",
       "scoring": "EXCLUDED",
       "mock": "EXCLUDED",
-      "publication": "EXCLUDED"
+      "publication": "EXCLUDED",
+      "review": "reviews/independent-manager-correction.json",
+      "reportHash": "4d5e54cd824d746f618354715e100f7c156af6919d733de6b4edb257cdd40e09"
     }
   },
   "readerCorrections": {
@@ -5333,6 +5383,8 @@
       "examDate": "HOLD",
       "mock": "EXCLUDED",
       "scoring": "EXCLUDED"
-    }
+    },
+    "deployment": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+    "run": 49669599203
   }
 }

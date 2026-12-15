@@ -3,8 +3,8 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from v11_adjudication import (adjudicate, adjudicate_revisions, check_transfer_evidence,
-                              digest, recheck_evidence)
+from v11_adjudication import (adjudicate, adjudicate_revisions, check_manager_correction,
+                              check_transfer_evidence, digest, recheck_evidence)
 
 
 def test_evidence_limits(root, baseline):
@@ -167,6 +167,38 @@ def main():
             continue
         raise AssertionError(attack)
     print(f'PASS {len(attacks)} invalid evidence changes rejected. All 363 release gates intact.')
+    if 'managerCorrection' in manifest:
+        proposal = load(root/'reviews/manager-correction.json')
+        report = load(root/'reviews/independent-manager-correction.json')
+        check_manager_correction(deepcopy(result), manifest, reports, proposal, report)
+        for attack in ('missing exception', 'stale evidence', 'same reviewer', 'wrong scope',
+                       'no contrary policy', 'negative vote', 'unresolved'):
+            m, d, r = deepcopy((manifest, proposal, report))
+            meta = m['managerCorrection']
+            draft, vote = d['items'][0], r['items'][0]
+            meta['decision'] = 'KEEP'
+            if attack == 'missing exception':
+                draft['boundary'] = ''
+            elif attack == 'stale evidence':
+                draft['previousReportHash'] = draft['originalHash']
+            elif attack == 'same reviewer':
+                meta['session'] = m['evidenceChecks']['independent-facility-evidence.json']['session']
+            elif attack == 'wrong scope':
+                d['publication'] = 'APPROVED'
+            elif attack == 'no contrary policy':
+                vote['sources'] = [s for s in vote['sources'] if '2022-02' not in s]
+            elif attack == 'negative vote':
+                vote.update(verdict='REVISE', remaining='Unresolved')
+            else:
+                vote['evidenceResolved'] = False
+            vote['hash'] = digest(draft)
+            meta.update(proposalHash=digest(d), voteHash=digest(vote), sha256=digest(r))
+            try:
+                check_manager_correction(deepcopy(result), m, reports, d, r)
+            except AssertionError:
+                continue
+            raise AssertionError(attack)
+        print('PASS 7 invalid manager revisions rejected.')
 
 
 if __name__ == '__main__':
