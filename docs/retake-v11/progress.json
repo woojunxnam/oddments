@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Repair remaining partial links, keep clinical timing and scope conflicts held.",
+  "next": "Verify latest publication and resolve C06 partial evidence.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3414,6 +3414,56 @@
         "site/learn/C05.05.html",
         "site/learn/C05.06.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "eea615ab874cadb5f743cee0a17e88e21dc185c9",
+      "sha": "8bcb19eae9e63435847beb30698a93350c75399e",
+      "action": "Clarify licensing, CE audits and standing order recipients and diagnose public navigation",
+      "counts": {
+        "links": 2015,
+        "speed": 742,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 363
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Verify latest publication and resolve C06 partial evidence.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/blind-C01-consent.csv",
+        "docs/retake-v11/reviews/blind-C01-licfacts.csv",
+        "docs/retake-v11/reviews/blind-C01-roles2.csv",
+        "docs/retake-v11/reviews/blind-C05-kit.csv",
+        "docs/retake-v11/reviews/original-current-123.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/prior-repair-sources.json",
+        "docs/retake-v11/reviews/prior-repairs.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C01.01.json",
+        "docs/retake-v11/units/C01.02.json",
+        "docs/retake-v11/units/C01.03.json",
+        "docs/retake-v11/units/C01.05.json",
+        "docs/retake-v11/units/C01.06.json",
+        "docs/retake-v11/units/C01.07.json",
+        "docs/retake-v11/units/C05.06.json",
+        "scripts/verify_v11_public.py",
+        "site/learn/C01.01.html",
+        "site/learn/C01.02.html",
+        "site/learn/C01.03.html",
+        "site/learn/C01.05.html",
+        "site/learn/C01.06.html",
+        "site/learn/C01.07.html",
+        "site/learn/C05.06.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3483,10 +3533,10 @@
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
     "exactQuizReturnsVerified": 993,
-    "priorExplained": 507,
-    "priorPartial": 50,
+    "priorExplained": 526,
+    "priorPartial": 31,
     "priorComparison": 5,
-    "authorExplanationLinks": 1944,
+    "authorExplanationLinks": 1963,
     "allComparisonOnly": 21,
     "priorMissing": 0
   },
@@ -3860,8 +3910,10 @@
     {
       "sha": "bea3ec3155044e8f82d790c5bc17646b08a7fad8",
       "run": 49461311513,
-      "public": "PENDING",
-      "ci": "IN_PROGRESS"
+      "public": "PASS twice from workstation, 60 hashes and live browser checks",
+      "ci": "FAIL post-deploy preview locator timeout",
+      "integratedSpeed": 742,
+      "newUnscored": 251
     },
     {
       "sha": "66b0f7d628ca1e80ca3ae67e6a4ce7d4ed28f932",
@@ -3872,14 +3924,20 @@
     {
       "sha": "da1dba03550099e54ba08b7dfd3ed9c3b093f563",
       "run": 49464167098,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "eea615ab874cadb5f743cee0a17e88e21dc185c9",
+      "run": 49464529776,
       "public": "PENDING",
-      "ci": "PENDING"
+      "ci": "QUEUED"
     }
   ],
   "currentRelease": {
-    "site": "1366089b1e1e2f7930c00b53410c4b3f786f657e",
+    "site": "8bcb19eae9e63435847beb30698a93350c75399e",
     "public": "PENDING",
-    "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b"
+    "lastVerifiedPublic": "bea3ec3155044e8f82d790c5bc17646b08a7fad8"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -3915,12 +3973,12 @@
     "BoardScope": "8 scope checks only. Technical validation pending. No formal legal HOLD cleared.",
     "remainingFormalHolds": 363,
     "priorAnchorReview": {
-      "EXPLAINED": 507,
-      "PARTIAL": 50,
+      "EXPLAINED": 526,
+      "PARTIAL": 31,
       "COMPARISON_ONLY": 5
     },
     "priorReviewed": 562,
-    "priorRepaired": 28,
+    "priorRepaired": 47,
     "scope": "Author teaching evidence, not legal or independent acceptance. The original 1453 underwent source linking. The other 562 underwent anchor-level comparison."
   }
 }
