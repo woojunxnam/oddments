@@ -1,12 +1,15 @@
 {
   "intro": "A down computer and a clinical emergency are different facts. Test the Massachusetts electronic prescribing exception and the federal Schedule II oral authorization conditions independently.",
-  "limits": "Emergency recognition and immediate documentation only. Prescription corrections and follow-up deadlines remain on hold. The deadlines in §20, 105 CMR 721.060 and 721.070 and 21 CFR 1306.11 require reconciliation. Do not infer extra time from a business-day reference.",
+  "limits": "A single reconciled emergency deadline and missing opioid notation procedure remain under review. Policy examples do not authorize changes contrary to federal law. Verify current amendments before relying on a correction pathway.",
   "sources": {
     "MGL c.94C §20": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section20",
     "105 CMR 721": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
     "21 CFR §290.10": "https://www.ecfr.gov/on/2026-12-10/title-21/section-290.10",
     "21 CFR §1306.11": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.11",
-    "21 CFR §1306.05": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.05"
+    "21 CFR §1306.05": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.05",
+    "Board/DCP Policy 2018-01": "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download",
+    "DCP 18-10-104": "https://www.mass.gov/doc/schedule-ii-partial-fill-requests-pdf/download",
+    "21 CFR 1311.170": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1311.170"
   },
   "sections": [
     {
@@ -66,6 +69,144 @@
       ],
       "cards": [],
       "items": ""
+    },
+    {
+      "anchor": "replace",
+      "title": "Distinguish a replacement order from a correction",
+      "intro": "Under Board and DCP Policy 2018-01 a new Schedule II–VI prescription is required to change to a different patient, change the prescribed controlled substance outside generic substitution, change the prescriber or supply or change the prescriber’s signature. A telephone confirmation does not make an order for one person valid for another.",
+      "detail": "For Schedule II the earliest permitted fill date also requires a new prescription if missing and needed or if it must change. Distinguish an earliest fill restriction from the date the order was issued. This state policy does not override federal controls.",
+      "memory": "Different person, drug, prescriber or signature → new order. Add earliest fill date for II.",
+      "citation": "Board/DCP Policy 2018-01 I",
+      "refs": [
+        1942,
+        1943
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-REPLACE",
+          "Can the pharmacy move a Schedule II earliest fill date after speaking to the office?",
+          "The policy requires a new prescription."
+        ]
+      ]
+    },
+    {
+      "anchor": "address",
+      "title": "Separate a blank field from a conflicting entry",
+      "intro": "For a new Schedule II–VI prescription the state policy permits adding an omitted patient address without consultation. Changing an existing address requires consultation with the prescriber or authorized agent. A blank field and a conflicting address call for different actions.",
+      "detail": "The policy permits adding a missing DEA number without consultation and permits adding a Massachusetts controlled substance registration number without consultation for Schedule VI. Verify the correct identifier and professional authority independently. Do not infer permission to replace a different prescriber or to alter a signed electronic transmission.",
+      "memory": "Missing patient address → add. Existing patient address → consult. State registration shortcut → VI only.",
+      "citation": "Board/DCP Policy 2018-01 II.A–C",
+      "refs": [
+        1946,
+        1947,
+        1951
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ADDRESS",
+          "Is replacing a former address treated like supplying an omitted address?",
+          "No. Consult before changing an existing address."
+        ]
+      ]
+    },
+    {
+      "anchor": "consult",
+      "title": "Document a permitted Schedule III–VI change",
+      "intro": "For a new III–VI order, consult the prescriber or authorized agent for prescriber address, directions, dosage form, strength, quantity or refill information. An issue date can be added after consultation only when absent. This does not let a pharmacist change an existing date to refresh an expired prescription.",
+      "detail": "The policy allows adding missing no-substitution language and recommends notifying the office. Do not invent the prescriber’s choice. Document each modification in the computerized pharmacy system or on the written prescription. Include date, field changed or added, authorizing prescriber if applicable and pharmacist making or accepting the change.",
+      "memory": "Identify schedule and field → obtain required consultation → record date, change and responsible people.",
+      "citation": "Board/DCP Policy 2018-01 II.B and III",
+      "refs": [
+        1949,
+        1950,
+        1956
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-CONSULT",
+          "Does adding an allowed field without consultation eliminate the change record?",
+          "No. Document each change and include the authorizing prescriber when applicable."
+        ]
+      ]
+    },
+    {
+      "anchor": "print-failure",
+      "title": "Distinguish a failed electronic delivery from a copy",
+      "intro": "Under federal electronic controlled prescription rules transmit as soon as possible after signing. After transmission, printing for manual signature requires notice from the intermediary or designated pharmacy that delivery failed. Identify the intended pharmacy, original date and time and failure on the printout. A patient’s statement alone is insufficient for this route.",
+      "detail": "Ordinary copies must be visibly marked “Copy only—not valid for dispensing.” Patient lists must be informational only. Data may be transferred to medical records. Printing an original before attempting transmission blocks subsequent electronic transmission. An intermediary cannot convert the order to fax. Technical conversion may change field structure but alteration, truncation or deletion of required content invalidates the order.",
+      "memory": "Identify original, failed transmission or informational copy. A copy is never the replacement original.",
+      "citation": "21 CFR 1311.170(a)–(f)",
+      "refs": [
+        2034,
+        2035,
+        2036,
+        2037
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PRINT-FAILURE",
+          "Who can supply the failure notice for the federal reprint route?",
+          "The intermediary or designated pharmacy. Obtain the practitioner’s manual signature and preserve transmission details."
+        ]
+      ]
+    },
+    {
+      "anchor": "oral-source",
+      "title": "Verify the caller and link the records",
+      "intro": "For an unfamiliar practitioner, make a reasonable effort to establish that oral authorization came from a registered practitioner. Preserve the name of an expressly authorized representative when applicable. This recording rule cannot authorize an agent to issue a Schedule II emergency prescription.",
+      "detail": "For state follow-up under §20(c) mark the subsequent document as recording the oral order and attach it to the pharmacy’s written record. That subsection excludes Schedule VI. Enforcement personnel report violations to the applicable professional regulator and commissioner or pharmacy board. Separate the pharmacy’s own emergency notification duty below.",
+      "memory": "Verify the source immediately. Link the later document to the initial record.",
+      "citation": "MGL c.94C §20(a)–(c)",
+      "refs": [
+        402
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ORAL-SOURCE",
+          "What extra check applies if the oral prescriber is unknown?",
+          "Make a reasonable effort to verify the authorization came from a registered practitioner."
+        ]
+      ]
+    },
+    {
+      "anchor": "timing-review",
+      "title": "Compare the clocks before choosing a deadline",
+      "intro": "Unresolved timing comparison. Section 20(c) describes electronic follow-up within two days, or written follow-up within seven days or a shorter federal period for a commissioner exception. It requires the mailed document to be postmarked within that limit. The state emergency regulation describes seven business days for delivery but uses a seven-day postmark. Do not assume that seven business days satisfies every provision.",
+      "detail": "Federal Schedule II emergency §1306.11(d)(4) uses seven days and a postmark within that period for mail. Identify the emergency quantity, “Authorization for Emergency Dispensing” and date of the oral order. Attach the paper follow-up or annotate the electronic record with the original authorization and oral date. The pharmacist must notify the nearest DEA office of missing required written follow-up. Federal failure to notify voids the emergency authority. The state rule also requires attachment and notification.",
+      "memory": "HOLD for a single combined deadline. Compare the route, state exception, delivery and postmark separately.",
+      "citation": "MGL c.94C §20(c) · 105 CMR 721.060(B)(4)–(5) · 21 CFR 1306.11(d)(4)",
+      "refs": [
+        403,
+        580,
+        645
+      ],
+      "cards": [],
+      "items": "",
+      "recall": []
+    },
+    {
+      "anchor": "notation-review",
+      "title": "Compare missing opioid notation instructions",
+      "intro": "A Schedule II opioid prescription calls for the partial-fill notation. DCP Circular 18-10-104 calls for confirmation from the prescriber or authorized agent and written or electronic documentation of the notation on the prescription if missing.",
+      "detail": "The later joint policy lists the notation as an addition and recommends office notification. Notification is different from confirmation. Keep this procedural difference open for review. Do not treat the omission as permission to change the patient, drug or authorized amount.",
+      "memory": "HOLD for a definitive correction sequence. Distinguish mandatory order content from the remedy for an omission.",
+      "citation": "DCP 18-10-104 p.2 · Board/DCP Policy 2018-01 II.A.2",
+      "refs": [
+        2262
+      ],
+      "cards": [],
+      "items": "",
+      "recall": []
     }
   ],
   "cases": [
@@ -130,6 +271,102 @@
           "D",
           "Send the entire routine supply after a callback",
           "The emergency period still limits quantity."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EARLIEST-FILL",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "replace",
+      "rule": 1943,
+      "family": "earliest-fill",
+      "stem": "A Schedule II prescription identifies the right patient and drug. The prescriber wants an existing earliest fill date moved forward. Under Massachusetts change policy, what is needed?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "A patient signature",
+          "This cannot change the date."
+        ],
+        [
+          "B",
+          "A note from a technician",
+          "A note cannot replace the order."
+        ],
+        [
+          "C",
+          "A new prescription",
+          "The earliest fill date is protected."
+        ],
+        [
+          "D",
+          "A corrected pharmacy label",
+          "A label does not amend the prescription."
+        ]
+      ]
+    },
+    {
+      "id": "V11-CHANGE-ADDRESS",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "address",
+      "rule": 1946,
+      "family": "change-address",
+      "stem": "Under the state policy, a new prescription carries the patient’s old address. Which action fits the change rule?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "Consult the prescriber or authorized agent before replacing it",
+          "An address is present and would be changed."
+        ],
+        [
+          "B",
+          "Treat it as blank",
+          "The policy distinguishes an omission."
+        ],
+        [
+          "C",
+          "Require a different prescriber",
+          "No change of prescriber is necessary."
+        ],
+        [
+          "D",
+          "Edit it solely on patient request",
+          "That skips consultation."
+        ]
+      ]
+    },
+    {
+      "id": "V11-FAILED-DELIVERY",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "print-failure",
+      "rule": 2035,
+      "family": "failed-delivery",
+      "stem": "After an electronic controlled prescription is sent, which event permits the application to print it for manual signature under §1311.170(b)?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "The patient wants a backup",
+          "An informational copy cannot authorize dispensing."
+        ],
+        [
+          "B",
+          "The patient changes pharmacies",
+          "Preference does not establish failed transmission."
+        ],
+        [
+          "C",
+          "The office has not yet heard from the patient",
+          "Silence does not establish failure."
+        ],
+        [
+          "D",
+          "The designated pharmacy reports unsuccessful delivery",
+          "Record transmission details and failure on the printout."
         ]
       ]
     }
