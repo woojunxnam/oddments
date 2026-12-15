@@ -1,4 +1,5 @@
 """Run with Python UTF-8 mode and Playwright Chromium. Synthetic data only."""
+import csv
 import functools
 import http.server
 import threading
@@ -48,10 +49,26 @@ def static_checks():
                     'C07.01': ('MA10-R-000823', 'MA10-R-000926'), 'C07.07': ('MA10-R-001021',), 'C07.09': ('MA10-R-001021',),
                     'C06.02': ('MA10-R-001257',), 'C06.03': ('MA10-R-000646', 'MA10-R-000650'), 'C06.01': ('MA10-R-000696',), 'C08.07': ('MA10-R-000929', 'MA10-R-001062', 'MA10-R-001336', 'MA10-R-001069')}.get(uid, ())
                     and findings[r]['author'] == 'SOURCE_CHECKED') for r in ids)
+    root = Path('docs/retake-v11')
+    with (root / 'delivery.csv').open(encoding='utf-8-sig') as f:
+        targets = {r['recordId']: r['noteTarget'] for r in csv.DictReader(f)
+                   if r['kind'] == 'speed' and r['mode'] == 'UNSCORED'}
+    with (root / 'original-cases.csv').open(encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f):
+            assert r['questionId'] not in targets
+            targets[r['questionId']] = r['target']
+    checked = set()
     for path in (site / 'learn').glob('*.html'):
         soup = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
         ids = [x['id'] for x in soup.select('[id]')]
         assert len(ids) == len(set(ids))
+        for case in soup.select('#quiz article, #cases article'):
+            key = case['id']
+            assert key not in checked, key
+            link = case.select_one('a[href^="#"]')['href']
+            assert link.startswith('#') and link[1:] in ids, (key, link)
+            assert path.relative_to(site).as_posix() + link == targets[key], key
+            checked.add(key)
         for a in soup.select('a[href]'):
             url = urlsplit(a['href'])
             if url.scheme or url.netloc:
@@ -60,7 +77,8 @@ def static_checks():
                 assert (path.parent / url.path).exists(), url
             elif url.fragment:
                 assert url.fragment in ids, url
-    print('PASS all 60 unit references and local reader anchors')
+    assert checked == targets.keys(), targets.keys() - checked
+    print('PASS all 60 unit references and local reader anchors,', len(checked), 'exact quiz returns')
 
 
 def test(base):
@@ -223,7 +241,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 979 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()
