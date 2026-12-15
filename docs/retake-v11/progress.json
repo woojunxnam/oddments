@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Verify remaining clinical, licensing, storage and nuclear checklist cases.",
+  "next": "Integrate source-supported worked examples and retain six ambiguous legacy questions outside the reader.",
   "history": [
     {
       "date": "2026-12-14",
@@ -2904,6 +2904,56 @@
         "site/learn/C01.06.html",
         "site/learn/C01.07.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "e94769066ce140e27be7876f4e840700e9a7a213",
+      "sha": "ec02cb9831bd305fb726078eaa71cab883e1aa92",
+      "action": "Reconcile CDTM and facility decisions and validate exact quiz return links",
+      "counts": {
+        "links": 2015,
+        "speed": 728,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 225
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Integrate source-supported worked examples and retain six ambiguous legacy questions outside the reader.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C05.05-practice-checks.json",
+        "docs/retake-v11/reviews/C07.02-practice-checks.json",
+        "docs/retake-v11/reviews/C08.02-practice-checks.json",
+        "docs/retake-v11/reviews/C08.04-practice-checks.json",
+        "docs/retake-v11/reviews/C08.05-practice-checks.json",
+        "docs/retake-v11/reviews/blind-C05-physician.csv",
+        "docs/retake-v11/reviews/blind-C07-owner.csv",
+        "docs/retake-v11/reviews/blind-C08-checklist.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C05.05.json",
+        "docs/retake-v11/units/C07.json",
+        "docs/retake-v11/units/C08.02.json",
+        "docs/retake-v11/units/C08.04.json",
+        "docs/retake-v11/units/C08.05.json",
+        "scripts/verify_v11.py",
+        "site/learn/C05.05.html",
+        "site/learn/C07.02.html",
+        "site/learn/C08.02.html",
+        "site/learn/C08.04.html",
+        "site/learn/C08.05.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -2937,8 +2987,8 @@
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 223,
-    "remainingAuthorHolds": 140,
+    "authorScopedHoldFindings": 225,
+    "remainingAuthorHolds": 138,
     "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
@@ -2961,16 +3011,16 @@
     "integratedUnscored": 979,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
-    "noteOnlyAnswerable": 1067,
-    "noteOnlyPartial": 8,
-    "noteOnlyMissing": 5,
+    "noteOnlyAnswerable": 1074,
+    "noteOnlyPartial": 6,
+    "noteOnlyMissing": 0,
     "notInReaderDispositioned": 352,
     "comparisonOnly": 16,
     "originalNoteOnlySupported": 251,
     "baselineGapAuthorLinked": 1437,
-    "legacyGapNowAnswerable": 557,
+    "legacyGapNowAnswerable": 564,
     "integratedNoteSupported": 728,
-    "candidateOnlySupported": 339
+    "candidateOnlySupported": 346
   },
   "exam": {
     "month": "2027-01",
@@ -3324,12 +3374,18 @@
     {
       "sha": "d624dc0141b097af55cebea807d44ff022cc5415",
       "run": 49460131947,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "e94769066ce140e27be7876f4e840700e9a7a213",
+      "run": 49460701141,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "0d1d7fdbb7ad041023c08a367e07f037f20ed8fe",
+    "site": "ec02cb9831bd305fb726078eaa71cab883e1aa92",
     "public": "PENDING",
     "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b"
   },
