@@ -3,6 +3,7 @@ import hashlib
 import os
 import sys
 import subprocess
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -34,8 +35,18 @@ with sync_playwright() as pw:
     for path in readers:
         uid = Path(path).stem
         page.fill('#unit-search', uid)
-        page.locator(f'[data-unit="{uid}"] a[href="{path}"]').click()
-        expect(page.locator('.eyebrow').first).to_contain_text('STUDY PREVIEW')
+        print('Opening', uid, flush=True)
+        with page.expect_response(lambda r: r.request.is_navigation_request() and r.url == base + path) as nav:
+            page.locator(f'[data-unit="{uid}"] a[href="{path}"]').click()
+        response = nav.value
+        for delay in (3, 10):
+            if response.status not in (429, 500, 502, 503, 504):
+                break
+            print('Transient reader response', response.status, response.url, flush=True)
+            time.sleep(delay)
+            response = page.reload()
+        assert response.status == 200 and page.url == base + path, (uid, response.status, page.url)
+        expect(page.locator('.eyebrow').first).to_contain_text('STUDY PREVIEW', timeout=20000)
         expect(page.locator('#card')).not_to_be_empty(timeout=20000)
         page.click('#reveal')
         expect(page.locator('#answer p')).not_to_be_empty()
