@@ -73,9 +73,8 @@ def adjudicate(rules, findings, manifest, packets):
     return output
 
 
-def adjudicate_revisions(results, rules, manifest, review, proposals):
+def adjudicate_revisions(results, rules, manifest, meta, review, proposals):
     """Adjudicate replacement text only. Never overwrite a vote on the original."""
-    meta = manifest['amendments']
     assert meta['auditor'] == 'GPT' and meta['fork'] == 'none'
     assert meta['session'] not in {r['session'] for r in manifest['reviews'].values()}
     assert re.fullmatch(r'/root/[a-z0-9_]+', meta['session']) and meta['session'] != manifest['editor']
@@ -133,12 +132,16 @@ def legal_dispositions(root, load, rules, findings):
     manifest = load(reviews / 'hold-adjudication.json')
     packets = {name: load(reviews / name) for name in manifest['reviews']}
     results = adjudicate(rules, findings, manifest, packets)
-    if 'amendments' in manifest:
-        meta = manifest['amendments']
-        adjudicate_revisions(results, rules, manifest, load(reviews / meta['review']),
+    amendments = manifest.get('amendments', [])
+    assert len({r['session'] for r in amendments}) == len({r['instance'] for r in amendments}) == len(amendments)
+    for meta in amendments:
+        adjudicate_revisions(results, rules, manifest, meta, load(reviews / meta['review']),
                              {name: load(reviews / name) for name in meta['inputs']})
     counts = Counter(row['currentLegalStatus'] for row in results.values())
-    progress = load(root / 'progress.json')['currentCounts']
+    tracker = load(root / 'progress.json')
+    progress = tracker['currentCounts']
+    assert counts == tracker['legalReview']['currentRuleDecisions']
+    assert Counter(row['reviewerVerdict'] for row in results.values()) == tracker['legalReview']['reviewerVotes']
     assert progress['v10LegalHolds'] == len(results)
     assert progress['legalHolds'] == counts['REVISE'] + counts['HOLD']
     assert progress['independentRuleKeeps'] == counts['INDEPENDENT_KEEP']

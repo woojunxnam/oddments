@@ -55,12 +55,11 @@ def main():
             continue
         raise AssertionError(attack)
     print('PASS 9 invalid reviews rejected. Exam date, scoring and mock remain gated.')
-    if 'amendments' in manifest:
-        meta = manifest['amendments']
+    for index, meta in enumerate(manifest.get('amendments', [])):
         review = load(root/'reviews'/meta['review'])
         proposals = {name: load(root/'reviews'/name) for name in meta['inputs']}
         result = deepcopy(baseline)
-        adjudicate_revisions(result, all_rules, manifest, review, proposals)
+        adjudicate_revisions(result, all_rules, manifest, meta, review, proposals)
         assert set(result) == set(baseline)
         for k, row in result.items():
             assert row['reviewerVerdict'] == baseline[k]['reviewerVerdict']
@@ -69,21 +68,22 @@ def main():
                 assert row['revisionVerdict'] == row['revisionEditor'] == 'KEEP'
         for attack in ('new text', 'old hash', 'new reviewer', 'release'):
             m, p, rev = deepcopy((manifest, proposals, review))
+            altered = m['amendments'][index]
             name = next(iter(p))
             item = p[name]['items'][0]
             if attack == 'new text':
                 item['proposedText'] += ' changed'
-                m['amendments']['inputs'][name] = digest(p[name])
+                altered['inputs'][name] = digest(p[name])
             elif attack == 'old hash':
                 rev['items'][0]['hash'] = item['baseHash']
-                m['amendments']['sha256'] = digest(rev)
+                altered['sha256'] = digest(rev)
             elif attack == 'new reviewer':
                 rev['auditor_instance'] += ' changed'
             else:
                 p[name]['scoring'] = 'APPROVED'
-                m['amendments']['inputs'][name] = digest(p[name])
+                altered['inputs'][name] = digest(p[name])
             try:
-                adjudicate_revisions(deepcopy(baseline), all_rules, m, rev, p)
+                adjudicate_revisions(deepcopy(baseline), all_rules, m, altered, rev, p)
             except AssertionError:
                 continue
             raise AssertionError(attack)
