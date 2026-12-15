@@ -116,3 +116,36 @@ print('Other decision matches', Counter(r['bank'] for r in other),
 print('Without evidence from either screen or direct links',
       sum(current[rid]['nextAction'] == 'CHECK_OTHER_BANKS'
           for rid in set(matrix) - direct - additional))
+
+# Reopen the two clause-level reviews when a dependency changes.
+proposals = read(root/'reviews/partial-rule-candidates.json')
+assert (proposals['status'], proposals['independent'], proposals['examDate']) == (
+    'PROPOSED_ONLY', 'PENDING', 'HOLD')
+pdfs = read(root/'reviews/prior-repair-sources.json')['sha256']
+speed = {q['id']: q for packet in read('site/retake/speed-run/catalog.json')['sets']
+         for q in packet['questions']}
+drafts = {q['id']: q for lesson in lessons.values() for q in lesson['cases']}
+dispositions = {r['questionId']: r for r in rows(root/'solvability.csv')}
+assert {r['requirementId'] for r in proposals['changes']} == {
+    'MA10-R-000757', 'MA10-R-002182'}
+for change in proposals['changes']:
+    rid = change['requirementId']
+    source = inventory['requirement', rid]
+    rule = next(r for r in read(source['path'])['requirements'] if r['requirementId'] == rid)
+    assert fingerprint(rule) == change['baseHash']
+    assert rule['sourceURL'] == change['url'] and pdfs[change['url']] == change['pdfHash']
+    assert set(change['notes']) == set(current[rid]['noteTargets'].split('|'))
+    for target, digest in change['notes'].items():
+        assert fingerprint(notes[target]) == digest
+    linked = {i for field in ('speedRefs', 'originalRefs')
+              for i in current[rid][field].split('|') if i}
+    assert linked == set(change['decisions'])
+    for qid, evidence in change['decisions'].items():
+        assert evidence['scope'] and qid not in manifest
+        if qid in speed:
+            assert dispositions[qid]['newMockEligibility'] == 'EXCLUDED'
+            assert fingerprint(speed[qid]) == evidence['hash']
+        else:
+            assert drafts[qid]['status'] == 'AUDIT_PENDING'
+            assert fingerprint(drafts[qid]) == evidence['hash']
+print('PASS pinned partial-rule proposals and dependent questions')
