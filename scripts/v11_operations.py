@@ -62,9 +62,9 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id == 'ma247-9-06' and key[-2:] not in ('01', '02', '03', '04', '05', '06', '07', '09', '10', '11', '12', '14', '17', '18', '19', '20'):
                 continue
-            if set_id == 'ma247-9-21-a' and int(key[-2:]) not in {*range(3, 9), 17, 18}:
+            if set_id == 'ma247-9-21-a' and int(key[-2:]) not in {*range(3, 12), *range(15, 19)}:
                 continue
-            if set_id == 'ma247-9-21-b' and int(key[-2:]) not in (1,2,3,4,5,6,8,9,10,11):
+            if set_id == 'ma247-9-21-b' and int(key[-2:]) not in {*range(1, 7), *range(8, 21)}:
                 continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
