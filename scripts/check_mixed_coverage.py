@@ -1,6 +1,8 @@
 import csv
 import hashlib
+import io
 import json
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -17,8 +19,15 @@ def rows(p):
 
 
 manifest = {qid: (digest, target) for qid, digest, target in read('site/mixed-120.json')}
-matrix = {r['requirementId']: r for r in rows(root/'rule-matrix.csv')
+# Match the 1,271 decisions at the time of this audit, even after new questions
+# move some of these decisions out of the live authoring queue.
+baseline = subprocess.check_output(
+    ['git', 'show', '04f4bf62f03e1fb846c90c732535f19dd839cced:docs/retake-v11/rule-matrix.csv'],
+    encoding='utf8')
+matrix = {r['requirementId']: r for r in csv.DictReader(io.StringIO(baseline))
           if r['nextAction'] == 'CHECK_OTHER_BANKS'}
+assert len(matrix) == 1271
+current = {r['requirementId']: r for r in rows(root/'rule-matrix.csv')}
 observations = rows(root/'reviews/mixed-120-evidence.csv')
 expected = {(qid, rid) for qid, (_, target) in manifest.items()
             for rid, rule in matrix.items() if target in rule['noteTargets'].split('|')}
@@ -29,6 +38,7 @@ for row in observations:
     assert (qid, rid) not in seen
     seen.add((qid, rid))
     assert manifest[qid] == (row['questionHash'], row['target'])
+    assert row['target'] in current[rid]['noteTargets'].split('|')
     assert row['finding'] in {'TESTS_DECISION', 'RELATED_ONLY'} and row['reason'].strip()
     if row['finding'] == 'TESTS_DECISION':
         direct.add(rid)
@@ -36,6 +46,8 @@ assert expected == seen
 print('Mixed 120 anchor comparisons', len(seen), Counter(r['finding'] for r in observations))
 print('Distinct requirements screened', len({r for _, r in seen}), 'tested in part', len(direct))
 print('Without direct evidence from this pass', len(set(matrix) - direct))
+print('Remaining after new direct item links',
+      sum(current[rid]['nextAction'] == 'CHECK_OTHER_BANKS' for rid in set(matrix) - direct))
 
 # Held replacements must never be counted against the original note-only gap.
 held = read(root/'reviews/partial-revisions.json')
