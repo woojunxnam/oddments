@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Repair partial links by chapter, reconcile comparisons, and keep independent review separate.",
+  "next": "Continue C03 and C05 teaching repairs and preserve the written-procedure conflict.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3323,6 +3323,45 @@
         "site/learn/C09.01.html",
         "site/learn/C09.04.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "66b0f7d628ca1e80ca3ae67e6a4ce7d4ed28f932",
+      "sha": "0841c5ee3cbf982f58536d177473e193703849c6",
+      "action": "Repair five C04 gaps in packaging, transfer and refill instruction",
+      "counts": {
+        "links": 2015,
+        "speed": 742,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 363
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Continue C03 and C05 teaching repairs and preserve the written-procedure conflict.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/blind-C04-authorization.csv",
+        "docs/retake-v11/reviews/blind-C04-labeling.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/prior-repair-sources.json",
+        "docs/retake-v11/reviews/prior-repairs.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C04.02.json",
+        "docs/retake-v11/units/C04.03.json",
+        "docs/retake-v11/units/C04.05.json",
+        "docs/retake-v11/units/C04.06.json",
+        "site/learn/C04.02.html",
+        "site/learn/C04.03.html",
+        "site/learn/C04.05.html",
+        "site/learn/C04.06.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3392,10 +3431,10 @@
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
     "exactQuizReturnsVerified": 993,
-    "priorExplained": 489,
-    "priorPartial": 68,
+    "priorExplained": 494,
+    "priorPartial": 63,
     "priorComparison": 5,
-    "authorExplanationLinks": 1926,
+    "authorExplanationLinks": 1931,
     "allComparisonOnly": 21,
     "priorMissing": 0
   },
@@ -3770,11 +3809,17 @@
       "sha": "bea3ec3155044e8f82d790c5bc17646b08a7fad8",
       "run": 49461311513,
       "public": "PENDING",
-      "ci": "QUEUED"
+      "ci": "IN_PROGRESS"
+    },
+    {
+      "sha": "66b0f7d628ca1e80ca3ae67e6a4ce7d4ed28f932",
+      "run": 49463771636,
+      "public": "PENDING",
+      "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "2f9784a69379ce62863f7c712703779b9b6d887f",
+    "site": "0841c5ee3cbf982f58536d177473e193703849c6",
     "public": "PENDING",
     "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b"
   },
@@ -3786,7 +3831,7 @@
     "independentRelease": false
   },
   "solvabilityScope": "One reader unit or first candidate only. Current-hash checks include previously seen items and source-specific comparisons. See currentCounts and solvability.csv. No independent release.",
-  "repeatReview": "C03 repeat and EPCS review used previously seen legacy items. Evidence checks only. No independent release.",
+  "repeatReview": "Repeat checks only. Includes post-key review of three C04.03 drafts and rationale-visible review of seven C04.05/06 nonreader cases. No independent acceptance.",
   "duplicateWorkBranchChecksCancelled": 20,
   "holdRetrieval": {
     "scoped": 363,
@@ -3812,12 +3857,12 @@
     "BoardScope": "8 scope checks only. Technical validation pending. No formal legal HOLD cleared.",
     "remainingFormalHolds": 363,
     "priorAnchorReview": {
-      "EXPLAINED": 489,
-      "PARTIAL": 68,
+      "EXPLAINED": 494,
+      "PARTIAL": 63,
       "COMPARISON_ONLY": 5
     },
     "priorReviewed": 562,
-    "priorRepaired": 10,
+    "priorRepaired": 15,
     "scope": "Author teaching evidence, not legal or independent acceptance. The original 1453 underwent source linking. The other 562 underwent anchor-level comparison."
   }
 }
