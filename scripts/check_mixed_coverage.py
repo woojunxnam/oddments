@@ -77,7 +77,7 @@ def fingerprint(value):
 
 inventory = {(r['kind'], r['recordId']): r for r in rows(root/'inventory.csv')}
 canonical = {q['question_id']: q for q in read('site/generated/questions.json')['questions']}
-retake = {q['id']: q for q in read('site/retake/v3-content.json')['questions']}
+packets = {}
 blocked = {q['question_id'] for q in read('site/verified-law/delivery-holds.json')['holds']}
 lessons = read(root/'units/C07.json')
 for path in (root/'units').glob('C??.??.json'):
@@ -92,14 +92,25 @@ for row in other:
     pairs.add((qid, rid))
     assert row['finding'] == 'AUTHOR_PARTIAL_DECISION' and row['decision'].strip()
     item = inventory[kind, qid]
-    assert kind in ('canonical', 'retake') and qid not in blocked
+    assert kind in ('canonical', 'retake', 'expansion') and qid not in blocked
     if kind == 'canonical':
         question = read(item['path'])
         assert question['lifecycle_status'] == 'RELEASED'
         assert canonical[qid]['question_content_hash'] == row['revision']
         assert all(canonical[qid][key] == val for key, val in question.items())
     else:
-        question = retake[qid]
+        path = item['path']
+        if path not in packets:
+            packet = read(path)
+            records = packet['questions']
+            index = {q.get('question_id', q.get('id')): q for q in records}
+            assert len(index) == len(records) and None not in index
+            packets[path] = packet, index
+        packet, index = packets[path]
+        question = index[qid]
+        if kind == 'expansion':
+            assert packet['edition'] == row['revision']
+            assert item['sourceStatus'] == 'PUBLISHED_PRACTICE'
     assert row['revision'] == item['revision']
     assert fingerprint(question) == row['questionHash'] == item['sha256']
     source = inventory['requirement', rid]
@@ -108,7 +119,8 @@ for row in other:
     assert row['target'] in current[rid]['noteTargets'].split('|')
     section = notes[row['target']]
     assert fingerprint(section) == row['noteHash']
-    assert int(rid.split('-')[-1]) in section['refs']
+    assert rid in {ref if isinstance(ref, str) else f'MA10-R-{ref:06d}'
+                   for ref in section['refs']}
 additional = {rid for _, rid in pairs} - direct
 print('Other decision matches', Counter(r['bank'] for r in other),
       'items', len({q for q, _ in pairs}), 'distinct requirements', len({r for _, r in pairs}),
