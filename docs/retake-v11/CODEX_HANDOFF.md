@@ -8,6 +8,8 @@
 
 `reviewerVerdict`는 최초 판정이다. `revisionEditor`가 KEEP이면 `reviews/` 아래 `revisionFile`이 가리키는 항목의 `proposedText`와 `boundary`를 함께 읽는다. 그 수정본에만 현행법 판정을 적용한다. 원래 서술, 원본 퀴즈, 기존 노트의 승인으로 소급하지 않는다. `amendments`에는 수정본을 심사한 별도 세션, 검토 대상 파일, 개별 판정과 근거를 기록한다. MA10-R-002310은 연관 수정이며 363건 밖에 있어 해제 수에서 제외한다.
 
+최초 판정이 HOLD인 경우 일반 수정 심사만으로 승인하지 않는다. MA10-R-000837과 MA10-R-000970은 최초 심사가 지적한 2025년 연간판 이후 자료 공백을 [새 연방 근거](reviews/transfer-evidence.json)와 [별도 독립 심사](reviews/independent-transfer.json)로 대조했다. 원 검토 해시와 정확한 eCFR 경로, 주 근거, 판본 반영일과 근거 충족 판정을 모두 검사한다. 이 두 건의 확인 범위는 2026-12-11 반영분까지다. 시험일에 재확인한다.
+
 재현할 때 저장소 루트에서 `python scripts/audit_v11.py`와 `python scripts/check_v11_adjudication.py`를 실행한다. 검토 자료와 진행 수치를 함께 갱신한 경우에만 전자에 `--write`를 붙여 CSV를 다시 만든다. 원본·감사 기록·판정 중 하나라도 변경하면 연결된 검증을 다시 받아야 한다.
 
 Owner request 2026-12-14: merge Retake into Main Learn as a genuinely integrated, improved course, not a collection of moved links. Save all planning and explanations in GitHub for Codex. Owner-facing status reports concise (what changed, evidence, blocker, next); internal plans/checklists detailed. This is documentation-only authorization in this commit; implementation begins when owner asks Codex to proceed.
