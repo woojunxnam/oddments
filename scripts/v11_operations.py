@@ -23,6 +23,11 @@ def build_operations(chapters, cards, load, emit):
         ('ma247-8-c', '53a85f2f5e93c20033525cecab19793250dac38b9aca8c4f668d0556d3309525', 'ma247-8-a-e-trace'),
         ('ma247-8-d', '6229cea6a738cd1bed910a4213b7718eefd2360e200dbd6776aa5d2a658ada13', 'ma247-8-a-e-trace'),
         ('ma247-8-e', 'aaa5d3754703c6b30bb83021ff7cc78ddf548facb2276f5431074065fe8d6e05', 'ma247-8-a-e-trace'),
+        ('ma247-4-a', '37c8310dbcb4b2e4ce45ed6d49556add3d5145baa144d2060ddfd7a83c3cfc14', 'ma247-4-trace'),
+        ('ma247-4-b', '2ef43a4a54bc29205d505d5664fd0cdcca9594c52faef982bdcaf4ded4a4d485', 'ma247-4-trace'),
+        ('ma247-10-a', '607c30a3b8601ee41b1a00830bbdb96cfc335e61c2ab23fa21e30acc5404585d', 'ma247-10-a-b-trace'),
+        ('ma247-10-b', '5d4c3d95707673b151208cabe2e22f391e77201feadd5a2ec6de006fc3933345', 'ma247-10-a-b-trace'),
+        ('ma247-3', 'd8b80d9d01b8917fc81ef8d3fe3039d1a08256523335907a9c96344f25ece0c1', 'ma247-3-trace'),
         ('ma247-8-a', 'ac8f2a30fadb6fd35753ce011b2b8c7aa66987e1c3b77b596777f46e800015e5', 'ma247-8-a-e-trace'),
         ('ma247-9-15-16', '42607fc9d766cf1e1a49dec5b78b017188a45b6c5e8efc637f303448510ed2e2', 'ma247-9-15-16-trace'),
         ('ma247-9-17', '972d550550f492e74fd91673cc516833c611477d0cf43dfb4e4a602754db4bca', 'ma247-9-17-18-trace'),
@@ -48,6 +53,10 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id == 'ma247-8-e' and int(key[-2:]) not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]:
                 continue
+            if set_id == 'ma247-10-a' and key[-2:] in ('18', '19'):
+                continue
+            if set_id == 'ma247-10-b' and int(key[-2:]) not in {*range(1, 12), 14, 15, 20}:
+                continue
             if set_id == 'ma247-8-a' and int(key[-2:]) not in {*range(1, 7), *range(8, 17), 20}:
                 continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
@@ -57,7 +66,17 @@ def build_operations(chapters, cards, load, emit):
             q = bank[key][1]
             status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
                       else 'AUTHOR_SCOPED_PRIMARY_SOURCE_CONSISTENT')
-            if set_id == 'ma247-9-15-16':
+            if set_id in ('ma247-4-a', 'ma247-4-b'):
+                if set_id == 'ma247-4-b' and key[-2:] in ('09', '10'):
+                    continue
+                assert trace['keyReview'] == 'AUTHOR_PRIMARY_SOURCE_CONSISTENT'
+                assert trace['key'] == q['answer']
+            elif set_id == 'ma247-3':
+                if key.endswith('-20'):
+                    continue
+                assert trace['keyReview'] == 'AUTHOR_PRIMARY_SOURCE_CONSISTENT'
+                assert trace['key'] == q['answer']
+            elif set_id == 'ma247-9-15-16':
                 if key[-2:] not in ('16', '17', '18', '19', '20'):
                     continue
                 assert trace['keyReview'] == 'AUTHOR_SOURCE_CONSISTENT_WITH_SCOPED_STEM; NOT_INDEPENDENT'
@@ -101,7 +120,7 @@ def build_operations(chapters, cards, load, emit):
                 suffix, numbers = group.split(':')
                 for number in numbers.split(','):
                     prefix = 'ma247-' if suffix in ('11-a', '11-b', '14-a', '15-a', '16-a', '16-b', '16-c', '20-a', '20-b', '21-a', '21-b', '13-a', '13-b', '7-a') else 'ma247-9-'
-                    if suffix in ('8-a', '8-b', '8-c', '8-d', '8-e'):
+                    if suffix in ('10-a', '10-b', '4-a', '4-b', '3', '8-a', '8-b', '8-c', '8-d', '8-e'):
                         prefix = 'ma247-'
                     key = f'{prefix}{suffix}-{int(number):02d}'
                     row = review[key]
