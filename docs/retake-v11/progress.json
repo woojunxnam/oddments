@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Continue C07 inspection and records. Cross-unit coverage for protections and suitability remains separate.",
+  "next": "C07 automation, enforcement and records.",
   "history": [
     {
       "date": "2026-12-14",
@@ -2511,6 +2511,45 @@
         "site/learn/C07.01.html",
         "site/learn/C07.02.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "fb71ac9fcd61ef2660efa2f45a60a97dbe971e5f",
+      "sha": "b2075299ad9de7d93687ef12670b8348e91b40e4",
+      "action": "Distinguish inspection authority, credentials, disclosure and warrant procedures",
+      "counts": {
+        "links": 1641,
+        "speed": 688,
+        "originals": 221,
+        "answerable": 932,
+        "scoped": 142
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C07 automation, enforcement and records.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C07-gap-resolution.csv",
+        "docs/retake-v11/reviews/C07.03-source-checks.json",
+        "docs/retake-v11/reviews/blind-C07-inspection.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C07.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C07.03.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -2538,46 +2577,46 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 686,
-    "newUnscored": 219,
+    "workedExamples": 688,
+    "newUnscored": 221,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 140,
-    "remainingAuthorHolds": 223,
+    "authorScopedHoldFindings": 142,
+    "remainingAuthorHolds": 221,
     "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 408,
+    "newRecall": 416,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 619,
+    "lessonSections": 627,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 409,
-    "linkedWithoutSpeedOrDraft": 918,
-    "sourceCheckedWithLessonLink": 1606,
+    "sourceCheckedWithoutLessonLink": 374,
+    "linkedWithoutSpeedOrDraft": 950,
+    "sourceCheckedWithLessonLink": 1641,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1971,
-    "readerChecks": 3027,
+    "lexicalComparisonRows": 1989,
+    "readerChecks": 3037,
     "integratedLegacyRecall": 138,
-    "integratedSpeed": 686,
-    "unlinkedSpeed": 394,
-    "integratedUnscored": 905,
+    "integratedSpeed": 688,
+    "unlinkedSpeed": 392,
+    "integratedUnscored": 909,
     "teachingComplete": 0,
-    "baselineGapReviewed": 1044,
-    "noteOnlyAnswerable": 928,
+    "baselineGapReviewed": 1079,
+    "noteOnlyAnswerable": 932,
     "noteOnlyPartial": 26,
-    "noteOnlyMissing": 126,
-    "notInReaderDispositioned": 394,
+    "noteOnlyMissing": 122,
+    "notInReaderDispositioned": 392,
     "comparisonOnly": 15,
-    "originalNoteOnlySupported": 219,
-    "baselineGapAuthorLinked": 1029,
-    "legacyGapNowAnswerable": 464,
-    "integratedNoteSupported": 686,
-    "candidateOnlySupported": 242
+    "originalNoteOnlySupported": 221,
+    "baselineGapAuthorLinked": 1064,
+    "legacyGapNowAnswerable": 467,
+    "integratedNoteSupported": 688,
+    "candidateOnlySupported": 244
   },
   "exam": {
     "month": "2027-01",
@@ -2875,12 +2914,18 @@
     {
       "sha": "f37a5b112992b9b9233fd42f266c4cb4ea085de7",
       "run": 49454003277,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "fb71ac9fcd61ef2660efa2f45a60a97dbe971e5f",
+      "run": 49454663347,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "0f018ae5af6d328355404d85d2d85859bd2c1cb2",
+    "site": "b2075299ad9de7d93687ef12670b8348e91b40e4",
     "public": "PENDING",
     "lastVerifiedPublic": "510205de413013fae533beb8c03b9cb5774f024a"
   },
@@ -2903,13 +2948,13 @@
   },
   "evidenceCounts": {
     "before": {
-      "MISSING": 892,
-      "PARTIAL": 108,
+      "MISSING": 923,
+      "PARTIAL": 112,
       "DUPLICATED": 22,
       "EXPLAINED": 22
     },
     "after": {
-      "AUTHOR_LINKED": 1029,
+      "AUTHOR_LINKED": 1064,
       "COMPARISON_ONLY": 15
     },
     "priorLinkedUnauditedInThisPass": 562,
