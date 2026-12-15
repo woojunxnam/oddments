@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "본문 수정 후 재검토 및 공개 검증",
+  "next": "C04.06 보강 및 두 번째 배포 확인",
   "history": [
     {
       "date": "2026-12-14",
@@ -1464,6 +1464,40 @@
         "site/learn/C04.05.html",
         "site/learn/C04.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "59b84e138134399cd7eb514fc2d19ebb012b90df",
+      "sha": "b3bb27ae460f45f38e91af26f3e875f65c5c26fd",
+      "action": "Speed Run 1080개 지정 단원 기반 사전 풀이와 후속 조치 분류",
+      "counts": {
+        "assessed": 1080,
+        "answerable": 587,
+        "partial": 65,
+        "missing": 428,
+        "legacyGapNowAnswerable": 263
+      },
+      "checks": {
+        "hashAudit": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C04.06 보강 및 두 번째 배포 확인",
+      "evidence": "solvability.csv, reviews/blind-*.csv, scripts/audit_v11_solvability.py",
+      "paths": [
+        "docs/retake-v11/reviews/blind-C04-other.csv",
+        "docs/retake-v11/reviews/blind-C04.csv",
+        "docs/retake-v11/reviews/blind-C05-C06.csv",
+        "docs/retake-v11/reviews/blind-C07.csv",
+        "docs/retake-v11/reviews/blind-C08-C09.csv",
+        "docs/retake-v11/reviews/blind-extra-1.csv",
+        "docs/retake-v11/reviews/blind-extra-2.csv",
+        "docs/retake-v11/reviews/blind-extra-3.csv",
+        "docs/retake-v11/reviews/blind-extra-4.csv",
+        "docs/retake-v11/reviews/blind-second-C04.csv",
+        "docs/retake-v11/solvability.csv",
+        "scripts/audit_v11_solvability.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -1520,7 +1554,11 @@
     "unlinkedSpeed": 662,
     "integratedUnscored": 556,
     "teachingComplete": 0,
-    "baselineGapReviewed": 46
+    "baselineGapReviewed": 46,
+    "noteOnlyAnswerable": 587,
+    "noteOnlyPartial": 65,
+    "noteOnlyMissing": 428,
+    "notInReaderDispositioned": 662
   },
   "exam": {
     "month": "2027-01",
@@ -1662,8 +1700,14 @@
     {
       "sha": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
       "run": 49434539835,
-      "public": "PENDING",
+      "public": "PASS 60 pages, navigation, recall, quiz",
       "ci": "IN_PROGRESS"
+    },
+    {
+      "sha": "59b84e138134399cd7eb514fc2d19ebb012b90df",
+      "run": 49435422033,
+      "public": "PENDING",
+      "ci": "PENDING"
     }
   ],
   "currentRelease": {
@@ -1676,5 +1720,6 @@
     "partial": 14,
     "unassessed": 662,
     "independentRelease": false
-  }
+  },
+  "solvabilityScope": "One reader unit or first candidate only. MISSING does not establish absence across the whole book. Independent release pending."
 }
