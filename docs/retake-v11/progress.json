@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Continue C06 collection and disposal, inventory and registration. Review scope conflicts separately.",
+  "next": "C06 reporting, inventory and registration. Continue independent gates.",
   "history": [
     {
       "date": "2026-12-14",
@@ -2271,6 +2271,45 @@
         "site/index.html",
         "site/learn/C06.03.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "510205de413013fae533beb8c03b9cb5774f024a",
+      "sha": "0202242d59d9a5dddbe7af3fed75ded681367362",
+      "action": "Teach C06 disposal, LTCF safeguards and chain of custody",
+      "counts": {
+        "links": 1342,
+        "speed": 627,
+        "originals": 205,
+        "answerable": 812,
+        "scoped": 106
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C06 reporting, inventory and registration. Continue independent gates.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C06-gap-resolution.csv",
+        "docs/retake-v11/reviews/C06.07-source-checks.json",
+        "docs/retake-v11/reviews/blind-C06-disposal.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C06.07.json",
+        "scripts/v11_operations.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C06.07.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -2298,46 +2337,46 @@
     "legalHolds": 363,
     "labelQuiz": 8,
     "labelRecall": 8,
-    "workedExamples": 625,
-    "newUnscored": 203,
+    "workedExamples": 627,
+    "newUnscored": 205,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 104,
-    "remainingAuthorHolds": 259,
+    "authorScopedHoldFindings": 106,
+    "remainingAuthorHolds": 257,
     "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 307,
+    "newRecall": 322,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 516,
+    "lessonSections": 531,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 716,
-    "linkedWithoutSpeedOrDraft": 661,
-    "sourceCheckedWithLessonLink": 1299,
+    "sourceCheckedWithoutLessonLink": 673,
+    "linkedWithoutSpeedOrDraft": 701,
+    "sourceCheckedWithLessonLink": 1342,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1827,
-    "readerChecks": 2910,
+    "lexicalComparisonRows": 1845,
+    "readerChecks": 2927,
     "integratedLegacyRecall": 138,
-    "integratedSpeed": 625,
-    "unlinkedSpeed": 455,
-    "integratedUnscored": 828,
+    "integratedSpeed": 627,
+    "unlinkedSpeed": 453,
+    "integratedUnscored": 832,
     "teachingComplete": 0,
-    "baselineGapReviewed": 737,
-    "noteOnlyAnswerable": 809,
+    "baselineGapReviewed": 780,
+    "noteOnlyAnswerable": 812,
     "noteOnlyPartial": 36,
-    "noteOnlyMissing": 235,
-    "notInReaderDispositioned": 455,
+    "noteOnlyMissing": 232,
+    "notInReaderDispositioned": 453,
     "comparisonOnly": 14,
-    "originalNoteOnlySupported": 203,
-    "baselineGapAuthorLinked": 723,
-    "legacyGapNowAnswerable": 403,
-    "integratedNoteSupported": 625,
-    "candidateOnlySupported": 184
+    "originalNoteOnlySupported": 205,
+    "baselineGapAuthorLinked": 766,
+    "legacyGapNowAnswerable": 404,
+    "integratedNoteSupported": 627,
+    "candidateOnlySupported": 185
   },
   "exam": {
     "month": "2027-01",
@@ -2572,7 +2611,7 @@
       "sha": "9ad99d164a56b4cb67ed0361e26a0ffd1797c47b",
       "run": 49445531534,
       "public": "PASS 60 live readers, assets, navigation, recall, quizzes, 177 originals, chapter and mixed rounds, lesson targeting, prior revision isolation and review flags",
-      "ci": "IN_PROGRESS",
+      "ci": "SUCCESS",
       "integratedSpeed": 579,
       "newUnscored": 177
     },
@@ -2597,12 +2636,18 @@
     {
       "sha": "6ea323b3ddc4904712791c08a4b2023e95b14431",
       "run": 49449662315,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "510205de413013fae533beb8c03b9cb5774f024a",
+      "run": 49450353631,
       "public": "PENDING",
-      "ci": "PENDING"
+      "ci": "QUEUED"
     }
   ],
   "currentRelease": {
-    "site": "4c2ac35d574f71146b2b1568514a0ae5521d9d6f",
+    "site": "0202242d59d9a5dddbe7af3fed75ded681367362",
     "public": "PENDING",
     "lastVerifiedPublic": "9ad99d164a56b4cb67ed0361e26a0ffd1797c47b"
   },
@@ -2625,13 +2670,13 @@
   },
   "evidenceCounts": {
     "before": {
-      "MISSING": 620,
-      "PARTIAL": 78,
+      "MISSING": 661,
+      "PARTIAL": 80,
       "DUPLICATED": 22,
       "EXPLAINED": 17
     },
     "after": {
-      "AUTHOR_LINKED": 723,
+      "AUTHOR_LINKED": 766,
       "COMPARISON_ONLY": 14
     },
     "priorLinkedUnauditedInThisPass": 562,
