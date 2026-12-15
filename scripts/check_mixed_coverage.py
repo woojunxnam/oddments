@@ -205,3 +205,30 @@ for proposal in pickup['proposals']:
     assert proposal.pop('proposalHash') == fingerprint(proposal)
 assert not expected_ids
 print('PASS nine separate pickup revisions with unchanged base IDs and keys')
+
+transfer = read(root/'reviews/C04-transfer-scope.json')
+assert transfer['independent'] == 'PENDING' and transfer['examDate'] == 'HOLD'
+assert transfer['scoring'] == transfer['publication'] == 'EXCLUDED'
+assert len(transfer['sourceHashes']) == 3
+assert {row['id'] for row in transfer['holds']} == {
+    rid for rid, rule in current.items()
+    if rule['ownerUnit'] == 'C04.03' and rule['legalStatus'] == 'HOLD'}
+for row in transfer['holds']:
+    assert row['baseHash'] == inventory['requirement', row['id']]['sha256']
+    assert row['target'] in notes and row['remaining'] and row['proposed']
+expected_ids = {f'MA-CASE-{i:04}' for start in (190, 217) for i in range(start, start+9)}
+for row in transfer['comparisons']:
+    qid = row['questionId']
+    expected_ids.remove(qid)
+    original = inventory['expansion', qid]
+    case = packets[original['path']][1][qid]
+    assert row['baseHash'] == original['sha256'] == fingerprint(case)
+    assert row['edition'] == original['revision']
+    assert current[row['relatedHold']]['legalStatus'] == 'HOLD'
+    if qid in ('MA-CASE-0193', 'MA-CASE-0196'):
+        assert row['action'] == 'CLARIFY' and [row['key']] == case['correct_choice_ids']
+        assert 'real-time' in row['stem'] and set(row['options']) == set('ABCD')
+        for index in (0, 1):
+            assert len({value[index] for value in row['options'].values()}) == 4
+assert not expected_ids
+print('PASS three transfer holds, 18 base items and two separate proposals')
