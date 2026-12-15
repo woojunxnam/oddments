@@ -83,6 +83,7 @@ def link(scope, label):
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
 <h2>Study by decision</h2><p>Each unit has a partial English lesson. Read its scope, cover the answers in the memory table, then try recall and a practice round. No unit has final independent approval.</p>
+<p><a href="study-boundaries.html">Reading rules in context</a> · Compare sources and work through exceptions.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""

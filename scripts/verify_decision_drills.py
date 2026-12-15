@@ -52,7 +52,7 @@ def verify(base):
             focus.locator('select').select_option(index=i)
             focus.get_by_text('Quick 10').click()
             expect(focus.locator('select')).to_be_disabled()
-            assert '1 of 10' in focus.locator('.drill-stage small').inner_text()
+            assert '1 of 10' in focus.locator('.drill-stage > small:first-child').inner_text()
             focus.get_by_text('End round').click()
             expect(focus.locator('select')).to_be_enabled()
         print('PASS four topic filters and all chapters')
@@ -178,6 +178,55 @@ def verify(base):
                             assert box.locator('a').first.get_attribute('href').endswith(uid+'.html#'+item['related'])
                         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             print('PASS 10',kind,'mixed practice, review, citations and inline disclosures')
+        p.goto(base+'#practice')
+        focus.locator('select').select_option(value='C')
+        applications = {i['q']:(uid,x,i) for uid,t in data.items() for x,s in t.items()
+                        for i in s['items'] if i['kind']=='Practice decisions'}
+        assert len(applications) == 8
+        for choice in ['no','yes']:
+            focus.get_by_text('Practice decisions (8)').click()
+            remaining = applications.copy()
+            for j in range(8):
+                uid,x,item = remaining.pop(focus.locator('.drill-question').inner_text())
+                expect(focus.locator('.trap-feedback')).to_have_count(0)
+                focus.get_by_text(item[choice],exact=True).press('Enter')
+                expect(focus.locator('.trap-feedback')).to_contain_text(item['why'])
+                expect(focus.locator('.trap-feedback details p')).to_be_hidden()
+                focus.locator('.trap-feedback summary').press('Enter')
+                expect(focus.locator('.trap-feedback details p')).to_have_text(item['answer'])
+                assert focus.locator('.drill-passage a').get_attribute('href').endswith(uid+'.html#'+x)
+                focus.get_by_text('Missed' if choice=='no' else 'Got it',exact=True).click()
+            expect(focus.get_by_text('Missed or unsure ('+('8' if choice=='no' else '0')+')')).to_be_visible()
+        print('PASS 8 application decisions, 16 choice paths, explanations, follow-ups and flags')
+        packet = json.loads(Path('docs/retake-v11/reviews/teaching-boundaries.json').read_text(encoding='utf8'))
+        cards = packet['cards']
+        p.goto(base+'#learn')
+        p.get_by_role('link', name='Reading rules in context').click()
+        assert p.url == base+'study-boundaries.html'
+        res = p.request.get(p.url)
+        assert res.ok and res.text().replace('\r\n','\n') == Path('site/study-boundaries.html').read_text(encoding='utf8')
+        plain = browser.new_page(java_script_enabled=False,viewport={'width':390,'height':800})
+        plain.goto(p.url)
+        expect(plain.locator('.boundary-note')).to_have_count(20)
+        expect(plain.locator('.boundary-note table')).to_have_count(6)
+        plain.locator('.boundary-note summary').first.press('Enter')
+        expect(plain.locator('.boundary-note details p').first).to_be_visible()
+        plain.close()
+        for j,uid in enumerate(sorted({c['target'].split('#')[0] for c in cards})):
+            p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
+            relevant = [c for c in cards if c['target'].startswith(uid+'#')]
+            p.goto(base+'learn/'+uid+'.html')
+            expect(p.locator('.boundary-note')).to_have_count(len(relevant),timeout=15000)
+            for card in relevant:
+                note = p.locator('#'+card['target'].split('#')[1]+' .boundary-note').filter(has_text=card['title'])
+                expect(note.locator('details p')).to_be_hidden()
+                note.locator('summary').press('Enter')
+                expect(note.locator('details p')).to_have_text(card['answer'])
+                if 'table' in card:
+                    assert note.locator('tr').evaluate_all('rows=>rows.map(row=>[...row.cells].map(c=>c.textContent))') == card['table']
+                assert note.locator('a').evaluate_all('nodes => nodes.map(a=>a.href)') == list(card['sources'].values())
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        print('PASS 20 source comparisons, 14 lessons and no-script reader')
         # Do not infer a successful save or lose a same-page retry when storage fails.
         offline = browser.new_page(viewport={'width':390,'height':790}, reduced_motion='reduce')
         offline.on('pageerror', lambda e: errors.append(str(e)))
@@ -194,7 +243,7 @@ def verify(base):
         expect(drills.get_by_role('status')).to_contain_text('Storage unavailable')
         drills.get_by_text('End round').click()
         drills.get_by_text('Missed or unsure (1)').click()
-        expect(drills.locator('.drill-stage small')).to_contain_text('1 of 1')
+        expect(drills.locator('.drill-stage > small:first-child')).to_contain_text('1 of 1')
         print('PASS keyboard reveal and denied-storage retry')
         assert not errors, errors
         browser.close()

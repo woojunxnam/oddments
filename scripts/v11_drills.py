@@ -4,12 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 from v11_focus import select_focus
+from v11_boundaries import build_boundaries
 
 
 def build_drills(load, emit):
     root = Path('docs/retake-v11')
     units = load(root/'units/C07.json')
     units.update({p.stem: load(p) for p in sorted((root/'units').glob('C??.??.json'))})
+    build_boundaries(root, load, emit, units)
     with (root/'rule-matrix.csv').open(encoding='utf8') as f:
         checked = {r['requirementId'] for r in csv.DictReader(f) if r['legalStatus'] == 'SOURCE_CHECKED'}
     # Do not emphasize a section while even one of its rules is comparison-only
@@ -68,19 +70,25 @@ def build_drills(load, emit):
                for topic in topics.values() for i in topic['items']) == len(units)
     for item in proposals['items']:
         add(item['unit'], item['anchor'], item['id'], item['q'], item['a'], 'Case')
-    traps = load(root/'reviews/decision-traps.json')
-    assert traps['mock'] == traps['scoring'] == 'EXCLUDED' and traps['status'] == 'AUDIT_PENDING'
-    for case in traps['items']:
-        uid, anchor = case['unit'], case['anchor']
-        topic = packet[uid][anchor]
-        assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
-        key = f'V11-TRAP-{uid}-{anchor}'
-        add(uid, anchor, key, case['q'], case['a'], 'Find the trap')
-        item = topic['items'][-1]
-        extra = {k: case[k] for k in ('yes','no','why','follow','answer','url')}
-        assert all(extra.values()) and extra['yes'] != extra['no']
-        assert extra['url'].startswith(('https://www.ecfr.gov/', 'https://malegislature.gov/'))
-        item.update(extra, revision=digest(case)[:16])
+    for filename, kind in [('decision-traps.json', 'Find the trap'),
+                           ('decision-applications.json', 'Practice decisions')]:
+        traps = load(root/'reviews'/filename)
+        assert traps['mock'] == traps['scoring'] == 'EXCLUDED' and traps['status'] == 'AUDIT_PENDING'
+        for case in traps['items']:
+            uid, anchor = case['unit'], case['anchor']
+            topic = packet[uid][anchor]
+            assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
+            key = f'V11-TRAP-{uid}-{anchor}'
+            if kind == 'Practice decisions':
+                ref = case['requirementId']
+                assert ref in checked and ref in evidence[f'learn/{uid}.html#{anchor}']['ruleRefs'].split('|')
+                key = 'V11-APPLY-'+ref
+            add(uid, anchor, key, case['q'], case['a'], kind)
+            item = topic['items'][-1]
+            extra = {k: case[k] for k in ('yes','no','why','follow','answer','url')}
+            assert all(extra.values()) and extra['yes'] != extra['no']
+            assert extra['url'].startswith(('https://www.ecfr.gov/', 'https://malegislature.gov/', 'https://www.mass.gov/'))
+            item.update(extra, revision=digest(case)[:16])
     for filename, prefix, kind in (
         ('decision-numbers.json', 'NUM', 'Numbers & deadlines'),
         ('decision-jurisdiction.json', 'LAW', 'MA vs Federal'),

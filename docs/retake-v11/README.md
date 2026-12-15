@@ -1,5 +1,11 @@
 # MA MPJE V11 — Integrated Learn master plan
 
+## 2026-12-15 교재 및 검토 자료
+
+[추가 학습 사례](../../site/study-boundaries.html)는 14개 단원의 19개 절과 연결된다. [23건의 원문 대조와 HOLD 10건](reviews/teaching-evidence.json)은 기존 21개 비교 항목과 2개 부분 설명의 판정을 유지한다. [새 연습 8개](reviews/decision-applications.json)는 Speed Run 및 기존 V11 자체 문항 연결이 없고 두 선별 검토 목록에 없는 판단을 연습한다. 전체 문제은행에서 유사 사례가 없다는 판정은 보류한다.
+
+독립 검토용으로 `py -X utf8 scripts/check_v11_boundaries.py --worksheet`를 실행하면 원래 6개 부분 문항의 수정 지문, 선택지와 연결된 읽기 자료만 출력된다. 검토자가 먼저 선택과 이유를 고정한다. 법률 검토와 문항 현실성 검토는 각각 기존 기준을 적용한다. 공개판에 수정본을 배포하거나 원래 정답 이력을 바꾸지 않는다. 편집자는 `py -X utf8 scripts/check_v11_boundaries.py`로 판본, 문항 격리와 연결을 검사하고 `py -X utf8 scripts/verify_decision_drills.py --public`으로 공개판을 확인한다.
+
 **Status: IMPLEMENTATION IN PROGRESS. [Inventory](INVENTORY.md) · [Unit gaps](gaps.csv) · [Rule matrix](rule-matrix.csv) · [Section map](lesson-map.csv) · [Draft questions](original-cases.csv) · [Checkpoint](progress.json).**
 Baseline: [f372da5](https://github.com/woojunxnam/oddments/commit/f372da5c88d5e40a9712208b0e9e3042358e9be6), 2026-12-14. Target: [Main Learn](https://woojunxnam.github.io/oddments/#learn), Massachusetts MPJE retake in January 2027 (actual exam date and operative law must be checked). This repository plan incorporates and expands the prior local MA_MPJE_V11_Learn_Integration_Plan.md. It is the durable Codex handoff, not a claim that the legal textbook or site is complete.
 

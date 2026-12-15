@@ -182,7 +182,7 @@ function mount(host, all) {
       answer.focus();
     });
     const review = el('div','','drill-solution');
-    const inputs = r.kind === 'Find the trap'
+    const inputs = r.yes
       ? [trapChoices(r, () => review.append(passage, controls)), review]
       : [entry, reveal];
     stage.replaceChildren(el('small', r.unit + ' · ' + r.kind + ' · ' + (index+1) + ' of ' + round.length),
@@ -199,7 +199,7 @@ function mount(host, all) {
     tools.replaceChildren();
     const traps = rows.filter(x => x.kind === 'Find the trap');
     if (traps.length) tools.append(action('Find the trap (' + traps.length + ')', () => start(shuffle(traps))));
-    for (const kind of ['MA vs Federal','Numbers & deadlines']) {
+    for (const kind of ['Practice decisions','MA vs Federal','Numbers & deadlines']) {
       const group = rows.filter(x => x.kind === kind);
       if (group.length) tools.append(action(kind+' ('+group.length+')', () => start(shuffle(group))));
     }
@@ -223,6 +223,20 @@ function mount(host, all) {
   window.addEventListener('storage', update);
   host.append(tools, stage, status);
 }
+async function addComparisons() {
+  const response = await fetch(new URL('../study-boundaries.html',import.meta.url), {cache:'no-cache'});
+  if (!response.ok) return;
+  const book = new DOMParser().parseFromString(await response.text(),'text/html');
+  for (const note of book.querySelectorAll('aside.boundary-note')) {
+    if (note.dataset.reader !== reader.dataset.unitId || note.dataset.version !== reader.dataset.revision) continue;
+    const section = document.getElementById(note.dataset.target);
+    if (section && reader.contains(section)) section.append(note);
+  }
+}
+if (reader) addComparisons().catch(() => {
+  // A missing supplement must not prevent practice from loading.
+});
+
 async function install() {
   const res = await fetch(new URL('decision-drills.json',import.meta.url), {cache:'no-cache'});
   if (!res.ok) throw Error('Study prompts unavailable');
