@@ -47,7 +47,7 @@ def build_boundaries(root, load, emit, units):
     emit('site/study-boundaries.html', f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reading rules in context · MA MPJE</title>
-<link rel="stylesheet" href="retake/styles.css"><link rel="stylesheet" href="assets/course.css"></head>
+<link rel="stylesheet" href="retake/styles.css"><link rel="stylesheet" href="assets/course.css"><link rel="stylesheet" href="assets/learning-tools.css" data-oddments-tools><script src="assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader"><nav><a href="./#learn">Learn</a> · <a href="./#practice">Practice</a></nav>
 <h1>Reading rules in context</h1>
 <p>Study Preview · {packet['checked']}. Compare the actor, setting and action in each source.

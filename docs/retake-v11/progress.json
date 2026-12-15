@@ -4340,6 +4340,31 @@
         "docs/retake-v11/reviews/independent-remaining-law.json",
         "scripts/check_v11_scoped_reports.py"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "c0f4fd61294e4f1a9e43a30db0ea1b7a5bfae054",
+      "sha": "f15155d27a5c1439b928362f5d2bdc66c98eecb4",
+      "action": "교육용 문안 2건의 재검토를 완료하고 실무 쟁점 4건의 보류를 유지했다.",
+      "counts": {
+        "conditional": 2,
+        "open": 90
+      },
+      "checks": {
+        "v11": "SUCCESS",
+        "run": 49674905234
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+      "evidence": [
+        "reviews/independent-boundary-followup.json"
+      ],
+      "paths": [
+        "docs/retake-v11/README.md",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/independent-boundary-followup.json",
+        "scripts/check_v11_scoped_reports.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4941,15 +4966,24 @@
       "ci": "SUCCESS",
       "public": "PASS 60 pages, reader scope and practice navigation. 24 cases / 48 paths",
       "mixedExamCI": "SUCCESS"
+    },
+    {
+      "sha": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+      "run": 49669599203,
+      "ci": "SUCCESS",
+      "public": "PASS 60 readers, recall, navigation, 27 inline attempts and retries, 51 decisions / 102 paths",
+      "mixedExamCI": "SUCCESS",
+      "refreshQA": "FAIL missing global navigation on two pages",
+      "refreshRun": 49669599080
     }
   ],
   "currentRelease": {
     "site": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
     "run": 49669599203,
     "public": "PASS",
-    "ci": "PENDING",
+    "ci": "SUCCESS",
     "lastVerifiedPublic": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
-    "lastSuccessfulCI": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd"
+    "lastSuccessfulCI": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -5593,5 +5627,15 @@
     },
     "deployment": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
     "run": 49669599203
+  },
+  "navigationFix": {
+    "affected": [
+      "mixed-120.html",
+      "study-boundaries.html"
+    ],
+    "failedRefreshRun": 49669599080,
+    "local": "PASS global navigation scripts and styles once on all 212 pages, Mixed 120 scoring, resume, history and flags, decision drills and source comparison reader",
+    "public": "PENDING",
+    "ci": "PENDING"
   }
 }

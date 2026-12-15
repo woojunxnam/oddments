@@ -39,6 +39,14 @@ def verify(public):
             if n % 30 == 0:
                 print('Checking item', n + 1, flush=True)
             q = bank[qid]
+            if n == 1:
+                url = p.url
+                expect(p.locator('#oddments-tools')).to_have_count(1)
+                p.locator('#om-tools-toggle').press('Enter')
+                expect(p.locator('#om-study')).to_have_attribute('href', base + '#learn')
+                p.locator('#om-tools-toggle').press('Escape')
+                expect(p.locator('#om-study')).to_be_hidden()
+                assert p.url == url
             if n == 4:
                 p.reload()
             expect(p.locator('#position')).to_have_text(f'Question {n+1} of 120')
