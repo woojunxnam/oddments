@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Reconcile specialty inspection and renewal authority.",
+  "next": "Verify latest Pages run, resolve 757 and 2182, expand assessment coverage and route eligible work for independent review.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3546,6 +3546,59 @@
         "site/learn/C07.05.html",
         "site/learn/C07.08.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "a86df7245172e14c78fcdc47343c8809d577e5a8",
+      "sha": "7c17d4c475dce457c2ec8c9d38a3df02d56ed5d2",
+      "action": "Clarify specialty inspection scope, recall records and the flavoring consultation exception",
+      "counts": {
+        "links": 2015,
+        "speed": 742,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 363
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Verify latest Pages run, resolve 757 and 2182, expand assessment coverage and route eligible work for independent review.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/blind-C04-label-continuity.csv",
+        "docs/retake-v11/reviews/blind-C08-definitions2.csv",
+        "docs/retake-v11/reviews/blind-C08-renewals2.csv",
+        "docs/retake-v11/reviews/blind-C08-stock2.csv",
+        "docs/retake-v11/reviews/original-current-45.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/reviews/prior-repair-sources.json",
+        "docs/retake-v11/reviews/prior-repairs.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C04.04.json",
+        "docs/retake-v11/units/C07.01.json",
+        "docs/retake-v11/units/C07.06.json",
+        "docs/retake-v11/units/C08.01.json",
+        "docs/retake-v11/units/C08.02.json",
+        "docs/retake-v11/units/C08.03.json",
+        "docs/retake-v11/units/C08.06.json",
+        "docs/retake-v11/units/C08.07.json",
+        "docs/retake-v11/units/C08.08.json",
+        "site/learn/C04.04.html",
+        "site/learn/C07.01.html",
+        "site/learn/C07.06.html",
+        "site/learn/C08.01.html",
+        "site/learn/C08.02.html",
+        "site/learn/C08.03.html",
+        "site/learn/C08.06.html",
+        "site/learn/C08.07.html",
+        "site/learn/C08.08.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3615,10 +3668,10 @@
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
     "exactQuizReturnsVerified": 993,
-    "priorExplained": 539,
-    "priorPartial": 18,
+    "priorExplained": 555,
+    "priorPartial": 2,
     "priorComparison": 5,
-    "authorExplanationLinks": 1976,
+    "authorExplanationLinks": 1992,
     "allComparisonOnly": 21,
     "priorMissing": 0
   },
@@ -4024,12 +4077,18 @@
     {
       "sha": "4e37ec290a6cc970f4756b6ceecc4ec6163d7c5f",
       "run": 49465644653,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "a86df7245172e14c78fcdc47343c8809d577e5a8",
+      "run": 49465948284,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "25ee3defdf306e49371f153cd8592d7d717a83ff",
+    "site": "7c17d4c475dce457c2ec8c9d38a3df02d56ed5d2",
     "public": "PENDING",
     "lastVerifiedPublic": "bea3ec3155044e8f82d790c5bc17646b08a7fad8"
   },
@@ -4067,12 +4126,17 @@
     "BoardScope": "8 scope checks only. Technical validation pending. No formal legal HOLD cleared.",
     "remainingFormalHolds": 363,
     "priorAnchorReview": {
-      "EXPLAINED": 539,
-      "PARTIAL": 18,
-      "COMPARISON_ONLY": 5
+      "EXPLAINED": 555,
+      "COMPARISON_ONLY": 5,
+      "PARTIAL": 2
     },
     "priorReviewed": 562,
-    "priorRepaired": 60,
-    "scope": "Author teaching evidence, not legal or independent acceptance. The original 1453 underwent source linking. The other 562 underwent anchor-level comparison."
+    "priorRepaired": 76,
+    "scope": "Author teaching evidence, not legal or independent acceptance. The original 1453 underwent source linking. The other 562 underwent anchor-level comparison.",
+    "remainingPartialIds": [
+      "MA10-R-000757",
+      "MA10-R-002182"
+    ],
+    "labelContinuity": "C04.04 kept prior choices on 23 Speed and seven original cases. Target evidence compared against the prior version. Consultation text changed, label evidence unchanged. No new blind credit."
   }
 }
