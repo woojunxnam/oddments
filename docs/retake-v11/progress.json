@@ -4285,6 +4285,32 @@
         "docs/retake-v11/progress.json",
         "docs/retake-v11/reviews/boundary-corrections.json"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "2bf73c821e4b697995c86f259fcad13acd0a7558",
+      "sha": "fc269df24fc010f0f857503a6ed564522572c0a4",
+      "action": "USP 구독 원문이 필요한 24건 및 투여·접종·원격 승인 관련 6건을 재검토했다.",
+      "counts": {
+        "HOLD": 30
+      },
+      "checks": {
+        "v11": "SUCCESS",
+        "run": 49673535581
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+      "evidence": [
+        "reviews/independent-compendium-evidence.json",
+        "reviews/independent-inject-evidence.json"
+      ],
+      "paths": [
+        "docs/retake-v11/legal-dispositions.csv",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/hold-adjudication.json",
+        "docs/retake-v11/reviews/independent-compendium-evidence.json",
+        "docs/retake-v11/reviews/independent-inject-evidence.json"
+      ]
     }
   ],
   "planningAdditions": {
@@ -5341,6 +5367,40 @@
         "scoring": "EXCLUDED",
         "publication": "EXCLUDED",
         "scope": "Candidate revisions only, no change to the six original records or reader eligibility."
+      },
+      "remaining": {
+        "source": "reviews/independent-remaining-law.json",
+        "session": "/root/remaining_law",
+        "auditor": "GPT",
+        "fork": "none",
+        "instance": "GPT-MA-V11-remaining-law-20261215-3f5820b9",
+        "reportHash": "83724b0db755be783990502866aa254fdd40f6fd8d0378e87f279663268791a7",
+        "votes": {
+          "REVISE": 5,
+          "HOLD": 7
+        },
+        "base": "b0fc7d394d642d7f60692eeb014ae8508d550799",
+        "examDate": "HOLD",
+        "mock": "EXCLUDED",
+        "scoring": "EXCLUDED",
+        "publication": "EXCLUDED"
+      },
+      "boundary": {
+        "source": "reviews/independent-boundary-corrections.json",
+        "session": "/root/boundary_independent",
+        "auditor": "GPT",
+        "fork": "none",
+        "instance": "GPT-boundary_independent-20261215-2bf73c82",
+        "reportHash": "b34bb21db9c99239dabc80cacd3be0a771d8aef423ea06b015cef3a760affa02",
+        "votes": {
+          "REVISE": 2,
+          "KEEP": 2
+        },
+        "base": "2bf73c821e4b697995c86f259fcad13acd0a7558",
+        "examDate": "HOLD",
+        "mock": "EXCLUDED",
+        "scoring": "EXCLUDED",
+        "publication": "EXCLUDED"
       }
     },
     "cmsTransition": {
@@ -5379,11 +5439,43 @@
       "source": "reviews/boundary-corrections.json",
       "proposalHash": "76396482a9bf7ec343716a84da80c1b5a71b28f9295699c79a22d402681be9e7",
       "count": 4,
-      "status": "PENDING",
+      "status": "SCOPED_REVIEW",
       "publication": "EXCLUDED",
       "examDate": "HOLD",
       "scoring": "EXCLUDED",
-      "mock": "EXCLUDED"
+      "mock": "EXCLUDED",
+      "recheck": "reviews/boundary-followup.json",
+      "recheckHash": "f7f60d8f002d59627346b91ed0ec78e3539bddde7c02a91baa53a669448b72e6",
+      "open": 4
+    },
+    "recheck95": {
+      "base": "45c0d0430fa99c82152081aacc01d9d23ae2c9d4",
+      "reports": [
+        "independent-dispensing-evidence.json",
+        "independent-operations-evidence.json",
+        "independent-otc-evidence.json",
+        "independent-facility-evidence.json",
+        "independent-board-evidence.json",
+        "independent-permits-evidence.json",
+        "independent-compendium-evidence.json",
+        "independent-inject-evidence.json"
+      ],
+      "supplement": "reviews/independent-remaining-law.json",
+      "checked": 95,
+      "originals": 83,
+      "revisions": 12,
+      "clearedOriginals": [
+        "MA10-R-001303",
+        "MA10-R-001306",
+        "MA10-R-001487",
+        "MA10-R-001540"
+      ],
+      "clearedRevisions": [
+        "MA10-R-001014"
+      ],
+      "open": 90,
+      "examDate": "HOLD",
+      "formalHoldsCleared": 0
     }
   },
   "readerCorrections": {

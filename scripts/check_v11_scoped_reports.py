@@ -1,5 +1,6 @@
 """Verify supplemental legal reports without changing lesson or assessment eligibility."""
 from collections import Counter
+import csv
 import json
 from pathlib import Path
 import re
@@ -25,7 +26,7 @@ def verify(meta, drafts, sessions, instances, public=None, lessons=None):
     sessions.add(meta['session'])
     instances.add(meta['instance'])
     assert meta['scoring'] == meta['mock'] == 'EXCLUDED' and meta['examDate'] == 'HOLD'
-    by_id = {d.get('requirementId', d.get('id', d.get('question', {}).get('id'))): d
+    by_id = {(d.get('requirementId') or d.get('id') or d['question']['id']): d
              for d in drafts}
     assert len(by_id) == len(drafts) == len(report['items'])
     for item in report['items']:
@@ -36,7 +37,7 @@ def verify(meta, drafts, sessions, instances, public=None, lessons=None):
         assert item['reason'].strip() and item['citation'].strip()
         assert bool(item['remaining'].strip()) == (item['verdict'] != 'KEEP')
         assert item['sources'] and all(official(s) for s in item['sources'])
-        if 'question' in draft:
+        if isinstance(draft.get('question'), dict):
             assert item['solvable'] == 'YES'
             assert sorted(item['choice']) == sorted(draft['question']['answer'])
         if public is not None:
@@ -56,6 +57,55 @@ def verify(meta, drafts, sessions, instances, public=None, lessons=None):
     counts = Counter(i['verdict'] for i in report['items'])
     assert counts == meta['votes']
     print('PASS', meta['source'], dict(counts), 'no release credit')
+
+
+def verify_rechecks(manifest, reports, sessions, instances):
+    review = read('progress.json')['legalReview']
+    batch = review['recheck95']
+    with (ROOT/'legal-dispositions.csv').open(encoding='utf8') as stream:
+        ledger = {r['requirementId']: r for r in csv.DictReader(stream)}
+    originals = set()
+    for name in batch['reports']:
+        packet = read('reviews/' + name)
+        assert digest(packet) == manifest['evidenceChecks'][name]['sha256']
+        assert packet['base'] == batch['base']
+        for vote in packet['items']:
+            assert vote['id'] not in originals
+            originals.add(vote['id'])
+    assert len(originals) == 83
+    meta = reports['remaining']
+    drafts = []
+    for vote in read(meta['source'])['items']:
+        key = vote['id']
+        name = 'administration-scope.json' if key == 'MA10-R-000643' else ledger[key]['revisionFile']
+        proposal = read('reviews/' + name)
+        assert proposal['examDate'] == 'HOLD' and proposal['publication'] == 'EXCLUDED'
+        assert proposal['mock'] == proposal['scoring'] == 'EXCLUDED'
+        draft, = [x for x in proposal['items'] if x['id'] == key]
+        assert draft['baseHash'] == ledger[key]['ruleHash']
+        drafts.append(draft)
+    verify(meta, drafts, sessions, instances)
+    rest = {d['id'] for d in drafts}
+    assert len(rest) == 12 and not originals & rest
+    # Exact ID set at 45c0d043, independent of today's dispositions.
+    keys = originals | rest
+    assert digest(sorted(keys)) == '3753373bf61241ac5547d43c31f9b10934fffd7fcf10d76ffc91bac110177f00'
+    assert batch['checked'] == len(keys)
+    assert (batch['originals'], batch['revisions']) == (len(originals), len(rest))
+    assert batch['supplement'] == meta['source']
+    assert batch['formalHoldsCleared'] == 0 and batch['examDate'] == 'HOLD'
+    assert batch['open'] + len(batch['clearedOriginals']) + len(batch['clearedRevisions']) == len(keys)
+    for field, column in [('clearedOriginals', 'evidenceEditor'), ('clearedRevisions', 'revisionEditor')]:
+        assert len(set(batch[field])) == len(batch[field])
+        assert set(batch[field]) <= keys
+        for key in batch[field]:
+            assert ledger[key][column] == 'KEEP' and ledger[key]['currentLegalStatus'] == 'INDEPENDENT_KEEP'
+    assert not set(batch['clearedOriginals']) & set(batch['clearedRevisions'])
+    for key in keys:
+        row = ledger[key]
+        assert row['sourceStatus'] == row['examDate'] == 'HOLD'
+        assert row['scoring'] == row['mock'] == 'EXCLUDED'
+    print('PASS 95 distinct cases, with proposal and release decisions kept separate.')
 
 
 def main():
@@ -97,6 +147,23 @@ def main():
     assert reports['six']['votes'] == {'KEEP': 6}
     assert reports['six']['base'] == read(reports['six']['source'])['base']
     verify(reports['six'], partial['items'], sessions, instances)
+    verify_rechecks(manifest, reports, sessions, instances)
+    meta = read('progress.json')['legalReview']['boundaryCorrections']
+    for source, checksum in [('source', 'proposalHash'), ('recheck', 'recheckHash')]:
+        packet = read(meta[source])
+        assert digest(packet) == meta[checksum]
+        assert packet['status'] == 'LEGAL_HOLD' and packet['examDate'] == 'HOLD'
+        assert packet['publication'] == packet['mock'] == packet['scoring'] == 'EXCLUDED'
+        for draft in packet['items']:
+            history = read('reviews/' + draft['previousReport'])
+            review, = [i for i in history['items'] if i['id'] == draft['id']]
+            assert digest(review) == draft['previousReportHash']
+            if source == 'recheck':
+                assert draft['previousHash'] == review['hash'] and review['verdict'] == 'REVISE'
+        if source == 'source':
+            verify(reports['boundary'], packet['items'], sessions, instances)
+            assert all(i['evidenceResolved'] is False and i['blocker'].strip()
+                       for i in read(reports['boundary']['source'])['items'])
 
 
 if __name__ == '__main__':
