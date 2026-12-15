@@ -8,6 +8,14 @@
 - 미해결 항목의 다음 근거는 `nextStep`에 적었다. [재검토 기록](reviews/hold-adjudication.json)의 해시를 보존하고, 기존 결정을 바꾸려면 수정한 자료로 새 독립 검토를 받는다. [재현 방법](CODEX_HANDOFF.md)을 따른다.
 - [Practice](https://woojunxnam.github.io/oddments/#practice)의 비채점 판단 연습은 24개에서 51개로 늘었다. 새 27문항은 [조제](https://woojunxnam.github.io/oddments/learn/C04.02.html#document)와 [운영](https://woojunxnam.github.io/oddments/learn/C07.05.html#fill-trail) 등 7개 단원의 예시 아래에서 풀고 단원별 오답 목록에서 다시 풀 수 있다. [별도 검토 기록](reviews/independent-focus-law.json)에 문항과 연결 예시별 검토 결과를 남겼다. [C05.03](https://woojunxnam.github.io/oddments/learn/C05.03.html#supervision)과 [C06.03](https://woojunxnam.github.io/oddments/learn/C06.03.html#sites)은 해석이 갈리는 범위를 명시한다. 새 연습과 교재는 Study Preview로만 제공한다.
 
+### 45c0d043 기준 미해결 95건의 재검토
+
+원문 83건과 [기존 수정안 12건](reviews/independent-remaining-law.json)을 별도 세션에서 검토했다. `scripts/check_v11_scoped_reports.py`가 최초 95개 ID의 해시와 대조한다. 같은 항목을 두 번 검토해도 수는 한 번만 센다. 원문 1303·1306·1487·1540과 [수정안 1014](reviews/manager-correction.json)가 현행 근거 범위에서 확인됐다. 이 시점의 미해결 항목은 90건이다.
+
+- [USP 재검토 24건](reviews/independent-compendium-evidence.json)은 구독이 필요한 현행 전문 및 예외 대조가 남았다. [접종 및 시행일 관련 6건](reviews/independent-inject-evidence.json)은 규정 간 충돌과 실제 시행 시점을 추적한다.
+- [사례 4개](reviews/boundary-corrections.json) 중 643과 2050은 [재수정본](reviews/boundary-followup.json)을 사용한다. [첫 검토](reviews/independent-boundary-corrections.json)와 [재검토](reviews/independent-boundary-followup.json)의 `blocker`에 실무 적용의 한계가 있다. 네 건 모두 계속 보류한다.
+- [여섯 후보 문항](reviews/partial-r2.json)은 [별도 검토](reviews/independent-six-law.json)에서 연결된 노트로 모두 풀렸으나 기존 6문항의 PARTIAL 판정과 원래 이력은 유지한다. 이 후보들은 채점과 공개에서 제외한다.
+
 ## 2026-12-15 교재 및 검토 자료
 
 [추가 학습 사례](../../site/study-boundaries.html)는 14개 단원의 19개 절과 연결된다. [23건의 원문 대조와 HOLD 10건](reviews/teaching-evidence.json)은 기존 21개 비교 항목과 2개 부분 설명의 판정을 유지한다. [새 연습 8개](reviews/decision-applications.json)는 Speed Run 및 기존 V11 자체 문항 연결이 없고 두 선별 검토 목록에 없는 판단을 연습한다. 전체 문제은행에서 유사 사례가 없다는 판정은 보류한다.

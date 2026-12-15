@@ -4311,6 +4311,35 @@
         "docs/retake-v11/reviews/independent-compendium-evidence.json",
         "docs/retake-v11/reviews/independent-inject-evidence.json"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "fc269df24fc010f0f857503a6ed564522572c0a4",
+      "sha": "c0f4fd61294e4f1a9e43a30db0ea1b7a5bfae054",
+      "action": "95건의 대상 명단을 대조하고 등록·투여·교육 사례 4건 중 2건을 수정했다.",
+      "counts": {
+        "open": 90,
+        "checked": 95,
+        "cleared": 5
+      },
+      "checks": {
+        "v11": "SUCCESS",
+        "run": 49674010428
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+      "evidence": [
+        "reviews/independent-remaining-law.json",
+        "reviews/independent-boundary-corrections.json",
+        "reviews/boundary-followup.json"
+      ],
+      "paths": [
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/boundary-followup.json",
+        "docs/retake-v11/reviews/independent-boundary-corrections.json",
+        "docs/retake-v11/reviews/independent-remaining-law.json",
+        "scripts/check_v11_scoped_reports.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -5401,6 +5430,22 @@
         "mock": "EXCLUDED",
         "scoring": "EXCLUDED",
         "publication": "EXCLUDED"
+      },
+      "followup": {
+        "source": "reviews/independent-boundary-followup.json",
+        "session": "/root/followup_scope",
+        "auditor": "GPT",
+        "fork": "none",
+        "instance": "GPT-20261215-followup_scope-c0f4fd61294e",
+        "reportHash": "1c4e47bd4cb6f8c2f9c06aa9e978cffb6ebebd9d795e383b42445d8eeef6f882",
+        "votes": {
+          "KEEP": 2
+        },
+        "base": "c0f4fd61294e4f1a9e43a30db0ea1b7a5bfae054",
+        "examDate": "HOLD",
+        "mock": "EXCLUDED",
+        "scoring": "EXCLUDED",
+        "publication": "EXCLUDED"
       }
     },
     "cmsTransition": {
@@ -5439,14 +5484,16 @@
       "source": "reviews/boundary-corrections.json",
       "proposalHash": "76396482a9bf7ec343716a84da80c1b5a71b28f9295699c79a22d402681be9e7",
       "count": 4,
-      "status": "SCOPED_REVIEW",
+      "status": "SCOPED_KEEP_ONLY",
       "publication": "EXCLUDED",
       "examDate": "HOLD",
       "scoring": "EXCLUDED",
       "mock": "EXCLUDED",
       "recheck": "reviews/boundary-followup.json",
       "recheckHash": "f7f60d8f002d59627346b91ed0ec78e3539bddde7c02a91baa53a669448b72e6",
-      "open": 4
+      "open": 4,
+      "independentFollowup": "reviews/independent-boundary-followup.json",
+      "operativeHolds": 4
     },
     "recheck95": {
       "base": "45c0d0430fa99c82152081aacc01d9d23ae2c9d4",

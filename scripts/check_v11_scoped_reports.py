@@ -160,10 +160,16 @@ def main():
             assert digest(review) == draft['previousReportHash']
             if source == 'recheck':
                 assert draft['previousHash'] == review['hash'] and review['verdict'] == 'REVISE'
-        if source == 'source':
-            verify(reports['boundary'], packet['items'], sessions, instances)
-            assert all(i['evidenceResolved'] is False and i['blocker'].strip()
-                       for i in read(reports['boundary']['source'])['items'])
+        result = reports['boundary' if source == 'source' else 'followup']
+        verify(result, packet['items'], sessions, instances)
+        assert result['base'] == read(result['source'])['base']
+        assert all(i['evidenceResolved'] is False and i['blocker'].strip()
+                   for i in read(result['source'])['items'])
+    previous = read(reports['boundary']['source'])['items']
+    revised = {i['id'] for i in previous if i['verdict'] == 'REVISE'}
+    assert {i['id'] for i in packet['items']} == revised
+    assert reports['followup']['votes'] == {'KEEP': len(revised)}
+    assert meta['open'] == meta['operativeHolds'] == len(previous)
 
 
 if __name__ == '__main__':
