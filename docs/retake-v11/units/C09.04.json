@@ -1,8 +1,23 @@
 {
   "intro": "Listen for the action a patient wants. Blocking a disclosure and changing where reminders go invoke different privacy rights.",
-  "limits": "HIPAA covered entities only. Examine applicable state law and special records separately.",
+  "limits": "Study Preview. January 2027 exam date unresolved. Compare effective and mandatory dates before using any transition rule. No assessment of pending findings.",
   "sources": {
-    "45 CFR §164.522": "https://www.ecfr.gov/on/2026-12-10/title-45/section-164.522"
+    "45 CFR §164.522": "https://www.ecfr.gov/on/2026-12-10/title-45/section-164.522",
+    "45 CFR 164 C": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-45.xml?part=164&subpart=C",
+    "45 CFR 164 D": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-45.xml?part=164&subpart=D",
+    "45 CFR 164 E": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-45.xml?part=164&subpart=E",
+    "42 CFR 2": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-42.xml?part=2",
+    "MGL c.93H §1": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93H/Section1",
+    "MGL c.93H §3": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93H/Section3",
+    "MGL c.93H §4": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93H/Section4",
+    "MGL c.93H §3A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93H/Section3A",
+    "MGL c.93H §5": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93H/Section5",
+    "MGL c.112 §12F": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section12F",
+    "MGL c.112 §12E": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section12E",
+    "91 FR 74848": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23429.pdf",
+    "247 CMR 9": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "Administration guidance": "https://www.mass.gov/doc/pharmacist-administration-of-medications-pdf/download",
+    "HHS notice vacatur": "https://www.hhs.gov/hipaa/for-professionals/special-topics/reproductive-health/final-rule-fact-sheet/index.html"
   },
   "sections": [
     {
@@ -44,6 +59,571 @@
           "RT-V11-PRIVACY-02",
           "Can a covered pharmacy provider insist on an explanation for a reasonable alternate mailing address?",
           "No. It may ask for the address itself."
+        ]
+      ]
+    },
+    {
+      "anchor": "confidentiality-start",
+      "title": "Start with the patient and the purpose",
+      "intro": "Massachusetts licensees must protect patient confidentiality. During dispensing and administration pharmacists and interns protect privacy throughout. Promptly sending administration records to prescribers is encouraged. Check permission and any special restrictions such as Part 2 first. HIPAA protects a deceased person’s protected health information (PHI) for 50 years after death.",
+      "detail": "A HIPAA covered entity can ordinarily use PHI for its own treatment, payment and health care operations (TPO). It may share for another provider’s treatment or a receiving provider’s or covered entity’s payment. For another covered entity’s qualifying operations, both must have or have had a relationship with the person and the information must relate to it. Check quality, professional evaluation, fraud detection or compliance purposes.",
+      "memory": "Consent for ordinary TPO can be voluntary. It cannot replace an authorization where one is required. A payer needing billing data and an advertiser seeking customer names raise different questions.",
+      "citation": "247 CMR 9.01(16) • MA administration guidance • 45 CFR 164.502, .506",
+      "refs": [
+        791,
+        879,
+        1760,
+        1764,
+        1765,
+        1766
+      ],
+      "cards": [],
+      "items": "01:15",
+      "recall": [
+        [
+          "RT-V11-CONFIDENTIALITY-START",
+          "Does an ordinary consent to treatment authorize every later use?",
+          "No. Identify the purpose, recipient and any required special permission."
+        ]
+      ]
+    },
+    {
+      "anchor": "least-information",
+      "title": "How much may staff use?",
+      "intro": "Make reasonable efforts to limit uses, disclosures and requests to the minimum necessary. Identify workforce roles, permitted data categories and access conditions. Use protocols for routine requests and individual review criteria for other requests. A cashier collecting a payment seldom needs the clinical narrative.",
+      "detail": "Exceptions under the December 2026 text include disclosures to or requests by a provider for treatment, permitted or required access by the individual, authorized uses or disclosures, HHS enforcement disclosures, uses or disclosures required by law and those required for HIPAA compliance. An exception to minimization supplies no independent authority to disclose.",
+      "memory": "For electronic PHI assess risks and vulnerabilities, implement reasonable risk reduction, supervise and authorize access and terminate obsolete access. Require unique user IDs, emergency access procedures, audit controls and authentication. The current encryption specifications are addressable. Evaluate and document alternatives where appropriate.",
+      "citation": "45 CFR 164.502(b), .514(d), .308, .312",
+      "refs": [
+        1758,
+        1759,
+        1790,
+        1799,
+        1800,
+        1801
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-LEAST-INFORMATION",
+          "Does the treatment exception include every internal use by staff?",
+          "No. The named exception is for disclosures to or requests by a provider for treatment."
+        ]
+      ]
+    },
+    {
+      "anchor": "permission-form",
+      "title": "Read an authorization like a checklist",
+      "intro": "Identify the information specifically, who can disclose, who receives, each purpose, expiration date or event, individual signature and date and any representative’s authority. Explain written revocation, exceptions and how to revoke, conditioning or consequences of refusal and possible redisclosure outside HIPAA. Use plain language. Give the person a copy when obtaining the authorization.",
+      "detail": "Reject expired, incomplete, known revoked, materially false or improperly combined or conditioned forms. Written revocation generally works prospectively, subject to action already taken in reliance and certain insurer contest rights. Combine psychotherapy-note authorizations only with others for those notes. For combined research forms separate conditioned and optional components and permit opt-in.",
+      "memory": "Ordinarily do not condition care, payment, enrollment or benefits on authorization. Check specific research treatment, limited pre-enrollment health plan determinations excluding psychotherapy notes and exams solely for creating information for a third party. PHI marketing generally requires authorization except face-to-face communication by the covered entity or a nominal promotional gift. Disclose applicable third-party payment in the authorization.",
+      "citation": "45 CFR 164.508",
+      "refs": [
+        1768,
+        1770,
+        1771,
+        1772,
+        1773
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PERMISSION-FORM",
+          "Can a plan bundle a psychotherapy-note release with routine records authorization?",
+          "No. The notes have a separate combination rule."
+        ]
+      ]
+    },
+    {
+      "anchor": "family-dialogue",
+      "title": "A relative comes to collect medication",
+      "intro": "With the person present and capable, use agreement, an opportunity to object without objection or a reasonable professional inference of no objection. Share only information directly relevant to the recipient’s involvement in care or payment.",
+      "detail": "If absent, incapacitated or an emergency makes asking impracticable, use professional judgment on best interests and limit the information. A person picking up a prescription can need directions without needing a printout of unrelated medications.",
+      "memory": "After death a person previously involved in care or payment may receive relevant information unless inconsistent with a known prior preference. That limited pathway differs from access by a legally authorized representative.",
+      "citation": "45 CFR 164.510(b)",
+      "refs": [
+        1774,
+        1775,
+        1777
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-FAMILY-DIALOGUE",
+          "Does being a relative establish unrestricted access?",
+          "No. Check patient preference, involvement and relevance."
+        ]
+      ]
+    },
+    {
+      "anchor": "public-authority",
+      "title": "Separate a legal command from permission",
+      "intro": "When law requires disclosure stay within its scope and conditions. Authorized public health authorities may receive information for prevention, surveillance, investigation and intervention. For health oversight verify lawful authority and purpose such as inspections, audits, licensure or discipline. An unrelated investigation targeting the individual is not ordinary health oversight.",
+      "detail": "For law enforcement check a qualifying court order, court-ordered warrant, judicial subpoena or summons, grand jury subpoena or legally required administrative demand. The administrative route requires relevant material for a legitimate inquiry, reasonably specific limited scope and impracticality of de-identified alternatives.",
+      "memory": "For locating a suspect, fugitive, material witness or missing person, permitted identifiers under this route are name and address, birth date and place, SSN, ABO/Rh, injury type, treatment and death dates and times and distinguishing physical features. Exclude DNA analysis, dental records and other biological analyses outside those listed. Check stricter law before release.",
+      "citation": "45 CFR 164.512(a),(b),(d),(f)",
+      "refs": [
+        1778,
+        1779,
+        1783,
+        1785,
+        1786
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PUBLIC-AUTHORITY",
+          "Does a request to locate a missing person alone justify sending dental records?",
+          "No. This identification pathway has a restricted list."
+        ]
+      ]
+    },
+    {
+      "anchor": "deidentification",
+      "title": "An unnamed patient can still be identifiable",
+      "intro": "An expert can document methods and results showing very small reidentification risk. Alternatively remove the safe-harbor identifiers of the person, relatives, household members and employers and have no actual knowledge remaining details can identify the person.",
+      "detail": "Remove names, substate geography, dates except year, phone, fax, email, SSN, chart, plan, account and license or certificate numbers, vehicle and device identifiers, URLs, IP addresses, biometrics, full-face or comparable images and other unique identifiers subject to the coding exception. Retain three ZIP digits only if combined population exceeds 20,000, otherwise use 000. Aggregate ages over 89 and indicative dates as 90 or older.",
+      "memory": "A limited data set remains PHI. Remove specified direct identifiers including names, contact and identification numbers, street addresses, biometrics and facial images. Dates, town or city, state and ZIP may remain. Require a data use agreement for research, public health or operations with defined users, safeguards, incident reporting, downstream restrictions and no identification or contact.",
+      "citation": "45 CFR 164.514(a)–(e)",
+      "refs": [
+        1787,
+        1788,
+        1789,
+        1791
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-DEIDENTIFICATION",
+          "The ZIP prefix covers exactly 20,000 people. Keep it under safe harbor?",
+          "No. Use 000 at or below 20,000."
+        ]
+      ]
+    },
+    {
+      "anchor": "privacy-desk",
+      "title": "Give notice and document compliance",
+      "intro": "A covered direct-treatment provider supplies its notice of privacy practices (NPP) by first service, including simultaneous automatic electronic notice for first electronic service. In emergency treatment provide it as soon as reasonably practicable afterward. At a physical site make copies available and post prominently. Honor paper requests. For agreed email delivery send paper if electronic delivery fails.",
+      "detail": "Under the pre-transition standard make a good-faith effort to obtain written acknowledgment except emergency treatment and document unsuccessful efforts and reasons. The November 2026 final rule removes this effort requirement on the revised schedule while retaining notice. Do not apply the vacated reproductive-health notice clauses in §164.520(b)(1)(ii)(F)–(H). HHS identifies February 16, 2026 for remaining 2024 notice modifications.",
+      "memory": "Train new workers within a reasonable period and affected staff after material changes, including breach procedures. Document training, complaints and dispositions. Retain required policies, written communications, designations, actions and breach evidence six years from creation or last effective date, whichever is later. This is not a universal chart retention rule.",
+      "citation": "45 CFR 164.520, .530 • HHS vacatur notice • 91 FR 74848",
+      "refs": [
+        1792,
+        1794,
+        1796,
+        1797,
+        1798
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PRIVACY-DESK",
+          "A policy was created in 2020 and replaced in 2025. Which date starts this six-year clock?",
+          "Use 2025, its later last effective date."
+        ]
+      ]
+    },
+    {
+      "anchor": "access-transition",
+      "title": "Which access rule applies in January 2027?",
+      "intro": "The patient can request inspection or copies of PHI in designated record sets, including billing and decision records. A disclosed writing requirement is possible. Under the December 2026 text act within 30 days after receipt. One additional period of up to 30 days requires written reasons and a completion date within the initial period.",
+      "detail": "The November 19 final rule is effective January 19, 2027, with mandatory compliance July 19, 2027. Its revised standard is as soon as practicable and within 15 calendar days from receipt. A shorter applicable legal deadline is deemed practicable. One extension up to 30 calendar days requires written reasons and a date before the initial limit expires. Identify the version and transition posture before answering.",
+      "memory": "Provide requested readily producible format. For electronic PHI requested electronically use the requested format if readily producible or another agreed readable electronic format. Under the earlier rule obtain advance agreement for a substitute summary or explanation and its fee. Reasonable cost-based copy fees cover copying labor, supplies or requested portable media, requested postage and agreed summary preparation. Check revised fee rules separately.",
+      "citation": "45 CFR 164.524 • 91 FR 74848, 74965–68",
+      "refs": [
+        1653,
+        1656,
+        1657
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ACCESS-TRANSITION",
+          "Do the effective date and mandatory compliance date coincide?",
+          "No. Keep January 19 and July 19 separate and verify the applicable exam date."
+        ]
+      ]
+    },
+    {
+      "anchor": "access-denials",
+      "title": "Can a patient have the denial reviewed?",
+      "intro": "Under the December text, psychotherapy notes and information compiled for anticipated or actual proceedings are excluded. Other nonreviewable grounds include specific inmate copy risks, agreed temporary research restrictions with reinstatement, applicable Privacy Act denial and likely identification of a confidential nonprovider source.",
+      "detail": "A licensed professional’s reasonable judgment of likely danger to life or physical safety can support reviewable denial. Also check substantial harm to another person referenced in the information other than a provider, or likely substantial harm to the patient or another through a personal representative’s access. Offer review by a different licensed professional who did not participate, then follow that decision.",
+      "memory": "Provide reasonably separable material. Give a timely plain-language written reason, applicable review instructions and complaint routes with contact information. Direct the person to a known other holder when appropriate. Document designated sets and responsible offices under the retention rule.",
+      "citation": "45 CFR 164.524(a),(d),(e) prior to transition",
+      "refs": [
+        1655,
+        1659,
+        1660
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ACCESS-DENIALS",
+          "Can the original decision maker perform the requested review?",
+          "No. Use an uninvolved licensed health professional."
+        ]
+      ]
+    },
+    {
+      "anchor": "amendment-request",
+      "title": "Correcting the chart differs from copying it",
+      "intro": "A person can request amendment for as long as the covered entity holds the designated record set. Require writing and reasons only with advance notice. Act within 60 days of receipt with one extension up to 30 days by written reason and completion date within the initial period.",
+      "detail": "Accept by identifying affected entries and appending or linking the amendment. Inform the patient, obtain agreement on recipients and make reasonable efforts to notify identified recipients and known parties including business associates who may rely on the information to the patient’s detriment.",
+      "memory": "Denial grounds include accurate and complete data, material outside the set or access right or a different creator unless reasonably shown unavailable. Explain denial in writing, disagreement and complaint rights and the option to request inclusion of the request and denial in future disclosures. Link the dispute and any rebuttal to the record.",
+      "citation": "45 CFR 164.526",
+      "refs": [
+        1674,
+        1675
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-AMENDMENT-REQUEST",
+          "Does acceptance mean silently erasing the old entry?",
+          "No. Identify the affected record and append or link the correction."
+        ]
+      ]
+    },
+    {
+      "anchor": "restriction-end",
+      "title": "What happens after agreeing to restrict information?",
+      "intro": "Honor an accepted restriction. For necessary emergency treatment use the restricted information or disclose to the treating provider and request that it not be further used or disclosed. Restrictions do not override specified oversight or other §164.512 permissions.",
+      "detail": "Terminate by patient agreement or request in writing, documented oral agreement or advance notice from the entity. That unilateral route affects only information created or received after notice and cannot cancel the mandatory fully paid health-plan protection.",
+      "memory": "Example — ending a voluntary restriction today does not open last month’s restricted file.",
+      "citation": "45 CFR 164.522(a)",
+      "refs": [
+        1662,
+        1664
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-RESTRICTION-END",
+          "What happens to earlier records on unilateral termination?",
+          "They remain restricted."
+        ]
+      ]
+    },
+    {
+      "anchor": "accounting-request",
+      "title": "A patient asks who received the information",
+      "intro": "An accounting lists reportable disclosures for the preceding six years or a shorter requested period. Exclude ordinary TPO, disclosures to self, incidental or authorized disclosures, directory or care involvement, national security, specified custody disclosures, limited data sets and pre-compliance events. Include reportable disclosures to or by business associates.",
+      "detail": "Give dates, recipient names and known addresses, information description and purpose or supporting request. For the same recipient and purpose give initial detail, frequency or number and last date. A written oversight or law enforcement statement that disclosure would impede activities suspends accounting for its stated period. Document oral requests and identity and limit to 30 days unless written confirmation follows.",
+      "memory": "Respond within 60 days of receipt. Extend once up to 30 days by written reasons and new date within the first 60. First accounting per 12 months is free. For later ones give advance reasonable cost-based fee notice and a chance to withdraw or narrow.",
+      "citation": "45 CFR 164.528",
+      "refs": [
+        1667,
+        1668,
+        1669,
+        1670,
+        1672,
+        1673
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-ACCOUNTING-REQUEST",
+          "Does January automatically restart the free accounting period?",
+          "No. Use a 12-month period."
+        ]
+      ]
+    },
+    {
+      "anchor": "protocol-accounting",
+      "title": "When research involved 50 or more people",
+      "intro": "For qualifying §164.512(i) disclosures involving at least 50 people for a particular research purpose, the entity may give a protocol accounting where this person’s information may have been included.",
+      "detail": "Give protocol name, purpose and selection criteria in plain language, information type, dates including last disclosure, sponsor and researcher names, addresses and phone numbers and a note that this patient’s information may or may not have been included.",
+      "memory": "If inclusion was reasonably likely, help contact the sponsor and researcher on request. This option concerns the accounting format, not permission to disclose in the first place.",
+      "citation": "45 CFR 164.528(b)(4)",
+      "refs": [
+        1671
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PROTOCOL-ACCOUNTING",
+          "Does exactly 50 meet the group-size threshold?",
+          "Yes, if the research disclosure otherwise qualifies."
+        ]
+      ]
+    },
+    {
+      "anchor": "breach-test",
+      "title": "A misdirected record starts an investigation",
+      "intro": "An impermissible use or disclosure of PHI is presumed to be a breach. Check three exclusions. A worker acting in good faith within authority unintentionally accesses information and makes no further improper use. An authorized person inadvertently shares it with another authorized person in the same entity or organized arrangement without further improper use. Or the sender reasonably believes the unintended recipient could not retain it.",
+      "detail": "Otherwise document a low probability of compromise or treat it as a breach. Assess the data and identifiers, chance of identification, recipient, actual viewing or acquisition and mitigation. A request to delete a fax alone does not answer those questions. The entity must substantiate notification or why there was no breach.",
+      "memory": "Notification concerns unsecured PHI. Check whether a method specified by the Secretary made it unusable, unreadable or indecipherable to outsiders. A password alone does not establish this. Under the December security text, evaluate addressable encryption for storage and transmission. If inappropriate, document why and implement a reasonable equivalent when appropriate.",
+      "citation": "45 CFR 164.306, .312, .402, .414",
+      "refs": [
+        1676,
+        1677,
+        1687
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-BREACH-TEST",
+          "Can the sender simply presume nobody looked?",
+          "No. Investigate the recipient, exposure and mitigation and document the determination."
+        ]
+      ]
+    },
+    {
+      "anchor": "notice-clock",
+      "title": "Start the clock at discovery",
+      "intro": "For a breach of unsecured PHI the covered entity notifies each affected or reasonably suspected affected individual without unreasonable delay and within 60 calendar days of discovery. Count when known or reasonably discoverable, including knowledge of workforce members or agents other than the perpetrator. A business associate has its own discovery clock with the same outer limit to tell the covered entity, identify people if possible and provide available notice facts, supplementing promptly.",
+      "detail": "Use plain language. Describe what happened, dates of event and discovery if known, information types, protective steps, investigation, harm reduction, prevention and how to ask questions. Send first-class mail to the last known address or agreed electronic mail unless withdrawn. If known deceased, use first-class mail to known next of kin or representative with a known address.",
+      "memory": "For outdated addresses affecting fewer than ten living people, substitute written, phone or other appropriate contact. At ten or more, use a prominent home page posting for 90 days or major print or broadcast media where affected people likely live. Include a toll-free number active for at least 90 days. For urgent misuse risk add phone or other contact.",
+      "citation": "45 CFR 164.404, .410",
+      "refs": [
+        1679,
+        1680,
+        1681,
+        1685
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-NOTICE-CLOCK",
+          "May the associate wait for a complete list before giving any notice?",
+          "No. Send available information on time and supplement as facts arrive."
+        ]
+      ]
+    },
+    {
+      "anchor": "notice-count",
+      "title": "Count individuals for HHS and residents for media",
+      "intro": "At 500 or more individuals notify the HHS Secretary at the same time as individual notice using the HHS method. Below 500 log the breach and report within 60 days after the end of the calendar year of discovery. Individual notices still run from discovery.",
+      "detail": "Only when more than 500 residents of one state or jurisdiction are affected does this provision require notice to prominent media serving it, without unreasonable delay and within 60 calendar days of discovery. Include the same information as individual notice. A split of 350 and 250 in two states reaches the federal reporting threshold but neither state reaches the media threshold.",
+      "memory": "Delay for a law enforcement official who states notice would impede a criminal investigation or harm national security. Follow a written statement for its specified period. Document an oral statement and official’s identity and delay no more than 30 days unless a written statement arrives during that time.",
+      "citation": "45 CFR 164.406–.408, .412",
+      "refs": [
+        1682,
+        1683,
+        1684,
+        1686
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-NOTICE-COUNT",
+          "A small breach is discovered in January. Which report may wait until after year end?",
+          "The Secretary’s small-breach report. Do not postpone individual notices."
+        ]
+      ]
+    },
+    {
+      "anchor": "ma-data",
+      "title": "Check the Massachusetts data elements separately",
+      "intro": "Pair a Massachusetts resident’s first name or initial and surname with a Social Security number (SSN), driver’s license or state ID card number, or a financial account or credit or debit card number permitting account access with or without an access code. Exclude lawfully obtained public information under §1. A prescription name alone does not complete this test.",
+      "detail": "Check unauthorized acquisition or use of unencrypted data or encrypted electronic data together with a compromising key or process, creating substantial identity theft or fraud risk. Good-faith acquisition for lawful organizational purposes is excluded unless followed by misuse or further unauthorized disclosure. Also check the separate unauthorized acquisition or use trigger in §3.",
+      "memory": "Once known or reasonably suspected, act as soon as practicable without unreasonable delay. A storage vendor that neither owns nor licenses the data alerts the owner or licensor and cooperates on date, nature and actions. That cooperation alone does not require resident notice or revealing trade secrets.",
+      "citation": "MGL c.93H §§1, 3(a)",
+      "refs": [
+        1725,
+        1726
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-MA-DATA",
+          "A storage contractor discovers unauthorized use. Who needs its first report under §3(a)?",
+          "The owner or licensor. Do not wait for proof of financial loss."
+        ]
+      ]
+    },
+    {
+      "anchor": "ma-response",
+      "title": "Separate the regulator report from the resident letter",
+      "intro": "An owner or licensor meeting §3 triggers promptly notifies the Massachusetts Attorney General, consumer affairs director (OCABR) and affected residents without unreasonable delay. Report nature, affected numbers and data, responsible parties if known, security program and response to regulators. Notify agencies identified by the director. Do not delay until the final count is known.",
+      "detail": "Under the state letter procedure omit breach nature and resident count. Explain the police report right, free freeze and how to obtain it, mitigation and applicable monitoring and parent company information. For actual or reasonably believed SSN disclosure in a qualifying breach, a person must contract for free third-party monitoring for at least 18 months, or 42 for a consumer reporting agency. Certify compliance to the regulators.",
+      "memory": "Under §5 following maintained federal breach procedures for resident notification can satisfy the state route but still promptly notify both state officials of the breach and federal response steps. Under §4 delay for interference with criminal investigation requires law enforcement to inform the entity and notify the Attorney General in writing. Notify promptly once interference ends.",
+      "citation": "MGL c.93H §§3–5 including §3A",
+      "refs": [
+        1727,
+        1730
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-MA-RESPONSE",
+          "Does sending a HIPAA letter by itself finish the Massachusetts response?",
+          "No. Check state officials, required information and applicable mitigation."
+        ]
+      ]
+    },
+    {
+      "anchor": "sud-notice",
+      "title": "Identify the program before applying Part 2",
+      "intro": "Substance use disorder (SUD) information needs a separate check. Look for identifying records related to SUD diagnosis, treatment or referral from a federally assisted Part 2 program. An ordinary pharmacy dispensing a drug used for SUD does not establish those facts. Protect identifying records with written safeguards for access, storage, transfer and disposal. Apply HIPAA breach notification provisions to breaches of unsecured Part 2 records.",
+      "detail": "At admission, or as soon as a patient regains capacity to understand their medical status, explain federal protections. Give plain-language notice of allowed and required uses, stricter applicable law, consent and revocation, special limits on records or testimony in proceedings against the patient and possible redisclosure.",
+      "memory": "Cover rights, duties, breach notification, changes to notice, complaints and contacts. Where applicable explain fundraising and the advance opportunity to opt out. A patient can understand routine sharing without agreeing to use of records against them.",
+      "citation": "42 CFR 2.12, .16, .22",
+      "refs": [
+        1693,
+        1805,
+        1806,
+        1807
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SUD-NOTICE",
+          "Does the medication name establish the origin of a record?",
+          "No. Trace the record to its program and check the federal assistance and identification tests."
+        ]
+      ]
+    },
+    {
+      "anchor": "sud-consent",
+      "title": "Read a Part 2 consent before relying on it",
+      "intro": "On paper or electronically identify the patient, authorized sender, meaningful description of records, recipient or permitted designation, purpose, how to revoke in writing, expiration event or date, required signatures and date signed. Reject expired, materially deficient, known revoked or materially false consent when known or discoverable with reasonable diligence.",
+      "detail": "A single consent may cover future TPO until revoked in writing. It can designate treating providers, health plans and third-party payers and specify no expiration or end of treatment. Explain redisclosure and possible loss of protection and the consequences of refusal. Accompany disclosure with the prescribed Part 2 notice and a copy of consent or clear explanation of its scope.",
+      "memory": "For TPO a covered entity or business associate may redisclose under HIPAA except for proceedings against the patient. A Part 2 program outside those categories receiving under a single future TPO consent stays within that consent. Keep legal proceeding consent separate. Combine consent for separately maintained SUD counseling notes only with consent for such notes. Do not condition treatment, payment, enrollment or benefits on it.",
+      "citation": "42 CFR 2.31–.33",
+      "refs": [
+        1695,
+        1696,
+        1697,
+        1812,
+        1813,
+        1814,
+        1815
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SUD-CONSENT",
+          "Does consent for all future TPO authorize testimony against the patient?",
+          "No. That purpose needs separate legal authority."
+        ]
+      ]
+    },
+    {
+      "anchor": "sud-list",
+      "title": "Distinguish a recipient list from an accounting",
+      "intro": "A patient using a general designation on a consent can ask the named intermediary in writing for disclosures under that designation within the past three years. Within 30 days of receipt give each recipient’s name, disclosure date and a brief description of identifying data shared.",
+      "detail": "Do not transfer that deadline to §2.25. Its separate three-year accounting provisions for consent disclosures and electronic health record TPO have compliance tied to a HIPAA accounting revision. Confirm that trigger before relying on them.",
+      "memory": "A program may usually decline a TPO restriction but must honor a restriction on health plan payment or operations disclosure solely about an item or service fully paid out of pocket by the patient or someone other than the plan when disclosure is not required by law. End by written agreement or documented oral agreement. Unilateral notice works prospectively for new information and cannot remove mandatory protection.",
+      "citation": "42 CFR 2.24–.26",
+      "refs": [
+        1808,
+        1810,
+        1811
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SUD-LIST",
+          "Which request specifically goes to the intermediary?",
+          "The written request for recipients under the general designation."
+        ]
+      ]
+    },
+    {
+      "anchor": "sud-emergency",
+      "title": "When waiting for consent would endanger care",
+      "intro": "For a genuine medical emergency when prior written consent cannot be obtained, give medical personnel only necessary identifying information. During a declared temporary state or federal disaster emergency the rule also covers a closed program unable to provide care or obtain consent until it reopens, still requiring a genuine medical emergency.",
+      "detail": "FDA medical personnel may seek necessary information when they assert a suspected health threat from manufacturing, labeling or sale error involving an FDA product and exclusive use to warn patients or their physicians. Immediately record in writing the recipient and facility affiliation, discloser, date, time and nature of emergency or FDA error in the patient record.",
+      "memory": "For the separate public health permission without consent, send only HIPAA-deidentified records to a public health authority. A public health study does not itself justify providing names.",
+      "citation": "42 CFR 2.51, .54 • 45 CFR 164.514(b)",
+      "refs": [
+        1699,
+        1700,
+        1817
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SUD-EMERGENCY",
+          "Does a disaster declaration open every record?",
+          "No. Check the emergency, program circumstances, recipient and necessity. Document immediately."
+        ]
+      ]
+    },
+    {
+      "anchor": "sud-order",
+      "title": "Authority and compulsion are two separate questions",
+      "intro": "Without applicable consent or another exception a subpoena alone cannot authorize Part 2 disclosure. A qualifying court order authorizes disclosure but a subpoena or similar mandate is needed to compel it. For noncriminal applications protect patient identity, give patient and holder notice and opportunity to respond and keep hearings private as required.",
+      "detail": "Good cause requires no effective alternative and public interest and need outweighing injury to the patient, relationship and treatment services. Limit the order to essential material and people who need it. Use protective measures such as sealing where needed.",
+      "memory": "To investigate or prosecute the patient criminally, check for an extremely serious crime, probable substantial evidentiary value, no effective alternative and need outweighing harm. Protect identity and the holder’s opportunity to respond with independent counsel. For a law enforcement applicant ensure opportunity for independent representation and actual independent representation for a government holder.",
+      "citation": "42 CFR 2.61, .64, .65",
+      "refs": [
+        1818,
+        1819,
+        1820,
+        1821
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SUD-ORDER",
+          "The court authorizes limited disclosure. Must the holder produce everything?",
+          "No. Check compulsion and stay within the authorized scope."
+        ]
+      ]
+    },
+    {
+      "anchor": "minor-permission",
+      "title": "Separate permission for treatment from permission to share",
+      "intro": "Massachusetts §12E covers a minor at least 12 found drug dependent by two or more physicians consenting to related hospital and medical diagnosis or treatment. Keep records. Minority cannot undo consent and parents need not consent or pay under this section. Methadone maintenance is excluded.",
+      "detail": "For Part 2 when state law lets the minor alone consent to SUD treatment, only that minor can authorize disclosure by written consent, including to parents. Where adult consent to treatment is required, both minor and authorized adult sign disclosure consent. Even revealing an application to that adult then requires the minor’s written consent or the special incapacity and substantial threat exception.",
+      "memory": "Under §2.14 the program director must assess inability to make a rational disclosure decision due to extreme youth or condition and a substantial threat to someone’s life or physical well-being that telling the adult may reduce. Limit facts to those relevant to reducing the threat.",
+      "citation": "MGL c.112 §12E • 42 CFR 2.14",
+      "refs": [
+        1804
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-MINOR-PERMISSION",
+          "Can a parent alone sign the usual dual-consent Part 2 disclosure?",
+          "No. Both signatures are needed in that branch."
+        ]
+      ]
+    },
+    {
+      "anchor": "minor-record",
+      "title": "Massachusetts self-consent and confidentiality",
+      "intro": "Under §12F check marriage, widowhood or divorce, parenthood (also care for the child), military membership, pregnancy or belief of pregnancy, or living apart while managing personal finances. The disease branch covers reasonable belief of sexual exposure risk, illness or contact with a designated dangerous disease and is limited to related diagnosis or treatment or HIV prevention for sexually active minors. Branches (ii) through (vi) do not authorize abortion or sterilization.",
+      "detail": "Valid consent cannot be withdrawn simply because of minority. No parental consent is needed and the parent or guardian owes payment only by express agreement. Keep these records confidential between minor and physician or dentist. Release requires written consent of the minor or proper judicial order. If the attending physician or dentist reasonably believes life or limb is endangered, notify parents, guardian or foster parents and tell the minor about notification.",
+      "memory": "Under HIPAA check legal authority and scope before treating a representative as the individual. Check minor self-consent and state access law first. A representative may be declined for reasonable abuse, neglect or endangerment concerns when professional judgment finds representation contrary to the patient’s best interest. Paying a bill alone does not confer record access.",
+      "citation": "MGL c.112 §12F • 45 CFR 164.502(g)",
+      "refs": [
+        1824,
+        1826
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-MINOR-RECORD",
+          "Does living separately alone satisfy the independent living branch?",
+          "No. Ask who manages the minor’s finances."
         ]
       ]
     }
@@ -110,6 +690,134 @@
           "D",
           "Payment in full as a universal prerequisite",
           "The paid-item restriction is a separate test."
+        ]
+      ]
+    },
+    {
+      "id": "V11-THRESHOLD-FAX",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "notice-count",
+      "rule": 1683,
+      "family": "threshold-fax",
+      "stem": "A covered pharmacy discovers a reportable unsecured PHI breach affecting exactly 500 people, all residents of one state with valid addresses. No delay applies. Besides individual notice, which HIPAA step applies?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "Annual HHS log only",
+          "Annual reporting is for fewer than 500."
+        ],
+        [
+          "B",
+          "Media plus annual HHS log",
+          "Neither threshold fits."
+        ],
+        [
+          "C",
+          "Contemporaneous HHS report without a media mandate",
+          "Exactly 500 triggers HHS but does not exceed 500 residents."
+        ],
+        [
+          "D",
+          "Media and contemporaneous HHS report",
+          "Media needs more than 500 residents."
+        ]
+      ]
+    },
+    {
+      "id": "V11-NETWORK-LIST",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "sud-list",
+      "rule": 1808,
+      "family": "network-list",
+      "stem": "A patient writes to a Part 2 intermediary asking who received records under a general designation over the last two years. What must it provide?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Only a count within 30 days",
+          "Names and details are required."
+        ],
+        [
+          "B",
+          "Recipient names, dates and brief data descriptions within 30 days of receipt",
+          "The two years requested fit within the three-year window."
+        ],
+        [
+          "C",
+          "A list after a future accounting amendment",
+          "The intermediary list has its own rule."
+        ],
+        [
+          "D",
+          "Only disclosures from the last year",
+          "The lookback permits three years."
+        ]
+      ]
+    },
+    {
+      "id": "V11-ARCHIVE-CONTACT",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "ma-data",
+      "rule": 1726,
+      "family": "archive-contact",
+      "stem": "A Massachusetts vendor only stores a pharmacy file. It learns an unauthorized person used residents’ names and SSNs. What does the storage role require under chapter 93H section 3(a)?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Wait for a fraud claim",
+          "Unauthorized use triggers action."
+        ],
+        [
+          "B",
+          "Send a resident letter instead of telling the owner",
+          "That skips the required recipient."
+        ],
+        [
+          "C",
+          "Report only at year end",
+          "This trigger calls for prompt action."
+        ],
+        [
+          "D",
+          "Inform the owner or licensor promptly and cooperate",
+          "Supply timing, nature and response steps."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EMERGENCY-ENTRY",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "sud-emergency",
+      "rule": 1700,
+      "family": "emergency-entry",
+      "stem": "A Part 2 program properly disclosed necessary identifying data to emergency medical personnel. What entry belongs in the patient record immediately afterward?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "Recipient and affiliation, discloser, date, time and emergency details",
+          "Document the people, timing and reason in writing."
+        ],
+        [
+          "B",
+          "Only the diagnosis and date",
+          "The recipient and discloser are missing."
+        ],
+        [
+          "C",
+          "Only a later consent form",
+          "Later permission does not record this disclosure."
+        ],
+        [
+          "D",
+          "Only an entry in the annual log",
+          "The patient record needs immediate documentation."
         ]
       ]
     }
