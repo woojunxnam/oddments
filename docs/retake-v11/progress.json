@@ -4072,6 +4072,85 @@
         "docs/retake-v11/reviews/independent-cms.json",
         "docs/retake-v11/rule-matrix.csv"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "45c0d0430fa99c82152081aacc01d9d23ae2c9d4",
+      "sha": "b14a6e74d7d6af58cee2ab12fa27e4dbde6b41bb",
+      "action": "조제와 운영 미연결 판단 27건과 비교 예시 12건을 고정했다.",
+      "counts": {
+        "items": 27,
+        "lessons": 12
+      },
+      "checks": {
+        "release": "HOLD",
+        "audit": "PENDING"
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+      "evidence": [
+        "reviews/decisions-focus.json"
+      ],
+      "paths": [
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/decisions-focus.json"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "b14a6e74d7d6af58cee2ab12fa27e4dbde6b41bb",
+      "sha": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+      "action": "조제와 운영 7개 단원에 풀이 및 오답 재시도를 연결했다. 새 근거로 25건을 재검토해 4건을 해소했다.",
+      "counts": {
+        "REVISE": 1,
+        "HOLD": 90,
+        "INDEPENDENT_KEEP": 272,
+        "drills": 681
+      },
+      "checks": {
+        "local": "PASS",
+        "public": "PENDING",
+        "ci": "PENDING",
+        "run": 49669599203
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+      "evidence": [
+        "reviews/hold-adjudication.json",
+        "reviews/facility-examples.json",
+        "reviews/decisions-focus.json"
+      ],
+      "paths": [
+        "docs/retake-v11/legal-dispositions.csv",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/facility-examples.json",
+        "docs/retake-v11/reviews/hold-adjudication.json",
+        "docs/retake-v11/reviews/independent-dispensing-evidence.json",
+        "docs/retake-v11/reviews/independent-operations-evidence.json",
+        "docs/retake-v11/reviews/independent-otc-evidence.json",
+        "docs/retake-v11/rule-matrix.csv",
+        "scripts/audit_v11.py",
+        "scripts/build_v11.py",
+        "scripts/check_v11_boundaries.py",
+        "scripts/check_v11_focus_practice.py",
+        "scripts/check_v11_scoped_reports.py",
+        "scripts/v11_adjudication.py",
+        "scripts/v11_drills.py",
+        "scripts/v11_operations.py",
+        "scripts/verify_decision_drills.py",
+        "scripts/verify_v11.py",
+        "site/assets/course.css",
+        "site/assets/decision-drills.json",
+        "site/assets/decision-drills.mjs",
+        "site/index.html",
+        "site/learn/C04.02.html",
+        "site/learn/C04.03.html",
+        "site/learn/C04.04.html",
+        "site/learn/C04.06.html",
+        "site/learn/C06.04.html",
+        "site/learn/C07.05.html",
+        "site/learn/C07.09.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4676,10 +4755,10 @@
     }
   ],
   "currentRelease": {
-    "site": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd",
-    "run": 49655604798,
-    "public": "PASS",
-    "ci": "SUCCESS",
+    "site": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+    "run": 49669599203,
+    "public": "PENDING",
+    "ci": "PENDING",
     "lastVerifiedPublic": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd",
     "lastSuccessfulCI": "3c58b3224ca1f39038dd8e3349a7a5266445b4dd"
   },
@@ -4877,7 +4956,7 @@
       "Numbers & deadlines": 10,
       "Find the trap": 12
     },
-    "scope": "654 unscored review items, including 24 practice decisions. Follow-ups excluded. No Speed or draft links for these targets, no hit in two selected comparison lists. Other banks not exhausted.",
+    "scope": "681 unscored review items including 51 practice decisions. Follow-ups excluded. The 27 added cases target decisions without direct Speed or draft links and without hits in two selected comparison lists. Other banks not exhausted.",
     "local": "PASS 27 section attempts, shared retries, 102 choice paths, seven units with 12 worked comparisons and 2 facility examples, 1004 exact quiz returns. All 654 previous drill records identical.",
     "public": "PENDING",
     "independent": "PENDING",
@@ -5176,12 +5255,28 @@
     "items": 27,
     "scope": "Unscored Study Preview. No direct Speed Run or original case mapping and no link in the two screened cross-bank rosters. No whole-bank novelty claim.",
     "digest": "1659532477e1917e18ffa052008d87d36dcfdb9aa1ce2508de2dba1965d36e17",
-    "independent": "PENDING",
+    "independent": "SCOPED_KEEP",
     "examDate": "HOLD",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
     "public": "PENDING",
     "local": "PASS 27 section attempts, shared retries, 102 choice paths, seven units with 12 worked comparisons and 2 facility examples, 1004 exact quiz returns. All 654 previous drill records identical.",
-    "facilities": "reviews/facility-examples.json"
+    "facilities": "reviews/facility-examples.json",
+    "lawReview": {
+      "source": "reviews/independent-focus-law.json",
+      "auditor": "GPT",
+      "session": "/root/focus_law",
+      "fork": "none",
+      "instance": "GPT-focus-law-28224301-a6d8-4ed2-a494-847e8a739a86",
+      "base": "b14a6e74d7d6af58cee2ab12fa27e4dbde6b41bb",
+      "reportHash": "cba87bf209f5cb085d31aa4184bd2c1767546e3329e69b453f70a9d908b57fd8",
+      "votes": {
+        "KEEP": 27
+      },
+      "matchingChoices": 27,
+      "examDate": "HOLD",
+      "mock": "EXCLUDED",
+      "scoring": "EXCLUDED"
+    }
   }
 }

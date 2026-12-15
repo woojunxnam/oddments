@@ -14,7 +14,7 @@ def read(name):
     return json.loads((ROOT / name).read_text(encoding='utf8'))
 
 
-def verify(meta, drafts, sessions, instances, public=None):
+def verify(meta, drafts, sessions, instances, public=None, lessons=None):
     report = read(meta['source'])
     assert digest(report) == meta['reportHash'] and report['method'].strip()
     assert re.fullmatch('[a-f0-9]{40}', report['base'])
@@ -36,9 +36,15 @@ def verify(meta, drafts, sessions, instances, public=None):
         assert bool(item['remaining'].strip()) == (item['verdict'] != 'KEEP')
         assert item['sources'] and all(official(s) for s in item['sources'])
         if public is not None:
-            assert item['choice'] in ('yes', 'no')
-            if item['verdict'] == 'KEEP':
-                assert item['choice'] == 'yes', key
+            if lessons is None:
+                assert item['choice'] in ('yes', 'no')
+                if item['verdict'] == 'KEEP':
+                    assert item['choice'] == 'yes', key
+            else:
+                lesson = lessons[draft['unit'], draft['anchor']]
+                assert item['lessonHash'] == digest(lesson)
+                assert int(key[-6:]) in lesson['refs']
+                assert item['solvable'] == 'YES' and item['choice'] == draft['yes']
             live = public['V11-APPLY-' + key]
             assert all(live[k] == draft[k] for k in
                        ('q', 'yes', 'no', 'a', 'why', 'follow', 'answer', 'url')), key
@@ -50,7 +56,8 @@ def verify(meta, drafts, sessions, instances, public=None):
 
 def main():
     manifest = read('reviews/hold-adjudication.json')
-    primary = [*manifest['reviews'].values(), *manifest['amendments']]
+    primary = [*manifest['reviews'].values(), *manifest['amendments'],
+               *manifest['evidenceChecks'].values()]
     sessions = {m['session'] for m in primary}
     instances = {m['instance'] for m in primary}
     reports = read('progress.json')['legalReview']['supplementalReports']
@@ -69,6 +76,16 @@ def main():
     assert cases['scoring'] == cases['mock'] == 'EXCLUDED'
     assert len(cases['items']) == 24 and len(decisions) == 51
     verify(reports['practice'], cases['items'][8:], sessions, instances, decisions)
+    focus = read('progress.json')['focusPractice']
+    packet = read(focus['source'])
+    assert digest(packet) == focus['digest']
+    meta = focus['lawReview']
+    report = read(meta['source'])
+    assert report['base'] == meta['base'] and packet['checked'] <= report['checked']
+    assert meta['votes'] == {'KEEP': meta['matchingChoices']} == {'KEEP': 27}
+    lessons = {(r['unit'], r['anchor']): r for r in packet['lessons']}
+    assert len(lessons) == len(packet['lessons']) == 12
+    verify(meta, packet['items'], sessions, instances, decisions, lessons)
 
 
 if __name__ == '__main__':

@@ -3,7 +3,8 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from v11_adjudication import adjudicate, adjudicate_revisions, check_transfer_evidence, digest
+from v11_adjudication import (adjudicate, adjudicate_revisions, check_transfer_evidence,
+                              digest, recheck_evidence)
 
 
 def test_evidence_limits(root, baseline):
@@ -122,6 +123,50 @@ def main():
                 continue
             raise AssertionError(attack)
         print(f'PASS {len(attacks)} revision attacks rejected. Original votes preserved.')
+
+    reports = {name: load(root/'reviews'/name) for name in manifest['evidenceChecks']}
+    prior = deepcopy(result)
+    recheck_evidence(result, rules, findings, manifest, packets, reports)
+    assert len(result) == len(baseline) == 363
+    for key, row in result.items():
+        assert row['examDate'] == 'HOLD' and row['scoring'] == row['mock'] == 'EXCLUDED'
+        assert row['originalReviewHash'] == baseline[key]['originalReviewHash']
+        if row['currentLegalStatus'] != prior[key]['currentLegalStatus']:
+            assert row['evidenceEditor'] == row['evidenceVerdict'] == 'KEEP'
+    attacks = ['override', 'prior vote', 'new authority', 'incomplete', 'future',
+               'edited report', 'duplicate session', 'missing report', 'changed ruling']
+    for attack in attacks:
+        m, p = deepcopy((manifest, reports))
+        name, vote = next((name, i) for name, packet in p.items() for i in packet['items']
+                          if i['verdict'] == ('HOLD' if attack == 'override' else 'KEEP'))
+        meta = m['evidenceChecks'][name]
+        decision = meta['decisions'][vote['id']]
+        if attack == 'override':
+            decision.update(decision='KEEP', requiredSources=vote['sources'])
+        elif attack == 'prior vote':
+            decision['originalHash'] = 'stale'
+        elif attack == 'new authority':
+            vote['newEvidence'] = []
+        elif attack == 'incomplete':
+            vote['evidenceResolved'] = False
+        elif attack == 'future':
+            p[name]['checked'] = '2099-01-01'
+        elif attack == 'duplicate session':
+            meta['session'] = next(iter(m['reviews'].values()))['session']
+        elif attack == 'changed ruling':
+            vote['hash'] = 'stale'
+        decision['reviewHash'] = digest(vote)
+        meta['sha256'] = digest(p[name])
+        if attack == 'edited report':
+            p[name]['method'] += ' changed'
+        elif attack == 'missing report':
+            del p[name]
+        try:
+            recheck_evidence(deepcopy(prior), rules, findings, m, packets, p)
+        except AssertionError:
+            continue
+        raise AssertionError(attack)
+    print(f'PASS {len(attacks)} invalid evidence changes rejected. All 363 release gates intact.')
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@
 
 - `INDEPENDENT_KEEP`는 인용한 근거와 적용 범위에 한정한다. `revisionEditor`가 `KEEP`인 경우 [수정 자료](reviews/)에서 `revisionFile`의 같은 ID를 찾아 `proposedText`와 `boundary`를 함께 읽는다. 원문이 승인된 것으로 해석하지 않는다.
 - 미해결 항목의 다음 근거는 `nextStep`에 적었다. [재검토 기록](reviews/hold-adjudication.json)의 해시를 보존하고, 기존 결정을 바꾸려면 수정한 자료로 새 독립 검토를 받는다. [재현 방법](CODEX_HANDOFF.md)을 따른다.
-- [Practice](https://woojunxnam.github.io/oddments/#practice)의 비채점 판단 연습은 8개에서 24개로 늘었다. [C05.03](https://woojunxnam.github.io/oddments/learn/C05.03.html#supervision)과 [C06.03](https://woojunxnam.github.io/oddments/learn/C06.03.html#sites)은 해석이 갈리는 범위를 명시한다. 새 연습과 교재는 Study Preview로만 제공한다.
+- [Practice](https://woojunxnam.github.io/oddments/#practice)의 비채점 판단 연습은 24개에서 51개로 늘었다. 새 27문항은 [조제](https://woojunxnam.github.io/oddments/learn/C04.02.html#document)와 [운영](https://woojunxnam.github.io/oddments/learn/C07.05.html#fill-trail) 등 7개 단원의 예시 아래에서 풀고 단원별 오답 목록에서 다시 풀 수 있다. [별도 검토 기록](reviews/independent-focus-law.json)에 문항과 연결 예시별 검토 결과를 남겼다. [C05.03](https://woojunxnam.github.io/oddments/learn/C05.03.html#supervision)과 [C06.03](https://woojunxnam.github.io/oddments/learn/C06.03.html#sites)은 해석이 갈리는 범위를 명시한다. 새 연습과 교재는 Study Preview로만 제공한다.
 
 ## 2026-12-15 교재 및 검토 자료
 

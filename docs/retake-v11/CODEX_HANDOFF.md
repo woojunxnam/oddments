@@ -10,6 +10,10 @@
 
 최초 판정이 HOLD인 경우 일반 수정 심사만으로 승인하지 않는다. MA10-R-000837과 MA10-R-000970은 최초 심사가 지적한 2025년 연간판 이후 자료 공백을 [새 연방 근거](reviews/transfer-evidence.json)와 [별도 독립 심사](reviews/independent-transfer.json)로 대조했다. 원 검토 해시와 정확한 eCFR 경로, 주 근거, 판본 반영일과 근거 충족 판정을 모두 검사한다. 이 두 건의 확인 범위는 2026-12-11 반영분까지다. 시험일에 재확인한다.
 
+새 근거에 따른 원문 재검토는 `evidenceChecks`에서 추적한다. 이전 검토와 구분된 세션이 처음 보류한 사유를 새 공식 자료로 해소했는지 확인한다. `evidenceFile`의 항목과 `evidenceVerdict`, `evidenceEditor`를 함께 확인한다. 새 증거로 기존 주장이 해소된 경우에만 두 판정이 모두 KEEP이 된다. 다른 범위로 축소하거나 내용을 바꾼 경우 이 경로를 쓸 수 없다.
+
+`python scripts/check_v11_scoped_reports.py`로 새 문항과 연결 예시의 독립 검토를 재현한다. `python scripts/check_v11_focus_practice.py`는 본문에서 오답을 기록하고 단원에서 재시도하는 과정을 검사한다. `--public`은 실제 배포본을 대상으로 한다.
+
 재현할 때 저장소 루트에서 `python scripts/audit_v11.py`와 `python scripts/check_v11_adjudication.py`를 실행한다. 검토 자료와 진행 수치를 함께 갱신한 경우에만 전자에 `--write`를 붙여 CSV를 다시 만든다. 원본·감사 기록·판정 중 하나라도 변경하면 연결된 검증을 다시 받아야 한다.
 
 Owner request 2026-12-14: merge Retake into Main Learn as a genuinely integrated, improved course, not a collection of moved links. Save all planning and explanations in GitHub for Codex. Owner-facing status reports concise (what changed, evidence, blocker, next); internal plans/checklists detailed. This is documentation-only authorization in this commit; implementation begins when owner asks Codex to proceed.
