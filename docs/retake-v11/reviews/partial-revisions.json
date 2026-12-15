@@ -4,7 +4,7 @@
   "scoring": "EXCLUDED",
   "mock": "EXCLUDED",
   "publication": "EXCLUDED",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "proposals": [
     {
       "questionId": "ma247-9-09-10-05",
@@ -22,25 +22,40 @@
       "lesson": "C07.06#kit-framework",
       "sources": [
         "https://www.mass.gov/doc/controlled-substances-in-schedule-ii-v-approved-for-inclusion-in-long-term-care-facilities-emergency-kits/download"
-      ]
+      ],
+      "visualCheck": "Page 3 renders an underlined less-than sign before 50. Extraction drops the underline. The 49-bed scenario avoids the discrepancy. Independent adjudication pending.",
+      "choiceAnalysis": {
+        "A": "The 75 and 25 column begins at 101 beds.",
+        "B": "The 90 and 30 limits apply above 150 beds.",
+        "C": "A 49-bed facility falls inside the first column under either reading. These are facility totals.",
+        "D": "The 60 and 20 limits start at 51 beds."
+      },
+      "proposalSha256": "e80afcbd224d5cbdc6bcc18e31d9cb922ddace043e050bef4881ebf1aa354629"
     },
     {
       "questionId": "ma247-9-11-12-07",
       "baseRevision": "2026-12-12-s1b-r1",
       "baseHash": "a236975196da59897bde76932360b34e878d8fb90fcae459608b21fff76f3cb4",
-      "proposedStem": "Under Policy 2019-02 item 2 a Massachusetts-licensed facility with no on-site pharmacy plans to install an ADD. Whose approval must it check for possible use and placement requirements?",
+      "proposedStem": "A Massachusetts-licensed health care facility without an on-site pharmacy plans to install an automated dispensing device. Under item 2 of Policy 2019-02, whose possible approval for use and placement must the facility check?",
       "proposedOptions": {
-        "A": "Only the pharmacy's insurer",
-        "B": "Only the cabinet manufacturer",
-        "C": "No approval if the machine is locked",
-        "D": "Its own facility licensing body"
+        "A": "The servicing pharmacy manager",
+        "B": "The cabinet vendor responsible for maintenance",
+        "C": "The pharmacy benefits administrator",
+        "D": "The authority that licenses the facility"
       },
       "proposedAnswer": "D",
       "discussion": "Determine whether the facility licensing body requires approval. The rule does not say that every installation needs advance approval.",
       "lesson": "C07.05#cabinet-site",
       "sources": [
         "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download#page=1"
-      ]
+      ],
+      "choiceAnalysis": {
+        "A": "Pharmacy supervision does not settle facility approval.",
+        "B": "A service contract cannot establish licensing consent.",
+        "C": "Payment arrangements do not decide who licenses the site.",
+        "D": "Check the facility licensing authority. Approval is conditional."
+      },
+      "proposalSha256": "a9911a2c2ed21a7291ea70634cce81ecb0945cc4f40c29280508a17cc30a8a17"
     },
     {
       "questionId": "ma247-9-11-12-14",
@@ -49,8 +64,8 @@
       "proposedStem": "Under Policy 2019-02 items 12 and 13, which requirements or permissible staffing arrangements apply to retail pharmacy ADD use for daily dispensing? Select all that apply.",
       "proposedOptions": {
         "A": "Continuous video monitoring",
-        "B": "Loading by a Massachusetts-licensed pharmacist or a Massachusetts-licensed certified pharmacy technician or intern under a Massachusetts-licensed pharmacist’s supervision",
-        "C": "A licensed nurse may substitute for the specified routine loading staff solely because nurses may load kit ADDs",
+        "B": "Loading by a Massachusetts-licensed pharmacist acting directly, or by a Massachusetts-licensed certified pharmacy technician or pharmacy intern under the supervision of a Massachusetts-licensed pharmacist",
+        "C": "Loading by a licensed nurse under the emergency-kit provision",
         "D": "A machine-specific state controlled substance registration and, if applicable, a machine-specific DEA number"
       },
       "proposedAnswer": [
@@ -61,8 +76,18 @@
       "discussion": "For daily dispensing check the conditional DEA requirement, machine CSR, continuous video and permitted loading personnel. The emergency-kit nurse option does not carry over.",
       "lesson": "C06.01#device-credential",
       "sources": [
-        "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download#page=1"
-      ]
+        "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download#page=3"
+      ],
+      "choiceAnalysis": {
+        "A": "Item 13 requires continuous video for daily dispensing.",
+        "B": "The pharmacist may load directly. A certified technician or intern needs the specified supervision.",
+        "C": "Item 10 covers a different use. Its nurse option does not extend to item 13.",
+        "D": "Item 12 requires the device CSR and makes the DEA number conditional."
+      },
+      "relatedLessons": [
+        "C01.06#device-roles"
+      ],
+      "proposalSha256": "28ad5d84847e2b152a07214faea9db1f47b529ec7638b8066db487fa49fa6501"
     },
     {
       "questionId": "ma247-9-23-13",
@@ -76,12 +101,19 @@
         "D": "No appointment because exactly 30 days does not qualify"
       },
       "proposedAnswer": "A",
-      "discussion": "The printed regulation includes 30 days and requires advance appointment. Policy 2022-02 uses a different threshold. This question tests the regulation text alone.",
+      "discussion": "The regulation includes exactly 30 days and requires advance appointment for a planned absence. Section I of Policy 2022-02 uses more than 30 days. Read the specified regulation only here.",
       "lesson": "C07.02#absence-compare",
       "sources": [
         "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
         "https://www.mass.gov/doc/2022-02-extended-absence-or-departure-of-a-manager-of-record-or-designated-pharmacist-in-charge-pdf/download"
-      ]
+      ],
+      "choiceAnalysis": {
+        "A": "Exactly 30 days meets the printed threshold. Appoint in advance for a planned absence.",
+        "B": "Paragraph (5)(b) allows five days for an unplanned absence likely to last at least 30 days.",
+        "C": "The longer absence triggers a different filing.",
+        "D": "The printed text includes day 30. The separate policy uses different wording."
+      },
+      "proposalSha256": "12251be8e45d5c4c4bb02fbdc7cd58d2282ad8e7acb23cade24eed60e1e6c610"
     },
     {
       "questionId": "ma247-9-23-18",
@@ -90,17 +122,24 @@
       "proposedStem": "What filing does the printed text of 247 CMR 9.23(5)(d) call for when the Manager of Record has been absent exactly 100 days?",
       "proposedOptions": {
         "A": "Wait until day 101 because 100 does not qualify",
-        "B": "Only renew the interim arrangement indefinitely",
-        "C": "Report no change unless the MOR permanently resigns",
+        "B": "File a request to extend the interim appointment",
+        "C": "Submit only a copy of the most recent controlled substance inventory",
         "D": "Submit an application for a change of MOR"
       },
       "proposedAnswer": "D",
-      "discussion": "The regulation includes day 100. The policy permits an interim period up to 100 calendar days. This comparison does not resolve practice at the boundary.",
+      "discussion": "Paragraph (5)(d) includes day 100. Policy 2022-02 allows interim service up to 100 calendar days and its section I note requires the change application for an absence of more than 100 calendar days. The question tests the printed regulation alone. Do not infer a reconciled practice deadline.",
       "lesson": "C07.02#absence-compare",
       "sources": [
         "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
         "https://www.mass.gov/doc/2022-02-extended-absence-or-departure-of-a-manager-of-record-or-designated-pharmacist-in-charge-pdf/download"
-      ]
+      ],
+      "choiceAnalysis": {
+        "A": "The regulation expressly includes day 100.",
+        "B": "An extension request cannot replace the change application.",
+        "C": "Inventory duties are separate from this filing.",
+        "D": "Paragraph (d) calls for a change application. Check the separate interim policy before applying this in practice."
+      },
+      "proposalSha256": "2fac02a21637a13e39f35d30b9e616d6ec7dbe080ac00ac95df95d7f4a67f22f"
     },
     {
       "questionId": "ma247-20-a-18",
@@ -108,21 +147,37 @@
       "baseHash": "11f088c73c0ebe04d79ac8df36311399806bd97ae4e4aae259d24c2a1111070a",
       "proposedStem": "Under 247 CMR 20.05(1) and (3) alone, which notices are specified for a Massachusetts pharmacy and its resigning Manager of Record? Select all that apply.",
       "proposedOptions": {
-        "A": "The departing MOR personally notifies the Board within 14 calendar days",
-        "B": "The pharmacy's notification automatically eliminates every individual MOR duty",
-        "C": "Only the incoming cashier must report",
+        "A": "The departing manager has an individual duty to notify the Board within 14 calendar days",
+        "B": "Filing the pharmacy change application discharges the individual notice duty",
+        "C": "The departing manager has 14 business days to report the resignation",
         "D": "The pharmacy notifies the Board within 14 calendar days"
       },
       "proposedAnswer": [
         "A",
         "D"
       ],
-      "discussion": "The facility and departing manager each have a 14-calendar-day provision in section 20.05. A timely change application covers the facility. Separately review the ten-day written rule in 9.23(2)(f) before relying on either clock.",
+      "discussion": "Section 20.05 gives the pharmacy and departing manager separate 14-calendar-day notice duties. A change application satisfies the pharmacy duty. Section 9.23(2)(f) separately calls for written notice from the departing manager within ten days. Policy 2022-02 II addresses a different task on permanent departure. Name an interim manager within five calendar days and promptly submit the change application. Do not rely on the longer notice period alone.",
       "lesson": "C07.02#transition",
       "sources": [
         "https://www.mass.gov/doc/247-cmr-20-reporting/download",
-        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
-      ]
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://www.mass.gov/doc/2022-02-extended-absence-or-departure-of-a-manager-of-record-or-designated-pharmacist-in-charge-pdf/download"
+      ],
+      "choiceAnalysis": {
+        "A": "Subsection (3) assigns a calendar-day duty to the manager. Also review the separate ten-day rule.",
+        "B": "Subsection (1) covers the pharmacy. It does not excuse the manager under subsection (3).",
+        "C": "The rule counts calendar days including weekends.",
+        "D": "Subsection (1) gives the pharmacy this duty. A change application satisfies it."
+      },
+      "proposalSha256": "a9a996e565f93fec14fab0b0a7830c61ab9a7b4f1aa02952d55c1e465d977f49"
     }
-  ]
+  ],
+  "officialPDFs": {
+    "https://www.mass.gov/doc/controlled-substances-in-schedule-ii-v-approved-for-inclusion-in-long-term-care-facilities-emergency-kits/download": "930270e33fb787d359a33623e43493e17497dd063a79debf3f007fe7bf73a29a",
+    "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download": "fe1c1f67021a5b7f743bfe6b4b81ab786d537f168fcbf59004aa3c0973b0638c",
+    "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download": "9e1f9d1d2813f761ee7d275c83e220f371382a2e81e0f485f2b7aaabcddce22a",
+    "https://www.mass.gov/doc/247-cmr-20-reporting/download": "cc1824c84971f05e83ba5ac7bb8e1777bfd22d80e78044c10b4f89a626dc7eb0",
+    "https://www.mass.gov/doc/2022-02-extended-absence-or-departure-of-a-manager-of-record-or-designated-pharmacist-in-charge-pdf/download": "ae7e409b6ae58f54117f982419b741d9078cb1e34bed7caf30a6ec9faa1726f7"
+  },
+  "recheck": "Returning AI reviewers checked the proposed alternatives against five primary PDF documents. Author clarifications followed. No independent acceptance or release credit."
 }
