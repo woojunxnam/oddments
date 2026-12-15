@@ -4238,15 +4238,22 @@
       "public": "PASS 120 answers, 13 extra links, 60 reader hashes and navigation. Initial HTTP 503 during hash scan. Full retry passed.",
       "ci": "SUCCESS",
       "mixedExamCI": "SUCCESS"
+    },
+    {
+      "sha": "cc068eb40cf2a70c44d4d69c43fd55f07a6ee805",
+      "run": 49585826277,
+      "public": "PASS 60 readers, 685 highlighted decisions, 25 short cases, 513 recall prompts, topic and chapter review, 262 original choice cases, keyboard and denied storage",
+      "ci": "SUCCESS",
+      "mixedExamCI": "SUCCESS"
     }
   ],
   "currentRelease": {
-    "site": "9277b9d96d1460abdf611919d091a5d011e63fe1",
-    "run": 49568298499,
+    "site": "cc068eb40cf2a70c44d4d69c43fd55f07a6ee805",
+    "run": 49585826277,
     "public": "PASS",
     "ci": "SUCCESS",
-    "lastVerifiedPublic": "9277b9d96d1460abdf611919d091a5d011e63fe1",
-    "lastSuccessfulCI": "9277b9d96d1460abdf611919d091a5d011e63fe1"
+    "lastVerifiedPublic": "cc068eb40cf2a70c44d4d69c43fd55f07a6ee805",
+    "lastSuccessfulCI": "cc068eb40cf2a70c44d4d69c43fd55f07a6ee805"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -4403,9 +4410,16 @@
     },
     "scope": "Separate short-answer self-review. Case prompts are new. Recall prompts reuse existing cards. No scored items or independent acceptance added.",
     "local": "PASS nine chapter rounds, 60 readers, delayed answer, cross-view retry, four study groups, all chapters, responsive widths",
-    "public": "PENDING",
+    "public": "PASS",
     "independent": "PENDING",
     "scoring": "EXCLUDED",
-    "mock": "EXCLUDED"
+    "mock": "EXCLUDED",
+    "deployment": "cc068eb40cf2a70c44d4d69c43fd55f07a6ee805",
+    "check": "scripts/verify_decision_drills.py --public",
+    "sourceScope": "Only sections with source-checked references and no unresolved partial or comparison-only rows. No individual learner results stored in the repository.",
+    "topicGroups": {
+      "dispensing": 88,
+      "operations": 257
+    }
   }
 }

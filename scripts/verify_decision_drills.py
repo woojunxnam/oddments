@@ -74,6 +74,24 @@ def verify(base):
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),uid
             assert host.locator('.drill-solution a').get_attribute('href').startswith(base+'learn/'+uid+'.html#'), (uid, p.url, host.locator('.drill-solution a').get_attribute('href'))
         print('PASS 60 unit drills, highlights and viewport widths',sum(map(len,data.values())))
+        # Do not infer a successful save or lose a same-page retry when storage fails.
+        offline = browser.new_page(viewport={'width':390,'height':790}, reduced_motion='reduce')
+        offline.on('pageerror', lambda e: errors.append(str(e)))
+        offline.add_init_script('''Object.defineProperty(window, "localStorage", {
+            get() { throw new DOMException("Denied","SecurityError"); }
+        })''')
+        offline.goto(base+'learn/C06.04.html#decision-practice')
+        drills = offline.locator('#decision-practice')
+        drills.get_by_role('button',name='Short cases').press('Enter')
+        expect(drills.locator('.drill-question')).to_be_focused()
+        drills.get_by_text('Show reasoning').press('Enter')
+        expect(drills.locator('.drill-solution > p')).to_be_focused()
+        drills.get_by_text('Missed',exact=True).press('Enter')
+        expect(drills.get_by_role('status')).to_contain_text('Storage unavailable')
+        drills.get_by_text('End round').click()
+        drills.get_by_text('Missed or unsure (1)').click()
+        expect(drills.locator('.drill-stage small')).to_contain_text('1 of 1')
+        print('PASS keyboard reveal and denied-storage retry')
         assert not errors, errors
         browser.close()
 
