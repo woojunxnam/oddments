@@ -88,7 +88,7 @@ def verify():
         assert matrix[key]['nextAction'] == 'CHECK_OTHER_BANKS' and rules[key]['legalStatus']=='SOURCE_CHECKED'
         assert not matrix[key]['speedRefs'] and not matrix[key]['originalRefs']
         assert drills['V11-APPLY-'+key]['q'] == item['q']
-    assert sum(i['kind']=='Practice decisions' for i in drills.values()) == 8
+    assert sum(i['kind']=='Practice decisions' for i in drills.values()) == 24
     return worksheet
 
 
@@ -97,4 +97,4 @@ if __name__ == '__main__':
     if '--worksheet' in sys.argv:
         print(json.dumps(sheet, ensure_ascii=False, indent=2))
     else:
-        print('PASS 23 teaching comparisons, 10 held records, 6 isolated revisions and 8 practice links')
+        print('PASS 23 teaching comparisons, 10 held records, 6 isolated revisions and 24 practice links')

@@ -182,11 +182,11 @@ def verify(base):
         focus.locator('select').select_option(value='C')
         applications = {i['q']:(uid,x,i) for uid,t in data.items() for x,s in t.items()
                         for i in s['items'] if i['kind']=='Practice decisions'}
-        assert len(applications) == 8
+        assert len(applications) == 24
         for choice in ['no','yes']:
-            focus.get_by_text('Practice decisions (8)').click()
+            focus.get_by_text('Practice decisions (24)').click()
             remaining = applications.copy()
-            for j in range(8):
+            for j in range(len(applications)):
                 uid,x,item = remaining.pop(focus.locator('.drill-question').inner_text())
                 expect(focus.locator('.trap-feedback')).to_have_count(0)
                 focus.get_by_text(item[choice],exact=True).press('Enter')
@@ -196,8 +196,8 @@ def verify(base):
                 expect(focus.locator('.trap-feedback details p')).to_have_text(item['answer'])
                 assert focus.locator('.drill-passage a').get_attribute('href').endswith(uid+'.html#'+x)
                 focus.get_by_text('Missed' if choice=='no' else 'Got it',exact=True).click()
-            expect(focus.get_by_text('Missed or unsure ('+('8' if choice=='no' else '0')+')')).to_be_visible()
-        print('PASS 8 application decisions, 16 choice paths, explanations, follow-ups and flags')
+            expect(focus.get_by_text('Missed or unsure ('+(str(len(applications)) if choice=='no' else '0')+')')).to_be_visible()
+        print('PASS 24 application decisions, 48 choice paths, explanations, follow-ups and flags')
         packet = json.loads(Path('docs/retake-v11/reviews/teaching-boundaries.json').read_text(encoding='utf8'))
         cards = packet['cards']
         p.goto(base+'#learn')
