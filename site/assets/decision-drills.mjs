@@ -34,6 +34,31 @@ function emphasize(target, sentence) {
   return false;
 }
 
+function trapChoices(item, onReveal) {
+  const box = el('div','','trap-choices');
+  box.append(el('small','Choose the better answer. Explain your choice before checking.'));
+  for (const key of shuffle(['yes','no'])) {
+    box.append(action(item[key], () => {
+      const feedback = el('div','','trap-feedback');
+      const heading = el('strong',key === 'yes' ? 'You found the deciding fact.' : 'Recheck your reasoning.');
+      heading.tabIndex = -1;
+      const next = el('details');
+      const source = el('a','Check the official source ↗');
+      source.href = item.url;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      next.append(el('summary','Check the second answer'),el('p',item.answer));
+      feedback.append(heading,el('p',(key === 'yes' ? 'Your choice · ' : 'Better answer · ')+item.yes),el('p',item.a),
+        el('strong',key === 'yes' ? 'Why the other answer is tempting' : 'Why your choice falls short'),el('p',item.no+' — '+item.why),
+        el('strong','Try one more'),el('p',item.follow),next,source);
+      box.replaceWith(feedback);
+      onReveal?.();
+      heading.focus();
+    }));
+  }
+  return box;
+}
+
 function inlineCheck(topic) {
   const challenge = topic.items.find(item => item.kind === 'What changes?');
   const items = challenge ? [challenge] : topic.items.filter(item => item.kind === 'Recall');
@@ -131,8 +156,12 @@ function mount(host, all) {
       reveal.replaceWith(solution);
       answer.focus();
     });
+    const review = el('div','','drill-solution');
+    const inputs = r.kind === 'Find the trap'
+      ? [trapChoices(r, () => review.append(passage, controls)), review]
+      : [entry, reveal];
     stage.replaceChildren(el('small', r.unit + ' · ' + r.kind + ' · ' + (index+1) + ' of ' + round.length),
-      prompt, entry, reveal, action('End round', () => {
+      prompt, ...inputs, action('End round', () => {
         stage.replaceChildren();
         if (select) select.disabled = false;
         tools.hidden = false;
@@ -143,6 +172,8 @@ function mount(host, all) {
   function choices() {
     const cases = rows.filter(x => x.kind === 'Case');
     tools.replaceChildren();
+    const traps = rows.filter(x => x.kind === 'Find the trap');
+    if (traps.length) tools.append(action('Find the trap (' + traps.length + ')', () => start(shuffle(traps))));
     if (rows.length > 10) tools.append(action('Quick 10', () => start(shuffle(rows.slice()).slice(0,10))));
     if (cases.length) tools.append(action('Short cases (' + cases.length + ')', () => start(shuffle(cases.slice()))));
     const variations = rows.filter(x => x.kind === 'What changes?');
@@ -196,6 +227,12 @@ async function install() {
       if (!target || !emphasize(target,topic.focus)) continue;
       const check = inlineCheck(topic);
       if (check) target.append(check);
+      const trap = topic.items.find(item => item.kind === 'Find the trap');
+      if (trap) {
+        const exercise = el('aside','','apply-rule trap-inline');
+        exercise.append(el('strong','Find the trap · Unscored'),el('p',trap.q),trapChoices(trap));
+        target.append(exercise);
+      }
     }
     (reader.querySelector('#cases') || reader.querySelector('#quiz')).after(panel);
     if (location.hash === '#decision-practice') panel.scrollIntoView({behavior:'instant'});

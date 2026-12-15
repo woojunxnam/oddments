@@ -101,6 +101,39 @@ def verify(base):
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),uid
             assert host.locator('.drill-solution a').get_attribute('href').startswith(base+'learn/'+uid+'.html#'), (uid, p.url, host.locator('.drill-solution a').get_attribute('href'))
         print('PASS 60 unit drills, highlights and viewport widths',sum(map(len,data.values())))
+        traps = {i['q']:(uid,anchor,i) for uid,t in data.items() for anchor,s in t.items()
+                 for i in s['items'] if i['kind']=='Find the trap'}
+        assert len(traps) == 12
+        for j,(uid,anchor,item) in enumerate(traps.values()):
+            p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
+            p.goto(base+'learn/'+uid+'.html#'+anchor)
+            box = p.locator('#'+anchor+' .trap-inline')
+            expect(box.locator('.trap-feedback')).to_have_count(0)
+            box.get_by_text(item['no'],exact=True).press('Enter')
+            expect(box.locator('.trap-feedback strong').first).to_be_focused()
+            expect(box).to_contain_text(item['why'])
+            expect(box.locator('details p')).to_be_hidden()
+            box.locator('summary').press('Enter')
+            expect(box.locator('details p')).to_have_text(item['answer'])
+            assert box.locator('a').get_attribute('href') == item['url']
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        p.goto(base+'#practice')
+        for chapter in ['C04','C06','C07','C08']:
+            deck = p.locator(f'#practice [data-drill="{chapter}"]')
+            deck.evaluate('d => d.closest("details").open=true')
+            deck.get_by_text('Find the trap (3)').click()
+            for step in range(3):
+                uid,anchor,item = traps[deck.locator('.drill-question').inner_text()]
+                assert uid.startswith(chapter)
+                deck.get_by_text(item['yes'],exact=True).click()
+                expect(deck.locator('.trap-feedback')).to_contain_text(item['a'])
+                assert deck.locator('.drill-passage a').get_attribute('href').endswith(uid+'.html#'+anchor)
+                deck.get_by_text('Unsure' if not step else 'Got it',exact=True).click()
+            deck.get_by_text('Retry these questions').click()
+            deck.locator('.trap-choices button').first.click()
+            deck.get_by_text('Got it',exact=True).click()
+            expect(deck.get_by_text('Missed or unsure (0)')).to_be_disabled()
+        print('PASS 12 traps, both choices, follow-ups, exact anchors and retry')
         # Do not infer a successful save or lose a same-page retry when storage fails.
         offline = browser.new_page(viewport={'width':390,'height':790}, reduced_motion='reduce')
         offline.on('pageerror', lambda e: errors.append(str(e)))

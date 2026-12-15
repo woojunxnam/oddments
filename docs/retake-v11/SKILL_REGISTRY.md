@@ -30,6 +30,12 @@ GitHub connector returned the following files; listed identifiers are observed G
 
 Existing V10 references (10) remain usable: humanizer, study.skill, lecture-to-study-guide, documentation, study-system, learning-objectives, assessment-design, socratic-drill, content-editing, building-accessible-ui. Prior V2 guidelines include frontend design, browser UAT, IES retrieval and usability. Earlier sources not re-read in this update. Public skill instructions are authoring aids, not legal sources or proof of improved exam performance. No unreviewed external package installation, permission escalation, or private data transfer required.
 
+## 2026-12-15 추가 검토
+
+[clawic/skills learning](https://github.com/clawic/skills/blob/main/skills/learning/SKILL.md) 문서의 오개념 교정과 새 상황 적용 부분을 검토했다. GitHub에서 확인한 파일 blob은 `0d7855e75527cb22d396a88ab4e3117cd093bd2e`이며 저장소 라이선스 표시는 MIT다. 외부 코드 설치, 자동 개인 기록, 숙련 판정과 법률 검증 지침은 도입하지 않았다.
+
+학습자가 먼저 답을 선택하고 오답의 근거가 왜 부족한지 확인한 뒤, 달라진 조건을 직접 설명하도록 설계했다. [사례별 근거와 후속 질문](reviews/decision-traps.json)은 단원 본문 해시와 연결한다. 후속 질문은 별도 문항 수에 넣지 않는다. `scripts/verify_decision_drills.py`로 두 선택지, 해설 공개, 본문 이동, 재시도를 확인한다. 학습 성과와 독립 검증은 별도 평가가 필요하다.
+
 ## Workflow and evaluation
 
 V11-01 curriculum audit plus legal verification; V11-02 relevant skills for actual labeling pilot; V11-03 legal + note + assessment + retrieval; V11-04 assessment/retrieval and legal where changed; V11-05 QA and independent review. Do not load all by default. Evaluate on C04.04 and contrasting C02/C09 unit: exact rule trace, beginner comprehension, note-only fresh boundary questions, actual UI and regression evidence. Record PASS/FAIL/HOLD/NOT_TESTED; do not confuse same-agent skill-assisted review with independent acceptance. Add further skills only for observable workflow improvement.

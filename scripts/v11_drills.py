@@ -68,6 +68,19 @@ def build_drills(load, emit):
                for topic in topics.values() for i in topic['items']) == len(units)
     for item in proposals['items']:
         add(item['unit'], item['anchor'], item['id'], item['q'], item['a'], 'Case')
+    traps = load(root/'reviews/decision-traps.json')
+    assert traps['mock'] == traps['scoring'] == 'EXCLUDED' and traps['status'] == 'AUDIT_PENDING'
+    for case in traps['items']:
+        uid, anchor = case['unit'], case['anchor']
+        topic = packet[uid][anchor]
+        assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
+        key = f'V11-TRAP-{uid}-{anchor}'
+        add(uid, anchor, key, case['q'], case['a'], 'Find the trap')
+        item = topic['items'][-1]
+        extra = {k: case[k] for k in ('yes','no','why','follow','answer','url')}
+        assert all(extra.values()) and extra['yes'] != extra['no']
+        assert extra['url'].startswith(('https://www.ecfr.gov/', 'https://malegislature.gov/'))
+        item.update(extra, revision=digest(case)[:16])
     assert len(packet) == 60 and all(any(s['items'] for s in x.values()) for x in packet.values())
     emit('site/assets/decision-drills.json', json.dumps(packet, ensure_ascii=False, indent=2)+'\n')
     return packet

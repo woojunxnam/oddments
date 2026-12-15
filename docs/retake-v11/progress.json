@@ -4421,24 +4421,26 @@
     "questions": {
       "Case": 25,
       "Recall": 513,
-      "What changes?": 60
+      "What changes?": 60,
+      "Find the trap": 12
     },
-    "scope": "60 new contrasts, 25 prior cases and 513 existing recall prompts. Unscored self-review only. No independent acceptance.",
-    "local": "PASS 60 readers, highlights, all 60 new contrasts, chapter groups, keyboard reveal, retry and storage fallback",
-    "public": "PASS",
+    "scope": "610 unscored items. 12 new decisions each include a follow-up, not separately counted. No independent acceptance.",
+    "local": "PASS both choices and follow-ups for 12 cases, exact anchors and retry, all 60 readers and mixed review",
+    "public": "PENDING",
     "independent": "PENDING",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
-    "deployment": "82c4882fc163c38becccace2be9351281b24ce45",
+    "deployment": null,
     "check": "scripts/verify_decision_drills.py --public",
     "sourceScope": "Only sections with source-checked references and no unresolved partial or comparison-only rows. No individual learner results stored in the repository.",
     "topicGroups": {
-      "dispensing": 100,
-      "operations": 285
+      "dispensing": 103,
+      "operations": 294
     },
     "contrastSource": "reviews/decision-contrasts.json",
     "inlineCheckSections": 547,
-    "highlightMethod": "60 manual cues plus rule-based sentence selection in original prose. No summary copied from the memory table."
+    "highlightMethod": "60 manual cues plus rule-based sentence selection in original prose. No summary copied from the memory table.",
+    "traps": "reviews/decision-traps.json"
   },
   "studyPriorities": {
     "studyFirst": [
