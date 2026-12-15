@@ -3945,7 +3945,7 @@
     "legacyQuestionsAuthorTraced": 1080,
     "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
-    "legalHolds": 97,
+    "legalHolds": 95,
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
@@ -3999,7 +3999,7 @@
     "mixed120Reused": 120,
     "freshHoldoutReleased": 0,
     "v10LegalHolds": 363,
-    "independentRuleKeeps": 266,
+    "independentRuleKeeps": 268,
     "independentRulesReviewed": 363
   },
   "exam": {
@@ -4769,11 +4769,11 @@
       "REVISE": 80
     },
     "currentRuleDecisions": {
-      "REVISE": 6,
+      "REVISE": 4,
       "HOLD": 91,
-      "INDEPENDENT_KEEP": 266
+      "INDEPENDENT_KEEP": 268
     },
-    "openIncludingRevisions": 97,
+    "openIncludingRevisions": 95,
     "examDate": "HOLD",
     "formalHoldsCleared": 0,
     "scope": "Current original or explicitly revised propositions only. Use both proposedText and boundary for accepted corrections. No lesson, assessment, exam-date or release approval. Historical HOLD records remain frozen.",
@@ -4785,21 +4785,22 @@
       "reviews/policy-revisions.json",
       "reviews/focus-revisions.json",
       "reviews/transfer-evidence.json",
-      "reviews/exceptions-revisions.json"
+      "reviews/exceptions-revisions.json",
+      "reviews/effective-dates.json"
     ],
-    "proposedRevisions": 80,
-    "heldRevisions": 79,
+    "proposedRevisions": 83,
+    "heldRevisions": 82,
     "linkedCorrections": 1,
     "revisionReview": {
-      "reviews": 101,
-      "distinctPropositions": 80,
-      "independentInstances": 8,
+      "reviews": 106,
+      "distinctPropositions": 83,
+      "independentInstances": 9,
       "votes": {
-        "KEEP": 70,
-        "REVISE": 23,
+        "KEEP": 72,
+        "REVISE": 26,
         "HOLD": 8
       },
-      "heldRevisionsCleared": 69,
+      "heldRevisionsCleared": 71,
       "linkedOutsideDenominator": 1
     },
     "candidateAudit": {
@@ -4881,18 +4882,32 @@
     "effectiveDates": {
       "path": "reviews/effective-dates.json",
       "candidates": 5,
-      "review": "PENDING",
+      "review": "COMPLETE",
       "scoring": "EXCLUDED",
       "futureOnly": [
         1437,
         1438,
         1439
-      ]
+      ],
+      "votes": {
+        "KEEP": 2,
+        "REVISE": 3
+      }
     },
     "administrationScope": {
       "path": "reviews/administration-scope.json",
       "review": "PENDING",
       "scoring": "EXCLUDED"
+    },
+    "telemedicineFollowup": {
+      "path": "reviews/telemedicine-followup.json",
+      "candidates": 3,
+      "review": "PENDING",
+      "scoring": "EXCLUDED",
+      "status": "FUTURE_ONLY",
+      "transition": "HOLD",
+      "discrepancy": "Published text 2027, DEA timetable 2028 for 1307.42–43",
+      "check": "scripts/verify_v11_transition.py"
     }
   },
   "readerCorrections": {
