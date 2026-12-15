@@ -13,7 +13,10 @@
     "Board Policy 2024-01": "https://www.mass.gov/doc/2024-01-naloxone-dispensing-pdf/download",
     "21 CFR 1306.14": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.14",
     "21 CFR 1311.200": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1311.200",
-    "21 CFR 1306.51": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.51"
+    "21 CFR 1306.51": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.51",
+    "247 CMR 9.04": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "105 CMR 721.060": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
+    "21 CFR 1306.11": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?section=1306.11"
   },
   "sections": [
     {
@@ -258,6 +261,49 @@
       ],
       "cards": [],
       "items": "04:20"
+    },
+    {
+      "anchor": "system-failure",
+      "title": "When a label printer fails",
+      "intro": "The pharmacy uses a computerized system both to process prescriptions and maintain patient profiles. Normally the system prints a clear label for the container or package. During an emergency period caused by printing or equipment failure, legible typing or handwriting is allowed. A busy shift alone is not equipment failure.",
+      "detail": "When a drug is distributed solely by generic name, the dispensing pharmacist records the National Drug Code (NDC) in the computer to identify the product. If no NDC exists, enter the manufacturer’s name. If that name is also unavailable, use the distributor, packer or repacker name.",
+      "memory": "A handwritten emergency label does not reassign the pharmacist’s final validation or replace the product record.",
+      "citation": "247 CMR 9.04(1)–(3), (7)",
+      "refs": [
+        473,
+        476
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-SYSTEM-FAILURE",
+          "No NDC exists but the manufacturer is known. Which name belongs in the record?",
+          "Use the manufacturer before considering the distributor."
+        ]
+      ]
+    },
+    {
+      "anchor": "phone-limit",
+      "title": "An emergency call does not authorize a routine supply",
+      "intro": "First establish that both state and federal emergency criteria are met. For an emergency Schedule II call, limit the amount prescribed and dispensed to treatment during the emergency. If access returns in two days and the emergency then ends, a request for the full monthly course exceeds that authority.",
+      "detail": "The dispensing pharmacist immediately records the order in a compliant electronic pharmacy system or reduces it to writing. Include the required prescription information except the actual prescriber signature. For an unfamiliar caller, make a reasonable good-faith effort to verify the issuing practitioner.",
+      "memory": "Keep the initial entry separate from later prescriber confirmation. Check both state and federal follow-up requirements in the emergency prescription lesson before closing the record.",
+      "citation": "247 CMR 9.04(5) · 105 CMR 721.060(B) · 21 CFR 1306.11(d)",
+      "refs": [
+        475,
+        579,
+        644
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PHONE-LIMIT",
+          "Can the pharmacist wait for the follow-up prescription before recording the call?",
+          "No. Record the emergency authorization immediately."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -418,6 +464,38 @@
           "D",
           "90 days plus eleven refills",
           "Keeping the old count triples the authorized duration."
+        ]
+      ]
+    },
+    {
+      "id": "V11-GENERIC-IDENTITY",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "system-failure",
+      "rule": 476,
+      "family": "generic-identity",
+      "stem": "A pharmacist is recording a product distributed solely under its generic name. No NDC exists and the manufacturer cannot be identified. What entry meets the alternative identification rule?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Drug strength alone",
+          "Strength does not identify the source."
+        ],
+        [
+          "B",
+          "Patient profile number",
+          "That identifies the patient."
+        ],
+        [
+          "C",
+          "Prescriber name",
+          "The prescriber is not the product source."
+        ],
+        [
+          "D",
+          "Distributor, packer or repacker name",
+          "Both earlier identification routes are unavailable."
         ]
       ]
     }

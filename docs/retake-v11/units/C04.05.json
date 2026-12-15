@@ -11,7 +11,9 @@
     "Policy 2020-15": "https://www.mass.gov/doc/2020-15-scope-of-practice-pdf/download",
     "16 CFR 1701.1": "https://www.ecfr.gov/on/2026-12-10/title-16/section-1701.1",
     "21 CFR 1302.06": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1302.06",
-    "21 CFR 1302.07": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1302.07"
+    "21 CFR 1302.07": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1302.07",
+    "247 CMR 9.08": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "Policy 2023-01": "https://www.mass.gov/doc/2023-01-compliance-packaging-and-reusable-dose-planners-pdf/download"
   },
   "sections": [
     {
@@ -343,6 +345,27 @@
         "RT-DOC-05@db0949ca"
       ],
       "items": "08-b:10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "anchor": "changed-pack",
+      "title": "Recheck every cell after a change",
+      "intro": "When the original pharmacy accepts a multi-drug-single-dose package for a therapy change for the same patient, remove discontinued drugs and reconcile what remains with the new regimen. Never return removed medications to inventory or dispense them to another patient.",
+      "detail": "Before redispensing, update the package label under 9.08(5). Policy 2023-01 also calls for relabeling each removable cell with a label large enough to show each current drug name and strength clearly. Changing only the outer label leaves a detached cell ambiguous.",
+      "memory": "Document the change and identify the pharmacist. Follow controlled substance security and accountability procedures.",
+      "citation": "247 CMR 9.08(4)–(5) · Policy 2023-01 II, Return and Repackaging 1.c",
+      "refs": [
+        2182,
+        2183
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-CHANGED-PACK",
+          "The evening cell lost one tablet. Can the old label stay if the carton is correct?",
+          "No. Relabel each removable cell to reflect current contents."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -535,6 +558,38 @@
           "D",
           "Neither",
           "The second test has its own minimum."
+        ]
+      ]
+    },
+    {
+      "id": "V11-CELL-UPDATE",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "changed-pack",
+      "rule": 2183,
+      "family": "cell-update",
+      "stem": "After a permitted therapy change the original pharmacy prepares to redispense a removable-cell multidrug pack to the same patient. The new outer label is complete. What remains for the cells?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Update just the first cell",
+          "Other cells can be separated."
+        ],
+        [
+          "B",
+          "Relabel each with all current drug names and strengths",
+          "Each detached cell must be understandable."
+        ],
+        [
+          "C",
+          "Add only a tablet count",
+          "Count cannot identify the medicines."
+        ],
+        [
+          "D",
+          "Leave old labels until the next cycle",
+          "The update precedes redispensing."
         ]
       ]
     }
