@@ -4227,6 +4227,42 @@
         "docs/retake-v11/reviews/manager-correction.json",
         "scripts/v11_adjudication.py"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "b0fc7d394d642d7f60692eeb014ae8508d550799",
+      "sha": "09978db05d022673f76cd159c8406247869e0083",
+      "action": "현행법 판정 한 건을 수정문 범위에서 해소했다. 6개 수정 문항은 원문과 분리해 검증했다.",
+      "counts": {
+        "REVISE": 1,
+        "HOLD": 89,
+        "INDEPENDENT_KEEP": 273,
+        "candidateKeeps": 6
+      },
+      "checks": {
+        "v11": "SUCCESS",
+        "run": 49672130835
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+      "evidence": [
+        "reviews/independent-six-law.json",
+        "reviews/independent-permits-evidence.json",
+        "reviews/independent-manager-correction.json"
+      ],
+      "paths": [
+        "docs/retake-v11/CODEX_HANDOFF.md",
+        "docs/retake-v11/legal-dispositions.csv",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/hold-adjudication.json",
+        "docs/retake-v11/reviews/independent-manager-correction.json",
+        "docs/retake-v11/reviews/independent-permits-evidence.json",
+        "docs/retake-v11/reviews/independent-six-law.json",
+        "docs/retake-v11/rule-matrix.csv",
+        "scripts/check_v11_adjudication.py",
+        "scripts/check_v11_scoped_reports.py",
+        "scripts/v11_adjudication.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -5316,6 +5352,16 @@
       "publication": "EXCLUDED",
       "review": "reviews/independent-manager-correction.json",
       "reportHash": "4d5e54cd824d746f618354715e100f7c156af6919d733de6b4edb257cdd40e09"
+    },
+    "boundaryCorrections": {
+      "source": "reviews/boundary-corrections.json",
+      "proposalHash": "76396482a9bf7ec343716a84da80c1b5a71b28f9295699c79a22d402681be9e7",
+      "count": 4,
+      "status": "PENDING",
+      "publication": "EXCLUDED",
+      "examDate": "HOLD",
+      "scoring": "EXCLUDED",
+      "mock": "EXCLUDED"
     }
   },
   "readerCorrections": {
