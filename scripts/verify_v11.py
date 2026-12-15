@@ -199,7 +199,7 @@ def test(base):
             expect(case.locator('li')).to_have_count(4)
         for href in p.locator('a[href^="#"]').evaluate_all('(els) => els.map(a=>a.hash)'):
             expect(p.locator(href)).to_have_count(1)
-        for uid, size in [ (u, {'C01.04': 18, 'C06.02': 4, 'C06.06': 15, 'C06.05': 13, 'C02.03': 4, 'C02.01': 5, 'C02.02': 4, 'C02.04': 5, 'C01.07': 36, 'C01.03': 42, 'C01.02': 23, 'C01.01': 4, 'C01.06': 48, 'C01.05': 16, 'C03.01': 5, 'C03.02': 7, 'C03.03': 7, 'C03.04': 5, 'C03.05': 5, 'C05.03': 9, 'C05.04': 7, 'C05.06': 11, 'C09.03': 3}.get(u, 2)) for u in paired] + [('C04.01', 9), ('C04.02', 3), ('C04.03', 34), ('C04.05', 33), ('C04.06', 22), ('C04.07', 10), ('C04.08', 22), ('C05.01', 27), ('C05.02', 27), ('C05.05', 51), ('C08.08', 34), ('C08.05', 31), ('C06.03', 6), ('C09.05', 3), ('C06.01', 35), ('C07.02', 10), ('C07.03', 17), ('C07.04', 27), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 23), ('C07.08', 20)]:
+        for uid, size in [ (u, {'C01.04': 18, 'C06.02': 4, 'C06.06': 15, 'C06.05': 13, 'C02.03': 4, 'C02.01': 5, 'C02.02': 4, 'C02.04': 5, 'C01.07': 36, 'C01.03': 42, 'C01.02': 23, 'C01.01': 4, 'C01.06': 48, 'C01.05': 16, 'C03.01': 5, 'C03.02': 7, 'C03.03': 7, 'C03.04': 5, 'C03.05': 5, 'C05.03': 9, 'C05.04': 7, 'C05.06': 11, 'C09.03': 3}.get(u, 2)) for u in paired] + [('C04.01', 9), ('C04.02', 3), ('C04.03', 34), ('C04.05', 33), ('C04.06', 22), ('C04.07', 10), ('C04.08', 22), ('C05.01', 27), ('C05.02', 27), ('C05.05', 51), ('C08.08', 34), ('C08.05', 31), ('C06.03', 9), ('C09.05', 3), ('C06.01', 35), ('C07.02', 10), ('C07.03', 17), ('C07.04', 27), ('C07.05', 12), ('C07.01', 18), ('C07.09', 15), ('C08.07', 9), ('C07.07', 23), ('C07.08', 20)]:
             p.goto(base + 'learn/' + uid + '.html')
             for width in (390, 768, 1440):
                 p.set_viewport_size({'width': width, 'height': 900})
@@ -223,7 +223,7 @@ def test(base):
             expect(p.locator('#quiz details[open]')).to_have_count(0)
             p.goto(base + '#learn')
             expect(p.locator('#resume')).to_contain_text(uid)
-        print('PASS returns, CDTM and C07 partial readers, 818 worked examples, recall, retry and resume')
+        print('PASS returns, CDTM and C07 partial readers, 821 worked examples, recall, retry and resume')
         assert not errors, errors
         print('PASS hub, read, recall, due, SBA, SATA, review, retry, history, reload, widths')
         slow = browser.new_page()
