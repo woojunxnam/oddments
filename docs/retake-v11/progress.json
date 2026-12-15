@@ -3727,7 +3727,7 @@
     "legacyQuestionsAuthorTraced": 1080,
     "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
-    "legalHolds": 337,
+    "legalHolds": 280,
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
@@ -3781,8 +3781,8 @@
     "mixed120Reused": 120,
     "freshHoldoutReleased": 0,
     "v10LegalHolds": 363,
-    "independentRuleKeeps": 26,
-    "independentRulesReviewed": 53
+    "independentRuleKeeps": 83,
+    "independentRulesReviewed": 183
   },
   "exam": {
     "month": "2027-01",
@@ -4293,11 +4293,11 @@
     }
   ],
   "currentRelease": {
-    "site": "7ffcfa0b34979df5586c9830807ddcf05e32fa5a",
-    "run": 49640573395,
+    "site": "undefined",
+    "run": 49649234889,
     "public": "PASS",
-    "ci": "SUCCESS",
-    "lastVerifiedPublic": "7ffcfa0b34979df5586c9830807ddcf05e32fa5a",
+    "ci": "IN_PROGRESS",
+    "lastVerifiedPublic": "undefined",
     "lastSuccessfulCI": "7ffcfa0b34979df5586c9830807ddcf05e32fa5a"
   },
   "firstBlindPass": {
@@ -4496,11 +4496,11 @@
     },
     "scope": "654 unscored review items, including 24 practice decisions. Follow-ups excluded. No Speed or draft links for these targets, no hit in two selected comparison lists. Other banks not exhausted.",
     "local": "PASS 48 choice paths, all prior 638 items unchanged, 60 readers and 1004 quiz returns",
-    "public": "PENDING",
+    "public": "PASS",
     "independent": "PENDING",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
-    "deployment": null,
+    "deployment": "undefined",
     "check": "scripts/verify_decision_drills.py --public",
     "sourceScope": "Only sections with source-checked references and no unresolved partial or comparison-only rows. No individual learner results stored in the repository.",
     "topicGroups": {
@@ -4537,22 +4537,25 @@
     "checked": "2026-12-15",
     "source": "reviews/hold-adjudication.json",
     "output": "legal-dispositions.csv",
-    "auditors": 1,
+    "auditors": 3,
     "reviewerVotes": {
-      "PENDING": 310,
-      "KEEP": 26,
-      "REVISE": 12,
-      "HOLD": 15
+      "PENDING": 180,
+      "HOLD": 48,
+      "REVISE": 52,
+      "KEEP": 83
     },
     "currentRuleDecisions": {
-      "HOLD": 325,
-      "INDEPENDENT_KEEP": 26,
-      "REVISE": 12
+      "HOLD": 228,
+      "REVISE": 52,
+      "INDEPENDENT_KEEP": 83
     },
-    "openIncludingRevisions": 337,
+    "openIncludingRevisions": 280,
     "examDate": "HOLD",
     "formalHoldsCleared": 0,
     "scope": "Current scoped V10 propositions only. Excludes lesson, assessment, exam-date and release approvals. Original HOLD count and author findings retained as historical evidence.",
-    "revisionQueue": "reviews/level-iv-revisions.json"
+    "revisionQueue": [
+      "reviews/level-iv-revisions.json",
+      "reviews/federal-revisions.json"
+    ]
   }
 }
