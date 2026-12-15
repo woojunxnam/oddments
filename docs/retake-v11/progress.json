@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Recheck 562 prior links and unresolved authority. Keep January freeze and release gates pending.",
+  "next": "Repair partial links by chapter, reconcile comparisons, and keep independent review separate.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3272,6 +3272,57 @@
         "docs/retake-v11/reviews/BoardScope-hold-texts.json",
         "docs/retake-v11/rule-matrix.csv"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "eb2712681343e19b9fd205b0aa6993fc692d09d5",
+      "sha": "2f9784a69379ce62863f7c712703779b9b6d887f",
+      "action": "Audit 562 previously linked rules and repair ten schedule and privacy explanations",
+      "counts": {
+        "links": 2015,
+        "speed": 742,
+        "originals": 251,
+        "answerable": 1074,
+        "scoped": 363
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "Repair partial links by chapter, reconcile comparisons, and keep independent review separate.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C01-prior-links.csv",
+        "docs/retake-v11/reviews/C02-prior-links.csv",
+        "docs/retake-v11/reviews/C03-prior-links.csv",
+        "docs/retake-v11/reviews/C04-prior-links.csv",
+        "docs/retake-v11/reviews/C05-prior-links.csv",
+        "docs/retake-v11/reviews/C06-prior-links.csv",
+        "docs/retake-v11/reviews/C07-prior-links.csv",
+        "docs/retake-v11/reviews/C08-prior-links.csv",
+        "docs/retake-v11/reviews/C09-prior-links.csv",
+        "docs/retake-v11/reviews/blind-schedules-privacy.csv",
+        "docs/retake-v11/reviews/original-current-123.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/reviews/prior-repair-sources.json",
+        "docs/retake-v11/reviews/prior-repairs.json",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C02.01.json",
+        "docs/retake-v11/units/C02.02.json",
+        "docs/retake-v11/units/C02.03.json",
+        "docs/retake-v11/units/C09.01.json",
+        "docs/retake-v11/units/C09.04.json",
+        "scripts/check_v11_prior_links.py",
+        "site/learn/C02.01.html",
+        "site/learn/C02.02.html",
+        "site/learn/C02.03.html",
+        "site/learn/C09.01.html",
+        "site/learn/C09.04.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3340,7 +3391,13 @@
     "integratedNoteSupported": 742,
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
-    "exactQuizReturnsVerified": 993
+    "exactQuizReturnsVerified": 993,
+    "priorExplained": 489,
+    "priorPartial": 68,
+    "priorComparison": 5,
+    "authorExplanationLinks": 1926,
+    "allComparisonOnly": 21,
+    "priorMissing": 0
   },
   "exam": {
     "month": "2027-01",
@@ -3717,10 +3774,9 @@
     }
   ],
   "currentRelease": {
-    "site": "bea3ec3155044e8f82d790c5bc17646b08a7fad8",
+    "site": "2f9784a69379ce62863f7c712703779b9b6d887f",
     "public": "PENDING",
-    "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b",
-    "run": 49461311513
+    "lastVerifiedPublic": "b4a5addb76d872bc7e3e690975308896010be11b"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -3751,11 +3807,17 @@
       "AUTHOR_LINKED": 1437,
       "COMPARISON_ONLY": 16
     },
-    "priorLinkedUnauditedInThisPass": 562,
     "originals": "Evidence recheck only. Never counted as scored or mock accepted.",
     "USP": "21 public FAQ and introduction findings only. Require licensed chapter verification.",
     "BoardScope": "8 scope checks only. Technical validation pending. No formal legal HOLD cleared.",
     "remainingFormalHolds": 363,
-    "unverifiedPriorLinks": 562
+    "priorAnchorReview": {
+      "EXPLAINED": 489,
+      "PARTIAL": 68,
+      "COMPARISON_ONLY": 5
+    },
+    "priorReviewed": 562,
+    "priorRepaired": 10,
+    "scope": "Author teaching evidence, not legal or independent acceptance. The original 1453 underwent source linking. The other 562 underwent anchor-level comparison."
   }
 }
