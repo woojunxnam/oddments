@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "Check public Mixed 120 and CI. Review V11 decision coverage against other banks. Preserve formal HOLD for a fresh assessment.",
+  "next": "Complete other-bank assessment mapping, retain six revisions for formal adjudication and confirm exam-date law.",
   "history": [
     {
       "date": "2026-12-14",
@@ -3651,6 +3651,27 @@
         "docs/retake-v11/reviews/partial-revisions.json",
         "scripts/check_mixed_coverage.py"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "94ec44d55fdc0d5fc8e2c6d297d4f5e3ff6f3a0f",
+      "sha": "c11c1eb81adfe1a6e53861356c96c98c0bfc6fca",
+      "action": "Confirm public Mixed 120 and 60 readers. Wait for navigation before querying controls in workstation test.",
+      "counts": {
+        "liveMixed": 120,
+        "publicReaders": 60
+      },
+      "checks": {
+        "public": "PASS",
+        "mixedCI": "SUCCESS",
+        "workflow": "IN_PROGRESS"
+      },
+      "blockers": "Legacy form checks ongoing. This is a reused practice form.",
+      "next": "Complete other-bank assessment mapping, retain six revisions for formal adjudication and confirm exam-date law.",
+      "evidence": "https://github.com/woojunxnam/oddments/actions/runs/49541923184",
+      "paths": [
+        "scripts/verify_mixed_120.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4149,17 +4170,19 @@
     {
       "sha": "04f4bf62f03e1fb846c90c732535f19dd839cced",
       "run": 49541923184,
-      "public": "PENDING",
-      "ci": "IN_PROGRESS"
+      "public": "PASS 60 units and 120-item public attempt",
+      "ci": "IN_PROGRESS",
+      "mixedExamCI": "SUCCESS"
     }
   ],
   "currentRelease": {
     "site": "04f4bf62f03e1fb846c90c732535f19dd839cced",
     "run": 49541923184,
-    "public": "PENDING",
+    "public": "PASS",
     "ci": "IN_PROGRESS",
-    "lastVerifiedPublic": "4e01a31c726f9ec95184f17a79dac076e3740a26",
-    "lastSuccessfulCI": "4e01a31c726f9ec95184f17a79dac076e3740a26"
+    "lastVerifiedPublic": "04f4bf62f03e1fb846c90c732535f19dd839cced",
+    "lastSuccessfulCI": "4e01a31c726f9ec95184f17a79dac076e3740a26",
+    "mixedExamCI": "SUCCESS"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -4240,6 +4263,9 @@
     "examDate": "January 2027 day unknown",
     "cutoff": "2027-03-01",
     "freshMock": "HOLD",
-    "unitLinks": "Related study sections only, not evidence of note-only solvability."
+    "unitLinks": "Related study sections only, not evidence of note-only solvability.",
+    "publicVerified": "04f4bf62f03e1fb846c90c732535f19dd839cced",
+    "publicTest": "PASS full 120-question attempt, 119 correct, two priority items, expiry, resume, blocked storage and hold injection. GitHub Actions Mixed 120 step successful.",
+    "ciRun": 49541923184
   }
 }
