@@ -3672,6 +3672,37 @@
       "paths": [
         "scripts/verify_mixed_120.py"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "fa32585a9df47b4ad560d92130717484feef3c50",
+      "sha": "b2888fca714067007617cb4713a9d5c58b31a09d",
+      "action": "Add seven source-checked C06.02 practice cases after rejecting a duplicate and changing two redundant decisions.",
+      "counts": {
+        "new": 7,
+        "integrated": 1000,
+        "unscoredDrafts": 258
+      },
+      "checks": {
+        "local": "PASS browsers, 1000 exact quiz returns, mixed exam, 60 units, 258 drafts",
+        "independent": "PENDING"
+      },
+      "blockers": "No change to mock or scoring eligibility.",
+      "next": "Complete other-bank assessment mapping, retain six revisions for formal adjudication and confirm exam-date law.",
+      "evidence": "docs/retake-v11/reviews/C06-order-decisions.json",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C06-order-decisions.json",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/units/C06.02.json",
+        "scripts/check_mixed_coverage.py",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C06.02.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -3700,7 +3731,7 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
-    "newUnscored": 251,
+    "newUnscored": 258,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -3718,15 +3749,15 @@
     "lessonSections": 740,
     "unmappedSections": 8,
     "sourceCheckedWithoutLessonLink": 0,
-    "linkedWithoutSpeedOrDraft": 1271,
+    "linkedWithoutSpeedOrDraft": 1264,
     "sourceCheckedWithLessonLink": 2015,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 2259,
-    "readerChecks": 3180,
+    "lexicalComparisonRows": 2322,
+    "readerChecks": 3187,
     "integratedLegacyRecall": 138,
     "integratedSpeed": 742,
     "unlinkedSpeed": 338,
-    "integratedUnscored": 993,
+    "integratedUnscored": 1000,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
     "noteOnlyAnswerable": 1074,
@@ -3734,13 +3765,13 @@
     "noteOnlyMissing": 0,
     "notInReaderDispositioned": 338,
     "comparisonOnly": 16,
-    "originalNoteOnlySupported": 251,
+    "originalNoteOnlySupported": 258,
     "baselineGapAuthorLinked": 1437,
     "legacyGapNowAnswerable": 564,
     "integratedNoteSupported": 742,
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
-    "exactQuizReturnsVerified": 993,
+    "exactQuizReturnsVerified": 1000,
     "priorExplained": 555,
     "priorPartial": 2,
     "priorComparison": 5,
@@ -4173,16 +4204,21 @@
       "public": "PASS 60 units and 120-item public attempt",
       "ci": "IN_PROGRESS",
       "mixedExamCI": "SUCCESS"
+    },
+    {
+      "sha": "b2888fca714067007617cb4713a9d5c58b31a09d",
+      "run": 49545173203,
+      "public": "PENDING",
+      "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "04f4bf62f03e1fb846c90c732535f19dd839cced",
-    "run": 49541923184,
-    "public": "PASS",
-    "ci": "IN_PROGRESS",
+    "site": "b2888fca714067007617cb4713a9d5c58b31a09d",
+    "run": 49545173203,
+    "public": "PENDING",
+    "ci": "PENDING",
     "lastVerifiedPublic": "04f4bf62f03e1fb846c90c732535f19dd839cced",
-    "lastSuccessfulCI": "4e01a31c726f9ec95184f17a79dac076e3740a26",
-    "mixedExamCI": "SUCCESS"
+    "lastSuccessfulCI": "4e01a31c726f9ec95184f17a79dac076e3740a26"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -4238,7 +4274,8 @@
       "decisionMatches": 27,
       "distinctRequirementsTestedInPart": 26,
       "withoutDecisionMatchInThisPass": 1245,
-      "scope": "Related lesson matches only. No claim of whole-rule testing or coverage across all banks."
+      "scope": "Related lesson matches only. No claim of whole-rule testing or coverage across all banks.",
+      "withoutMatchAfterOrderCases": 1238
     }
   },
   "mixed120": {
