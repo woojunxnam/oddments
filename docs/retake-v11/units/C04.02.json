@@ -1,6 +1,6 @@
 {
   "intro": "Suppose a prescription is for 30 tablets and the pharmacy dispenses 10. Ask why it supplied fewer, who requested the change, and when the order was issued. The answers determine how to handle the remaining 20. A partial dispensing never increases the authorized total.",
-  "limits": "Focus on ordinary community cases. Check state validity and all applicable limits before supplying any remainder. Long-term care, terminal illness, insurance mandates and special continuity supplies need additional analysis.",
+  "limits": "The federal LTCF and terminal illness discussion covers eligibility only. Massachusetts validity, special continuity supplies and payer rules require separate checks.",
   "sources": {
     "105 CMR 721.055": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
     "MGL c.94C §18": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section18",
@@ -54,7 +54,8 @@
         576,
         368,
         421,
-        1297
+        1297,
+        366
       ],
       "cards": [
         "RT-DISP-02@1918b264",
@@ -68,12 +69,13 @@
       "intro": "For a patient-side request, the pharmacist identifies the requester category, date of request and quantity dispensed in the prescription record. Massachusetts also requires the pharmacist or designee to mark the partial fill and quantity in the pharmacy patient record for the first portion and each subsequent dispensing. Make that record available to the prescriber on request.",
       "detail": "A practitioner directing partial quantities at issuance must specify each quantity on the order or corresponding electronic or oral record. For later authorization after consultation, record “Authorized by Practitioner to Partial Fill,” practitioner name, discussion date and time, and pharmacist initials. Record the actual amount supplied.",
       "memory": "Patient request → role and request date. Later prescriber authorization → name, date, time, initials and authorization notation.",
-      "citation": "105 CMR 721.055(C) · 21 CFR 1306.13(b)(3),(5)",
+      "citation": "105 CMR 721.055(C) · 21 CFR 1306.13(b)(3),(5) · MGL c.94C §18(d¾)",
       "refs": [
         577,
         1298,
         1300,
-        1301
+        1301,
+        367
       ],
       "cards": [
         "RT-PATH-12@a2e0d1cf"
@@ -97,6 +99,26 @@
         "RT-PATH-11@61a741fa"
       ],
       "items": ""
+    },
+    {
+      "anchor": "facility",
+      "title": "Recognize a separate federal partial-fill pathway",
+      "intro": "For an order written for a long-term care facility (LTCF) patient or a patient with a documented diagnosis of terminal illness, federal law permits partial quantities down to individual dosage units. For the terminal illness route, pharmacist and prescriber share responsibility for confirming eligibility. Contact the practitioner before splitting the order if classification is uncertain.",
+      "detail": "Mark the prescription “LTCF patient” or “terminally ill” as applicable. A caregiver’s request for weekly delivery alone does not establish either category. Check state validity separately before every supply. Do not use this eligibility test to extend a Massachusetts order.",
+      "memory": "Facility status or documented terminal illness → mark the applicable status. Resolve uncertain diagnosis first.",
+      "citation": "21 CFR 1306.13(c)",
+      "refs": [
+        1302
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-FACILITY",
+          "A patient lives at home and terminal illness is unclear. What must happen before using the terminal illness provision?",
+          "Contact the practitioner before partially filling."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -161,6 +183,38 @@
           "D",
           "Document the balance as a refill at B.",
           "This is a remainder and Schedule II refills are prohibited."
+        ]
+      ]
+    },
+    {
+      "id": "V11-FACILITY-ROUTE",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "facility",
+      "rule": 1302,
+      "family": "facility-route",
+      "stem": "A patient living at home requests daily portions of a Schedule II drug. The pharmacist cannot determine whether the terminal illness classification applies. What is required before using that federal route?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Record facility status",
+          "Home residence does not establish facility status."
+        ],
+        [
+          "B",
+          "Contact the practitioner",
+          "The pharmacist must resolve uncertainty before relying on this pathway."
+        ],
+        [
+          "C",
+          "Document terminal illness solely from the request",
+          "Frequency does not establish diagnosis."
+        ],
+        [
+          "D",
+          "Release one unit pending confirmation",
+          "Small quantities do not remove the prerequisite."
         ]
       ]
     }

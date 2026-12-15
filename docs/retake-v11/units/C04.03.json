@@ -1,11 +1,12 @@
 {
   "intro": "A transfer moves prescription information to another pharmacy. Before deciding whether it can move, ask whether any quantity has been dispensed, which schedule applies and how the original prescription was issued. A refill, an unfilled original and the balance of a partial fill follow different rules.",
-  "limits": "Ordinary retail transfers between eligible pharmacies. Check other applicable law, pharmacy eligibility and prescription validity. This section does not establish technician authority or online pharmacy eligibility.",
+  "limits": "Ordinary retail transfers between eligible pharmacies. Check other applicable law, pharmacy eligibility and prescription validity. This section does not establish online pharmacy eligibility.",
   "sources": {
     "247 CMR 9.14": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
     "Board Policy 2023-10": "https://www.mass.gov/doc/2023-10-unfilled-prescriptions-pdf/download",
     "21 CFR 1306.08": "https://www.ecfr.gov/current/title-21/section-1306.08",
-    "21 CFR 1306.25": "https://www.ecfr.gov/current/title-21/section-1306.25"
+    "21 CFR 1306.25": "https://www.ecfr.gov/current/title-21/section-1306.25",
+    "247 CMR 8.04": "https://www.mass.gov/doc/247-cmr-8-pharmacy-interns-and-technicians/download"
   },
   "sections": [
     {
@@ -69,9 +70,9 @@
       "anchor": "refill",
       "title": "Switch rules once a refill is needed",
       "intro": "For a Schedule III, IV or V refill, transfer prescription information directly between two licensed pharmacists if applicable law permits. Ordinarily the information may be transferred once even with several refills left. A common brand name on two stores does not establish the exception.",
-      "detail": "Pharmacies electronically sharing a real-time online database may transfer up to the number of refills both the law and the prescriber allow. Keep all the information that would be required for a manual transfer. The database does not extend expiration or replenish a used refill.",
+      "detail": "Pharmacies electronically sharing a real-time online database may transfer up to the number of refills both the law and the prescriber allow. Keep all the information that would be required for a manual transfer. The database does not extend expiration or replenish a used refill. That includes the dates and locations of prior refills. If a location is missing, obtain the required history before relying on the shared record.",
       "memory": "III–V refill → one transfer unless a qualifying real-time database is shared. All information requirements remain.",
-      "citation": "21 CFR 1306.08(i), 1306.25(a),(b)(1),(d),(e)",
+      "citation": "21 CFR 1306.08(i), 1306.25(a),(b)(1),(d),(e) · 21 CFR 1306.25(b)(3)–(4)",
       "refs": [
         1137,
         1138,
@@ -130,6 +131,26 @@
       ],
       "cards": [],
       "items": "13-14-a:12,13,17"
+    },
+    {
+      "anchor": "certified",
+      "title": "Check the technician’s credential",
+      "intro": "A Massachusetts certified pharmacy technician may transfer a Schedule VI prescription between pharmacies with approval from the pharmacist on duty and subject to the pharmacy practice rules. Schedule VI is the outer limit of this particular permission.",
+      "detail": "Approval does not expand that permission to a Schedule IV refill. For that transaction the federal rule requires direct communication between licensed pharmacists. Check the drug’s schedule before assigning the call.",
+      "memory": "Certified technician + pharmacist approval + Schedule VI + transfer procedures.",
+      "citation": "247 CMR 8.04(4)(d), 9.14 · 21 CFR 1306.25(b)(1)",
+      "refs": [
+        859
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-CERTIFIED",
+          "Can the pharmacist approve a certified technician to handle a Schedule III refill transfer?",
+          "No. The Massachusetts permission covers Schedule VI only."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -196,6 +217,42 @@
           "Each prior location must reflect the actual history."
         ]
       ]
+    },
+    {
+      "id": "V11-CREDENTIAL-TRANSFER",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "certified",
+      "rule": 859,
+      "family": "credential-transfer",
+      "stem": "A pharmacist on duty approves a certified technician to handle two otherwise eligible refill transfers. One is Schedule IV and one is Massachusetts Schedule VI. Which falls within the technician permission?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Both",
+          "Approval alone cannot expand the covered schedule."
+        ],
+        [
+          "B",
+          "Only IV",
+          "Federal pharmacist communication applies to IV."
+        ],
+        [
+          "C",
+          "Neither",
+          "The state rule permits the approved Schedule VI transfer."
+        ],
+        [
+          "D",
+          "Only VI",
+          "The credential and approval apply within the Schedule VI boundary."
+        ]
+      ]
     }
-  ]
+  ],
+  "contexts": {
+    "ma247-9-14-b-15": "Assume an electronic Schedule IV prescription is being transferred electronically for a refill.",
+    "ma247-9-14-b-19": "Assume a patient-requested electronic transfer for initial dispensing of a Schedule II prescription between retail pharmacies."
+  }
 }

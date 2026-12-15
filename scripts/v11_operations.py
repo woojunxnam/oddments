@@ -96,7 +96,9 @@ def build_operations(chapters, cards, load, emit):
                     count += 1
                     choices = ''.join(f'<li>{escape(o["text"])}</li>' for o in q['options'])
                     assert [o['id'] for o in q['options']] == list('ABCD')
-                    checks += f'''<article id="{key}"><h3>{count}. {escape(q['stem'])}</h3>
+                    context = unit.get('contexts', {}).get(key, '')
+                    prompt = ' '.join(filter(None, (context, q['stem'])))
+                    checks += f'''<article id="{key}"><h3>{count}. {escape(prompt)}</h3>
 <ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
 <p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(q['explanation'])}</p>
 <a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
