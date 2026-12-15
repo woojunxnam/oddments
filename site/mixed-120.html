@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixed 120 · Massachusetts MPJE</title>
+<link rel="stylesheet" href="retake/styles.css">
+<style>
+main{max-width:52rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
+label{display:block;padding:.8rem;border:1px solid #b9cbdc;border-radius:.6rem;margin:.5rem 0;cursor:pointer}
+label:has(:checked){background:#e6f3ff;color:#143953;border-color:#0962a3}
+fieldset{border:0;min-width:0;padding:0;margin:1rem 0}input{margin-right:.6rem}
+progress{width:100%;accent-color:#136bb0}summary{cursor:pointer;padding:.8rem 0;font-weight:600}
+details{border-top:1px solid #bccddd}#clock{float:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}a{overflow-wrap:anywhere}button{margin:.3rem}
+</style>
+<script src="session.js"></script><script src="shuffle.js"></script>
+<script src="verified-law/collections.js"></script>
+<script type="module" src="assets/mixed-120.mjs"></script>
+</head>
+<body><main>
+<nav><a href="./#practice">← Practice</a></nav>
+<p class="eyebrow">MASSACHUSETTS MPJE · REUSED QUESTIONS</p>
+<h1>Mixed 120</h1>
+<p id="notice" role="alert"></p>
+<section id="intro" class="panel">
+<h2>One timed practice attempt</h2>
+<p>120 questions · 150 minutes · Fixed form. This set reuses previously released questions. You may recognize them. It is neither adaptive nor an unseen assessment.</p>
+<p>26 licensure and personnel · 40 pharmacist practice · 29 dispensing · 25 operations.</p>
+<p>Choose one answer or select all that apply, then mark your confidence. Submitted answers lock. Explanations appear after you finish. Each exact match earns one point. Unanswered items earn none.</p>
+<p>The clock keeps running if you leave. Return here on this browser to resume or review. This attempt is separate from Main A–H and Retake A–C.</p>
+<p>For study before March 2027. The original legal review dates are shown after submission. Check current law for your exam date. This raw score cannot predict a passing result.</p>
+<button class="button" id="start" disabled>Start 150-minute exam</button>
+<p id="loading" role="status">Checking released questions and delivery holds…</p>
+</section>
+<section id="active" hidden class="panel">
+<span id="clock" role="timer"></span><strong id="position"></strong>
+<progress max="120" value="0" aria-label="Submitted answers"></progress>
+<h2 id="stem" tabindex="-1"></h2>
+<form><fieldset id="choices"></fieldset>
+<fieldset><legend>Confidence</legend>
+<label><input type="radio" name="confidence" value="sure" required>Confident</label>
+<label><input type="radio" name="confidence" value="unsure">Uncertain</label>
+<label><input type="radio" name="confidence" value="guess">Guess</label></fieldset>
+<button id="submit" class="button" disabled>Submit and continue</button>
+<button type="button" class="button secondary" id="end">Finish early</button></form></section>
+<section id="result" hidden><h2 id="score" tabindex="-1"></h2>
+<p id="summary"></p><div id="areas"></div>
+<h2>Review your answers</h2>
+<label><input id="priority" type="checkbox">Only missed, unanswered or uncertain</label>
+<div id="review"></div></section>
+</main></body></html>

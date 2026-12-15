@@ -92,6 +92,8 @@ for chapter in chapters:
         options += f'<option value="{chapter["id"]}">{chapter["id"]} · {e(chapter["title"])}</option>'
         for u in available:
             options += f'<option value="{u["id"]}">{u["id"]} · {e(u["title"])}</option>'
+practice += '''<a class="hub-card" href="mixed-120.html"><strong>Mixed 120 · Timed practice exam</strong>
+<span>150 minutes · Reuses released questions · Resume or review your first attempt</span></a>'''
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Choose your response before revealing the proposed answer. Mark a miss or uncertainty for another pass. Review flags stay on this device. No scores or exam history change.</p>
 <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>

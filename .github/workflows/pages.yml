@@ -197,6 +197,8 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: python scripts/verify_v11_public.py
+      - name: Exercise the published Mixed 120 and its review and hold controls
+        run: python scripts/verify_mixed_120.py --public
       - name: Verify unified blue design tokens and responsive study surfaces
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
