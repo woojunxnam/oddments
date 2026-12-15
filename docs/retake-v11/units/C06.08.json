@@ -1,15 +1,26 @@
 {
   "intro": "A pharmacy sends dispensing data to the prescription monitoring program (PMP). A practitioner looks up information when prescribing. These actions involve different people, timing and purposes.",
-  "limits": "Massachusetts statutory baseline. Confirm current regulatory deadlines, additional drug designations, transmission exceptions, correction specifications and reporting instructions separately.",
+  "limits": "Keep statutory timing separate from DPH submission guidance. Recheck current drug designations, waivers, software specifications and exam-date law. No weekend extension is assumed.",
   "sources": {
-    "MGL c.94C §24A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A"
+    "MGL c.94C §24A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A",
+    "MGL c.112 §39J": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39J",
+    "c.94C §7A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section7A",
+    "c.94C §24A": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A",
+    "c.94C §24B": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24B",
+    "DPH reporting guidance": "https://www.mass.gov/info-details/pharmacy-reporting-and-data-submission",
+    "Board Policy 2024-01": "https://www.mass.gov/doc/2024-01-naloxone-dispensing-pdf/download",
+    "42 CFR Part 2": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-42.xml?part=2",
+    "247 CMR 9": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "105 CMR 700": "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
+    "247 CMR 20": "https://www.mass.gov/doc/247-cmr-20-reporting/download",
+    "DPH benzodiazepine notice": "https://www.mass.gov/new-mandate-notice/pmp-utilization-for-benzodiazepines"
   },
   "sections": [
     {
       "anchor": "send",
       "title": "Determine which dispensing event is covered",
       "intro": "The department monitors Schedule II–V controlled substances and additional drugs it determines have a genuine potential for abuse. Section 24A excludes dispensing controlled substances to hospital inpatients. For covered delivery to the ultimate user, identify each dispensed prescription and collect the customer identification number and associated information specified by the department.",
-      "detail": "Use the required electronic method and frequency. Section 24A(c) sets a minimum frequency of once every 24 hours. If the pharmacy cannot transmit electronically, the department may grant a waiver allowing another designated method. All the information remains required. Technical difficulty alone does not grant a waiver.",
+      "detail": "Use the required electronic method and frequency. Section 24A(c) sets a minimum frequency of once every 24 hours. For eligible pharmacies only (nonresident §39J licensees excluded), if the pharmacy cannot transmit electronically, the department may grant a waiver allowing another designated method. All the information remains required. Technical difficulty alone does not grant a waiver.",
       "memory": "A transmission waiver changes the permitted method, not the fields.",
       "citation": "MGL c.94C §24A(a)–(c)",
       "refs": [
@@ -18,7 +29,7 @@
         2102
       ],
       "cards": [],
-      "items": "",
+      "items": "15-16:8",
       "recall": [
         [
           "RT-V11-MONITOR-01",
@@ -46,6 +57,268 @@
           "RT-V11-MONITOR-02",
           "Can a professional access an acquaintance’s record based only on curiosity?",
           "No. The clinical route requires a care purpose for the professional’s patient."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-reach",
+      "title": "Check both the drug and destination",
+      "intro": "Massachusetts registered dispensing pharmacies report prescribed II–V and designated additional drugs, including gabapentin in VI. The same reporting applies to an out-of-state pharmacy delivering a covered prescription to a person in Massachusetts. Chapter 20 directs II–V reporting under DPH rules. Failure can lead to formal discipline of the pharmacist or pharmacy. DPH explains that VA facilities report federally controlled II–V only, so a VA gabapentin fill will not appear on the patient report.",
+      "detail": "For hospital inpatients the regulation excludes dispensing under a medication order. For a nonresident license under §39J demonstrate ability to comply before approval. No §24A waiver is available and noncompliance can lead to revocation. A nonresident pharmacy dispensing no II–V or gabapentin to persons in Massachusetts need not submit a reporting waiver. That is a different factual situation from covered dispensing with a transmission problem.",
+      "memory": "Gabapentin is specifically designated. The entire VI schedule is not swept in.",
+      "citation": "MGL c.112 §39J(e) · 105 CMR 700.012(A) · 247 CMR 20.04 · DPH reporting guidance",
+      "refs": [
+        252,
+        465,
+        496,
+        504,
+        506,
+        2233
+      ],
+      "cards": [],
+      "items": "20-a:16",
+      "recall": [
+        [
+          "RT-V11-PMP-REACH",
+          "Does a VA gabapentin fill necessarily appear in a Massachusetts patient report?",
+          "No. DPH describes a federal reporting limitation for VA facilities."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-clock",
+      "title": "Keep the reporting clocks attached to their sources",
+      "intro": "Section 24A(c) says at least once every 24 hours. Under 105 CMR 700.012(A)(5) send data since the previous transmission or report, unless DPH specifies otherwise, by the end of the next business day via an approved encrypted device or approved electronic transmission method. DPH operational guidance describes Clearinghouse submission within 24 hours or the next business day following the latest transmission.",
+      "detail": "For a Friday submission, do not assume the statutory clock automatically pauses over a weekend. Plan around the 24-hour statutory minimum and confirm any variance with DPH. An eligible pharmacy unable to transmit electronically needs Commissioner waiver for an alternative and must supply all required data. A separate provision allows the Commissioner to modify or waive specified customer reporting requirements.",
+      "memory": "Name the authority in the question. The statutory and guidance wording differ.",
+      "citation": "MGL c.94C §24A(c) · 105 CMR 700.012(A)(4)–(6) · DPH reporting guidance",
+      "refs": [
+        467
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-CLOCK",
+          "Does a network outage itself authorize another format?",
+          "No. The pharmacy needs an applicable waiver."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-customer",
+      "title": "Separate the identifier from a profile lookup",
+      "intro": "For II–V and designated additional drugs request the customer identifier at dispensing. The hardship route requires reason to believe failure to dispense would cause serious hardship to the end user or agent. Document why.",
+      "detail": "On paper the end user or agent prints name and address on the back and signs. For an electronic prescription obtain an electronic signature. Provide the fields DPH requires. A customer without identification does not automatically qualify.",
+      "memory": "Hardship, documentation, customer action and required reporting all matter.",
+      "citation": "105 CMR 700.012(A)(3) · MGL c.94C §24A(c)",
+      "refs": [
+        434
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-CUSTOMER",
+          "Can the pharmacy skip documentation because the patient signed?",
+          "No. Document the reason for the serious hardship exception."
+        ]
+      ]
+    },
+    {
+      "anchor": "naloxone-data",
+      "title": "Count naloxone doses separately",
+      "intro": "DPH and Board Policy 2024-01 prefer daily PMP submission instead of the annual report for covered naloxone dispensing. These data support public health reporting. No patient ID is required and the submission does not appear in the patient’s PMP profile.",
+      "detail": "If not using PMP, email naloxonestandingorders@mass.gov by January 15 for the previous calendar year. Include pharmacy name and ZIP code, total doses dispensed and doses paid for by insurance. For ten two-dose packages with six covered by insurance report 20 and 12. Optional event details are dose count, dispensing date, recipient’s residential ZIP and insurance payment status.",
+      "memory": "Annual totals count doses. Pharmacy ZIP is required and residence ZIP is optional event detail.",
+      "citation": "Board Policy 2024-01 II · DPH reporting guidance",
+      "refs": [
+        505,
+        2173,
+        2174,
+        2175,
+        2234
+      ],
+      "cards": [],
+      "items": "06:17,18,19",
+      "recall": [
+        [
+          "RT-V11-NALOXONE-DATA",
+          "Does three two-dose packages mean three reportable doses?",
+          "No. Count six doses."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-credentials",
+      "title": "Separate enrollment, login and use",
+      "intro": "A controlled substance prescriber obtaining or renewing §7 registration automatically enrolls under §7A with unique credentials. This includes physician assistants, nurse anesthetists and registered nurses authorized for advanced practice. Veterinarians are excluded from this enrollment rule. Pharmacists dispensing reportable medications must register and maintain MassPAT login information. The statute also requires PMP training through pharmacist continuing education.",
+      "detail": "For the statutory pre-issuance question §24A(c) expressly identifies each Schedule II or III narcotic prescription and each benzodiazepine prescription, subject to exceptions. The regulation uses opioid wording for II and III and includes designated IV or V drugs. The DPH benzodiazepine notice identifies benzodiazepines as the IV or V designation and expects a check each time. Do not extend a pharmacy reporting list to every prescriber lookup.",
+      "memory": "Automatic enrollment does not perform an individual query.",
+      "citation": "MGL c.94C §§7A, 24A(c) · 105 CMR 700.012(F)–(G) · 247 CMR 9.15(1) · DPH notice",
+      "refs": [
+        325,
+        971,
+        435,
+        436
+      ],
+      "cards": [],
+      "items": "15-16:1,7",
+      "recall": [
+        [
+          "RT-V11-PMP-CREDENTIALS",
+          "A returning patient receives another benzodiazepine prescription. Is first use the only trigger?",
+          "No. Check each time unless an exception applies."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-exceptions",
+      "title": "Test a prescriber’s exception",
+      "intro": "Exceptions include hospice care, emergency care when the prescriber judges checking likely to harm the patient, inability reasonably to use the system such as a temporary power or technical failure, an actual waiver and additional DPH guidance exceptions. A busy emergency department by itself does not establish likely harm.",
+      "detail": "DPH may grant temporary relief on application. Address compliance history and applicable hardship from disaster or other uncontrollable emergency, technology limitations beyond reasonable control or temporary controllable technology limitations to be corrected within six months. The printed exception cross-reference points to (I). The waiver procedure is in (H), as the DPH notice indicates. Subsection (I) concerns delegates.",
+      "memory": "A prescriber waiver is separate from a pharmacy transmission waiver.",
+      "citation": "105 CMR 700.012(G)–(I) · DPH benzodiazepine notice",
+      "refs": [
+        435
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-EXCEPTIONS",
+          "Is every emergency encounter exempt?",
+          "No. The emergency exception requires the prescriber’s judgment that a query is likely to cause harm."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-delegates",
+      "title": "Create a sub-account instead of sharing credentials",
+      "intro": "A participant has authority to prescribe or dispense and DPH permission to use the PMP. A delegate is an authorized support worker or colleague accessing it for the participant. Anyone eligible for a primary account cannot be a delegate. Request sub-accounts through DPH and provide written workplace policies on data management and security on request.",
+      "detail": "Attest to enforcing the user terms, monitoring use and taking reasonable steps to ensure competence. Tell DPH within one business day when a delegate violates terms or loses authority. The primary holder remains responsible for all delegate use and risks licensing referral.",
+      "memory": "A colleague who could have a primary account cannot take the delegate shortcut.",
+      "citation": "105 CMR 700.001, .012(I)",
+      "refs": [
+        2086,
+        471,
+        472
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-DELEGATES",
+          "When an assistant changes roles and loses authorization, what starts?",
+          "Notify DPH within one business day."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-security",
+      "title": "Protect each query and investigate misuse",
+      "intro": "PMP records are confidential and outside public disclosure. Use only authorized purposes and attest to Commissioner terms. Identify the participant, authenticate access, protect confidentiality and preserve verifiable records of each request and transmission. Promptly report potential confidentiality violations or improper use to DPH. Suspension of a practitioner’s license or registration suspends access. Voiding or termination ends access.",
+      "detail": "For suspected misuse DPH may immediately restrict access and must contact the participant. If cleared, restore restricted access immediately. If confirmed, severity can lead to a warning, training, temporary suspension, board referral or action under §700.115. The participant may contest in writing and seek further review.",
+      "memory": "Prompt reporting of potential misuse is distinct from the one-business-day delegate duty.",
+      "citation": "105 CMR 700.012(C)–(F),(J)",
+      "refs": [
+        932,
+        933,
+        934,
+        935,
+        938,
+        939
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-SECURITY",
+          "Is an initial restriction permanent if investigation clears the participant?",
+          "No. Immediately reinstate restricted access."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-integrate",
+      "title": "Limit what the medical record retains",
+      "intro": "Secure medical record integrations must identify the participant behind the query. Limit clinical use to diagnosis, treatment or coordinating the practitioner’s patient care unless separately authorized. Under an appropriate data-use agreement keep summary data securely within the clinical note for the encounter. Do not store a separate copy under that arrangement.",
+      "detail": "Facility agreements may enable secure analysis, compilation or visualization for those care purposes under DPH safeguards. A separate federal limit applies to substance use disorder medication prescribed or dispensed by a Part 2 program. Even when state law requires reporting, the program or another lawful holder needs patient consent meeting 42 CFR 2.31 before disclosing protected records to the monitoring program.",
+      "memory": "A secure interface alone neither authorizes a purpose nor supplies patient consent.",
+      "citation": "MGL c.94C §24A(g),(m) · 105 CMR 700.012(E) · 42 CFR 2.36",
+      "refs": [
+        441,
+        936
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-INTEGRATE",
+          "Can a data-use agreement for summary notes justify a separate PMP archive?",
+          "No. Keep the summary within the associated encounter note."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-investigation",
+      "title": "Identify the office requesting records",
+      "intro": "Under §24A(f)(4), law enforcement or prosecutors working with the executive public safety office on covered enforcement need a bona fide specific controlled substance or additional drug investigation and a Chapter 276 probable cause warrant. US attorney or federal agency personnel proceed under that clause or federal law. For such a specific investigation the Massachusetts attorney general may use that warrant or a civil investigative demand. District attorneys ordinarily need the warrant.",
+      "detail": "For a qualifying provider investigation within Medicaid fraud control jurisdiction the attorney general’s Medicaid fraud control unit needs neither instrument under clause (7). For a bona fide investigation into cause and manner of a suspected overdose death, district attorney personnel can obtain only that person’s prescription information without the warrant. Executive health and human services personnel can request Medicaid recipient information for the specific drug investigation under clause (5).",
+      "memory": "The requesting office, purpose and subject must all match an exception.",
+      "citation": "MGL c.94C §24A(f)(4)–(8)",
+      "refs": [
+        439,
+        440
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-INVESTIGATION",
+          "Does the overdose death exception provide every household member’s history?",
+          "No. Only the suspected overdose decedent’s prescription information."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-public",
+      "title": "Distinguish public health use from public access",
+      "intro": "DPH may give de-identified data to public or private entities for statistical research or education. Contractors remain bound by confidentiality. The statute directs reciprocal sharing agreements with compatible state programs and study of expanding coverage to VI. That study does not designate every VI drug.",
+      "detail": "DPH sends an annual effectiveness report to legislative clerks and relevant committee chairs. After the specified chief medical examiner overdose death report or statutory report of examination or treatment for overdose injury, DPH reviews PMP data to decide whether notice to an appropriate authority is warranted. Reasonable cause of a legal or professional breach triggers notification and provision of needed investigative information.",
+      "memory": "An overdose report triggers review. It does not itself prove misconduct.",
+      "citation": "MGL c.94C §24A(a),(c)–(e),(h)–(l)",
+      "refs": [
+        442
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-PUBLIC",
+          "Does contracting out program functions remove confidentiality?",
+          "No. It binds contractors too."
+        ]
+      ]
+    },
+    {
+      "anchor": "pmp-percentile",
+      "title": "Interpret prescribing comparisons",
+      "intro": "Annually DPH measures mean (average) and median (middle value) quantity and volume of II and III opiate prescriptions within similar specialties or practice types. With licensing boards it determines each practitioner’s percentile, or position within that group. Exceeding either mean or median triggers notice of the ranking. Anyone in the group can request their own ranking.",
+      "detail": "Only the practitioner receives their confidential ranking from DPH or the relevant board. It is not public, is inadmissible in civil or criminal proceedings and cannot alone support a licensing board investigation. DPH and boards also make resources available on prescribing changes and alternative pain management.",
+      "memory": "Comparison is within peers. Exceeding either statistic triggers notice.",
+      "citation": "MGL c.94C §24B",
+      "refs": [
+        443,
+        444
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PMP-PERCENTILE",
+          "Above the median but below the mean. Is notice required?",
+          "Yes. Either measure suffices."
         ]
       ]
     }
@@ -112,6 +385,70 @@
           "D",
           "Open a professional discipline case",
           "A patient need not invoke the board investigation route."
+        ]
+      ]
+    },
+    {
+      "id": "V11-PMP-PRIMARY",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "pmp-delegates",
+      "rule": 471,
+      "family": "pmp-primary",
+      "stem": "A colleague qualifies for a primary MassPAT account but has not opened one. May a busy practitioner request a delegate account for this colleague?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Yes, until the primary account is opened",
+          "Eligibility itself matters."
+        ],
+        [
+          "B",
+          "No, eligibility for a primary account bars delegate status",
+          "A colleague must meet the delegate restrictions."
+        ],
+        [
+          "C",
+          "Yes, if both sign a local policy",
+          "Policies cannot override the eligibility rule."
+        ],
+        [
+          "D",
+          "No, because no colleague can ever be a delegate",
+          "Eligible authorized colleagues may qualify."
+        ]
+      ]
+    },
+    {
+      "id": "V11-PMP-DECEDENT",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "pmp-investigation",
+      "rule": 440,
+      "family": "pmp-decedent",
+      "stem": "A district attorney investigates the cause and manner of a suspected overdose death. Without a warrant, whose prescription information does the specific death exception cover?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "The decedent and all caregivers",
+          "Caregiving does not expand this exception."
+        ],
+        [
+          "B",
+          "All patients of the last prescriber",
+          "The request is limited to one person."
+        ],
+        [
+          "C",
+          "The suspected overdose decedent alone",
+          "The stated investigation and subject fit clause (8)."
+        ],
+        [
+          "D",
+          "No one until a warrant issues",
+          "The specific death investigation exception permits this limited request."
         ]
       ]
     }
