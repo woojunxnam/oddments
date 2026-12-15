@@ -1,6 +1,6 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
-from v11_drills import build_drills
+from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
 import hashlib
 import json
@@ -29,6 +29,7 @@ curriculum = load('docs/retake-v10/curriculum.json')
 chapters = curriculum['chapters']
 topics = load('docs/retake-v11/asset-crosswalk.json')['topics']
 unit = load('docs/retake-v11/units/C04.04.json')
+examples = worked_examples(load)
 rev = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
 sections = unit['sections']
 bank = load('site/retake/content.json')
@@ -57,7 +58,7 @@ for item in sections:
     if anchor in ('central-fill', 'institution'):
         extra = f' · <a href="{sources["FED-1306-24"]}">§1306.24</a> · <a href="{sources["FED-1306-14"]}">§1306.14</a>'
     body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
-<p>{e(item['intro'])}</p><p>{e(item['detail'])}</p>
+<p>{e(item['intro'])}</p><p>{e(item['detail'])}</p>{examples.get(('C04.04',anchor),'')}
 <a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>{extra}
 <a class="back" href="#quiz">Return to quiz</a></section>\n"""
     table += f'<tr><th scope="row"><a href="#{anchor}">{e(item["title"])}</a></th><td>{e(item["memory"])}</td></tr>\n'
@@ -73,7 +74,7 @@ for case in unit['cases']:
 <details><summary>Check your reasoning</summary><p>Proposed answer · {case['answer']}</p>
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
-operations = build_operations(chapters, cards, load, emit)
+operations = build_operations(chapters, cards, load, emit, examples)
 drills = build_drills(load, emit)
 
 
@@ -176,8 +177,10 @@ for chapter in chapters:
               for topic in topics.values() for i in topic['items']]
     n_cases = sum(i['kind'] == 'Case' for i in checks)
     n_variants = sum(i['kind'] == 'What changes?' for i in checks)
+    n_decisions = sum(i['kind'] == 'Practice decisions' for i in checks)
+    n_recall = sum(i['kind'] == 'Recall' for i in checks)
     control = (f'<div class="drill" data-drill="{cid}"><strong>Test yourself · {cid}</strong>'
-               f'<p>{n_cases} short cases · {n_variants} decision checks · {len(checks)-n_cases-n_variants} recall prompts · Unscored Study Preview</p>'
+               f'<p>{n_cases} short cases · {n_variants} decision checks · {n_decisions} practice decisions · {n_recall} recall prompts · Unscored Study Preview</p>'
                f'<a href="learn/{chapter["units"][0]["id"]}.html#quiz">Open first unit quiz</a></div>')
     practice += control
     toc += control

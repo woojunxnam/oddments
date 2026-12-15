@@ -105,6 +105,7 @@ function shuffle(list) {
 function mount(host, all) {
   const select = host.querySelector('select');
   const matching = () => {
+    if (host.hasAttribute('data-section-practice')) return all;
     const codes = (select?.value || host.dataset.drill).split(' ');
     return all.filter(r => codes.some(code => r.unit.startsWith(code)));
   };
@@ -197,6 +198,12 @@ function mount(host, all) {
   function choices() {
     const cases = rows.filter(x => x.kind === 'Case');
     tools.replaceChildren();
+    if (host.hasAttribute('data-section-practice')) {
+      tools.append(action('Practice this rule (' + rows.length + ')',
+        () => start(shuffle(rows.slice()))), revisit);
+      update();
+      return;
+    }
     const traps = rows.filter(x => x.kind === 'Find the trap');
     if (traps.length) tools.append(action('Find the trap (' + traps.length + ')', () => start(shuffle(traps))));
     for (const kind of ['Practice decisions','MA vs Federal','Numbers & deadlines']) {
@@ -267,6 +274,15 @@ async function install() {
     reader.querySelector('nav a[href="#memorize"]').closest('nav').after(launch);
     for (const [anchor, topic] of Object.entries(packet[id])) {
       const target = document.getElementById(anchor);
+      const inline = target?.querySelector('[data-section-practice]');
+      if (inline && inline.dataset.sectionPractice === anchor) {
+        const cases = all.filter(r => r.unit === id && r.anchor === anchor && r.kind === 'Practice decisions');
+        if (cases.length) {
+          inline.classList.add('drill');
+          mount(inline, cases);
+          inline.hidden = false;
+        }
+      }
       if (!target || !emphasize(target,topic.focus)) continue;
       const check = inlineCheck(topic);
       if (check) target.append(check);

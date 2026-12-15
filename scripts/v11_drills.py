@@ -1,10 +1,51 @@
 """Compile free-response rounds from author-reviewed sections, never held rules."""
 import csv
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 from v11_focus import select_focus
 from v11_boundaries import build_boundaries
+
+
+def worked_examples(load):
+    """Attach separately versioned teaching to the exact existing reader section."""
+    packet = load('docs/retake-v11/reviews/decisions-focus.json')
+    assert packet['scoring'] == packet['mock'] == 'EXCLUDED' and packet['examDate'] == 'HOLD'
+    examples = {}
+    for row in packet['lessons']:
+        key = row['unit'], row['anchor']
+        assert key not in examples
+        cases = [i for i in packet['items'] if (i['unit'], i['anchor']) == key]
+        assert sorted(int(i['requirementId'][-6:]) for i in cases) == sorted(row['refs'])
+        assert all(i['sourceHash'] == row['sourceHash'] for i in cases)
+        rows = ''.join(f'<tr><th scope="row">{escape(k)}</th><td>{escape(v)}</td></tr>'
+                       for k, v in row['rows'])
+        links = []
+        for title, url in row['sources'].items():
+            assert url.startswith(('https://www.mass.gov/', 'https://www.ecfr.gov/', 'https://malegislature.gov/'))
+            links.append(f'<a href="{escape(url)}">{escape(title)}</a>')
+        revision = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()[:16]
+        examples[key] = f'''<aside class="worked-decision" data-example="{revision}">
+<h3>{escape(row['heading'])}</h3><p><strong>{escape(row['principle'])}</strong></p>
+<p>{escape(row['example'])}</p><table aria-label="{escape(row['heading'])}"><tbody>{rows}</tbody></table>
+<details><summary>{escape(row['probe'])}</summary><p>{escape(row['response'])}</p></details>
+<small>Study Preview · {row["unit"]} · {packet["checked"]} · {" · ".join(links)}</small>
+<div data-section-practice="{escape(row['anchor'])}" hidden></div></aside>'''
+    facilities = load('docs/retake-v11/reviews/facility-examples.json')
+    assert facilities['mock'] == facilities['scoring'] == 'EXCLUDED'
+    for row in facilities['items']:
+        page, anchor = row['target'].split('#')
+        key = Path(page).stem, anchor
+        assert key not in examples
+        body = ''.join(f'<p>{escape(p)}</p>' for p in row['body'])
+        links = ' · '.join(f'<a href="{escape(url)}">{escape(label)}</a>'
+                           for label, url in row['sources'].items())
+        examples[key] = f'''<aside class="worked-decision" data-facility="{row["requirementId"]}">
+<h3>{escape(row["heading"])}</h3>{body}
+<details><summary>{escape(row["case"])}</summary><p>{escape(row["answer"])}</p></details>
+<small>Study Preview · {facilities["checked"]} · {links}</small></aside>'''
+    return examples
 
 
 def build_drills(load, emit):
@@ -71,7 +112,8 @@ def build_drills(load, emit):
     for item in proposals['items']:
         add(item['unit'], item['anchor'], item['id'], item['q'], item['a'], 'Case')
     for filename, kind in [('decision-traps.json', 'Find the trap'),
-                           ('decision-applications.json', 'Practice decisions')]:
+                           ('decision-applications.json', 'Practice decisions'),
+                           ('decisions-focus.json', 'Practice decisions')]:
         traps = load(root/'reviews'/filename)
         assert traps['mock'] == traps['scoring'] == 'EXCLUDED' and traps['status'] == 'AUDIT_PENDING'
         for case in traps['items']:

@@ -467,6 +467,21 @@ for uid in units:
                               scope=findings.get(rid, {}).get('scope', ''),
                               status=case['status'], scoring='EXCLUDED', mock='EXCLUDED'))
 dispositions = legal_dispositions(out, load, rules, findings)
+facility_examples = load(out/'reviews/facility-examples.json')
+assert facility_examples['status'] == 'STUDY_PREVIEW_ONLY'
+assert facility_examples['scoring'] == facility_examples['mock'] == 'EXCLUDED'
+assert facility_examples['examDate'] == 'HOLD'
+for case in facility_examples['items']:
+    key = case['requirementId']
+    row = dispositions[key]
+    assert row['currentLegalStatus'] == 'INDEPENDENT_KEEP' and row['evidenceEditor'] == 'KEEP'
+    proof = next(i for i in load(out/'reviews'/row['evidenceFile'])['items'] if i['id'] == key)
+    assert case['evidenceHash'] == hashlib.sha256(json.dumps(proof, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    assert set(case['sources'].values()) <= set(proof['sources'])
+    location = next(i for i in anchors if i['target'] == case['target'])
+    assert location['sha256'] == case['sourceHash']
+    if case['target'] not in notes_by_rule[key]:
+        notes_by_rule[key].append(case['target'])
 matrix = []
 for rid, rule in sorted(rules.items()):
     scope = findings.get(rid, {}).get('scope', '')

@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 
 
-def build_operations(chapters, cards, load, emit):
+def build_operations(chapters, cards, load, emit, examples):
     units = load('docs/retake-v11/units/C07.json')
     for path in sorted(Path('docs/retake-v11/units').glob('C??.??.json')):
         if path.stem != 'C04.04':
@@ -109,7 +109,7 @@ def build_operations(chapters, cards, load, emit):
         for part in unit['sections']:
             anchor, title = part['anchor'], escape(part['title'])
             lesson += f'''<section id="{anchor}" tabindex="-1"><h2>{title}</h2>
-<p>{escape(part['intro'])}</p><p>{escape(part['detail'])}</p>
+<p>{escape(part['intro'])}</p><p>{escape(part['detail'])}</p>{examples.get((uid,anchor),'')}
 <p class="cite">{escape(part['citation'])}</p></section>\n'''
             table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{escape(part["memory"])}</td></tr>\n'
             for key in part['cards']:

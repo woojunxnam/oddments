@@ -82,13 +82,16 @@ def verify():
                               lesson=item['target'],reading=[lesson['case'],lesson.get('table',[]),lesson['rule']]))
     matrix = {r['requirementId']:r for r in rows(root/'rule-matrix.csv')}
     screened = {r['requirementId'] for f in ['other-decisions.csv','mixed-120-evidence.csv'] for r in rows(reviews/f)}
-    for item in load(reviews/'decision-applications.json')['items']:
+    base = load(reviews/'decision-applications.json')['items']
+    focus = load(reviews/'decisions-focus.json')['items']
+    assert len(base) == 24 and len(focus) == 27
+    for item in base + focus:
         key = item['requirementId']
         assert key not in screened and key not in original
         assert matrix[key]['nextAction'] == 'CHECK_OTHER_BANKS' and rules[key]['legalStatus']=='SOURCE_CHECKED'
         assert not matrix[key]['speedRefs'] and not matrix[key]['originalRefs']
         assert drills['V11-APPLY-'+key]['q'] == item['q']
-    assert sum(i['kind']=='Practice decisions' for i in drills.values()) == 24
+    assert sum(i['kind']=='Practice decisions' for i in drills.values()) == len(base) + len(focus)
     if '--worksheet' not in sys.argv:
         audit = load(reviews/'independent-six.json')
         proof = load(root/'progress.json')['legalReview']['candidateAudit']
@@ -112,4 +115,4 @@ if __name__ == '__main__':
     if '--worksheet' in sys.argv:
         print(json.dumps(sheet, ensure_ascii=False, indent=2))
     else:
-        print('PASS 23 teaching comparisons, 10 held records, 6 isolated revisions and 24 practice links')
+        print('PASS 23 teaching comparisons, 10 held records, 6 isolated revisions and 51 practice links')

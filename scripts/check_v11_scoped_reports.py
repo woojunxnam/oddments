@@ -67,7 +67,7 @@ def main():
                  for i in section['items'] if i['kind'] == 'Practice decisions'}
     cases = read('reviews/decision-applications.json')
     assert cases['scoring'] == cases['mock'] == 'EXCLUDED'
-    assert len(cases['items']) == len(decisions) == 24
+    assert len(cases['items']) == 24 and len(decisions) == 51
     verify(reports['practice'], cases['items'][8:], sessions, instances, decisions)
 
 

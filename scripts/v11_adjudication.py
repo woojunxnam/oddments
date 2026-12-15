@@ -158,6 +158,65 @@ def adjudicate_revisions(results, rules, manifest, meta, review, proposals):
             row.setdefault(field, '')
 
 
+def recheck_evidence(results, rules, findings, manifest, packets, reports):
+    """Resolve an unchanged held proposition only against a documented new authority."""
+    prior = [*manifest['reviews'].values(), *manifest['amendments']]
+    sessions = {manifest['editor'], *(r['session'] for r in prior)}
+    instances = {manifest['editor'], *(r['instance'] for r in prior)}
+    seen = set()
+    assert reports.keys() == manifest['evidenceChecks'].keys()
+    for name, report in reports.items():
+        meta = manifest['evidenceChecks'][name]
+        assert meta['fork'] == 'none' and meta['auditor'] == 'GPT'
+        assert re.fullmatch(r'/root/[a-z0-9_]+', meta['session'])
+        assert meta['session'] not in sessions and meta['instance'] not in instances
+        assert meta['instance'] == report['auditor_instance'] and meta['instance']
+        sessions.add(meta['session'])
+        instances.add(meta['instance'])
+        assert digest(report) == meta['sha256'] and report['method'].strip()
+        assert re.fullmatch('[0-9a-f]{40}', report['base'])
+        assert date.fromisoformat(report['checked']) <= date.fromisoformat(manifest['checked'])
+        assert report['items'] and set(meta['decisions']) == {i['id'] for i in report['items']}
+        for vote in report['items']:
+            key = vote['id']
+            assert key not in seen
+            seen.add(key)
+            row = results[key]
+            assert row['reviewerVerdict'] == row['currentLegalStatus'] == 'HOLD'
+            assert not row['revisionHash'] and row['examDate'] == 'HOLD'
+            assert row['scoring'] == row['mock'] == 'EXCLUDED'
+            original = next(i for i in packets[row['review']]['items'] if i['id'] == key)
+            decision = meta['decisions'][key]
+            assert decision['originalHash'] == row['originalReviewHash'] == digest(original)
+            assert decision['findingHash'] == digest(findings[key])
+            assert decision['reviewHash'] == digest(vote)
+            assert vote['hash'] == row['ruleHash'] == digest(rules[key])
+            assert vote['verdict'] in ('KEEP', 'REVISE', 'HOLD')
+            assert vote['citation'].strip() and vote['reason'].strip() and vote['resolution'].strip()
+            # Preserve archival Secretary notices on unresolved rows only.
+            assert vote['sources'] and any(official(url) for url in vote['sources'])
+            for url in vote['sources']:
+                if not official(url):
+                    assert decision['decision'] == vote['verdict'] == 'HOLD'
+                    assert url.startswith('https://www.sec.state.ma.us/divisions/pubs-regs/')
+            assert bool(vote['remaining'].strip()) == (vote['verdict'] != 'KEEP')
+            assert set(vote['newEvidence']) <= set(vote['sources'])
+            assert decision['decision'] in ('KEEP', 'HOLD') and decision['reason'].strip()
+            row.update(evidenceFile=name, evidenceVerdict=vote['verdict'],
+                       evidenceEditor=decision['decision'])
+            if decision['decision'] == 'KEEP':
+                assert vote['verdict'] == 'KEEP' and vote['evidenceResolved'] is True
+                assert set(vote['newEvidence']) - set(original['sources']) - set(findings[key]['sources'].values())
+                assert decision['requiredSources'] and set(decision['requiredSources']) <= set(vote['sources'])
+                assert set(decision['requiredSources']).intersection(vote['newEvidence'])
+                row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='EXAM_DATE_RECHECK')
+            else:
+                row['nextStep'] = vote['remaining'] or decision['reason']
+    for row in results.values():
+        for field in ('evidenceFile', 'evidenceVerdict', 'evidenceEditor'):
+            row.setdefault(field, '')
+
+
 def legal_dispositions(root, load, rules, findings):
     reviews = root / 'reviews'
     manifest = load(reviews / 'hold-adjudication.json')
@@ -171,6 +230,8 @@ def legal_dispositions(root, load, rules, findings):
         adjudicate_revisions(results, rules, manifest, meta, packet,
                              {name: load(reviews / name) for name in meta['inputs']})
         votes.extend(packet['items'])
+    reports = {name: load(reviews / name) for name in manifest['evidenceChecks']}
+    recheck_evidence(results, rules, findings, manifest, packets, reports)
     counts = Counter(row['currentLegalStatus'] for row in results.values())
     tracker = load(root / 'progress.json')
     progress = tracker['currentCounts']
@@ -181,6 +242,9 @@ def legal_dispositions(root, load, rules, findings):
     assert progress['independentRuleKeeps'] == counts['INDEPENDENT_KEEP']
     assert progress['independentRulesReviewed'] == sum(bool(row['review']) for row in results.values())
     audit = tracker['legalReview']
+    assert audit['evidenceChecks'] == dict(
+        reports=len(reports), checked=sum(len(r['items']) for r in reports.values()),
+        cleared=sum(r['evidenceEditor'] == 'KEEP' for r in results.values()))
     assert audit['openIncludingRevisions'] == progress['legalHolds']
     assert audit['examDate'] == 'HOLD' and audit['formalHoldsCleared'] == 0
     assert tracker['evidenceCounts']['remainingFormalHolds'] == len(results)
