@@ -4738,7 +4738,12 @@
     "traps": "reviews/decision-traps.json",
     "numbers": "reviews/decision-numbers.json",
     "jurisdiction": "reviews/decision-jurisdiction.json",
-    "applications": "reviews/decision-applications.json"
+    "applications": "reviews/decision-applications.json",
+    "applicationReview": {
+      "source": "reviews/independent-practice-statutes.json",
+      "scope": "Legal checks of items 9–24 only. Neither an unkeyed psychometric review nor scoring permission.",
+      "formalAcceptance": 0
+    }
   },
   "studyPriorities": {
     "studyFirst": [
@@ -4769,8 +4774,8 @@
       "REVISE": 80
     },
     "currentRuleDecisions": {
-      "REVISE": 4,
-      "HOLD": 91,
+      "REVISE": 3,
+      "HOLD": 92,
       "INDEPENDENT_KEEP": 268
     },
     "openIncludingRevisions": 95,
@@ -4792,12 +4797,12 @@
     "heldRevisions": 82,
     "linkedCorrections": 1,
     "revisionReview": {
-      "reviews": 106,
+      "reviews": 109,
       "distinctPropositions": 83,
-      "independentInstances": 9,
+      "independentInstances": 10,
       "votes": {
-        "KEEP": 72,
-        "REVISE": 26,
+        "KEEP": 73,
+        "REVISE": 28,
         "HOLD": 8
       },
       "heldRevisionsCleared": 71,
@@ -4877,7 +4882,8 @@
         "HOLD": 7
       },
       "evidence": "reviews/exceptions-evidence.json",
-      "evidenceStatus": "HOLD"
+      "evidenceStatus": "HOLD",
+      "supplementalReport": "reviews/independent-blocked.json"
     },
     "effectiveDates": {
       "path": "reviews/effective-dates.json",
@@ -4896,18 +4902,62 @@
     },
     "administrationScope": {
       "path": "reviews/administration-scope.json",
-      "review": "PENDING",
-      "scoring": "EXCLUDED"
+      "review": "COMPLETE",
+      "scoring": "EXCLUDED",
+      "report": "reviews/independent-blocked.json"
     },
     "telemedicineFollowup": {
       "path": "reviews/telemedicine-followup.json",
       "candidates": 3,
-      "review": "PENDING",
+      "review": "COMPLETE",
       "scoring": "EXCLUDED",
       "status": "FUTURE_ONLY",
       "transition": "HOLD",
       "discrepancy": "Published text 2027, DEA timetable 2028 for 1307.42–43",
-      "check": "scripts/verify_v11_transition.py"
+      "check": "scripts/verify_v11_transition.py",
+      "votes": {
+        "KEEP": 1,
+        "REVISE": 2
+      }
+    },
+    "supplementalReports": {
+      "blocked": {
+        "source": "reviews/independent-blocked.json",
+        "auditor": "GPT",
+        "session": "/root/blocked_evidence",
+        "fork": "none",
+        "instance": "GPT-6c4f2b5f-9f1f-481b-81ec-4bd4dc303744",
+        "reportHash": "09679dede6adf1a1615e2440354fd9595e72b1a62b76027f0e36f9650bfb903e",
+        "votes": {
+          "HOLD": 8
+        },
+        "examDate": "HOLD",
+        "scoring": "EXCLUDED",
+        "mock": "EXCLUDED",
+        "formalAcceptance": 0
+      },
+      "practice": {
+        "source": "reviews/independent-practice-statutes.json",
+        "auditor": "GPT",
+        "session": "/root/practice_statutes",
+        "fork": "none",
+        "instance": "GPT-practice-statutes-f071ebe3-8913-4db4-82ac-4d8a3735b534",
+        "reportHash": "deab94189dc27fe4cda13361050aad804f84e52f974ee0f43ed1620c4edd1667",
+        "votes": {
+          "KEEP": 16
+        },
+        "examDate": "HOLD",
+        "scoring": "EXCLUDED",
+        "mock": "EXCLUDED",
+        "formalAcceptance": 0
+      }
+    },
+    "cmsTransition": {
+      "path": "reviews/cms-transition.json",
+      "candidates": 2,
+      "review": "PENDING",
+      "scoring": "EXCLUDED",
+      "status": "FUTURE_ONLY"
     }
   },
   "readerCorrections": {

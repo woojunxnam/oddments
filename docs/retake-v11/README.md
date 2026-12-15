@@ -1,5 +1,13 @@
 # MA MPJE V11 — Integrated Learn master plan
 
+## 2026-12-15 독립 법률 검토와 공개본
+
+[현행 검토 대장](legal-dispositions.csv)에서 `currentLegalStatus`를 확인한다. [진행 기록](progress.json)의 `currentCounts.legalHolds`에는 `HOLD`와 `REVISE`가 모두 들어간다. V10에서 가져온 363건의 원본 상태와 시험일 확인 전 정식 보류 수는 그대로 유지한다. 독립 검토자는 작성 대화를 상속하지 않은 GPT 세션이다. 별도 전문가 감수와 전체 단원 승인 여부는 이 수치로 판단할 수 없다.
+
+- `INDEPENDENT_KEEP`는 인용한 근거와 적용 범위에 한정한다. `revisionEditor`가 `KEEP`인 경우 [수정 자료](reviews/)에서 `revisionFile`의 같은 ID를 찾아 `proposedText`와 `boundary`를 함께 읽는다. 원문이 승인된 것으로 해석하지 않는다.
+- 미해결 항목의 다음 근거는 `nextStep`에 적었다. [재검토 기록](reviews/hold-adjudication.json)의 해시를 보존하고, 기존 결정을 바꾸려면 수정한 자료로 새 독립 검토를 받는다. [재현 방법](CODEX_HANDOFF.md)을 따른다.
+- [Practice](https://woojunxnam.github.io/oddments/#practice)의 비채점 판단 연습은 8개에서 24개로 늘었다. [C05.03](https://woojunxnam.github.io/oddments/learn/C05.03.html#supervision)과 [C06.03](https://woojunxnam.github.io/oddments/learn/C06.03.html#sites)은 해석이 갈리는 범위를 명시한다. 새 연습과 교재는 Study Preview로만 제공한다.
+
 ## 2026-12-15 교재 및 검토 자료
 
 [추가 학습 사례](../../site/study-boundaries.html)는 14개 단원의 19개 절과 연결된다. [23건의 원문 대조와 HOLD 10건](reviews/teaching-evidence.json)은 기존 21개 비교 항목과 2개 부분 설명의 판정을 유지한다. [새 연습 8개](reviews/decision-applications.json)는 Speed Run 및 기존 V11 자체 문항 연결이 없고 두 선별 검토 목록에 없는 판단을 연습한다. 전체 문제은행에서 유사 사례가 없다는 판정은 보류한다.
