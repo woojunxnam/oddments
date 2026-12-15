@@ -47,6 +47,35 @@ def check_lesson_reviews():
           'unlinked', len(remaining))
 
 
+def check_originals():
+    manifest = {r['questionId']: r for r in read('original-cases.csv')}
+    units = json.loads((root / 'units/C07.json').read_text(encoding='utf8'))
+    units.update({p.stem: json.loads(p.read_text(encoding='utf8'))
+                  for p in (root / 'units').glob('C??.??.json')})
+    pages = {p.stem: digest(p.read_text(encoding='utf8')) for p in Path('site/learn').glob('*.html')}
+    cases = {case['id']: case for u in units.values() for case in u['cases']}
+    assert cases.keys() == manifest.keys()
+    results = {}
+    for path in sorted((root / 'reviews').glob('original-current-*.csv')):
+        for row in read(path.relative_to(root)):
+            key = row['questionId']
+            item, case = manifest[key], cases[key]
+            assert key not in results and row['unit'] == item['unit'], key
+            assert item['scoring'] == item['mock'] == 'EXCLUDED'
+            assert item['status'] == 'AUDIT_PENDING'
+            assert row['siteSha256'] == pages[item['unit']], key
+            assert row['revision'] == item['revision'] == str(case['revision']), key
+            assert row['questionSha256'] == item['sha256'] == digest(
+                json.dumps(case, sort_keys=True, ensure_ascii=False)), key
+            assert row['expected'] == case['answer'] and row['reason'].strip(), key
+            assert row['verdict'] in ('ANSWERABLE', 'PARTIAL', 'MISSING')
+            if row['verdict'] == 'ANSWERABLE':
+                assert row['choice'] == row['expected'], key
+            results[key] = row['verdict']
+    assert results.keys() == manifest.keys(), manifest.keys() - results.keys()
+    print('Unscored drafts', collections.Counter(results.values()))
+
+
 def build():
     bank = json.loads(Path('site/retake/speed-run/catalog.json').read_text(encoding='utf8'))
     questions = {q['id']: (p['revision'], q) for p in bank['sets'] for q in p['questions']}
@@ -110,9 +139,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--check-baseline', action='store_true', help='Requires git history through bdb6cd5')
+    parser.add_argument('--check-originals', action='store_true')
     args = parser.parse_args()
     if args.check_baseline:
         check_lesson_reviews()
+    if args.check_originals:
+        check_originals()
     records = build()
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(records[0]), lineterminator='\n')
