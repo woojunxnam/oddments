@@ -32,6 +32,9 @@ rev = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
 sections = unit['sections']
 bank = load('site/retake/content.json')
 sources = {x['id']: x['url'] for x in bank['sources']}
+for key, href in unit.get('sources', {}).items():
+    assert key not in sources and href.startswith('https://')
+    sources[key] = href
 questions = {x['id']: x for x in bank['questions']}
 cards = {x['id']: x for x in load('site/retake/study-data.json')['cards']}
 routes = {}
@@ -48,6 +51,8 @@ for item in sections:
         assert card['status'] == 'study' and card['revision'] == item['cardRevision']
         deck.append([card['id'], card['revision'], anchor])
     extra = ''
+    for key, label in item.get('also', []):
+        extra += f' · <a href="{e(sources[key])}">{e(label)}</a>'
     if anchor in ('central-fill', 'institution'):
         extra = f' · <a href="{sources["FED-1306-24"]}">§1306.24</a> · <a href="{sources["FED-1306-14"]}">§1306.14</a>'
     body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
@@ -177,7 +182,7 @@ emit('site/' + url, f"""<!doctype html>
 <p id="practice-first"></p><div id="question-dots"></div><div id="question-host" aria-live="polite"></div>
 <p><a href="?scope=mixed#quiz">All eight boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
 <noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
-<section id="cases"><h2>Try three new situations</h2>
+<section id="cases"><h2>Try new situations</h2>
 <p>Unscored author drafts awaiting independent review. Choose before opening the explanation.</p>{cases}</section>
 <section id="sources"><h2>Check the scope</h2>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>

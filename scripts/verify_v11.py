@@ -135,7 +135,12 @@ def test(base):
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         p.check('#read-unit')
         p.click('a[href="#memorize"]')
-        expect(p.locator('tbody tr')).to_have_count(12)
+        expect(p.locator('tbody tr')).to_have_count(27)
+        targets = p.locator('tbody th a').evaluate_all('(links) => links.map(a => a.hash)')
+        assert len(set(targets)) == 27
+        for target in targets:
+            expect(p.locator(target + ' h2')).to_have_count(1)
+        expect(p.locator('#cases article')).to_have_count(7)
         p.click('a[href="#recall"]')
         p.click('#reveal')
         p.click('[data-rating="again"]')
@@ -238,7 +243,8 @@ def test(base):
         offline = browser.new_page(java_script_enabled=False)
         offline.goto(base + 'learn/C04.04.html')
         expect(offline.locator('#container')).to_be_visible()
-        expect(offline.locator('tbody tr')).to_have_count(12)
+        expect(offline.locator('tbody tr')).to_have_count(27)
+        expect(offline.locator('#insert-clock')).to_be_visible()
         blocked = browser.new_page()
         blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})")
         blocked.goto(base + 'learn/C04.04.html')
