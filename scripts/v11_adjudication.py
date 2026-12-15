@@ -67,10 +67,29 @@ def adjudicate(rules, findings, manifest, packets):
         output[key] = dict(requirementId=key, ownerUnit=rules[key]['ownerUnit'],
                            ruleHash=finding['sha256'], sourceStatus='HOLD',
                            review=filename, auditorInstance=instance, reviewerVerdict=vote,
+                           originalReviewHash=digest(item) if item else '',
                            editorDecision=editor.get(key, {}).get('decision', ''),
                            currentLegalStatus=status, nextStep=work, examDate='HOLD',
                            scoring='EXCLUDED', mock='EXCLUDED')
     return output
+
+
+def check_transfer_evidence(row, draft, item, review, name):
+    """Two original reviewers lacked a current federal edition. Require proof of that exact gap."""
+    parts = {'MA10-R-000837': '1301', 'MA10-R-000970': '1306'}
+    key = row['requirementId']
+    assert name == 'transfer-evidence.json' and key in parts
+    assert row['reviewerVerdict'] == row['currentLegalStatus'] == 'HOLD'
+    assert not row.get('revisionHash') and 'previousHash' not in draft
+    assert draft['previousReportHash'] == row['originalReviewHash']
+    url = 'https://www.ecfr.gov/current/title-21/chapter-II/part-' + parts[key]
+    assert draft['newEvidence'] == url and url in draft['sources']
+    assert draft['evidenceAsOf'] == '2026-12-11'
+    if item['verdict'] == 'KEEP':
+        assert item['evidenceResolved'] is True and url in item['sources']
+        assert any(source.startswith('https://www.mass.gov/') for source in item['sources'])
+        assert (date.fromisoformat(draft['evidenceAsOf']) <= date.fromisoformat(item['through'])
+                <= date.fromisoformat(review['checked']))
 
 
 def adjudicate_revisions(results, rules, manifest, meta, review, proposals):
@@ -115,12 +134,15 @@ def adjudicate_revisions(results, rules, manifest, meta, review, proposals):
             assert rules[key]['legalStatus'] == 'SOURCE_CHECKED'
             continue
         row = results[key]
-        assert row['reviewerVerdict'] == 'REVISE' and row['currentLegalStatus'] == 'REVISE'
-        if row.get('revisionHash'):
-            assert row['revisionVerdict'] == 'REVISE' and row['revisionHash'] == draft['previousHash']
-            assert row['revisionReviewHash'] == draft['previousReportHash']
+        if row['reviewerVerdict'] == 'HOLD':
+            check_transfer_evidence(row, draft, item, review, name)
         else:
-            assert 'previousHash' not in draft and 'previousReportHash' not in draft
+            assert row['reviewerVerdict'] == 'REVISE' and row['currentLegalStatus'] == 'REVISE'
+            if row.get('revisionHash'):
+                assert row['revisionVerdict'] == 'REVISE' and row['revisionHash'] == draft['previousHash']
+                assert row['revisionReviewHash'] == draft['previousReportHash']
+            else:
+                assert 'previousHash' not in draft and 'previousReportHash' not in draft
         row.update(revisionFile=name, revisionHash=item['hash'], revisionVerdict=item['verdict'],
                    revisionReviewHash=digest(item), revisionReviewer=meta['instance'],
                    revisionEditor=decisions.get(key, {}).get('decision', ''))

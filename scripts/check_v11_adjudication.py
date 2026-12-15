@@ -3,7 +3,34 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from v11_adjudication import adjudicate, adjudicate_revisions, digest
+from v11_adjudication import adjudicate, adjudicate_revisions, check_transfer_evidence, digest
+
+
+def test_evidence_limits(root, baseline):
+    name = 'transfer-evidence.json'
+    for draft in load(root/'reviews'/name)['items']:
+        row = baseline[draft['id']]
+        # Synthetic fixtures exercise the validator only. They are never adjudicated.
+        vote = dict(verdict='KEEP', through=draft['evidenceAsOf'], evidenceResolved=True,
+                    sources=draft['sources'])
+        checked = dict(checked='2026-12-15')
+        check_transfer_evidence(row, draft, vote, checked, name)
+        for r, d, v in [
+            (dict(requirementId='MA10-R-000646'), {}, {}),
+            (dict(revisionHash='prior'), {}, {}),
+            ({}, dict(previousReportHash='stale'), {}),
+            ({}, {}, dict(through='2025-12-31')),
+            ({}, {}, dict(through='2027-01-01')),
+            ({}, {}, dict(evidenceResolved=False)),
+            ({}, {}, dict(sources=[draft['newEvidence']])),
+            ({}, {}, dict(sources=[draft['sources'][0]])),
+        ]:
+            try:
+                check_transfer_evidence(row | r, draft | d, vote | v, checked, name)
+            except AssertionError:
+                continue
+            raise AssertionError((r, d, v))
+    print('PASS stale, incomplete or unrelated transfer evidence rejected.')
 
 
 def load(path):
@@ -19,6 +46,7 @@ def main():
     manifest = load(root/'reviews/hold-adjudication.json')
     packets = {name: load(root/'reviews'/name) for name in manifest['reviews']}
     baseline = adjudicate(rules, findings, manifest, packets)
+    test_evidence_limits(root, baseline)
     assert all(r['examDate'] == 'HOLD' and r['mock'] == r['scoring'] == 'EXCLUDED'
                for r in baseline.values())
     keep = next(k for k, row in baseline.items() if row['currentLegalStatus'] == 'INDEPENDENT_KEEP')
