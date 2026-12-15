@@ -68,3 +68,51 @@ for item in held['proposals']:
     digest = item.pop('proposalSha256')
     assert hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == digest
 print('PASS separate, unscored candidate revisions', len(held['proposals']))
+
+# These observations identify concrete decisions for duplicate screening.
+# They do not change the delivery, legal or independent review status of any item.
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+inventory = {(r['kind'], r['recordId']): r for r in rows(root/'inventory.csv')}
+canonical = {q['question_id']: q for q in read('site/generated/questions.json')['questions']}
+retake = {q['id']: q for q in read('site/retake/v3-content.json')['questions']}
+blocked = {q['question_id'] for q in read('site/verified-law/delivery-holds.json')['holds']}
+lessons = read(root/'units/C07.json')
+for path in (root/'units').glob('C??.??.json'):
+    lessons[path.stem] = read(path)
+notes = {f"learn/{unit}.html#{s['anchor']}": s
+         for unit, lesson in lessons.items() for s in lesson['sections']}
+other = rows(root/'reviews/other-decisions.csv')
+pairs = set()
+for row in other:
+    kind, qid, rid = row['bank'], row['questionId'], row['requirementId']
+    assert rid in matrix and (qid, rid) not in pairs and (qid, rid) not in seen
+    pairs.add((qid, rid))
+    assert row['finding'] == 'AUTHOR_PARTIAL_DECISION' and row['decision'].strip()
+    item = inventory[kind, qid]
+    assert kind in ('canonical', 'retake') and qid not in blocked
+    if kind == 'canonical':
+        question = read(item['path'])
+        assert question['lifecycle_status'] == 'RELEASED'
+        assert canonical[qid]['question_content_hash'] == row['revision']
+        assert all(canonical[qid][key] == val for key, val in question.items())
+    else:
+        question = retake[qid]
+    assert row['revision'] == item['revision']
+    assert fingerprint(question) == row['questionHash'] == item['sha256']
+    source = inventory['requirement', rid]
+    rule = next(r for r in read(source['path'])['requirements'] if r['requirementId'] == rid)
+    assert fingerprint(rule) == row['ruleHash'] == source['sha256']
+    assert row['target'] in current[rid]['noteTargets'].split('|')
+    section = notes[row['target']]
+    assert fingerprint(section) == row['noteHash']
+    assert int(rid.split('-')[-1]) in section['refs']
+additional = {rid for _, rid in pairs} - direct
+print('Other decision matches', Counter(r['bank'] for r in other),
+      'items', len({q for q, _ in pairs}), 'distinct requirements', len({r for _, r in pairs}),
+      'additional', len(additional))
+print('Without evidence from either screen or direct links',
+      sum(current[rid]['nextAction'] == 'CHECK_OTHER_BANKS'
+          for rid in set(matrix) - direct - additional))
