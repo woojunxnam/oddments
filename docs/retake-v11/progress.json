@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "C06.01 state and federal registration. Do not clear ARCOS or renewal conflicts.",
+  "next": "C07 operations and reporting. Hold ma247-9-11-12-14 because option D omits the conditional DEA requirement. Confirm wholesale calendar and telemedicine changes.",
   "history": [
     {
       "date": "2026-12-14",
@@ -2388,6 +2388,44 @@
         "site/index.html",
         "site/learn/C06.04.html"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "baseline": "56b816f2db52fa4aace288b4963c3fc7fea4d126",
+      "sha": "f92030b996657625defd3a3f4f913bb611082779",
+      "action": "Integrate Massachusetts and federal registration decisions and isolate conflicting deadlines",
+      "counts": {
+        "links": 1553,
+        "speed": 653,
+        "originals": 211,
+        "answerable": 846,
+        "scoped": 124
+      },
+      "checks": {
+        "local": "PASS",
+        "browser": "PASS",
+        "independent": "PENDING"
+      },
+      "blockers": "Independent review, unverified coverage, January exam date and outstanding conflicts",
+      "next": "C07 operations and reporting. Hold ma247-9-11-12-14 because option D omits the conditional DEA requirement. Confirm wholesale calendar and telemedicine changes.",
+      "evidence": "docs/retake-v11/reviews/",
+      "paths": [
+        "docs/retake-v11/delivery.csv",
+        "docs/retake-v11/draft-neighbors.csv",
+        "docs/retake-v11/hold-review.json",
+        "docs/retake-v11/lesson-map.csv",
+        "docs/retake-v11/original-cases.csv",
+        "docs/retake-v11/reviews/C06-gap-resolution.csv",
+        "docs/retake-v11/reviews/C06.01-source-checks.json",
+        "docs/retake-v11/reviews/blind-C06-registration.csv",
+        "docs/retake-v11/reviews/original-current-6789.csv",
+        "docs/retake-v11/rule-matrix.csv",
+        "docs/retake-v11/solvability.csv",
+        "docs/retake-v11/units/C06.01.json",
+        "scripts/verify_v11.py",
+        "site/index.html",
+        "site/learn/C06.01.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -2416,45 +2454,45 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 653,
-    "newUnscored": 209,
+    "newUnscored": 211,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
     "sourceKeysRetrieved": 38,
-    "authorScopedHoldFindings": 114,
-    "remainingAuthorHolds": 249,
+    "authorScopedHoldFindings": 124,
+    "remainingAuthorHolds": 239,
     "publicReadersVerified": 60,
     "legacySetsRemaining": 0,
     "legacyNotesAnswerable": 513,
     "legacyNotesPartial": 209,
     "legacyNotesMissing": 358,
     "operationsHeld": 200,
-    "newRecall": 354,
+    "newRecall": 386,
     "unitsWithOriginalCases": 60,
-    "lessonSections": 563,
+    "lessonSections": 596,
     "unmappedSections": 8,
-    "sourceCheckedWithoutLessonLink": 581,
-    "linkedWithoutSpeedOrDraft": 778,
-    "sourceCheckedWithLessonLink": 1434,
+    "sourceCheckedWithoutLessonLink": 462,
+    "linkedWithoutSpeedOrDraft": 895,
+    "sourceCheckedWithLessonLink": 1553,
     "revisedUnscored": 8,
-    "lexicalComparisonRows": 1881,
-    "readerChecks": 2963,
+    "lexicalComparisonRows": 1899,
+    "readerChecks": 2997,
     "integratedLegacyRecall": 138,
     "integratedSpeed": 653,
     "unlinkedSpeed": 427,
-    "integratedUnscored": 862,
+    "integratedUnscored": 864,
     "teachingComplete": 0,
-    "baselineGapReviewed": 872,
-    "noteOnlyAnswerable": 840,
+    "baselineGapReviewed": 991,
+    "noteOnlyAnswerable": 846,
     "noteOnlyPartial": 34,
-    "noteOnlyMissing": 206,
+    "noteOnlyMissing": 200,
     "notInReaderDispositioned": 427,
-    "comparisonOnly": 14,
-    "originalNoteOnlySupported": 209,
-    "baselineGapAuthorLinked": 858,
-    "legacyGapNowAnswerable": 420,
+    "comparisonOnly": 15,
+    "originalNoteOnlySupported": 211,
+    "baselineGapAuthorLinked": 976,
+    "legacyGapNowAnswerable": 423,
     "integratedNoteSupported": 653,
-    "candidateOnlySupported": 187
+    "candidateOnlySupported": 193
   },
   "exam": {
     "month": "2027-01",
@@ -2720,8 +2758,10 @@
     {
       "sha": "510205de413013fae533beb8c03b9cb5774f024a",
       "run": 49450353631,
-      "public": "PENDING",
-      "ci": "IN_PROGRESS"
+      "public": "PASS 60 public readers, assets, navigation, recall, quizzes and 203 draft IDs, mixed and targeted practice, history and review reload",
+      "ci": "IN_PROGRESS",
+      "integratedSpeed": 625,
+      "newUnscored": 203
     },
     {
       "sha": "d2dcb95fc001ee2b2e985a17123b869e1d361fa2",
@@ -2732,14 +2772,20 @@
     {
       "sha": "a5101e1b4deac46ea9748fec5fa24d66b4c47f39",
       "run": 49451355241,
+      "public": "SUPERSEDED",
+      "ci": "CANCELLED"
+    },
+    {
+      "sha": "56b816f2db52fa4aace288b4963c3fc7fea4d126",
+      "run": 49452208638,
       "public": "PENDING",
       "ci": "PENDING"
     }
   ],
   "currentRelease": {
-    "site": "d250feefdc946a45baeb5243747e437c37431b23",
+    "site": "f92030b996657625defd3a3f4f913bb611082779",
     "public": "PENDING",
-    "lastVerifiedPublic": "9ad99d164a56b4cb67ed0361e26a0ffd1797c47b"
+    "lastVerifiedPublic": "510205de413013fae533beb8c03b9cb5774f024a"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -2760,14 +2806,14 @@
   },
   "evidenceCounts": {
     "before": {
-      "MISSING": 739,
-      "PARTIAL": 89,
+      "MISSING": 849,
+      "PARTIAL": 98,
       "DUPLICATED": 22,
       "EXPLAINED": 22
     },
     "after": {
-      "AUTHOR_LINKED": 858,
-      "COMPARISON_ONLY": 14
+      "AUTHOR_LINKED": 976,
+      "COMPARISON_ONLY": 15
     },
     "priorLinkedUnauditedInThisPass": 562,
     "originals": "Evidence recheck only. Never counted as scored or mock accepted."
