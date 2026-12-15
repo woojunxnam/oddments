@@ -1,6 +1,6 @@
 {
   "intro": "Read a prescription in layers. Confirm the legal format, identify the people and product, and check whether this specific order needs extra information.",
-  "limits": "Selected Massachusetts and federal fields only. EPCS software controls, detailed exceptions, failover and profession-specific authority require additional checks.",
+  "limits": "Compare state restrictions to each federal route. Verify live exceptions, technology standards, authority and amendments. Oral follow-up timing remains under review.",
   "sources": {
     "105 CMR 721": "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download",
     "21 CFR §1306.05": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.05",
@@ -8,7 +8,12 @@
     "MGL c.94C §22": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section22",
     "MGL c.94C §23": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23",
     "105 CMR 700": "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
-    "247 CMR 9": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+    "247 CMR 9": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+    "21 CFR 1311": "https://www.ecfr.gov/on/2026-12-10/title-21/part-1311",
+    "21 CFR 1306.08": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.08",
+    "21 CFR 1300.03": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1300.03",
+    "21 CFR 1300.01": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1300.01",
+    "21 CFR 1306.21": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.21"
   },
   "sections": [
     {
@@ -261,6 +266,116 @@
           "No. These provisions concern different actors and tasks."
         ]
       ]
+    },
+    {
+      "anchor": "epcs-type",
+      "title": "Classify the federal prescription by how it travels",
+      "intro": "An order dispensed for immediate administration to the ultimate user is outside the federal prescription definition. For a prescription, ask how it reaches the pharmacy. An electronic prescription is created electronically and transmitted as a data file. A computer-generated document printed or faxed with a manual signature remains paper for this classification.",
+      "detail": "For Schedule III–V prescription drugs federal law accepts signed paper, a fax of signed paper sent by the practitioner or agent, a compliant electronic prescription or an individual practitioner’s oral prescription promptly reduced to writing by the pharmacist with §1306.05 information except signature. Check Massachusetts restrictions separately. Preserve required annotations in the electronic record. A change to required §1306.05 content in transit invalidates the order. Do not dispense it.",
+      "memory": "Computer origin alone cannot classify the order. Check administration, transmission and content integrity.",
+      "citation": "21 CFR 1300.01, 1300.03, 1306.08(c)–(d), 1306.21(a)",
+      "refs": [
+        1127,
+        1345,
+        1348,
+        1524
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EPCS-TYPE",
+          "Does faxing a signed computer printout create an electronic controlled prescription?",
+          "No. It remains a paper prescription under the federal definition."
+        ]
+      ]
+    },
+    {
+      "anchor": "epcs-systems",
+      "title": "Check the application at both ends",
+      "intro": "Electronic prescribing of controlled substances (EPCS) for federal Schedules II–V requires an authorized registered or exempt practitioner, compliant prescribing software and an otherwise lawful prescription. A registered pharmacy must use a compliant receiving application. Ordinary validity duties remain with both parties.",
+      "detail": "Before signing for the first time confirm an audit or certification supports accurate, consistent recording, storage and transmission of required prescription fields, signing indication or digital signature and refills. Avoid affected orders if additional required data cannot be handled. Stop signing if required functions appear defective or disabled. On noncompliance notice stop issuance, terminate signing access through designated personnel for installed individual systems or institutions, and await renewed compliance notice and all relevant updates.",
+      "memory": "Authority + compliant applications + lawful order. Never sign through a disabled required function.",
+      "citation": "21 CFR 1311.100, 1311.102(d)–(i)",
+      "refs": [
+        1407,
+        1410
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EPCS-SYSTEMS",
+          "Can a practice resume after installing a patch without a required compliance restoration notice?",
+          "No. Confirm both restoration notice and installation of relevant updates."
+        ]
+      ]
+    },
+    {
+      "anchor": "epcs-factors",
+      "title": "Identify two different factor types",
+      "intro": "Authentication verifies who is acting. A digital signature uses a certificate-linked private key to protect a digest of the signed data so the signer and later changes can be checked. To sign, use two distinct categories. Choose knowledge such as a password, a biometric such as a fingerprint, or possession of a separate physical token.",
+      "detail": "A password plus another knowledge answer is still one category. A hard token must be separate from the accessed computer and meet at least FIPS 140-2 Security Level 1 for the specified module or one-time password device. A biometric subsystem must meet §1311.116 including a false match rate at or below 0.001, meaning 0.1%.",
+      "memory": "Knowledge, biometric, possession. Count categories and check device standards.",
+      "citation": "21 CFR 1300.03, 1311.115 and 1311.116(b)",
+      "refs": [
+        1349,
+        1412,
+        1413
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EPCS-FACTORS",
+          "Do a password and secret question meet the two-category test?",
+          "No. Both are knowledge factors."
+        ]
+      ]
+    },
+    {
+      "anchor": "epcs-alert",
+      "title": "Choose the notification recipients",
+      "intro": "The practitioner keeps sole control of the token, password and biometric information. Never let an assistant complete authentication. A security failure can jeopardize registration. On discovery of loss, theft or compromise, notify designated access-control personnel within one business day. Failure to notify can expose the practitioner to responsibility for subsequent credential use.",
+      "detail": "If prescriptions under the practitioner’s DEA registration were never signed by that practitioner or differ from what was signed, notify both the designated personnel and DEA within one business day of discovery. For a delivery failure, any permitted paper or oral replacement identifies the original destination pharmacy and failed electronic transmission. Check separate printout details in C03.04.",
+      "memory": "Compromised credential → access personnel. Unauthorized or inconsistent prescription → access personnel and DEA.",
+      "citation": "21 CFR 1311.102(a)–(c), (j)",
+      "refs": [
+        1408,
+        1409,
+        1411
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EPCS-ALERT",
+          "A practitioner finds a prescription under their DEA registration they never signed. Who receives notice under paragraph (j)?",
+          "Notify access-control personnel and DEA within one business day of discovery."
+        ]
+      ]
+    },
+    {
+      "anchor": "epcs-sign",
+      "title": "Follow the signature from data entry to archive",
+      "intro": "An agent may enter data at the practitioner’s direction. Select the appropriate DEA number if there are several. If state law requires a supervisor’s name and DEA number, distinguish supervisor from writer. The prescribing registrant reviews and marks each ready prescription for a single patient. Only that prescriber signs.",
+      "detail": "Keep prescription data and the legal signing notice visible while completing two-factor authentication. The notice explains that completion signs and authorizes transmission by the named practitioner. The system then digitally signs and archives required information. With a personal digital certificate use two factors to access the private key, sign at least all Part 1306 data and archive electronically. If transmitting without that digital signature, check certificate revocation and block an invalid certificate.",
+      "memory": "Agent may prepare. Prescriber reviews, marks ready and authenticates. System preserves the signed data.",
+      "citation": "21 CFR 1311.135, .140, .145",
+      "refs": [
+        1414,
+        1415,
+        1416
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-EPCS-SIGN",
+          "Can a single readiness list combine prescriptions from two patients?",
+          "No. The list for signing is limited to one patient."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -421,6 +536,70 @@
           "D",
           "A 90-day legislative filing by the facility",
           "That report concerns rulemaking by the Commissioner."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EPCS-INCIDENT",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "epcs-alert",
+      "rule": 1411,
+      "family": "incident",
+      "stem": "A practitioner finds a prescription under her DEA registration that differs from what she signed. What does §1311.102(j) require?",
+      "answer": "B",
+      "choices": [
+        [
+          "A",
+          "Contact only the vendor",
+          "The vendor alone cannot satisfy paragraph (j)."
+        ],
+        [
+          "B",
+          "Notify designated access personnel and DEA within one business day of discovery",
+          "Both recipients are required."
+        ],
+        [
+          "C",
+          "Report only at renewal",
+          "The deadline runs from discovery."
+        ],
+        [
+          "D",
+          "Notify the patient instead of DEA",
+          "The regulation specifies DEA as well."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EPCS-FACTORS",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "epcs-factors",
+      "rule": 1412,
+      "family": "factors",
+      "stem": "Which pair represents two different EPCS factor categories assuming compliant technology?",
+      "answer": "D",
+      "choices": [
+        [
+          "A",
+          "Two passwords",
+          "Both use knowledge."
+        ],
+        [
+          "B",
+          "Fingerprint and iris scan",
+          "Both are biometric."
+        ],
+        [
+          "C",
+          "Password and secret answer",
+          "Both use knowledge."
+        ],
+        [
+          "D",
+          "Password and a separate compliant hard token",
+          "These combine knowledge and possession."
         ]
       ]
     }

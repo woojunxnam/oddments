@@ -11,7 +11,12 @@
     "DCP 21-10-111": "https://www.mass.gov/circular-letter/circular-letter-dcp-21-10-111-out-of-state-schedule-ii-prescriptions-and-supervised-prescribing",
     "21 CFR 1300.04": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1300.04",
     "21 CFR 1306.09": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.09",
-    "21 CFR 1301.26": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1301.26"
+    "21 CFR 1301.26": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1301.26",
+    "21 CFR 1311": "https://www.ecfr.gov/on/2026-12-10/title-21/part-1311",
+    "21 CFR 1306.08": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.08",
+    "21 CFR 1300.03": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1300.03",
+    "21 CFR 1300.01": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1300.01",
+    "21 CFR 1306.21": "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.21"
   },
   "sections": [
     {
@@ -260,6 +265,111 @@
           "No. Count covered dosage units across products."
         ]
       ]
+    },
+    {
+      "anchor": "identity-proof",
+      "title": "Establish identity before issuing credentials",
+      "intro": "For individual credentialing submit the required identity proof to an approved provider. The rule names a GSA-approved credential service provider at assurance level 3 or higher under incorporated NIST SP 800-63-1, or for digital certificates a Federal Bridge cross-certified authority at basic assurance or higher.",
+      "detail": "Deliver the credential through two channels such as mail and telephone. If using a biometric or enabling an existing hard token, send two pieces of generation or activation information through two channels. Delivery channels and the categories of factors later used to sign are distinct tests.",
+      "memory": "Verify provider, identity evidence and separate delivery channels.",
+      "citation": "21 CFR 1311.105",
+      "refs": [
+        2016,
+        2017
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-IDENTITY-PROOF",
+          "Does sending two activation messages to one email account establish two delivery channels?",
+          "No. Use two distinct channels."
+        ]
+      ]
+    },
+    {
+      "anchor": "credential-office",
+      "title": "Separate hospital identity checks from issuance",
+      "intro": "If a registered institution chooses internal proofing for an eligible registrant or exempt practitioner, the privileges office checks federal or state photo ID against the person, current state practice and applicable controlled prescribing authority in good standing and either valid DEA status or institutional prescribing privileges under its number.",
+      "detail": "For VA employees confirm appointment under 38 USC 7401–7408. For qualifying §8153 contractors prescribing there, verify appointment eligibility and use of facility registration. Authorize a separate internal entity or qualifying outside service or certification authority to issue credentials. Meet outside trusted-agent requirements where applicable and maintain diversion controls. Failure can trigger remedial action.",
+      "memory": "Privileges office verifies. A separate entity issues. Check VA status where relevant.",
+      "citation": "21 CFR 1311.110(a)–(d)",
+      "refs": [
+        2018,
+        2019,
+        2020
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-CREDENTIAL-OFFICE",
+          "May the identity-proofing office simply issue its own credentials under this route?",
+          "No. Authorize a separate internal entity or qualifying external issuer."
+        ]
+      ]
+    },
+    {
+      "anchor": "permissions",
+      "title": "Set institutional signing permissions",
+      "intro": "Link a registrant by name to at least one DEA number or the exempt institutional prescriber to the institution’s number plus unique internal code. Limit readiness, signing and permission administration by user or role. A registrant role requires the linked number. Changes require two people. Outside an institution an authorized signing practitioner approves entries.",
+      "detail": "Within an institution the proofing entity prepares the authorized list and two people approve it. A separate entity uses at least two authorized individuals or a role staffed by at least two. One authenticates and enters permission data. A second authenticates and executes it. Keep records of individuals or roles for proofing, entry and execution.",
+      "memory": "List approval and permission execution are separate controls.",
+      "citation": "21 CFR 1311.120(b)(1)–(4), .130(a)–(c)",
+      "refs": [
+        2022,
+        2029
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-PERMISSIONS",
+          "Two people approve a hospital list. Can one person then enter and execute all permissions?",
+          "No. The separate entity uses a second authenticated person for execution."
+        ]
+      ]
+    },
+    {
+      "anchor": "revoke-access",
+      "title": "Remove signing authority promptly",
+      "intro": "Revoke both readiness and signing privileges on discovery of a lost, stolen or compromised factor. Terminate immediately upon practitioner notification. The practitioner’s own reporting period does not give the institution extra time after notice.",
+      "detail": "Also revoke on the discovery date for an expired unrenewed, terminated, revoked or suspended applicable institutional or individual DEA registration, or when authority to use the application ends. A departing practitioner can lose application privileges even with an active license.",
+      "memory": "Remove both permissions. Distinguish discovery date from credential reporting deadlines.",
+      "citation": "21 CFR 1311.130(d)",
+      "refs": [
+        2030
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-REVOKE-ACCESS",
+          "Does an active personal DEA registration preserve application access after institutional authorization ends?",
+          "No. Revoke readiness and signing access when loss of authorization is discovered."
+        ]
+      ]
+    },
+    {
+      "anchor": "ready-screen",
+      "title": "Inspect the final review screen",
+      "intro": "Keep application time within five minutes of the official NIST reference. Display issuance date, full patient name, drug, strength, form, quantity, directions, applicable III–V refill count, earliest fill date when required for multiple Schedule II orders, prescriber name, address and DEA number and the legal signature notice.",
+      "detail": "Require a ready indication for each order. If DEA elements change, require another review and readiness decision. Do not sign or transmit an unmarked order. With data and notice still displayed, only the identified prescriber who marked it ready may authenticate with two factors to sign.",
+      "memory": "Clock, required display, individual readiness and matching signer. A change restarts review.",
+      "citation": "21 CFR 1311.120(b)(8)–(12)",
+      "refs": [
+        2023,
+        2024
+      ],
+      "cards": [],
+      "items": "",
+      "recall": [
+        [
+          "RT-V11-READY-SCREEN",
+          "The quantity changes after the order is marked ready. Can it go straight to signing?",
+          "No. Require a new review and readiness indication."
+        ]
+      ]
     }
   ],
   "cases": [
@@ -420,6 +530,70 @@
           "D",
           "56 exceeds the combined ceiling",
           "The exception permits at most 50 such units."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EPCS-EXECUTE",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "permissions",
+      "rule": 2029,
+      "family": "execute",
+      "stem": "A hospital has approved its EPCS prescriber list. One authorized employee authenticates and enters the permissions. What completes the access step?",
+      "answer": "A",
+      "choices": [
+        [
+          "A",
+          "A second individual authenticates and executes the controls",
+          "Entry and execution require two people."
+        ],
+        [
+          "B",
+          "The same employee signs in again",
+          "A second login by the same person is insufficient."
+        ],
+        [
+          "C",
+          "A witness initials a printout",
+          "Execution requires authentication."
+        ],
+        [
+          "D",
+          "The prescriber writes a test order",
+          "Test orders do not authorize access."
+        ]
+      ]
+    },
+    {
+      "id": "V11-EPCS-CLOCK",
+      "revision": "2026-12-14-r1",
+      "status": "AUDIT_PENDING",
+      "anchor": "ready-screen",
+      "rule": 2023,
+      "family": "clock",
+      "stem": "Which EPCS clock offset exceeds the permitted distance from official NIST time?",
+      "answer": "C",
+      "choices": [
+        [
+          "A",
+          "Two minutes fast",
+          "This is within five minutes."
+        ],
+        [
+          "B",
+          "Four minutes slow",
+          "This is within five minutes."
+        ],
+        [
+          "C",
+          "Six minutes slow",
+          "This exceeds five minutes."
+        ],
+        [
+          "D",
+          "One minute fast",
+          "This is within five minutes."
         ]
       ]
     }
