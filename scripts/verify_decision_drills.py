@@ -1,0 +1,83 @@
+"""Synthetic chapter and reader drills. Never read a learner profile."""
+import json
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+from verify_v11_rounds import site_url
+
+
+def verify(base):
+    data = json.loads(Path('site/assets/decision-drills.json').read_text(encoding='utf8'))
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        p = browser.new_page(viewport={'width':390,'height':830},reduced_motion='reduce')
+        errors = []
+        p.on('pageerror', lambda e: errors.append(str(e)))
+        for asset in ['decision-drills.json', 'decision-drills.mjs', 'workshop.mjs','course.css']:
+            res = p.request.get(base+'assets/'+asset)
+            assert res.ok and res.text().replace('\r\n','\n') == (Path('site/assets')/asset).read_text(encoding='utf8')
+        p.goto(base+'#learn')
+        expect(p.locator('[data-chapter] .drill-tools')).to_have_count(9)
+        for i in range(1,10):
+            chapter = f'C{i:02}'
+            deck = p.locator(f'[data-chapter] [data-drill="{chapter}"]')
+            deck.evaluate('d => d.closest("details").open=true')
+            deck.get_by_role('button',name='Short cases').click()
+            size = sum(item['kind']=='Case' for uid, topics in data.items() if uid.startswith(chapter)
+                       for s in topics.values() for item in s['items'])
+            for n in range(size):
+                expect(deck.locator('.drill-solution')).to_have_count(0)
+                deck.locator('textarea').fill('synthetic answer only')
+                deck.get_by_text('Show reasoning').click()
+                link = deck.locator('.drill-solution a')
+                assert link.get_attribute('href').startswith(base+'learn/'+chapter)
+                assert deck.locator('mark').inner_text()
+                deck.get_by_text('Missed' if i==4 and n==0 else 'Got it',exact=True).click()
+            expect(deck.get_by_text('Round complete',exact=False)).to_be_visible()
+        print('PASS nine chapters, all 25 new cases with delayed explanations')
+        p.goto(base+'#practice')
+        focus = p.locator('[data-drill="topics"]')
+        for i in range(5):
+            focus.locator('select').select_option(index=i)
+            focus.get_by_text('Quick 10').click()
+            expect(focus.locator('select')).to_be_disabled()
+            assert '1 of 10' in focus.locator('.drill-stage small').inner_text()
+            focus.get_by_text('End round').click()
+            expect(focus.locator('select')).to_be_enabled()
+        print('PASS four topic filters and all chapters')
+        deck = p.locator('#practice [data-drill="C04"]')
+        deck.evaluate('d => d.closest("details").open=true')
+        deck.get_by_text('Missed or unsure (1)').click()
+        deck.get_by_text('Show reasoning').click()
+        dest = deck.locator('.drill-solution a').get_attribute('href')
+        p.goto(dest)
+        host = p.locator('#decision-practice')
+        host.get_by_text('Missed or unsure (1)').click()
+        host.get_by_text('Show reasoning').click()
+        host.get_by_text('Unsure',exact=True).click()
+        host.get_by_text('Retry these questions').click()
+        host.get_by_text('Show reasoning').click()
+        host.get_by_text('Got it',exact=True).click()
+        expect(host.get_by_text('Missed or unsure (0)')).to_be_disabled()
+        assert 'synthetic answer' not in p.evaluate('JSON.stringify(localStorage)')
+        print('PASS Learn -> Practice -> exact note -> retry -> clear')
+        for j,(uid,topics) in enumerate(data.items()):
+            p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
+            p.goto(base+'learn/'+uid+'.html')
+            expect(p.locator('section > .decision-point mark')).to_have_count(len(topics))
+            p.get_by_text('Hide highlights',exact=True).click()
+            expect(p.locator('section > .decision-point').first).to_be_hidden()
+            p.get_by_text('Show highlights',exact=True).click()
+            p.get_by_text('Practice first ↓',exact=True).click()
+            host.get_by_text('Practice all',exact=False).click()
+            host.get_by_text('Show reasoning').click()
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),uid
+            assert host.locator('.drill-solution a').get_attribute('href').startswith(base+'learn/'+uid+'.html#'), (uid, p.url, host.locator('.drill-solution a').get_attribute('href'))
+        print('PASS 60 unit drills, highlights and viewport widths',sum(map(len,data.values())))
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == '__main__':
+    with site_url('--public' in sys.argv) as url:
+        verify(url)

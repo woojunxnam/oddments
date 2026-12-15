@@ -1,5 +1,6 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
+from v11_drills import build_drills
 from v11_operations import build_operations
 import hashlib
 import json
@@ -73,6 +74,7 @@ for case in unit['cases']:
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
 operations = build_operations(chapters, cards, load, emit)
+drills = build_drills(load, emit)
 
 
 def link(scope, label):
@@ -85,6 +87,16 @@ toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREV
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
 practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Every unit includes original unscored cases. Mix chapters or focus on one unit. The separate label quiz uses existing questions and saves its own results.</p>'
+practice += """<div class="drill" data-drill="topics" hidden>
+<h3>Practice across chapters</h3>
+<p>Try a short answer before reading the explanation. Flag a miss or an uncertain answer to revisit it here. These overlapping study groups are unscored Study Previews.</p>
+<label>Focus <select>
+<option value="C02.03 C03.02 C03.03 C03.04 C04.01 C04.02 C04.03 C04.04 C04.05 C04.07 C05.01 C09.01">Dispensing requirements</option>
+<option value="C04.06 C04.08 C06 C07 C08 C09.02">Pharmacy operations</option>
+<option value="C01 C07.01 C07.02">Licensure and personnel</option>
+<option value="C02 C03 C05 C09">Pharmacist practice</option>
+<option value="C">All chapters</option>
+</select></label></div>"""
 options = ''
 for chapter in chapters:
     available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
@@ -142,6 +154,14 @@ for chapter in chapters:
         if resources:
             resources = '<small>Original references · ' + resources + '</small>'
         toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small>{resources}</div>'
+    checks = [i for uid, topics in drills.items() if uid.startswith(cid)
+              for topic in topics.values() for i in topic['items']]
+    n_cases = sum(i['kind'] == 'Case' for i in checks)
+    control = (f'<div class="drill" data-drill="{cid}"><strong>Test yourself · {cid}</strong>'
+               f'<p>{n_cases} new short cases + {len(checks)-n_cases} recall prompts · Unscored Study Preview</p>'
+               f'<a href="learn/{chapter["units"][0]["id"]}.html#quiz">Open first unit quiz</a></div>')
+    practice += control
+    toc += control
     practice += '</details>'
     toc += '</details>'
 toc += """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
