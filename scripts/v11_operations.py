@@ -73,7 +73,7 @@ def build_operations(chapters, cards, load, emit):
                 continue
             if set_id.endswith('13-14-a') and key[-2:] in ('08', '14'):
                 continue
-            if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '16', '17', '20'):
+            if set_id.endswith('9-04') and key[-2:] not in ('04', '06', '10', '11', '12', '13', '15', '16', '17', '20'):
                 continue
             q = bank[key][1]
             status = ('AUTHOR_SCOPED_SOURCE_CONSISTENT' if file == 'naloxone-packaging-trace'
