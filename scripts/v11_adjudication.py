@@ -193,12 +193,13 @@ def recheck_evidence(results, rules, findings, manifest, packets, reports):
             assert vote['hash'] == row['ruleHash'] == digest(rules[key])
             assert vote['verdict'] in ('KEEP', 'REVISE', 'HOLD')
             assert vote['citation'].strip() and vote['reason'].strip() and vote['resolution'].strip()
-            # Preserve archival Secretary notices on unresolved rows only.
+            # Preserve supplemental state archives on unresolved rows only.
             assert vote['sources'] and any(official(url) for url in vote['sources'])
             for url in vote['sources']:
                 if not official(url):
-                    assert decision['decision'] == vote['verdict'] == 'HOLD'
-                    assert url.startswith('https://www.sec.state.ma.us/divisions/pubs-regs/')
+                    assert decision['decision'] == 'HOLD' and vote['verdict'] in ('HOLD', 'REVISE')
+                    assert (url.startswith('https://www.sec.state.ma.us/divisions/pubs-regs/') or
+                            re.fullmatch(r'https://www\.sec\.state\.ma\.us/reg_pub/pdf/\d{3}/\d{6}\.pdf', url))
             assert bool(vote['remaining'].strip()) == (vote['verdict'] != 'KEEP')
             assert set(vote['newEvidence']) <= set(vote['sources'])
             assert decision['decision'] in ('KEEP', 'HOLD') and decision['reason'].strip()

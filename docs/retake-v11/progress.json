@@ -4151,6 +4151,53 @@
         "site/learn/C07.05.html",
         "site/learn/C07.09.html"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+      "sha": "1fba542d20e315172946214b7ba4ef4ffc6c31a0",
+      "action": "비채점 신규 27건과 예시 12건을 별도 검토했다.",
+      "counts": {
+        "KEEP": 27
+      },
+      "checks": {
+        "blind": "PASS",
+        "release": "EXCLUDED"
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+      "evidence": [
+        "reviews/independent-focus-law.json"
+      ],
+      "paths": [
+        "docs/retake-v11/CODEX_HANDOFF.md",
+        "docs/retake-v11/README.md",
+        "docs/retake-v11/progress.json",
+        "docs/retake-v11/reviews/independent-focus-law.json",
+        "scripts/check_v11_adjudication.py",
+        "scripts/check_v11_scoped_reports.py"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "1fba542d20e315172946214b7ba4ef4ffc6c31a0",
+      "sha": "b27d92fb00e998d49c252a2c6d90a02f7924f6a5",
+      "action": "GitHub V11 전용 검사에서 독립 근거와 오답 복습을 재현했다.",
+      "counts": {
+        "drills": 681
+      },
+      "checks": {
+        "ci": "SUCCESS",
+        "run": 49670796945
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "Resolve remaining conflicts and re-audit changed records. Recheck operative law on the actual exam date. Keep formal eligibility separate. Prioritize missing agency interpretations, corrections, licensed USP text, 6 partial originals, remaining cross-bank checks and full unit acceptance. Do not substitute future-law text or unscored practice for accepted exam items.",
+      "evidence": [
+        ".github/workflows/v11-study-review.yml"
+      ],
+      "paths": [
+        ".github/workflows/v11-study-review.yml"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4958,11 +5005,11 @@
     },
     "scope": "681 unscored review items including 51 practice decisions. Follow-ups excluded. The 27 added cases target decisions without direct Speed or draft links and without hits in two selected comparison lists. Other banks not exhausted.",
     "local": "PASS 27 section attempts, shared retries, 102 choice paths, seven units with 12 worked comparisons and 2 facility examples, 1004 exact quiz returns. All 654 previous drill records identical.",
-    "public": "PENDING",
+    "public": "PASS",
     "independent": "PENDING",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
-    "deployment": "035ee6789f4b78f5ba47534bda2eb2d311373c82",
+    "deployment": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
     "check": "scripts/verify_decision_drills.py --public",
     "sourceScope": "Only sections with source-checked references and no unresolved partial or comparison-only rows. No individual learner results stored in the repository.",
     "topicGroups": {
@@ -5207,9 +5254,18 @@
       "formalRelease": "HOLD"
     },
     "evidenceChecks": {
-      "reports": 3,
-      "checked": 25,
+      "reports": 5,
+      "checked": 43,
       "cleared": 4
+    },
+    "managerCorrection": {
+      "source": "reviews/manager-correction.json",
+      "digest": "a235667dcc63b722429059729bbe01644e5c849f48cbacc9dd99a14bace6c796",
+      "status": "PENDING",
+      "examDate": "HOLD",
+      "scoring": "EXCLUDED",
+      "mock": "EXCLUDED",
+      "publication": "EXCLUDED"
     }
   },
   "readerCorrections": {
@@ -5259,7 +5315,7 @@
     "examDate": "HOLD",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
-    "public": "PENDING",
+    "public": "PASS",
     "local": "PASS 27 section attempts, shared retries, 102 choice paths, seven units with 12 worked comparisons and 2 facility examples, 1004 exact quiz returns. All 654 previous drill records identical.",
     "facilities": "reviews/facility-examples.json",
     "lawReview": {
