@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from v11_adjudication import (adjudicate, adjudicate_revisions, check_manager_correction,
-                              check_transfer_evidence, digest, recheck_evidence)
+                              check_chemical_correction, check_injection_correction, check_transfer_evidence, digest, recheck_evidence)
 
 
 def test_evidence_limits(root, baseline):
@@ -167,6 +167,40 @@ def main():
             continue
         raise AssertionError(attack)
     print(f'PASS {len(attacks)} invalid evidence changes rejected. All 363 release gates intact.')
+    chemical = load(root/'reviews/chemical-scope.json')
+    review = load(root/'reviews/dec16-chemical-review.json')
+    check_chemical_correction(deepcopy(result), manifest, reports, chemical, review)
+    check_injection_correction(deepcopy(result), manifest, load, root/'reviews')
+    for attack in ['missing history', 'no proof', 'wrong prior', 'same session', 'wrong scope']:
+        m, d, r = deepcopy((manifest, chemical, review))
+        meta = m['chemicalCorrection']
+        draft, vote = d['items'][0], r['items'][0]
+        if attack == 'no proof':
+            vote['evidenceResolved'] = False
+        elif attack == 'wrong prior':
+            draft['previousReportHash'] = draft['originalHash']
+        elif attack == 'same session':
+            meta['session'] = m['managerCorrection']['session']
+        elif attack == 'missing history':
+            vote['sources'] = [s for s in vote['sources'] if '1996' not in s]
+        else:
+            d['scoring'] = 'APPROVED'
+        vote['hash'] = digest(draft)
+        meta.update(proposalHash=digest(d), voteHash=digest(vote), sha256=digest(r))
+        try:
+            check_chemical_correction(deepcopy(result), m, reports, d, r)
+        except AssertionError:
+            continue
+        raise AssertionError(attack)
+    for field in ('proposalHash','priorVoteHash','session','decision','instance'):
+        m = deepcopy(manifest)
+        m['injectionCorrection'][field] = 'invalid'
+        try:
+            check_injection_correction(deepcopy(result), m, load, root/'reviews')
+        except AssertionError:
+            continue
+        raise AssertionError(field)
+    print('PASS 10 invalid chemical and injection revisions rejected.')
     if 'managerCorrection' in manifest:
         proposal = load(root/'reviews/manager-correction.json')
         report = load(root/'reviews/independent-manager-correction.json')

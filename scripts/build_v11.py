@@ -3,6 +3,7 @@ import argparse
 from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
 import v11_sata
+import v11_applied
 import hashlib
 import json
 import re
@@ -75,7 +76,7 @@ for case in unit['cases']:
 <details><summary>Review answer</summary><p>Proposed answer · {case['answer']}</p>
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
-challenges = v11_sata.questions()
+challenges = v11_applied.combined()
 operations = build_operations(chapters, cards, load, emit, examples, challenges)
 drills = build_drills(load, emit)
 
@@ -131,7 +132,8 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
 <label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original four-option cases</option>
-<option value="challenge">8 options · Select all that apply ({sum(map(len, challenges.values()))})</option>
+<option value="five">5 options · Applied cases ({v11_applied.count(challenges, 5)})</option>
+<option value="challenge">8 options · Select all that apply ({v11_applied.count(challenges, 8)})</option>
 <option value="sata">Select all that apply · All lengths</option>
 <option value="speed">Speed Run · From the notes</option>
 <option value="missed">Missed</option><option value="unsure">Uncertain</option>

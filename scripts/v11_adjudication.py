@@ -273,6 +273,91 @@ def check_manager_correction(results, manifest, reports, proposal, review):
                revisionReviewer=meta['instance'], revisionEditor=meta['decision'])
 
 
+def check_chemical_correction(results, manifest, reports, proposal, review):
+    """Resolve only the substance of the reporting duty. The erroneous pointer remains."""
+    key = 'MA10-R-001887'
+    row = results[key]
+    assert row['currentLegalStatus'] == row['reviewerVerdict'] == row['evidenceEditor'] == 'HOLD'
+    assert row['evidenceVerdict'] == 'HOLD' and not row['revisionHash']
+    assert row['evidenceFile'] == 'independent-otc-evidence.json'
+    prior = next(i for i in reports[row['evidenceFile']]['items'] if i['id'] == key)
+    assert prior['verdict'] == 'HOLD' and prior['remaining'].strip()
+    meta = manifest['chemicalCorrection']
+    assert meta['auditor'] == 'GPT' and meta['fork'] == 'none'
+    assert meta['session'] == '/root/chem_scope_review' and meta['session'] != manifest['editor']
+    assert meta['instance'] == review['auditor_instance'] and meta['instance']
+    for other in [*manifest['reviews'].values(), *manifest['amendments'],
+                  *manifest['evidenceChecks'].values(), manifest['managerCorrection']]:
+        assert other['session'] != meta['session'] and other['instance'] != meta['instance']
+    assert review['base'] == '1e9eef9245d05bdf1381c93cb39943e32e9d6b54'
+    assert review['method'].strip() and proposal['checked'] == review['checked'] == '2026-12-16'
+    assert proposal['examDate'] == row['examDate'] == 'HOLD'
+    assert proposal['publication'] == proposal['scoring'] == proposal['mock'] == 'EXCLUDED'
+    assert meta['proposalHash'] == digest(proposal) and meta['sha256'] == digest(review)
+    draft, = proposal['items']
+    vote, = review['items']
+    assert vote['id'] == draft['id'] == key
+    assert draft['baseHash'] == row['ruleHash'] and draft['originalHash'] == row['originalReviewHash']
+    assert draft['previousReportHash'] == digest(prior)
+    assert draft['proposedText'].strip() and draft['boundary'].strip()
+    assert vote['hash'] == digest(draft) and meta['voteHash'] == digest(vote)
+    assert vote['citation'].strip() and vote['reason'].strip() and meta['reason'].strip()
+    assert vote['verdict'] == meta['decision'] == 'KEEP' and vote['evidenceResolved'] is True
+    assert not vote['remaining'].strip() and all(official(s) for s in vote['sources'])
+    assert set(draft['sources']) <= set(vote['sources'])
+    for suffix in ('section-1310.05','section-1310.06','96-7739.pdf','2016-28966.htm'):
+        assert any(s.endswith(suffix) for s in draft['sources'])
+    row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='REVISED_TEXT_ONLY_EXAM_DATE_RECHECK',
+               revisionFile='chemical-scope.json', revisionHash=vote['hash'],
+               revisionVerdict=vote['verdict'], revisionReviewHash=digest(vote),
+               revisionReviewer=meta['instance'], revisionEditor=meta['decision'])
+
+
+def check_injection_correction(results, manifest, load, reviews):
+    """Original KEEP was rejected by the editor. Bind both later votes to the narrowed text."""
+    key = 'MA10-R-000643'
+    row = results[key]
+    assert row['currentLegalStatus'] == row['editorDecision'] == 'REVISE'
+    assert row['reviewerVerdict'] == 'KEEP' and not row['revisionHash']
+    def item(packet):
+        match, = [q for q in packet['items'] if q['id'] == key]
+        return match
+    proposal = load(reviews/'boundary-followup.json')
+    draft = item(proposal)
+    prior = load(reviews/'independent-boundary-corrections.json')
+    signed = load(reviews/'independent-boundary-followup.json')
+    report = load(reviews/'dec16-injection-review.json')
+    meta = manifest['injectionCorrection']
+    assert meta['auditor'] == 'GPT' and meta['fork'] == 'none' and meta['session'] == '/root/inj_scoped'
+    assert meta['instance'] == report['auditor_instance'] and meta['instance']
+    assert meta['session'] != manifest['editor'] and meta['reason'].strip()
+    assert meta['instance'] not in (signed['auditor_instance'],prior['auditor_instance'])
+    for other in [*manifest['reviews'].values(), *manifest['amendments'],
+                  *manifest['evidenceChecks'].values(), manifest['managerCorrection'], manifest['chemicalCorrection']]:
+        assert other['session'] != meta['session'] and other['instance'] != meta['instance']
+    assert report['checked'] == '2026-12-16' and report['method'].strip()
+    assert report['base'] == '1e9eef9245d05bdf1381c93cb39943e32e9d6b54'
+    assert draft['baseHash'] == row['ruleHash'] and draft['originalHash'] == row['originalReviewHash']
+    assert draft['previousReportHash'] == digest(item(prior)) and item(prior)['verdict'] == 'REVISE'
+    assert draft['proposedText'] and draft['boundary'] and '700.004(B)(9)' in draft['boundary']
+    assert proposal['examDate'] == row['examDate'] == 'HOLD'
+    assert proposal['publication'] == proposal['scoring'] == proposal['mock'] == 'EXCLUDED'
+    assert meta['proposalHash'] == digest(draft) and meta['sha256'] == digest(report)
+    vote, = report['items']
+    assert vote['id'] == key and vote['evidenceResolved'] is True
+    assert meta['voteHash'] == digest(vote) and meta['priorVoteHash'] == digest(item(signed))
+    for decision in (vote, item(signed)):
+        assert decision['hash'] == digest(draft) and decision['verdict'] == meta['decision'] == 'KEEP'
+        assert decision['citation'].strip() and decision['reason'].strip() and not decision['remaining'].strip()
+        assert all(official(s) for s in decision['sources'])
+        assert set(draft['sources'][:7]) <= set(decision['sources'])
+    row.update(currentLegalStatus='INDEPENDENT_KEEP', nextStep='REVISED_TEXT_ONLY_EXAM_DATE_RECHECK',
+               revisionFile='boundary-followup.json', revisionHash=vote['hash'],
+               revisionVerdict=vote['verdict'], revisionReviewHash=digest(vote),
+               revisionReviewer=meta['instance'], revisionEditor=meta['decision'])
+    return vote
+
+
 def legal_dispositions(root, load, rules, findings):
     reviews = root / 'reviews'
     manifest = load(reviews / 'hold-adjudication.json')
@@ -293,6 +378,10 @@ def legal_dispositions(root, load, rules, findings):
         report = load(reviews/'independent-manager-correction.json')
         check_manager_correction(results, manifest, reports, load(reviews/'manager-correction.json'), report)
         votes.extend(report['items'])
+    chemical = load(reviews/'dec16-chemical-review.json')
+    check_chemical_correction(results, manifest, reports, load(reviews/'chemical-scope.json'), chemical)
+    votes.extend(chemical['items'])
+    votes.append(check_injection_correction(results, manifest, load, reviews))
     counts = Counter(row['currentLegalStatus'] for row in results.values())
     tracker = load(root / 'progress.json')
     progress = tracker['currentCounts']
@@ -315,7 +404,7 @@ def legal_dispositions(root, load, rules, findings):
     assert audit['heldRevisions'] == len(revised.intersection(results))
     assert audit['revisionReview'] == dict(
         reviews=len(votes), distinctPropositions=len(revised),
-        independentInstances=len(amendments) + int(bool(manager)),
+        independentInstances=len(amendments) + int(bool(manager)) + 2,
         votes=dict(Counter(v['verdict'] for v in votes)),
         heldRevisionsCleared=sum(r.get('revisionEditor') == 'KEEP' for r in results.values()),
         linkedOutsideDenominator=sum(v['id'] not in results for v in votes))

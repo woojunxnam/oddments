@@ -50,6 +50,44 @@ for uid, terms in {
         assert revised['auditor_instance'] and revised['auditor_instance'] != fresh['auditor_instance']
         current = revised['units'][uid]
         assert current['siteSha256'] == record['siteSha256']
+        # Retain the earlier blind pass. Only unpublished candidates can receive scope corrections.
+        evidence = progress['appliedReview']['reports']
+        def verified(name):
+            data = json.loads((root/'reviews'/name).read_text(encoding='utf8'))
+            assert digest(data) == evidence[name]['sha256']
+            return data
+        initial = verified('applied-reader-wholesale.json')
+        final = verified('applied-reader-wholesale-final.json')
+        assert len({x['auditor_instance'] for x in (initial,final,revised,fresh)}) == 4
+        scope = json.loads((root/'reviews/wholesale-candidate-scope.json').read_text(encoding='utf8'))
+        assert scope['status'] == 'LEGAL_HOLD' and scope['examDate'] == 'HOLD'
+        assert scope['publication'] == scope['scoring'] == scope['mock'] == 'EXCLUDED'
+        assert final['scopeHash'] == digest(scope)
+        bank = json.loads(Path('site/retake/speed-run/catalog.json').read_text(encoding='utf8'))
+        catalog = {q['id']:q for group in bank['sets'] for q in group['questions']}
+        blind = initial['units'][uid]
+        assert blind['siteSha256'] == final['units'][uid]['siteSha256']
+        second = {x['id']:x for x in final['units'][uid]['items']}
+        assert len(second) == len(blind['items']) == 50
+        changed = {x['id']:x for x in scope['items']}
+        assert len(changed) == len(scope['items']) == 5
+        for prior_vote in current['items']:
+            assert prior_vote['choice'] == second[prior_vote['id']]['choice']
+            assert prior_vote['verdict'] == 'KEEP' and prior_vote['solvable'] == 'YES'
+        assert {x['id'] for x in blind['items']} == set(second)
+        for vote in blind['items']:
+            k = vote['id']
+            assert vote['choice'] == second[k]['choice'] and vote['reason']
+            if k in changed:
+                change = changed.pop(k)
+                assert vote['verdict'] == 'REVISE' and vote['solvable'] == 'NO'
+                assert change['previousHash'] == digest(catalog[k]) and change['priorReviewHash'] == digest(vote)
+                assert change['context'] and change['stem'] == change['context']+' '+catalog[k]['stem']
+                assert k not in page and change['stem'] not in page
+            else:
+                assert vote['verdict'] == 'KEEP' and vote['solvable'] == 'YES'
+        assert not changed
+        current = final['units'][uid]
     assert hashlib.sha256(page.encode()).hexdigest() == current['siteSha256']
     assert current['legal'] and current['legal'] != 'PENDING'
     assert current['sources'] and all(official(url) for url in current['sources'])
@@ -62,7 +100,7 @@ for uid, terms in {
         with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=30) as response:
             assert response.status == 200 and response.read().decode().replace('\r\n', '\n') == page
     soup = BeautifulSoup(page, 'html.parser')
-    for card in soup.select('#sata article'):
+    for card in soup.select('#sata article, #five article'):
         vote = votes.pop(card['id'])
         assert vote['choice'] == card['data-answer'] and vote['reason']
         assert vote['verdict'] == 'KEEP' and vote['solvable'] == 'YES'

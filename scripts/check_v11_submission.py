@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-import v11_sata
+import v11_applied
 from verify_v11_rounds import site_url
 
 
@@ -16,7 +16,7 @@ def expected_rows():
     rows = defaultdict(dict)
     bank = json.loads(Path('site/retake/speed-run/catalog.json').read_text(encoding='utf8'))
     lookup = {q['id']: q for s in bank['sets'] for q in s['questions']}
-    lookup.update(v11_sata.revisions())
+    lookup.update(v11_applied.speed_revisions(lookup))
     with (root/'delivery.csv').open(encoding='utf8') as stream:
         for r in csv.DictReader(stream):
             if r['kind'] == 'speed' and r['noteTarget']:
@@ -29,10 +29,10 @@ def expected_rows():
     for uid, data in units.items():
         for q in data['cases']:
             rows[uid][q['id']] = [q['answer'], q['anchor'], 'original', [x[2] for x in q['choices']]]
-    for uid, items in v11_sata.questions().items():
+    for uid, items in v11_applied.combined().items():
         for q in items:
             rows[uid][q['id']] = [''.join(x['id'] for x in q['options'] if x['correct']),
-                                  q['anchor'], 'challenge', [x['rationale'] for x in q['options']]]
+                                  q['anchor'], 'challenge' if len(q['options'])==8 else 'five', [x['rationale'] for x in q['options']]]
     return rows
 
 
@@ -71,7 +71,7 @@ SUBMIT = """expected => {
       check(!cards.some(other=>other!==card && other.querySelector('details').open), 'independent reveal');
       card.dispatchEvent(new Event('retry-case'));
     };
-    const wrong = [...'ABCD'].find(k=>!answer.includes(k)) || 'H';
+    const wrong = [...'ABCDEFGH'].slice(0,reasons.length).find(k=>!answer.includes(k));
     attempt(multi?answer.slice(1):wrong, false);
     if(multi) attempt(answer+wrong, false);
     attempt(answer,true);
@@ -83,7 +83,7 @@ SUBMIT = """expected => {
 def verify(base):
     data = expected_rows()
     totals = Counter(row[2] for group in data.values() for row in group.values())
-    assert len(data) == 60 and totals == dict(speed=742, original=262, challenge=80), totals
+    assert len(data) == 60 and totals == dict(speed=742, original=262, challenge=80+v11_applied.count(v11_applied.applied(),8), five=v11_applied.count(v11_applied.applied(),5)), totals
     errors = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -94,7 +94,7 @@ def verify(base):
             page.wait_for_selector('.submit-answer', state='attached')
             page.evaluate(SUBMIT, group)
             for key, (answer, anchor, bank, _) in group.items():
-                if bank != 'challenge':
+                if bank not in ('five','challenge'):
                     continue
                 card = page.locator('#'+key)
                 card.locator('input').first.check()
@@ -129,6 +129,14 @@ def verify(base):
         item.locator('.submit-answer').click()
         item.get_by_text('Clear flag',exact=True).click()
         expect(item.locator('[role=status]')).to_have_text('No review flag')
+        page.select_option('#round-scope', 'C06.01')
+        page.select_option('#round-filter','five')
+        page.locator('#round-start').click()
+        expect(item).to_have_attribute('data-bank','five')
+        expect(item.locator('input')).to_have_count(5)
+        item.locator('input').first.check()
+        item.locator('.submit-answer').click()
+        expect(item.locator(':scope > details')).to_be_visible()
         page.select_option('#round-scope', 'C04.02')
         page.locator('#round-challenge').click()
         expect(page.locator('#round-status')).to_contain_text('C04.02')

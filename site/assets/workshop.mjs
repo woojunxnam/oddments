@@ -115,7 +115,7 @@ function enhance(article, revision) {
   list.onchange = () => { submit.disabled = !choices.some(c => c.input.checked); };
   function prepare() {
     // Shuffle only newly written options. Older explanations can refer to fixed letters.
-    if (article.dataset.bank === 'challenge') shuffle(choices);
+    if (['challenge', 'five'].includes(article.dataset.bank)) shuffle(choices);
     const proposed = [];
     choices.forEach(({input,li,letter,outcome,why}, i) => {
       letter.textContent = String.fromCharCode(65+i);
@@ -153,7 +153,7 @@ function shuffle(list) {
 }
 const reader = document.querySelector('main[data-unit-id]');
 if (reader) {
-  for (const article of reader.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id]')) {
+  for (const article of reader.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id], #five article[id]')) {
     enhance(article, article.dataset.version || reader.dataset.revision);
   }
 } else if (get('workshop')) {
@@ -167,7 +167,7 @@ if (reader) {
     if (!response.ok) throw Error(id);
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const revision = doc.querySelector('main[data-unit-id="' + id + '"]').dataset.revision;
-    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id]')].map(article =>
+    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id], #five article[id]')].map(article =>
       ({id, article, revision: article.dataset.version || revision, doc}));
     if (!rows.length) throw Error(id);
     cache.set(id, rows);
@@ -245,7 +245,7 @@ if (reader) {
         if (!filter.value) return true;
         if (filter.value === 'new') return article.dataset.bank === 'original';
         if (filter.value === 'sata') return article.dataset.answer.length > 1;
-        if (['challenge', 'speed'].includes(filter.value)) return article.dataset.bank === filter.value;
+        if (['challenge', 'five', 'speed'].includes(filter.value)) return article.dataset.bank === filter.value;
         if (earlier) {
           const flags = earlier.get(article.id);
           return flags && (flags.size > 1 || !flags.has(revision));

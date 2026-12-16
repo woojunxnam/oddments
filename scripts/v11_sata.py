@@ -59,11 +59,19 @@ def questions():
 
 
 def render(uid, unit, groups):
+    return ''.join(render_group(uid, unit, groups, size) for size in (8, 5))
+
+
+def render_group(uid, unit, groups, size):
     if uid not in groups:
         return ''
     parts = {p['anchor']: p for p in unit['sections']}
     cards = []
-    for number, item in enumerate(groups[uid], 1):
+    items = [q for q in groups[uid] if len(q['options']) == size]
+    if not items:
+        return ''
+    bank = 'challenge' if size == 8 else 'five'
+    for number, item in enumerate(items, 1):
         anchor = item['anchor']
         part = parts[anchor]
         assert item['lessonHash'] == digest(part) and item['refs'] == part['refs']
@@ -71,11 +79,14 @@ def render(uid, unit, groups):
         correct = ''.join(x['id'] for x in item['options'] if x['correct'])
         choices = ''.join(f'<li>{escape(x["text"])}</li>' for x in item['options'])
         why = ''.join(f'<li>{escape(x["rationale"])}</li>' for x in item['options'])
-        cards.append(f"""<article id="{item['id']}" data-answer="{correct}" data-version="{digest(item)[:16]}" data-bank="challenge">
+        cards.append(f"""<article id="{item['id']}" data-answer="{correct}" data-version="{digest(item)[:16]}" data-bank="{bank}">
 <h3>{number}. {escape(item['stem'])}</h3>
 <ol type="A">{choices}</ol><details><summary>Review answer</summary>
 <p>Proposed key · {', '.join(correct)}</p><ol type="A">{why}</ol>
 <a href="#{anchor}">Review {escape(item['citation'])}</a> · <a href="#{item['id']}">Try again</a></details></article>""")
+    if size == 5:
+        return f"""<section id="five"><h2>Five-option cases · {len(cards)}</h2>
+<p>Study Preview · Choose one or select all as indicated. These original cases are unscored.</p>{''.join(cards)}</section>"""
     return f"""<section id="sata"><h2>Select all that apply · {len(cards)}</h2>
 <p>Study Preview · Select every supported answer. Check each choice against the specific rule in the question. These cases are unscored.</p>{''.join(cards)}</section>"""
 
@@ -83,4 +94,7 @@ def render(uid, unit, groups):
 def jump(uid, groups):
     if uid not in groups:
         return ''
-    return f'<a class="sata-jump" href="#sata">Select all that apply · {len(groups[uid])} eight-option cases ↓</a>'
+    eight = sum(len(q['options']) == 8 for q in groups[uid])
+    five = len(groups[uid]) - eight
+    return ((f'<a class="sata-jump" href="#sata">Select all that apply · {eight} eight-option cases ↓</a>' if eight else '')
+            + (f' <a class="sata-jump" href="#five">Five-option cases · {five} ↓</a>' if five else ''))

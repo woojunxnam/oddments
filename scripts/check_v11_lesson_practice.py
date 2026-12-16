@@ -1,6 +1,7 @@
 """Count direct lesson destinations, not mastery, release status or total legal coverage."""
 import csv
 import io
+from v11_applied import applied
 import json
 import sys
 from collections import Counter, defaultdict
@@ -35,6 +36,18 @@ def measure():
             previous[target] += 1
             multiple[target] += len(keys[item['id']]) > 1
 
+    added = Counter()
+    for uid, items in applied().items():
+        for q in items:
+            target = f"learn/{uid}.html#{q['anchor']}"
+            linked[target].append(q['id'])
+            multi = sum(o['correct'] for o in q['options']) > 1
+            long = len(q['options']) == 8
+            multiple[target] += multi
+            eight[target] += long
+            previous[target] += not long
+            added.update(questions=1, sata=multi, eight=long)
+
     lessons = rows('lesson-map.csv')
     assert len(lessons) == len({r['target'] for r in lessons}) == 740
     assert set(linked) <= {r['target'] for r in lessons}
@@ -51,7 +64,7 @@ def measure():
         kinds = [i['kind'] for i in entry['items']] if entry else []
         cards = list(filter(None,[row['legacyCards'],row['addedRecall']]))
         count = len(linked[target])
-        first = bool(count and not previous[target])
+        first = bool(eight[target] and not previous[target])
         writer.writerow([uid,target,row['citation'],count,multiple[target],eight[target],int(first),
                          '|'.join(sorted(linked[target])),'|'.join(sorted(set(kinds))),'|'.join(cards),
                          'NO_DIRECT_LINK' if not count else ''])
@@ -59,7 +72,7 @@ def measure():
                                    eight=eight[target], first=int(first), noDirect=int(count==0),
                                    noDirectOrDrill=int(not count and not kinds and not cards))
     total = sum(by_chapter.values(), Counter())
-    assert total['questions'] == 1084 and total['sata'] == 287 and total['eight'] == 80
+    assert all(total[k] == v + added[k] for k, v in dict(questions=1084,sata=287,eight=80).items())
     assert len({k for group in linked.values() for k in group}) == total['questions']
     path = root/'lesson-practice.csv'
     if '--write' in sys.argv:

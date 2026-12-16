@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "독립적인 REALISM_REVIEW에서 정답 개수 편중과 오답의 타당성을 점검한다. C06 도매 면허 및 손실 보고의 미해결 범위를 정리하고 직접 연결이 없는 289개 절을 조제·운영부터 보완한다. 조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
+  "next": "191개 미연결 절 중 조제와 운영을 우선한다. C06.03 도매 면허 절차와 분실 보고, USP 현행 전문, 105 CMR 700 공포·시행일과 실제 1월 시험일을 확인한다. 별도 REALISM_REVIEW로 어휘 단서와 정답 수 편향을 줄인다. 미통합 5건과 불완전 6건은 원문 변경 없이 해결 근거를 검토한다.",
   "history": [
     {
       "date": "2026-12-14",
@@ -4473,6 +4473,30 @@
         "reviews/"
       ],
       "sha": "8f5fef40cbb124f8c214c396115e2b210b473eda"
+    },
+    {
+      "date": "2026-12-16",
+      "baseline": "1e9eef9245d05bdf1381c93cb39943e32e9d6b54",
+      "action": "C06 87개 공백과 C07 11개 공백을 보완했다. 새 사례 102개, Speed Run 개정 14개 및 단원별 5지 필터를 추가했다. 2개 법률 항목의 수정 문구만 승인했다.",
+      "counts": {
+        "total": 1186,
+        "added": 102,
+        "revised": 14,
+        "open": 88
+      },
+      "checks": {
+        "local": "PASS",
+        "public": "PENDING",
+        "ci": "PENDING"
+      },
+      "blockers": "원문항 6개, 도매 미통합 5개, 미해결 규칙 88개, 시험일 및 정식 승인 보류",
+      "next": "191개 미연결 절 중 조제와 운영을 우선한다. C06.03 도매 면허 절차와 분실 보고, USP 현행 전문, 105 CMR 700 공포·시행일과 실제 1월 시험일을 확인한다. 별도 REALISM_REVIEW로 어휘 단서와 정답 수 편향을 줄인다. 미통합 5건과 불완전 6건은 원문 변경 없이 해결 근거를 검토한다.",
+      "paths": [
+        "REALISM_DEC16.md",
+        "applied-review.csv",
+        "lesson-practice.csv",
+        "choice-screen.csv"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4497,11 +4521,11 @@
     "legacyQuestionsAuthorTraced": 1080,
     "legacyQuestionsRemaining": 0,
     "sourceChecked": 2015,
-    "legalHolds": 90,
+    "legalHolds": 88,
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
-    "newUnscored": 342,
+    "newUnscored": 444,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -4527,10 +4551,10 @@
     "integratedLegacyRecall": 138,
     "integratedSpeed": 742,
     "unlinkedSpeed": 338,
-    "integratedUnscored": 1084,
+    "integratedUnscored": 1186,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
-    "noteOnlyAnswerable": 1074,
+    "noteOnlyAnswerable": 1069,
     "noteOnlyPartial": 6,
     "noteOnlyMissing": 0,
     "notInReaderDispositioned": 338,
@@ -4539,9 +4563,9 @@
     "baselineGapAuthorLinked": 1437,
     "legacyGapNowAnswerable": 564,
     "integratedNoteSupported": 742,
-    "candidateOnlySupported": 332,
+    "candidateOnlySupported": 327,
     "proposedRepairsExcluded": 6,
-    "exactQuizReturnsVerified": 1084,
+    "exactQuizReturnsVerified": 1186,
     "priorExplained": 555,
     "priorPartial": 2,
     "priorComparison": 5,
@@ -4551,13 +4575,20 @@
     "mixed120Reused": 120,
     "freshHoldoutReleased": 0,
     "v10LegalHolds": 363,
-    "independentRuleKeeps": 273,
+    "independentRuleKeeps": 275,
     "independentRulesReviewed": 363,
-    "originalEightOption": 80,
-    "integratedSata": 287,
+    "originalEightOption": 123,
+    "integratedSata": 334,
     "integratedSpeedRechecked": 742,
-    "practiceSubmitChecks": 1084,
-    "originalFourOption": 262
+    "practiceSubmitChecks": 1186,
+    "originalFourOption": 262,
+    "originalFiveOption": 59,
+    "conservativeOriginalSupport": 1069,
+    "additionalCandidateScopeHolds": 5,
+    "lessonSectionsWithDirectPractice": 549,
+    "lessonSectionsWithoutDirectPractice": 191,
+    "priorNoteOnlyAnswerable": 1074,
+    "noteOnlyScopeReview": 5
   },
   "exam": {
     "month": "2027-01",
@@ -5398,11 +5429,10 @@
       "REVISE": 80
     },
     "currentRuleDecisions": {
-      "REVISE": 1,
-      "HOLD": 89,
-      "INDEPENDENT_KEEP": 273
+      "HOLD": 88,
+      "INDEPENDENT_KEEP": 275
     },
-    "openIncludingRevisions": 90,
+    "openIncludingRevisions": 88,
     "examDate": "HOLD",
     "formalHoldsCleared": 0,
     "scope": "Current original or explicitly revised propositions only. Read proposedText with boundary. Published future text, learner material, assessment, exam-date and formal release decisions are separate. V10 HOLD records remain frozen.",
@@ -5418,19 +5448,19 @@
       "reviews/effective-dates.json",
       "reviews/manager-correction.json"
     ],
-    "proposedRevisions": 84,
-    "heldRevisions": 83,
+    "proposedRevisions": 86,
+    "heldRevisions": 85,
     "linkedCorrections": 1,
     "revisionReview": {
-      "reviews": 112,
-      "distinctPropositions": 84,
-      "independentInstances": 12,
+      "reviews": 114,
+      "distinctPropositions": 86,
+      "independentInstances": 14,
       "votes": {
-        "KEEP": 76,
+        "KEEP": 78,
         "REVISE": 28,
         "HOLD": 8
       },
-      "heldRevisionsCleared": 72,
+      "heldRevisionsCleared": 74,
       "linkedOutsideDenominator": 1
     },
     "candidateAudit": {
@@ -6087,5 +6117,245 @@
     },
     "run": 49811084991,
     "release": "STUDY_PREVIEW"
+  },
+  "appliedReview": {
+    "baseline": "1e9eef9245d05bdf1381c93cb39943e32e9d6b54",
+    "checked": "2026-12-16",
+    "reports": {
+      "dec16-six-audit.json": {
+        "session": "/root/six_adjudication",
+        "fork": "none",
+        "instance": "GPT-MA-MPJE-20261216-six-adjudication-1e9eef92",
+        "sha256": "8b479da0ba1314117c43a92dc25bc2526f5226fd029b9203c55542c98f5821c5"
+      },
+      "dec16-c06-audit.json": {
+        "session": "/root/ops_hold_dec16",
+        "fork": "none",
+        "instance": "GPT-ops_hold_dec16-C06-1e9eef92-4e24f689",
+        "sha256": "d8678ae944c89426ae9925a7a24ebfe0015eb6a35e02283feeaa92c35a336e9f"
+      },
+      "dec16-other-audit.json": {
+        "session": "/root/external_hold16",
+        "fork": "none",
+        "instance": "GPT-independent-external_hold16-20261216-13b35f44",
+        "sha256": "947286633ef60848a1b89dc8c94c1a70fd28e503a364d2e8636d268e8fbfc145"
+      },
+      "dec16-chemical-review.json": {
+        "session": "/root/chem_scope_review",
+        "fork": "none",
+        "instance": "GPT-chem_scope_review-20261216-bd424e6b",
+        "sha256": "1e8a19db2d1cae79b4347fba5c4666f9f510cd346c2c464c1a1a0848ef0e46e7"
+      },
+      "dec16-injection-review.json": {
+        "session": "/root/inj_scoped",
+        "fork": "none",
+        "instance": "gpt-inj-scoped-20261216-643",
+        "sha256": "0437ba4631a8db5befff68a71acbdf02ac9242e0c2c8c918508988c1a7dde167"
+      },
+      "applied-reader-wholesale.json": {
+        "session": "/root/wh_reader",
+        "fork": "none",
+        "instance": "GPT-wh_reader-C0603-20261216-50940122",
+        "sha256": "fb32eb0375a7a6b4d827d3d27f9e513a0cfae23925cf0813dfd340ea2de1ae8e"
+      },
+      "applied-reader-wholesale-final.json": {
+        "session": "/root/wh_full",
+        "fork": "none",
+        "instance": "GPT-20261216-wh_full-C0603-50940122",
+        "sha256": "43d19f484bdcc638ff51d5623713d20df380f9e67f3263853f659f8787e3c00a"
+      },
+      "applied-audit-a.json": {
+        "session": "/root/ops_a",
+        "fork": "none",
+        "instance": "GPT-20261216-OPS-A-74b3ccfe",
+        "sha256": "d4e7e2f485ef0618b7d29b18e55c7ec585693d536a609a402ee3924800dbe7a3"
+      },
+      "applied-audit-b.json": {
+        "session": "/root/ops_b",
+        "fork": "none",
+        "instance": "GPT-20261216-V11-APPLIED-OPS-B",
+        "sha256": "c5808ae56c09daa1c73d2d5e6ff3a70277d1e3492edd409094faf791d1e90645"
+      },
+      "applied-audit-state.json": {
+        "session": "/root/ops_state",
+        "fork": "none",
+        "instance": "GPT-20261216-OPS-STATE-3d150caf",
+        "sha256": "776d7540b0af8c40ef090688f71bd2c73eba7d66f62fd5c021a62e1e817f4487"
+      },
+      "applied-audit-federal.json": {
+        "session": "/root/ops_fed",
+        "fork": "none",
+        "instance": "GPT-ops_fed-C0601-20261216",
+        "sha256": "22bd50bc879fed44fc47523e57042c7b6761a0245e9a511254dab2f81adc80d4"
+      },
+      "applied-audit-wholesale.json": {
+        "session": "/root/ops_wh",
+        "fork": "none",
+        "instance": "GPT-20261216-OPS-WHOLESALE-7fa2a68b",
+        "sha256": "fb4bbf91000bdaa4cab65ccb502820e504d8c5997ce8942aacb0fedb53c621e1"
+      },
+      "applied-audit-corrections.json": {
+        "session": "/root/ops_fix",
+        "fork": "none",
+        "instance": "GPT-ops-fix-v11-C06-20261216",
+        "sha256": "bd8447da02aef453dee7fd2369ca1c37afed7d6e8328f4a87480e4c589481a32"
+      },
+      "applied-audit-facility.json": {
+        "session": "/root/fac_review",
+        "fork": "none",
+        "instance": "GPT-20261216-FAC-REVIEW-e75817d4",
+        "sha256": "837c6d789fd7274b01b4e1e094e9389171a9fd8adffd0f2945633c9ece1f10e7"
+      },
+      "applied-audit-speed.json": {
+        "session": "/root/speed_review",
+        "fork": "none",
+        "instance": "GPT-20261216-V11-C0601-speed_review-f61c18a9",
+        "sha256": "14f6f191340e76b74bd9c79b96413f3bb29cb6080a2ed95fde8131e8450ff2bf"
+      },
+      "applied-audit-facility-fix.json": {
+        "session": "/root/fac_fix",
+        "fork": "none",
+        "instance": "GPT-20261216-retake-v11-fac_fix-465a11d64ca1",
+        "sha256": "f717e45491ef6b44940681a05d7aac7389b8f46dac24e0e79df5fb01b6081253"
+      }
+    },
+    "status": "STUDY_PREVIEW",
+    "scoring": "EXCLUDED",
+    "mock": "EXCLUDED",
+    "examDate": "HOLD",
+    "public": "PENDING",
+    "coverage": {
+      "total": {
+        "sections": 740,
+        "direct": 549,
+        "questions": 1186,
+        "sata": 334,
+        "eight": 123,
+        "first": 82,
+        "noDirect": 191,
+        "noDirectOrDrill": 2
+      },
+      "byChapter": {
+        "C01": {
+          "sections": 97,
+          "direct": 65,
+          "questions": 192,
+          "sata": 51,
+          "eight": 3,
+          "first": 1,
+          "noDirect": 32,
+          "noDirectOrDrill": 0
+        },
+        "C02": {
+          "sections": 39,
+          "direct": 19,
+          "questions": 23,
+          "sata": 6,
+          "eight": 5,
+          "first": 4,
+          "noDirect": 20,
+          "noDirectOrDrill": 0
+        },
+        "C03": {
+          "sections": 68,
+          "direct": 35,
+          "questions": 37,
+          "sata": 8,
+          "eight": 8,
+          "first": 6,
+          "noDirect": 33,
+          "noDirectOrDrill": 0
+        },
+        "C04": {
+          "sections": 104,
+          "direct": 79,
+          "questions": 188,
+          "sata": 44,
+          "eight": 30,
+          "first": 16,
+          "noDirect": 25,
+          "noDirectOrDrill": 0
+        },
+        "C05": {
+          "sections": 67,
+          "direct": 45,
+          "questions": 134,
+          "sata": 29,
+          "eight": 2,
+          "first": 0,
+          "noDirect": 22,
+          "noDirectOrDrill": 0
+        },
+        "C06": {
+          "sections": 150,
+          "direct": 148,
+          "questions": 224,
+          "sata": 72,
+          "eight": 48,
+          "first": 43,
+          "noDirect": 2,
+          "noDirectOrDrill": 2
+        },
+        "C07": {
+          "sections": 105,
+          "direct": 84,
+          "questions": 242,
+          "sata": 80,
+          "eight": 20,
+          "first": 7,
+          "noDirect": 21,
+          "noDirectOrDrill": 0
+        },
+        "C08": {
+          "sections": 55,
+          "direct": 45,
+          "questions": 115,
+          "sata": 40,
+          "eight": 3,
+          "first": 2,
+          "noDirect": 10,
+          "noDirectOrDrill": 0
+        },
+        "C09": {
+          "sections": 55,
+          "direct": 29,
+          "questions": 31,
+          "sata": 4,
+          "eight": 4,
+          "first": 3,
+          "noDirect": 26,
+          "noDirectOrDrill": 0
+        }
+      }
+    },
+    "scope": "직접 연결은 출제 범위나 숙달도의 증명이 아니다. 기존 1074건의 저자 기준 중 미통합 도매 후보 5건은 새 독립 검토에서 이의가 제기돼 1069건만 보수적으로 계산한다. 기존 불완전 6건과 도매 5건의 범위 한정 수정안은 공개 및 채점에서 제외한다.",
+    "audits": {
+      "existing": 1084,
+      "speedRevised": 14,
+      "originalNew": 102,
+      "five": 59,
+      "eight": 43,
+      "sata": 47,
+      "initialAdverse": 12,
+      "formalApproval": 0
+    },
+    "legal": {
+      "startOpen": 90,
+      "c06": 21,
+      "otherFull": 1,
+      "otherTargeted": 24,
+      "otherTriage": 43,
+      "injectionRevision": 1,
+      "scopedKeeps": [
+        "MA10-R-001887",
+        "MA10-R-000643"
+      ],
+      "open": 88
+    },
+    "ledger": "applied-review.csv",
+    "analysis": "REALISM_DEC16.md",
+    "screen": "choice-screen.csv",
+    "local": "PASS",
+    "pendingCandidates": 11
   }
 }

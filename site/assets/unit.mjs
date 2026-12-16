@@ -17,7 +17,7 @@ function readStatus() {
   catch { warn(); }
 }
 readStatus();
-document.querySelectorAll('#quiz article details a, #cases article details a, #sata article details a').forEach(link => {
+document.querySelectorAll('#quiz article details a, #cases article details a, #sata article details a, #five article details a').forEach(link => {
   link.addEventListener('click', () => {
     const article = link.closest('article');
     if (link.hash === '#' + article.id) link.closest('details').open = false;

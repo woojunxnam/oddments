@@ -1,6 +1,7 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
-from v11_sata import jump, render, revisions
+from v11_sata import jump, render
+from v11_applied import speed_revisions
 import hashlib
 import json
 from html import escape
@@ -100,7 +101,7 @@ def build_operations(chapters, cards, load, emit, examples, challenges):
         packet, q = bank[key]
         assert q.get('source', packet['source']) == 'medCDTM'
         assert review[key]['sha256'] == digest
-    repairs = revisions()
+    repairs = speed_revisions({k: pair[1] for k, pair in bank.items()})
     counts = {}
     covered = set()
     for uid, unit in units.items():
