@@ -4420,7 +4420,8 @@
         "public": "PASS",
         "local": "PASS",
         "pages": 49806514244,
-        "v11": 49806514264
+        "v11": 49806514264,
+        "ci": "SUCCESS"
       },
       "blockers": "정식 승인은 별도 심사 대상이다. 2027년 1월 응시일은 미정이다.",
       "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
@@ -4441,19 +4442,37 @@
         "newEight": 30,
         "choices": 240,
         "updatedLessons": 3,
-        "open": 90
+        "open": 90,
+        "submitted": 1084,
+        "sata": 287,
+        "eightOption": 80,
+        "sectionsWithDirectLink": 451,
+        "sectionsWithoutDirectLink": 289
       },
       "checks": {
-        "public": "PENDING",
-        "local": "PASS"
+        "local": "PASS",
+        "public": "PASS",
+        "ci": "SUCCESS",
+        "successfulRuns": {
+          "pages": 49811084991,
+          "v11": 49811085061,
+          "practiceDraft": 49811085051,
+          "notes": 49811084939,
+          "publicDraft": 49811084965,
+          "onlinePractice": 49811085214,
+          "navigation": 49811084921,
+          "examStudy": 49821184670,
+          "history": 49821185174
+        }
       },
       "blockers": "C06.03 wh-apply 및 wh-loss의 미해결 범위는 독립적 출제에서 제외한다. 시험일과 정식 승인 대기.",
-      "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
+      "next": "독립적인 REALISM_REVIEW에서 정답 개수 편중과 오답의 타당성을 점검한다. C06 도매 면허 및 손실 보고의 미해결 범위를 정리하고 직접 연결이 없는 289개 절을 조제·운영부터 보완한다. 조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
       "paths": [
         "submission-review.csv",
         "lesson-practice.csv",
         "reviews/"
-      ]
+      ],
+      "sha": "8f5fef40cbb124f8c214c396115e2b210b473eda"
     }
   ],
   "planningAdditions": {
@@ -5089,20 +5108,44 @@
     {
       "sha": "a3e820657f604b843a1c72feb77529c5637cc607",
       "run": 49806514244,
-      "ci": "PENDING",
+      "ci": "SUCCESS",
       "public": "PASS 60 readers, 1054 submissions, 262 workshop cases, 45 scoped reader decisions, 27 inline examples and recall",
       "successfulRuns": {
-        "v11": 49806514264
-      }
+        "pages": 49806514244,
+        "v11": 49806514264,
+        "onlinePractice": 49806514201,
+        "notesRetry": 49806514174
+      },
+      "mixedExamCI": "SUCCESS",
+      "scope": "첫 배포의 Learn·Mixed 120·UMPJE 및 실제 제출 검증을 통과했다. 노트 패키지 서버의 403으로 재시도했다. 후속 푸시로 교체된 별도 검사 제외."
+    },
+    {
+      "sha": "8f5fef40cbb124f8c214c396115e2b210b473eda",
+      "run": 49811084991,
+      "ci": "SUCCESS",
+      "public": "PASS 60 unit pages, 1084 submissions, 80 eight-option returns, 262 four-option rounds, 27 inline drills, review flags, keyboard, mobile, storage denied, script-free reading, UMPJE",
+      "mixedExamCI": "SUCCESS",
+      "successfulRuns": {
+        "pages": 49811084991,
+        "v11": 49811085061,
+        "practiceDraft": 49811085051,
+        "notes": 49811084939,
+        "publicDraft": 49811084965,
+        "onlinePractice": 49811085214,
+        "navigation": 49811084921,
+        "examStudy": 49821184670,
+        "history": 49821185174
+      },
+      "scope": "공개 배포와 지정된 워크플로 결과만 반영했다. 별도 장시간 저장소 QA 및 push 기반 전체 시험자료 검사는 포함하지 않는다."
     }
   ],
   "currentRelease": {
-    "site": "a3e820657f604b843a1c72feb77529c5637cc607",
-    "run": 49806514244,
+    "site": "8f5fef40cbb124f8c214c396115e2b210b473eda",
+    "run": 49811084991,
     "public": "PASS",
-    "ci": "PENDING",
-    "lastVerifiedPublic": "a3e820657f604b843a1c72feb77529c5637cc607",
-    "lastSuccessfulCI": "a2f460da1129c0d04183e3c8307755e54e0308cd"
+    "ci": "SUCCESS",
+    "lastVerifiedPublic": "8f5fef40cbb124f8c214c396115e2b210b473eda",
+    "lastSuccessfulCI": "8f5fef40cbb124f8c214c396115e2b210b473eda"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -5767,8 +5810,8 @@
     "examDate": "HOLD",
     "mock": "EXCLUDED",
     "scoring": "EXCLUDED",
-    "site": "PENDING",
-    "public": "PENDING",
+    "site": "8f5fef40cbb124f8c214c396115e2b210b473eda",
+    "public": "PASS",
     "speed": {
       "integrated": 742,
       "initialKeep": 728,
@@ -6041,6 +6084,8 @@
       "pages": 49806514244,
       "public": "PASS",
       "questions": 1054
-    }
+    },
+    "run": 49811084991,
+    "release": "STUDY_PREVIEW"
   }
 }
