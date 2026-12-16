@@ -29,7 +29,7 @@ def ledger(name, columns):
 
 def audit_evidence(progress):
     reports = progress['appliedReview']['reports']
-    assert len(reports) == 30
+    assert len(reports) == 36
     assert {'dec16-injection-review.json','dec16-chemical-review.json',
             'applied-reader-wholesale.json','applied-reader-wholesale-final.json'} <= reports.keys()
     reviewers = set()
@@ -79,7 +79,7 @@ def checks(progress):
     assert info['status'] == 'STUDY_PREVIEW'
     current = {q['id']:q for items in applied().values() for q in items}
     speed = load('applied-speed.json')['items']
-    assert len(current) == info['audits']['originalNew'] == 216
+    assert len(current) == info['audits']['originalNew'] == 290
     assert len(speed) == info['audits']['speedRevised'] == 14
     current.update({i['id']:i for i in speed})
     versions = {digest(q):q for q in [*packets(), *corrections(), *speed]}
@@ -107,7 +107,7 @@ def checks(progress):
                 else:
                     assert vote['verdict'] in ('HOLD','REVISE') and vote['remaining']
             proof[h] = name
-    assert len(versions)-len(current) == info['audits']['revisionVotes'] == 26
+    assert len(versions)-len(current) == info['audits']['revisionVotes'] == 31
     assert all(proof[h] != proof[digest(q)] for h,q in superseded.items())
     assert proof.keys() == versions.keys(), [v['id'] for h,v in versions.items() if h not in proof]
     out = [['id','unit','target','options','kind','itemHash','lessonHash','report','status']]
@@ -162,7 +162,7 @@ def audit_cards(current):
             audit(page.stem,key,('revised' if key in old else 'new') if key in current else 'unchanged',
                   card['data-answer'], texts)
     assert set(current) <= found
-    assert len(found)==1300 and len(out)==1315
+    assert len(found)==1374 and len(out)==1389
     ledger('choice-screen.csv',out)
     for label, cohorts in [('base',('before','unchanged')),('before',('before',)),('after',('revised',)),('added',('new',))]:
         group = [r for r in out[1:] if r[2] in cohorts]

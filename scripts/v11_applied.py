@@ -7,7 +7,7 @@ from v11_adjudication import digest, official
 def packets():
     for name in ('orders', 'disposal', 'records', 'pmp', 'state', 'federal', 'wholesale', 'facility',
                  'dispense', 'packaging', 'issuance', 'transmission', 'oversight', 'logs',
-                 'specialty', 'distribution', 'privacy'):
+                 'specialty', 'distribution', 'privacy', 'board', 'roles', 'classify', 'care'):
         packet = load(f'applied-{name}.json')
         assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
         assert packet['scoring'] == packet['mock'] == 'EXCLUDED'
@@ -17,7 +17,8 @@ def packets():
 def corrections():
     for name in ('applied-corrections.json','applied-facility-fix.json', 'applied-dispensing-fix.json',
                  'applied-issuance-fix.json', 'applied-transmission-fix.json', 'applied-oversight-fix.json',
-                 'applied-logs-fix.json', 'applied-specialty-fix.json', 'applied-distribution-fix.json'):
+                 'applied-logs-fix.json', 'applied-specialty-fix.json', 'applied-distribution-fix.json',
+                 'applied-decision-fix.json'):
         packet = load(name)
         assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
         assert packet['scoring'] == packet['mock'] == 'EXCLUDED'

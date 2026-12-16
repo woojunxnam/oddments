@@ -43,6 +43,21 @@ for uid, terms in {
     earlier = fresh['units'][uid]
     assert earlier['siteSha256'] == update['pages'][uid]
     current = earlier
+    if uid == 'C05.03':
+        record = progress['submissionReview']['vaccineEvidence']
+        assert record['source'] == 'reviews/applied-reader-vaccine.json'
+        reader = json.loads((root/record['source']).read_text(encoding='utf8'))
+        evidence = progress['appliedReview']['reports']['applied-reader-vaccine.json']
+        assert digest(reader) == record['sha256'] == evidence['sha256']
+        assert len({packet['auditor_instance'], fresh['auditor_instance'],
+                    reader['auditor_instance']}) == 3
+        current = reader['units'][uid]
+        assert current['siteSha256'] == record['siteSha256']
+        assert len(current['items']) == 14 and entry['matches'] == 9
+        expected = {q['id'] for q in json.loads((root/'reviews/applied-care.json').read_text(
+            encoding='utf8'))['items'] if q['unit'] == uid}
+        assert len(expected) == 5
+        assert {q['id'] for q in current['items']} == expected | {q['id'] for q in earlier['items']}
     if uid == 'C06.03':
         record = progress['submissionReview']['wholesaleEvidence']
         revised = json.loads((root/record['source']).read_text(encoding='utf8'))
