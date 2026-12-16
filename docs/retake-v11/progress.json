@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+  "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
   "history": [
     {
       "date": "2026-12-14",
@@ -4365,6 +4365,45 @@
         "docs/retake-v11/reviews/independent-boundary-followup.json",
         "scripts/check_v11_scoped_reports.py"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "baseline": "f15155d27a5c1439b928362f5d2bdc66c98eecb4",
+      "sha": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+      "action": "Mixed 120과 비교 학습의 전역 메뉴를 복원했다. 공개 사이트에서 모바일과 데스크톱 이동, 시험 진행 보존 및 교재 동작을 확인했다.",
+      "counts": {
+        "navigationTests": 86,
+        "readers": 60,
+        "inline": 27,
+        "decisions": 51,
+        "open": 90
+      },
+      "checks": {
+        "public": "PASS",
+        "successfulRuns": {
+          "pages": 49675944443,
+          "navigation": 49675944435,
+          "v11": 49675944376,
+          "onlinePractice": 49675944240,
+          "examStudy": 49681422406,
+          "history": 49681422488
+        },
+        "repoQA": "SEPARATE"
+      },
+      "blockers": "원문 확인이 필요한 항목과 수정 검토는 legal-dispositions.csv에서 추적한다. 단원 전체, 시험일, 채점 및 모의시험 승인은 별도다.",
+      "next": "남은 법률 보류와 상충 근거를 개별적으로 추적하고 시험일이 정해지면 시행일을 대조한다. 별도 검토를 받은 6개 수정안은 원본과 분리하고 채점·공개 승인 전까지 제외한다. 23개 보충 설명과 단원 전체의 독립 검토를 계속한다.",
+      "evidence": [
+        "scripts/verify_mixed_120.py",
+        "scripts/check_v11_focus_practice.py",
+        "scripts/verify_decision_drills.py"
+      ],
+      "paths": [
+        "docs/retake-v11/progress.json",
+        "scripts/v11_boundaries.py",
+        "scripts/verify_mixed_120.py",
+        "site/mixed-120.html",
+        "site/study-boundaries.html"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4975,15 +5014,31 @@
       "mixedExamCI": "SUCCESS",
       "refreshQA": "FAIL missing global navigation on two pages",
       "refreshRun": 49669599080
+    },
+    {
+      "sha": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+      "run": 49675944443,
+      "ci": "SUCCESS",
+      "public": "PASS desktop and mobile navigation, 60 readers and recall, 27 inline cases, 102 choice paths, Mixed 120, saved review and resume",
+      "mixedExamCI": "SUCCESS",
+      "successfulRuns": {
+        "pages": 49675944443,
+        "navigation": 49675944435,
+        "v11": 49675944376,
+        "onlinePractice": 49675944240,
+        "examStudy": 49681422406,
+        "history": 49681422488
+      },
+      "scope": "Pages and named workflows. Excludes the separate repository-wide QA run."
     }
   ],
   "currentRelease": {
-    "site": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
-    "run": 49669599203,
+    "site": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+    "run": 49675944443,
     "public": "PASS",
     "ci": "SUCCESS",
-    "lastVerifiedPublic": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
-    "lastSuccessfulCI": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129"
+    "lastVerifiedPublic": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+    "lastSuccessfulCI": "a2f460da1129c0d04183e3c8307755e54e0308cd"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -5186,7 +5241,7 @@
     "independent": "PENDING",
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
-    "deployment": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
+    "deployment": "a2f460da1129c0d04183e3c8307755e54e0308cd",
     "check": "scripts/verify_decision_drills.py --public",
     "sourceScope": "Only sections with source-checked references and no unresolved partial or comparison-only rows. No individual learner results stored in the repository.",
     "topicGroups": {
@@ -5625,8 +5680,8 @@
       "mock": "EXCLUDED",
       "scoring": "EXCLUDED"
     },
-    "deployment": "fdb4861e6e62e036276fbfe3a7bd2a3f33820129",
-    "run": 49669599203
+    "deployment": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+    "run": 49675944443
   },
   "navigationFix": {
     "affected": [
@@ -5635,7 +5690,10 @@
     ],
     "failedRefreshRun": 49669599080,
     "local": "PASS global navigation scripts and styles once on all 212 pages, Mixed 120 scoring, resume, history and flags, decision drills and source comparison reader",
-    "public": "PENDING",
-    "ci": "PENDING"
+    "public": "PASS",
+    "ci": "SUCCESS",
+    "site": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+    "refreshRun": 49675944435,
+    "checksPassed": 86
   }
 }
