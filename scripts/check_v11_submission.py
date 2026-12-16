@@ -83,7 +83,7 @@ SUBMIT = """expected => {
 def verify(base):
     data = expected_rows()
     totals = Counter(row[2] for group in data.values() for row in group.values())
-    assert len(data) == 60 and totals == dict(speed=742, original=262, challenge=50), totals
+    assert len(data) == 60 and totals == dict(speed=742, original=262, challenge=80), totals
     errors = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -93,6 +93,18 @@ def verify(base):
             page.goto(base+'learn/'+uid+'.html', wait_until='domcontentloaded')
             page.wait_for_selector('.submit-answer', state='attached')
             page.evaluate(SUBMIT, group)
+            for key, (answer, anchor, bank, _) in group.items():
+                if bank != 'challenge':
+                    continue
+                card = page.locator('#'+key)
+                card.locator('input').first.check()
+                card.locator('.submit-answer').click()
+                card.locator('details a').first.click()
+                expect(page.locator('#'+anchor+' #return-case')).to_have_attribute('href', '#'+key)
+                page.locator('#return-case').click()
+                expect(card.locator('details')).to_be_hidden()
+                expect(card.locator('.submit-answer')).to_be_disabled()
+                assert page.url.endswith('#'+key), page.url
         print('PASS', base, len(data), totals, 'wrong, partial, extra, exact, reason order and reset')
         page = browser.new_page(reduced_motion='reduce')
         page.on('pageerror', lambda error: errors.append(str(error)))

@@ -82,7 +82,7 @@
       "Baseline latest QA in progress; public Pages not verified."
     ]
   },
-  "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
+  "next": "독립적인 REALISM_REVIEW에서 정답 개수 편중과 오답의 타당성을 점검한다. C06 도매 면허 및 손실 보고의 미해결 범위를 정리하고 직접 연결이 없는 289개 절을 조제·운영부터 보완한다. 조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
   "history": [
     {
       "date": "2026-12-14",
@@ -4417,8 +4417,10 @@
         "open": 90
       },
       "checks": {
-        "public": "PENDING",
-        "local": "PASS"
+        "public": "PASS",
+        "local": "PASS",
+        "pages": 49806514244,
+        "v11": 49806514264
       },
       "blockers": "정식 승인은 별도 심사 대상이다. 2027년 1월 응시일은 미정이다.",
       "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
@@ -4427,6 +4429,30 @@
         "reviews/",
         "../../scripts/check_v11_choice_reviews.py",
         "../../scripts/check_v11_submission.py"
+      ],
+      "sha": "a3e820657f604b843a1c72feb77529c5637cc607"
+    },
+    {
+      "date": "2026-12-16",
+      "baseline": "a3e820657f604b843a1c72feb77529c5637cc607",
+      "action": "직접 연결된 연습문항과 복습 카드가 없던 32개 절을 대조했다. 30개 절마다 8지 복수정답형을 추가하고 HOLD 관련 2개는 출제에서 제외했다.",
+      "counts": {
+        "speed": 742,
+        "newEight": 30,
+        "choices": 240,
+        "updatedLessons": 3,
+        "open": 90
+      },
+      "checks": {
+        "public": "PENDING",
+        "local": "PASS"
+      },
+      "blockers": "C06.03 wh-apply 및 wh-loss의 미해결 범위는 독립적 출제에서 제외한다. 시험일과 정식 승인 대기.",
+      "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
+      "paths": [
+        "submission-review.csv",
+        "lesson-practice.csv",
+        "reviews/"
       ]
     }
   ],
@@ -4456,7 +4482,7 @@
     "labelQuiz": 8,
     "labelRecall": 8,
     "workedExamples": 742,
-    "newUnscored": 262,
+    "newUnscored": 342,
     "mainAssignedCandidates": 960,
     "retakeAssignedCandidates": 720,
     "cumulativeIndexed": 1080,
@@ -4482,7 +4508,7 @@
     "integratedLegacyRecall": 138,
     "integratedSpeed": 742,
     "unlinkedSpeed": 338,
-    "integratedUnscored": 1054,
+    "integratedUnscored": 1084,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
     "noteOnlyAnswerable": 1074,
@@ -4496,7 +4522,7 @@
     "integratedNoteSupported": 742,
     "candidateOnlySupported": 332,
     "proposedRepairsExcluded": 6,
-    "exactQuizReturnsVerified": 1004,
+    "exactQuizReturnsVerified": 1084,
     "priorExplained": 555,
     "priorPartial": 2,
     "priorComparison": 5,
@@ -4508,10 +4534,11 @@
     "v10LegalHolds": 363,
     "independentRuleKeeps": 273,
     "independentRulesReviewed": 363,
-    "originalEightOption": 50,
-    "integratedSata": 257,
+    "originalEightOption": 80,
+    "integratedSata": 287,
     "integratedSpeedRechecked": 742,
-    "practiceSubmitChecks": 1054
+    "practiceSubmitChecks": 1084,
+    "originalFourOption": 262
   },
   "exam": {
     "month": "2027-01",
@@ -5058,14 +5085,23 @@
         "history": 49681422488
       },
       "scope": "Pages and named workflows. Excludes the separate repository-wide QA run."
+    },
+    {
+      "sha": "a3e820657f604b843a1c72feb77529c5637cc607",
+      "run": 49806514244,
+      "ci": "PENDING",
+      "public": "PASS 60 readers, 1054 submissions, 262 workshop cases, 45 scoped reader decisions, 27 inline examples and recall",
+      "successfulRuns": {
+        "v11": 49806514264
+      }
     }
   ],
   "currentRelease": {
-    "site": "a2f460da1129c0d04183e3c8307755e54e0308cd",
-    "run": 49675944443,
+    "site": "a3e820657f604b843a1c72feb77529c5637cc607",
+    "run": 49806514244,
     "public": "PASS",
-    "ci": "SUCCESS",
-    "lastVerifiedPublic": "a2f460da1129c0d04183e3c8307755e54e0308cd",
+    "ci": "PENDING",
+    "lastVerifiedPublic": "a3e820657f604b843a1c72feb77529c5637cc607",
     "lastSuccessfulCI": "a2f460da1129c0d04183e3c8307755e54e0308cd"
   },
   "firstBlindPass": {
@@ -5743,30 +5779,71 @@
       "extraBlindRevision": 1
     },
     "eightOption": {
-      "added": 50,
-      "units": 26,
+      "added": 80,
+      "units": 34,
       "chapters": 9,
-      "dispensingAndCare": 17,
-      "operations": 18,
-      "other": 15,
-      "options": 400,
-      "initialRevise": 5
+      "dispensingAndCare": 32,
+      "operations": 25,
+      "other": 23,
+      "options": 640,
+      "initialRevise": 11,
+      "byChapter": {
+        "C04": 30,
+        "C05": 2,
+        "C06": 11,
+        "C07": 14,
+        "C01": 3,
+        "C02": 5,
+        "C03": 8,
+        "C08": 3,
+        "C09": 4
+      },
+      "keySize": {
+        "4": 37,
+        "5": 41,
+        "6": 1,
+        "3": 1
+      }
     },
     "submitted": {
-      "total": 1054,
+      "total": 1084,
       "single": 797,
-      "multiple": 257,
+      "multiple": 287,
       "originalFour": 262,
-      "originalEight": 50
+      "originalEight": 80
     },
     "reports": {
+      "independent-sata-boundaries.json": {
+        "sha256": "5606dcf6ca758dcb77aea9413ad2f3cef6656e65891e25b49793497e0d70e752",
+        "session": "GPT-sata-boundaries-20261216-scope-gaps-27a4df9d"
+      },
       "independent-sata-dispensing.json": {
         "sha256": "301f2f3dd320567f51869665424fe7c626980431c666d062fb6a8f49ffe6c26e",
         "session": "GPT-MA-MPJE-20261216-SATA-DISPENSING-7F792C61"
       },
+      "independent-sata-fieldwork.json": {
+        "sha256": "9486877cd0895e707d7ba7e72fcb59e7756806b3555a91bbe0655d6027878c4d",
+        "session": "GPT-ops-gap-audit-e743f371-4031-4717-a787-fd0a9ff781c4"
+      },
       "independent-sata-foundations.json": {
         "sha256": "ab48c46b774f0c9c33db6a5bd28d57a832fd9624ae36e21340079c28e873a844",
         "session": "GPT-foundations-sata-dec16-8f5680b7-37ce-431a-bd79-979a800e1045"
+      },
+      "independent-sata-gap-followup.json": {
+        "sha256": "599e840fb9c77857e1563eba0c3558ad0ab4af34e28d554a86b33cce6326d2d2",
+        "session": "GPT-final-gap-audit-eea8a729-4a2a-48c1-9421-0ac2ec0bffc2"
+      },
+      "independent-sata-gap-repairs.json": {
+        "sha256": "7ad44c5e1817aca059db277dce5c6dcac1762895be59d3fd93e3a01b4c4d12a3",
+        "session": "GPT-MA-V11-GAP-REVIEWER16-20261216"
+      },
+      "independent-sata-interchange.json": {
+        "sha256": "a5644954d8b3740f28f1ca596cbdf15391dfe731444dffe45cd24e95237644b2",
+        "session": "GPT-20261216-interchange-final-708956aca2fd"
+      },
+      "independent-sata-labels.json": {
+        "sha256": "bd9ab2b24837f00320e3dcb2b9082b1f6340664cabc7f70946977475c8a49c1e",
+        "session": "GPT-labels-review-2da725408765464ca4c1dd704fcff5fd"
       },
       "independent-sata-lastfive.json": {
         "sha256": "222c5982857412bdbe978a31dfb2965cc4021838df8fe6f8b73726f2fe2e5c35",
@@ -5787,6 +5864,10 @@
       "independent-sata-repairs.json": {
         "sha256": "82a62b9942210464ceb4fa07d158c5439ddb0428c72f3692d1afb0c67c2c07c1",
         "session": "GPT-repair_checks16-a2894383-d3f4-44d7-b05f-721a7ec86a47"
+      },
+      "independent-sata-wording.json": {
+        "sha256": "788e857df16c18a908d0d51d693f493bfedeb5fed6ab0f7f9aac2101c3214a5f",
+        "session": "GPT-wording_review16-a38a4951-0809-43af-b764-ecce2a9ab5bf"
       },
       "speed-dec16-dispensing.json": {
         "sha256": "acd5ba008400e89b569f3874fc70ba1b22e9da766f8021f6e41b88280d23e76c",
@@ -5828,6 +5909,138 @@
       "candidates": 27
     },
     "scope": "독립 판정은 해당 판본의 지문과 명시된 출처 범위에 한정한다. 원본 742문항 중 첫 검토에 해설이 노출된 54문항은 별도 검토 기록만 사용한다. 수정안 중 해설 노출 5개도 별도 검토로 분리했다. 원본 데이터와 채점 기록은 바꾸지 않았다.",
-    "ledger": "submission-review.csv"
+    "ledger": "submission-review.csv",
+    "limits": "다수 신규 문항의 정답 개수와 일부 오답 표현은 REALISM_REVIEW가 필요하다. 정식 문항·모의시험 편입 보류. 교재 절에 직접 연결됐다는 사실은 개별 법률 요건의 전수 출제를 뜻하지 않는다.",
+    "priorWholesale": {
+      "source": "reviews/independent-reader-wholesale-dec16.json",
+      "sha256": "e8db192e0085c385f65b0d30c8c76c5108f44d36b74613ebaf5a30d72788c069"
+    },
+    "wordingReview": {
+      "rechecked": 7,
+      "purpose": "답변 순서가 바뀌어도 선택지 하나씩 독립적으로 읽을 수 있도록 문구를 수정했다."
+    },
+    "wholesaleEvidence": {
+      "source": "reviews/independent-reader-wholesale-final.json",
+      "sha256": "7fcd7de5b143185fbdfadcf954e6225d097f09eaf0777e9aaedc6f9015d83b37",
+      "siteSha256": "2b691d6334ee48db62ebbc042b91e4bc1fdf62e6ef66a87c5d5f9665918ee547",
+      "linked": 12,
+      "candidates": 27
+    },
+    "coverage": {
+      "ledger": "lesson-practice.csv",
+      "total": {
+        "sections": 740,
+        "direct": 451,
+        "questions": 1084,
+        "sata": 287,
+        "eight": 80,
+        "first": 43,
+        "noDirect": 289,
+        "noDirectOrDrill": 2
+      },
+      "byChapter": {
+        "C01": {
+          "sections": 97,
+          "direct": 65,
+          "questions": 192,
+          "sata": 51,
+          "eight": 3,
+          "first": 1,
+          "noDirect": 32,
+          "noDirectOrDrill": 0
+        },
+        "C02": {
+          "sections": 39,
+          "direct": 19,
+          "questions": 23,
+          "sata": 6,
+          "eight": 5,
+          "first": 4,
+          "noDirect": 20,
+          "noDirectOrDrill": 0
+        },
+        "C03": {
+          "sections": 68,
+          "direct": 35,
+          "questions": 37,
+          "sata": 8,
+          "eight": 8,
+          "first": 6,
+          "noDirect": 33,
+          "noDirectOrDrill": 0
+        },
+        "C04": {
+          "sections": 104,
+          "direct": 79,
+          "questions": 188,
+          "sata": 44,
+          "eight": 30,
+          "first": 16,
+          "noDirect": 25,
+          "noDirectOrDrill": 0
+        },
+        "C05": {
+          "sections": 67,
+          "direct": 45,
+          "questions": 134,
+          "sata": 29,
+          "eight": 2,
+          "first": 0,
+          "noDirect": 22,
+          "noDirectOrDrill": 0
+        },
+        "C06": {
+          "sections": 150,
+          "direct": 61,
+          "questions": 136,
+          "sata": 31,
+          "eight": 11,
+          "first": 7,
+          "noDirect": 89,
+          "noDirectOrDrill": 2
+        },
+        "C07": {
+          "sections": 105,
+          "direct": 73,
+          "questions": 228,
+          "sata": 74,
+          "eight": 14,
+          "first": 4,
+          "noDirect": 32,
+          "noDirectOrDrill": 0
+        },
+        "C08": {
+          "sections": 55,
+          "direct": 45,
+          "questions": 115,
+          "sata": 40,
+          "eight": 3,
+          "first": 2,
+          "noDirect": 10,
+          "noDirectOrDrill": 0
+        },
+        "C09": {
+          "sections": 55,
+          "direct": 29,
+          "questions": 31,
+          "sata": 4,
+          "eight": 4,
+          "first": 3,
+          "noDirect": 26,
+          "noDirectOrDrill": 0
+        }
+      },
+      "outstanding": [
+        "learn/C06.03.html#wh-apply",
+        "learn/C06.03.html#wh-loss"
+      ],
+      "scope": "1,084문항의 직접 이동 대상만 집계한다. 별도 퀴즈, 과거 문제은행 및 응시 결과는 포함하지 않는다. 319개였던 직접 미연결 절 중 30개를 새로 연결했다. 카드와 별도 연습 자료까지 미연결된 2개 절은 일부 법률 근거가 HOLD다."
+    },
+    "previousPublic": {
+      "site": "a3e820657f604b843a1c72feb77529c5637cc607",
+      "pages": 49806514244,
+      "public": "PASS",
+      "questions": 1054
+    }
   }
 }

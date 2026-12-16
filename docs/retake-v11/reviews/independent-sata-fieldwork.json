@@ -1,0 +1,150 @@
+{
+  "auditor_instance": "GPT-ops-gap-audit-e743f371-4031-4717-a787-fd0a9ff781c4",
+  "checked": "2026-12-16",
+  "base": "reader-draft",
+  "method": "10개 문항의 ID, 지문, 순서대로 뽑은 선택지 문구와 해당 단원 설명으로 먼저 응답을 고정했다. 공식 법령과 지침에서 범위·예외를 확인한 뒤 정답과 80개 해설을 대조했다. choice는 최초 응답이고 solvable은 필수 전제와 표현을 포함해 단원만으로 명확히 풀 수 있는지 나타낸다. hash는 정렬한 문항 전체 JSON의 UTF-8 SHA-256이다. eCFR은 2026-12-14 갱신본을 사용했다. 이 검토는 초안에 한정하며 별도의 현실성 심사와 정식 공개 또는 시험일 적용을 승인하지 않는다.",
+  "items": [
+    {
+      "id": "V11-SATA-SCHEDULING-FACTORS",
+      "hash": "4c975ae346b3edada3f80cf8e6ae492e978a3e13e1cda7d5795f47a064598e47",
+      "choice": "BCEH",
+      "solvable": "NO",
+      "citation": "MGL c.94C §2(b)(1)–(8), (c)–(d)",
+      "sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section2"
+      ],
+      "verdict": "REVISE",
+      "reason": "C02.01#factors에서 B를 두 관점 모두 관련 있다는 뜻으로 읽었다. 법문은 actual or relative이며 B의 both는 두 자료를 모두 요구하는 것으로도 읽힌다. 해설은 비교 가능성만 설명한다. C는 알려진 약리작용의 과학적 근거와 현 과학지식, E는 의존성·공중보건이다. 가격이 결정하지 않으며 범위·기간과 직접 전구체 여부도 고려한다. 비마약성 물질의 예외는 연방법 두 개를 모두 충족해야 한다. 담배 제외는 해당 권한에 한정된다.",
+      "remaining": "B와 해설에 actual or relative를 쓰고 C에 if known을 명시한다. 비교 자료만 알려진 사례도 같은 결론인지 재검토한다."
+    },
+    {
+      "id": "V11-SATA-PSE-STAFF",
+      "hash": "eecdec053482a1e1c40e3b472a330e7194ac91058c6135d73161a69bf1ba1527",
+      "choice": "ACEF",
+      "solvable": "YES",
+      "citation": "21 CFR §1314.35(a)–(b)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1314.35"
+      ],
+      "verdict": "KEEP",
+      "reason": "C02.03#staff의 인도와 직접 수금은 각각 교육 대상 업무다. 약사의 동석이나 물품 접촉 여부로 계산원이 빠지지 않는다. 판매자는 DEA에 자체 증명을 제출하고 각 사본과 두 사람의 교육 증빙을 보존한다. 구두 확인과 거래 영수증으로 대체할 수 없다. 결제 업무만 맡아도 구매자에게 직접 대금을 받으면 포함된다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-TRADE-BOUNDARY",
+      "hash": "ad014fe3821cf84a0e07c9a62da3463e7f2af04c2fce8c752c6c586148da8c46",
+      "choice": "BCEH",
+      "solvable": "YES",
+      "citation": "247 CMR 2.00, Manufacturer (p. 3), Wholesale Distribution (a), (e)–(f) and Wholesale Distributor (p. 5)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-2-definitions/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "C02.04#distribution-test에서 중개인과 소매약국 모두 실제 도매 활동에 따라 해당할 수 있다. 소매약국 간 일시 품절 해소 목적 이전, 사내 매매와 처방에 따른 거래는 제외할 수 있다. 단순 사업자 간 정기 판매에는 품절 예외를 적용하지 않는다. 처방약 재포장도 제조자 정의에 포함되며 주 정의만으로 연방 기록 의무를 면제할 수 없다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-DAILY-DEVICE",
+      "hash": "4bc073757ee047bae5701fe5f9b6cae58e2fb43a00ea10df9d7bdbe34b6bc3dc",
+      "choice": "BCEG",
+      "solvable": "YES",
+      "citation": "MA Board/DCP Policy 2019-02 (rev. 2025-01-09), items 10–13, pp. 2–3 | 247 CMR 9.12(1)–(4)",
+      "sources": [
+        "https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download",
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "C06.01#device-credential과 정책 원본의 들여쓰기를 대조했다. 매일 조제하는 기기는 개별 CSR과 해당 시 개별 DEA 번호, 상시 영상 모니터링이 필요하다. MA 약사는 적재할 수 있고 MA 인증기술자·인턴에게는 MA 약사 감독이 필요하다. 적재 시에만 영상 확인은 부족하며 비거주 약국 응급키트 주석은 일상 조제 면제가 아니다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-LOGISTICS-ROLE",
+      "hash": "66af05a83f7b59a1ba41a7942ed600e9bd2d336316d009f9ac299308032b2878",
+      "choice": "ACEG",
+      "solvable": "NO",
+      "citation": "DCP 23-04-117 (2023-04-21), §§1–2 | 21 USC §§353(e)(1)(A), (2)(A), 360eee(22), 360eee-1(a)(6)–(7), 360eee-4(b)(2)",
+      "sources": [
+        "https://www.mass.gov/news/circular-letter-dcp-23-04-117-mcsrs-for-third-party-logistics-providers-virtual-manufacturers-and-virtual-distributors",
+        "https://uscode.house.gov/us/usc/119-120/t21/s353/",
+        "https://uscode.house.gov/us/usc/119-118/t21/s360eee/",
+        "https://uscode.house.gov/us/usc/119-118/t21/s360eee-1/",
+        "https://uscode.house.gov/us/usc/119-118/t21/s360eee-4/",
+        "https://www.fda.gov/drugs/drug-supply-chain-security-act/annual-reporting-prescription-drug-wholesale-distributors-and-third-party-logistics-providers"
+      ],
+      "verdict": "REVISE",
+      "reason": "C06.03#roles에서 MA 통제 대상 처방약을 전제하면 3PL은 소유권이나 처분 지시권 없이 보관할 수 있다. DCP의 MA 내 실물 점유 제한은 통제물질에 적용된다. D와 해설의 일반 약품 표현으로는 비규제약까지 금지한다고 읽힐 수 있다. 별도 도매업자의 대상 거래에는 출발 주와 필요 시 도착 주의 면허를 확인한다. 출발 주 요건이 없으면 연방 조문을 확인하며 FDA 연례 보고로 면허가 생기지 않는다.",
+      "remaining": "대상 재고가 MA 통제 대상 처방약임을 명시하고 D 해설을 그 범위로 제한한다. 연방 면허의 실제 운영은 §360eee-1(a)(6)의 경과 규정을 구분한다."
+    },
+    {
+      "id": "V11-SATA-RECEIVING-LINE",
+      "hash": "f96dac3f6a0d8edef6f39b24a6a6674339e3c4bc884bae3b8311b23bb81aa534",
+      "choice": "BCEGH",
+      "solvable": "YES",
+      "citation": "247 CMR 7.04(1)(c), (4)(a)–(b), (5)(a)–(c), (7), (7)(a) | MGL c.112 §36B",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-7-wholesale-druggists/download",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36B"
+      ],
+      "verdict": "KEEP",
+      "reason": "C06.03#wh-flow에서 입고 외부 용기마다 식별과 손상을 육안 점검한다. 격리 구역을 두고 기한 경과품은 물리적으로 분리해야 하므로 전산 표시만으로는 부족하다. 출고 시 보관 부적합품을 배제한다. 재고 정정과 분실 보고를 절차서에 넣고 승인된 구재고 우선 원칙에서 일시적이며 적절한 이탈만 허용할 수 있다. 신재고 우선 상시 운영은 해당하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-TRACE-CLOCK",
+      "hash": "2b0a85aed0b6cc42b72570b740f509467589bd46fa275c22f831addab0867b08",
+      "choice": "ACEG",
+      "solvable": "YES",
+      "citation": "247 CMR 7.04(6)(a)1–3, (b)–(c) | MGL c.112 §36C | 21 USC §360eee-1(c)(1)(A)(v)(I)–(II), (C)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-7-wholesale-druggists/download",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36C",
+        "https://uscode.house.gov/us/usc/119-118/t21/s360eee-1/"
+      ],
+      "verdict": "KEEP",
+      "reason": "C06.03#wh-trace에서 매도·양도인 명칭과 주된 주소, 출하지 주소, 약품·수량 및 해당 날짜를 구분한다. 약국 겸업 예외는 OTC 수령·처분 기록에 한한다. 주 검사 열람은 처분 후 2년이며 전자 검색 불가 외부 중앙기록만 요청 후 2근무일을 허용한다. 즉시 검색 자료에는 이 유예가 없다. 대상 연방 거래 추적 기록은 기밀을 지켜 거래일 후 최소 6년 보관하며 특별 회수 조사 요청 기한과 구별된다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-PATIENT-BIN",
+      "hash": "7d36c56fac112987ec149e8b805319a6455401a5ceadbb98b23a7717766a385b",
+      "choice": "BCEH",
+      "solvable": "NO",
+      "citation": "21 CFR §§1317.75(b)–(c), 1304.22(f)(2)(iii)–(vi)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1317.75",
+        "https://www.ecfr.gov/current/title-21/section-1304.22"
+      ],
+      "verdict": "REVISE",
+      "reason": "C06.07#deposit에서 Schedule II–V를 전제하면 적법한 최종 사용자 또는 권한 있는 비등록자가 직접 투입한다. 환자가 지켜봐도 직원에게 넘길 수 없고 약국 보유 통제약 재고도 대상 밖이다. 혼합 수거는 선택이며 봉투 기록과 별도로 투입 후 개별 계수·분류가 금지된다. 그러나 지문이 약품 종류를 생략해 비규제약만 든 경우에도 A 해설을 적용할 위험이 있다.",
+      "remaining": "환자가 적법하게 보유한 Schedule III 약이 들어 있다고 명시하고 D도 약국 자체의 만료 통제약 재고로 한정한다. 비규제약만의 인계 금지까지 이 조항에서 추론하지 않는다."
+    },
+    {
+      "id": "V11-SATA-FACILITY-NOTICE",
+      "hash": "7ddeafe2f34ba9bc96192d96c1b324dd8cead0221b85e2bd21365e3dcb0cbf2e",
+      "choice": "ACEF",
+      "solvable": "YES",
+      "citation": "247 CMR 20.05(1)–(3) | 247 CMR 9.23(2)(f), (5)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-20-reporting/download",
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "C07.02#transition에서 주내 약국은 MOR, 비거주 약국은 MA 면허 보유 지정 책임약사의 변경·사직·해임을 각각 14달력일 내 Board에 통지한다. 해당 변경 신청으로 시설 통지를 충족할 수 있다. 사직만 있어도 해당하며 개인 통지까지 해결되지는 않는다. 9.23의 10일과 20.05(3)의 14달력일 중 개인에게 적용할 기한은 이 문제에서 판정하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-STERILE-RENEWAL",
+      "hash": "ddc844e2bc98949a88bd14b5bb3a978ae19097fa0bd2e10a9bc055de02e6bf23",
+      "choice": "BCEG",
+      "solvable": "YES",
+      "citation": "MGL c.112 §39I(a)(2), (4)–(7), (b)(iii) | 247 CMR 20.06(1)",
+      "sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39I",
+        "https://www.mass.gov/doc/247-cmr-20-reporting/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "C07.06#renewal에서 시설 면허는 양도 불가이며 매년 갱신하고 수수료는 행정재정장관이 정한다. 환자 거주지와 무관하게 주내외 조제 목록·수량을 매년 보고하고 무균 조제약을 주외 발송하면 도착 주도 보고한다. 무균 조제 직원의 lean 교육 이수 인증은 약사의 CE로 대신할 수 없다. 주외 발송이 없어도 연례 목록과 수량 보고는 남는다.",
+      "remaining": ""
+    }
+  ]
+}

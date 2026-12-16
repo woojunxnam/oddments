@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from v11_adjudication import digest, official
-from v11_sata import load, questions, revisions
+from v11_sata import PACKETS, REPAIRS, load, questions, revisions
 
 
 def check():
@@ -24,21 +24,21 @@ def check():
                  if r['currentLegalStatus'] != 'INDEPENDENT_KEEP'}
     current = {k: bank[k] for k in speed}
     drafts = {}
-    for name in ('dispensing', 'operations', 'foundations'):
+    for name in PACKETS:
         for q in load('sata-'+name+'.json')['items']:
             assert q['id'] not in drafts
-            assert holds.isdisjoint(q['refs']), q['id']
+            assert holds.isdisjoint(int(str(ref).split('-')[-1]) for ref in q['refs']), q['id']
             drafts[q['id']] = q
     current.update(drafts)
     variants = {digest(q):q for q in current.values()}
-    for file in ('speed-improvements', 'choice-repairs', 'speed-followup'):
+    for file in REPAIRS:
         for q in load(file+'.json')['items']:
             assert q['previousHash'] == digest(current[q['id']])
             variants[digest(q)] = q
     current.update(revisions())
-    assert len(current) == 792 and len(drafts) == 50
+    assert len(current) == 822 and len(drafts) == 80
     assert all(current[q['id']] == q for group in questions().values() for q in group)
-    first, auditors, decisions = {}, set(), defaultdict(list)
+    first, auditors, decisions, original_sata = {}, set(), defaultdict(list), {}
     exposed = {'ma247-9-01-01', 'ma247-9-11-12-01', 'ma247-3-01', 'ma247-13-a-01'}
     for name, record in tracker['reports'].items():
         report = load(name)
@@ -55,6 +55,9 @@ def check():
             assert bool(item['remaining']) == (item['verdict'] != 'KEEP')
             row = variants[h]
             assert row['id'] == k
+            if k in drafts and digest(drafts[k]) == h:
+                assert k not in original_sata
+                original_sata[k] = item['verdict']
             key = ''.join(row['answer']) if k in bank else ''.join(o['id'] for o in row['options'] if o['correct'])
             if name.startswith('speed-dec16-'):
                 assert report['base'] == tracker['baseline']
@@ -67,6 +70,7 @@ def check():
                 decisions[h].append((session,name))
     assert first.keys() == speed.keys() and len(exposed) == 54
     assert Counter(v['verdict'] for v in first.values()) == {'KEEP':728,'REVISE':14}
+    assert Counter(original_sata.values()) == {'KEEP':69,'REVISE':11}
     output = io.StringIO()
     writer = csv.writer(output, lineterminator='\n')
     writer.writerow(['id','target','revisionHash','options','initial','readerReview','report','examDate','scoring','mock'])
@@ -79,13 +83,13 @@ def check():
         assert votes, (key, 'missing independent check of this version')
         target = speed[key]['noteTarget'] if key in speed else f"learn/{q['unit']}.html#{q['anchor']}"
         writer.writerow([key,target,h,len(q['options']),first[key]['verdict'] if key in speed else
-                         ('KEEP' if digest(drafts[key]) == h else 'REVISE'),
+                         original_sata[key],
                          'SCOPED_KEEP',votes[-1],'HOLD','EXCLUDED','EXCLUDED'])
     path = root/'submission-review.csv'
     if '--write' in sys.argv:
         path.write_bytes(output.getvalue().encode())
     assert path.read_text(encoding='utf8') == output.getvalue()
-    print('PASS 742 linked Speed Run, 50 eight-option cases, 54 independent retries, no release credit')
+    print('PASS 742 linked Speed Run, 80 eight-option cases, 54 independent retries, no release credit')
 
 
 if __name__ == '__main__':

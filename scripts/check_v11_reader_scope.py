@@ -40,23 +40,42 @@ for uid, terms in {
     page = Path(f'site/learn/{uid}.html').read_text(encoding='utf8')
     # Keep the Dec 15 packet frozen. Require a complete new blind pass for changed pages.
     assert report['siteSha256'] == entry['siteSha256']
-    current = fresh['units'][uid]
-    assert hashlib.sha256(page.encode()).hexdigest() == current['siteSha256'] == update['pages'][uid]
+    earlier = fresh['units'][uid]
+    assert earlier['siteSha256'] == update['pages'][uid]
+    current = earlier
+    if uid == 'C06.03':
+        record = progress['submissionReview']['wholesaleEvidence']
+        revised = json.loads((root/record['source']).read_text(encoding='utf8'))
+        assert digest(revised) == record['sha256']
+        assert revised['auditor_instance'] and revised['auditor_instance'] != fresh['auditor_instance']
+        current = revised['units'][uid]
+        assert current['siteSha256'] == record['siteSha256']
+    assert hashlib.sha256(page.encode()).hexdigest() == current['siteSha256']
     assert current['legal'] and current['legal'] != 'PENDING'
     assert current['sources'] and all(official(url) for url in current['sources'])
     votes = {x['id']:x for x in current['items']}
-    assert len(votes) == len(current['items']) == entry['matches']
+    old_votes = {x['id']:x for x in earlier['items']}
+    assert len(old_votes) == len(earlier['items']) == entry['matches']
+    assert len(votes) == len(current['items'])
     if '--public' in sys.argv:
         url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + current['siteSha256']
         with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=30) as response:
             assert response.status == 200 and response.read().decode().replace('\r\n', '\n') == page
     soup = BeautifulSoup(page, 'html.parser')
+    for card in soup.select('#sata article'):
+        vote = votes.pop(card['id'])
+        assert vote['choice'] == card['data-answer'] and vote['reason']
+        assert vote['verdict'] == 'KEEP' and vote['solvable'] == 'YES'
+    assert len(votes) == entry['matches']
     for anchor, words in terms.items():
         section = soup.select_one('section#' + anchor)
         assert section and not section.has_attr('hidden')
         assert all(word in section.get_text() for word in words)
     assert len(report['items']) == entry['matches']
     for vote in report['items']:
+        prior = old_votes.pop(vote['id'])
+        assert prior['choice'] == vote['choice'] and prior['reason']
+        assert prior['verdict'] == 'KEEP' and prior['solvable'] == 'YES'
         latest = votes.pop(vote['id'])
         assert latest['choice'] == vote['choice'] and latest['reason']
         assert latest['verdict'] == 'KEEP' and latest['solvable'] == 'YES', latest
@@ -64,5 +83,5 @@ for uid, terms in {
         assert row['unit'] == uid and row['siteSha256'] == report['siteSha256']
         assert row['choice'].replace('|', '') == vote['choice']
         assert row['reason'] == vote['reason'] and row['verdict'] == vote['verdict']
-    print('PASS', uid, 'scope, page and blind evidence', entry['matches'])
+    print('PASS', uid, 'scope, page and blind evidence', len(current['items']))
 assert not cases

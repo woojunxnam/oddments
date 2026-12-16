@@ -8,6 +8,9 @@ from v11_adjudication import digest, official
 
 
 ROOT = Path('docs/retake-v11/reviews')
+PACKETS = ('dispensing', 'operations', 'foundations', 'labels', 'fieldwork', 'boundaries')
+REPAIRS = ('choice-repairs', 'speed-improvements', 'speed-followup', 'gap-repairs', 'gap-followup',
+           'choice-wording', 'interchange-wording')
 
 
 def load(name):
@@ -16,12 +19,14 @@ def load(name):
 
 def revisions():
     repairs = {}
-    for name in ('choice-repairs', 'speed-improvements', 'speed-followup'):
+    for name in REPAIRS:
         packet = load(name+'.json')
         assert packet['examDate'] == 'HOLD' and packet['mock'] == packet['scoring'] == 'EXCLUDED'
         for row in packet['items']:
             key = row['id']
-            if name == 'speed-followup':
+            if name.endswith('-wording') and key in repairs:
+                assert digest(repairs[key]) == row['priorReaderHash']
+            elif name.endswith('-followup'):
                 assert digest(repairs[key]) == row['draftHash']
             else:
                 assert key not in repairs
@@ -33,7 +38,7 @@ def questions():
     groups = defaultdict(list)
     seen = set()
     replacements = revisions()
-    for name in ('dispensing', 'operations', 'foundations'):
+    for name in PACKETS:
         packet = load(f'sata-{name}.json')
         assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
         assert packet['scoring'] == packet['mock'] == 'EXCLUDED'
