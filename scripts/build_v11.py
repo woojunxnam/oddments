@@ -4,6 +4,7 @@ from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
 import v11_sata
 import v11_applied
+import v11_pairs
 import hashlib
 import json
 import re
@@ -127,6 +128,9 @@ for chapter in chapters:
             options += f'<option value="{u["id"]}">{u["id"]} · {e(u["title"])}</option>'
 practice += '''<a class="hub-card" href="mixed-120.html"><strong>Mixed 120 · Timed practice exam</strong>
 <span>150 minutes · Reuses released questions · Resume or review your first attempt</span></a>'''
+emit('site/paired-practice.html', v11_pairs.render())
+practice += '''<a class="hub-card" href="paired-practice.html"><strong>Dispensing &amp; Operations · Paired practice</strong>
+<span>Try A today and B tomorrow · 20 pairs including all eight C06 units · Unscored</span></a>'''
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
 <button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>

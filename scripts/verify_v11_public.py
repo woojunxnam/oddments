@@ -13,6 +13,8 @@ base = os.environ.get('PAGE_URL', 'https://woojunxnam.github.io/oddments/').rstr
 site = Path('site')
 commit = subprocess.check_output(['git', 'rev-parse', '--verify', sys.argv[1] if len(sys.argv) > 1 else 'HEAD'], text=True).strip()
 paths = ['index.html', 'assets/course.css', 'assets/course.js', 'assets/unit.mjs', 'retake/app.js']
+if subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/paired-practice.html']):
+    paths.append('paired-practice.html')
 workshop = subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/assets/workshop.mjs'])
 if workshop:
     paths.append('assets/workshop.mjs')

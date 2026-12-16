@@ -91,6 +91,8 @@
 .reader .answer-card details>ol li{margin:.5rem 0}
 .reader .answer-card details button{margin:.5rem .25rem .3rem 0}
 .reader #round-challenge{display:block;margin:.8rem 0}
+/* Shuffling answers changes section heights while the browser follows a deep link. */
+html:has(.reader article[data-answer]:target){scroll-behavior:auto}
 .reader #round-status{scroll-margin-top:1rem}
 @media(max-width:760px){.reader :is(#round-status,.answer-card,#sata){scroll-margin-top:3rem}}
 .reader .answer-card :is(button,input):focus-visible{outline-color:#347ab6}

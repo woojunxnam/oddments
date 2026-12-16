@@ -8,6 +8,12 @@
 
 공개 예시로 문제별 정답률, 변별도, 실제 점수 상관을 추정할 수 없다. 동일 집단에서 서로 독립된 첫 시도 결과와 비교 점수가 필요하다. 개인 성적표의 네 구간이나 같은 문항을 반복한 결과만으로는 측정할 수 없다. [공식 Pre-MPJE](https://nabp.pharmacy/programs/practice-exams/pre-mpje/)는 별도 형식 점검에 쓸 수 있다. 기출 문구나 비공개 데이터를 수집하지 않는다.
 
+## 실전 연습과 난이도 해석
+
+[취약 영역 40문항](DISPENSING_OPERATIONS.md)은 15개 세부 역량마다 같은 주제의 사례를 짝지어 놓았다. 총 20쌍이며 C06의 8개 단원을 모두 다룬다. 공식 문제를 사용한 세트가 아니다. [NABP Pre-MPJE](https://nabp.pharmacy/programs/practice-exams/pre-mpje/)는 주별 40문항으로 공식 과거 문항 은행을 이용한다. 그 점수 한 건과 개인별 영역 수준표 한 장으로 상관계수를 구하거나 실제 문항과 난이도가 같다고 결론 내릴 수 없다. 시험 문구를 기록하거나 공유하지 않고도 첫 시도 시간, 오답의 원인, 새 사례에 대한 지연 회상 성공 여부를 비교할 수 있다.
+
+단일정답에서 가장 긴 보기가 하나이고 그것이 정답인 경우를 세었다. C06은 기존 105개 중 53개, 이번 공개 후보는 152개 중 67개다. C04는 144개 중 60개에서 154개 중 60개로 바뀌었다. 문항 구성이 달라졌으므로 이 변화만으로 개정 효과를 추정할 수 없다. 전체 단일정답 925개 중 437개에 해당한다. 다음에는 C06.04의 수량·단위, C06.06의 보고 기관·시한처럼 정답에만 조건을 나열한 사례부터 검토한다.
+
 ## 이번 검토 결과
 
 [검사 원장](choice-screen.csv)에서 기존 1,084개는 unchanged와 before, 현재 1,374개는 unchanged와 revised와 new를 합친다. 보기를 공백으로 나눈 단어 수가 유일하게 가장 많은 정답과 only, always, never, automatically, solely, every, all, any 중 하나 이상을 포함한 보기 수를 표시했다. 표현 자체가 법적 조건일 수 있어 자동으로 삭제하지 않았다.
@@ -46,5 +52,7 @@ C01 32개, C02 20개, C04 1개, C05 21개를 보완했다. [수정 이력](revie
 - C04.02의 [진료 중단 사례](https://www.mass.gov/doc/2023-04-continuity-of-care-pdf/download)는 처방 당시 관계, 발행일, 잔여 리필, 별도 발행된 Schedule II 처방의 차이를 묻는다. 개별 처방의 조제 승인을 의미하지 않는다.
 - [C05.03의 초기 교육](https://woojunxnam.github.io/oddments/learn/C05.03.html#credentials)은 [C01.03의 유지 교육](https://woojunxnam.github.io/oddments/learn/C01.03.html#vaccine-hours)과 구분한다. 이번 백신 문항 5개는 직종 간 접종 권한 충돌에 의존하지 않는다.
 - C06의 224문항 중 72개가 복수정답이며 그중 48개가 8지선다다. 취약 영역 복습 시 먼저 다섯 보기를 풀고, 틀린 조건을 노트에서 확인한 뒤 여덟 보기로 바꿔 선택하지 않은 보기까지 설명해 본다.
+
+모바일 직접 연결과 문항별 노트 복귀는 `python scripts/check_v11_pairs.py`로 확인한다. 공개본에는 `--public`을 붙인다.
 
 재현 명령은 저장소 루트에서 `python scripts/check_v11_applied.py`, `python scripts/check_v11_lesson_practice.py`, `python scripts/check_v11_reader_scope.py`, `python scripts/check_v11_submission.py` 순서로 실행한다.
