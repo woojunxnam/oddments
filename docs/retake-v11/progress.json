@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "project": "MA MPJE V11 Integrated Learn",
   "baseline": "f372da5c88d5e40a9712208b0e9e3042358e9be6",
   "status": "PARTIAL_AUTHOR_PREVIEW",
@@ -4404,6 +4404,30 @@
         "site/mixed-120.html",
         "site/study-boundaries.html"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "baseline": "191844a1d40f428ea19034a01585529ba0827c82",
+      "action": "9개 챕터에 8지 복수정답형 50개를 추가하고 60개 단원의 1,054문항에 개별 제출 및 오답 복습을 연결했다. Speed Run 통합 742개는 원본을 보존하고 56개 학습용 판본을 보완했다.",
+      "counts": {
+        "speed": 742,
+        "newEight": 50,
+        "choices": 400,
+        "updatedLessons": 6,
+        "open": 90
+      },
+      "checks": {
+        "public": "PENDING",
+        "local": "PASS"
+      },
+      "blockers": "정식 승인은 별도 심사 대상이다. 2027년 1월 응시일은 미정이다.",
+      "next": "조제 C04.02의 잔여 한 건은 진료 중단 사유별 DEA·Board 근거를 확인한다. USP 24건은 현행 허가 전문과 예외를 대조한다. 105 CMR 700의 최종 공포·시행일과 미정인 2027년 1월 응시일을 재확인한다. 23개 보충 설명, 기존 6개 문항의 교체 승인 및 단원별 독립 검토를 계속한다.",
+      "paths": [
+        "submission-review.csv",
+        "reviews/",
+        "../../scripts/check_v11_choice_reviews.py",
+        "../../scripts/check_v11_submission.py"
+      ]
     }
   ],
   "planningAdditions": {
@@ -4458,7 +4482,7 @@
     "integratedLegacyRecall": 138,
     "integratedSpeed": 742,
     "unlinkedSpeed": 338,
-    "integratedUnscored": 1004,
+    "integratedUnscored": 1054,
     "teachingComplete": 0,
     "baselineGapReviewed": 1453,
     "noteOnlyAnswerable": 1074,
@@ -4483,7 +4507,11 @@
     "freshHoldoutReleased": 0,
     "v10LegalHolds": 363,
     "independentRuleKeeps": 273,
-    "independentRulesReviewed": 363
+    "independentRulesReviewed": 363,
+    "originalEightOption": 50,
+    "integratedSata": 257,
+    "integratedSpeedRechecked": 742,
+    "practiceSubmitChecks": 1054
   },
   "exam": {
     "month": "2027-01",
@@ -5695,5 +5723,111 @@
     "site": "a2f460da1129c0d04183e3c8307755e54e0308cd",
     "refreshRun": 49675944435,
     "checksPassed": 86
+  },
+  "submissionReview": {
+    "checked": "2026-12-16",
+    "baseline": "191844a1d40f428ea19034a01585529ba0827c82",
+    "status": "STUDY_PREVIEW",
+    "examDate": "HOLD",
+    "mock": "EXCLUDED",
+    "scoring": "EXCLUDED",
+    "site": "PENDING",
+    "public": "PENDING",
+    "speed": {
+      "integrated": 742,
+      "initialKeep": 728,
+      "initialRevise": 14,
+      "readerRevisions": 56,
+      "addedChoiceExplanations": 112,
+      "unlinked": 338,
+      "extraBlindRevision": 1
+    },
+    "eightOption": {
+      "added": 50,
+      "units": 26,
+      "chapters": 9,
+      "dispensingAndCare": 17,
+      "operations": 18,
+      "other": 15,
+      "options": 400,
+      "initialRevise": 5
+    },
+    "submitted": {
+      "total": 1054,
+      "single": 797,
+      "multiple": 257,
+      "originalFour": 262,
+      "originalEight": 50
+    },
+    "reports": {
+      "independent-sata-dispensing.json": {
+        "sha256": "301f2f3dd320567f51869665424fe7c626980431c666d062fb6a8f49ffe6c26e",
+        "session": "GPT-MA-MPJE-20261216-SATA-DISPENSING-7F792C61"
+      },
+      "independent-sata-foundations.json": {
+        "sha256": "ab48c46b774f0c9c33db6a5bd28d57a832fd9624ae36e21340079c28e873a844",
+        "session": "GPT-foundations-sata-dec16-8f5680b7-37ce-431a-bd79-979a800e1045"
+      },
+      "independent-sata-lastfive.json": {
+        "sha256": "222c5982857412bdbe978a31dfb2965cc4021838df8fe6f8b73726f2fe2e5c35",
+        "session": "GPT-lastfive-cec8f8c5-ee19-43dc-9782-727810eae31f"
+      },
+      "independent-sata-masked.json": {
+        "sha256": "e65a018532e486034d6886617e379ba04100e490bef3d3f65421f647956cd3d4",
+        "session": "GPT-masked_review16-cd7376b1-e3dd-43de-b4f1-4898fad1237c"
+      },
+      "independent-sata-operations.json": {
+        "sha256": "e74428ae97566e61acf694564f196a58ad3101773d8bbd9e42bac8a7b1e82c84",
+        "session": "GPT-sata-ops-dec16-da7fe435-b6da-4621-bc23-a5287d701418"
+      },
+      "independent-sata-refusal.json": {
+        "sha256": "283f3f75927da64f74c8992bd0cce6d67938df5fcc472c8c8dd1e7f1a6bff422",
+        "session": "GPT-20261216-refusal_dec16-ma247-9-18-08"
+      },
+      "independent-sata-repairs.json": {
+        "sha256": "82a62b9942210464ceb4fa07d158c5439ddb0428c72f3692d1afb0c67c2c07c1",
+        "session": "GPT-repair_checks16-a2894383-d3f4-44d7-b05f-721a7ec86a47"
+      },
+      "speed-dec16-dispensing.json": {
+        "sha256": "acd5ba008400e89b569f3874fc70ba1b22e9da766f8021f6e41b88280d23e76c",
+        "session": "GPT-speed_disp_dec16-191844a1"
+      },
+      "speed-dec16-facility.json": {
+        "sha256": "cf66d5bb225afa6fb21c48df0829382331177c23ad7a61b8c14888d0ac3a1807",
+        "session": "GPT-facility_speed2-20261216-191844a1"
+      },
+      "speed-dec16-operations.json": {
+        "sha256": "f338b428d10f978d95015965531fb5a279cff860991ee7639c514b24958f7546",
+        "session": "GPT-speed_ops_dec16-191844a1-independent"
+      },
+      "speed-dec16-personnel.json": {
+        "sha256": "fb382a55048d546701ffbd3fe0018455c3b49cfeb972a44279ba12240db34e61",
+        "session": "GPT-speed_personnel16-191844a1-20261216"
+      },
+      "speed-dec16-practice.json": {
+        "sha256": "7b6764a240aa40a2c09b8ba48f5b3ac29259c654fb11805261c0c38de6ed1a43",
+        "session": "GPT-speed-prof16-191844a-20261216"
+      },
+      "speed-dec16-quality.json": {
+        "sha256": "ccfc8d98cfe7cd7c245c327f9dd5a9f0f0a09cbadb48a75b50f4c48ba40bc048",
+        "session": "GPT-speed_quality16-191844a1"
+      },
+      "speed-dec16-stock.json": {
+        "sha256": "de91326e873706863eb09c903ba6a54eaaecd92f1fc1473b3216ab59f783680e",
+        "session": "GPT-speed-stock-dec16-191844a1"
+      }
+    },
+    "readerEvidence": {
+      "source": "reviews/independent-reader-dec16.json",
+      "sha256": "93a0f269e96c107d1ef9f1467493b018c973be8c18c595b90f9dea4e5b9fc483",
+      "pages": {
+        "C05.03": "76fe705a64e863c8ac3e6806c84525687d05ae29022f9c0fdf62a8d6c05dd7f5",
+        "C06.03": "5d9c9cd3822e7cecb86d35f50713f435e1eb0dd58c17bb893ba8c8443963f474"
+      },
+      "linked": 18,
+      "candidates": 27
+    },
+    "scope": "독립 판정은 해당 판본의 지문과 명시된 출처 범위에 한정한다. 원본 742문항 중 첫 검토에 해설이 노출된 54문항은 별도 검토 기록만 사용한다. 수정안 중 해설 노출 5개도 별도 검토로 분리했다. 원본 데이터와 채점 기록은 바꾸지 않았다.",
+    "ledger": "submission-review.csv"
   }
 }

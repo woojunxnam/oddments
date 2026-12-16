@@ -24,6 +24,7 @@ function button(text, click) {
   node.onclick = click;
   return node;
 }
+// Compare selections locally. No score or attempt is written to an exam bank.
 function enhance(article, revision) {
   const details = article.querySelector('details');
   const flag = key(article, revision);
@@ -35,38 +36,125 @@ function enhance(article, revision) {
       status.textContent = value ? 'Review flag · ' + value : 'No review flag';
     } catch { status.textContent = 'Review flags unavailable on this device.'; }
   }
-  for (const [value, label] of [['missed','I missed this'], ['unsure','Uncertain'], ['', 'Clear flag']]) {
-    details.append(' ', button(label, () => {
-      try {
+  function mark(value, automatic = false) {
+    try {
+      if (!automatic || !localStorage.getItem(flag)) {
         if (value) localStorage.setItem(flag, value);
         else localStorage.removeItem(flag);
-        refresh();
-      } catch { status.textContent = 'Could not save review flag.'; }
-    }));
+      }
+      refresh();
+    } catch { status.textContent = 'Could not save review flag. You can still retry here.'; }
   }
-  details.addEventListener('toggle', refresh);
+  for (const [value, label] of [['missed','I missed this'], ['unsure','Uncertain'], ['', 'Clear flag']]) {
+    details.append(' ', button(label, () => mark(value)));
+  }
   details.append(status);
-  const choices = article.querySelectorAll(':scope > ol > li');
-  choices.forEach((li, i) => {
+  const list = article.querySelector(':scope > ol');
+  const reasons = details.querySelector(':scope > ol');
+  const answer = article.dataset.answer;
+  const multi = answer.length > 1;
+  const choices = [...list.children].map((li,i) => {
     const label = document.createElement('label');
     const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.setAttribute('aria-label', String.fromCharCode(65+i) + '. ' + li.textContent);
-    label.append(input, ' ', ...li.childNodes);
-    li.append(label);
+    input.type = multi ? 'checkbox' : 'radio';
+    input.name = 'choice-' + article.id;
+    input.value = String.fromCharCode(65+i);
+    const text = document.createElement('span');
+    text.append(...li.childNodes);
+    const letter = document.createElement('b');
+    const outcome = document.createElement('small');
+    outcome.hidden = true;
+    label.append(input,letter,text);
+    li.append(label,outcome);
+    return {li,input,letter,outcome,why:reasons?.children[i]};
   });
-  for (const link of details.querySelectorAll('a')) {
-    if (link.hash === '#' + article.id) link.addEventListener('click', () => reset(article));
+  const intro = document.createElement('p');
+  intro.className = 'answer-mode';
+  intro.textContent = multi ? 'Select all that apply' : 'Choose one answer';
+  const group = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.append(...article.querySelector('h3').childNodes);
+  group.append(legend, intro);
+  article.querySelector('h3').replaceWith(group);
+  group.append(list);
+  const feedback = document.createElement('p');
+  feedback.className = 'selection-result';
+  feedback.tabIndex = -1;
+  const submit = button('Submit', () => {
+    const selected = [], missed = [], extra = [];
+    for (const {input,letter,outcome,li} of choices) {
+      const expected = answer.includes(input.value);
+      input.disabled = true;
+      if (input.checked) selected.push(letter.textContent);
+      if (expected && !input.checked) missed.push(letter.textContent);
+      if (!expected && input.checked) extra.push(letter.textContent);
+      li.dataset.result = expected ? (input.checked ? 'hit' : 'miss') : (input.checked ? 'extra' : 'skip');
+      outcome.textContent = {hit:'Correct selection', miss:'Missed choice',
+        extra:'Incorrect selection', skip:'Correctly left out'}[li.dataset.result];
+      outcome.hidden = false;
+    }
+    const exact = !missed.length && !extra.length;
+    const messages = [exact ? 'Correct · Exact match' : 'Review your selection',
+      'You chose ' + selected.join(', ')];
+    if (missed.length) messages.push('Missed ' + missed.join(', '));
+    if (extra.length) messages.push('Remove ' + extra.join(', '));
+    feedback.textContent = messages.join(' · ');
+    feedback.dataset.match = String(exact);
+    if (!exact) mark('missed', true);
+    else refresh();
+    submit.hidden = true;
+    feedback.hidden = details.hidden = false;
+    details.open = true;
+    feedback.focus({preventScroll:true});
+    feedback.scrollIntoView({block:'nearest'});
+  });
+  submit.className = 'submit-answer';
+  article.classList.add('answer-card');
+  details.querySelector('summary').hidden = true;
+  details.before(submit,feedback);
+  list.onchange = () => { submit.disabled = !choices.some(c => c.input.checked); };
+  function prepare() {
+    // Shuffle only newly written options. Older explanations can refer to fixed letters.
+    if (article.dataset.bank === 'challenge') shuffle(choices);
+    const proposed = [];
+    choices.forEach(({input,li,letter,outcome,why}, i) => {
+      letter.textContent = String.fromCharCode(65+i);
+      if (answer.includes(input.value)) proposed.push(letter.textContent);
+      delete li.dataset.result;
+      input.disabled = input.checked = false;
+      outcome.hidden = true;
+      list.append(li);
+      if (why) reasons.append(why);
+    });
+    details.querySelector('p').textContent = 'Proposed key · ' + proposed.join(', ');
+    submit.hidden = details.open = false;
+    feedback.hidden = details.hidden = submit.disabled = true;
+    for (const child of details.querySelectorAll('details')) child.open = false;
   }
+  article.addEventListener('retry-case', () => {
+    prepare();
+    choices[0].input.focus({preventScroll:true});
+    article.scrollIntoView({block:'start'});
+  });
+  const again = details.querySelector('a[href="#'+article.id+'"]');
+  if (again) again.addEventListener('click', event => { event.preventDefault(); reset(article); });
+  else if (reader) details.append(button('Try again', () => reset(article)));
+  prepare();
 }
 function reset(article) {
-  article.querySelector('details').open = false;
-  article.querySelectorAll('input').forEach(el => { el.checked = false; });
+  article.dispatchEvent(new Event('retry-case'));
+}
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
 }
 const reader = document.querySelector('main[data-unit-id]');
 if (reader) {
-  for (const article of reader.querySelectorAll('#quiz article[id], #cases article[id]')) {
-    enhance(article, reader.dataset.revision);
+  for (const article of reader.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id]')) {
+    enhance(article, article.dataset.version || reader.dataset.revision);
   }
 } else if (get('workshop')) {
   const scope = get('round-scope'), filter = get('round-filter'), start = get('round-start');
@@ -79,18 +167,11 @@ if (reader) {
     if (!response.ok) throw Error(id);
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const revision = doc.querySelector('main[data-unit-id="' + id + '"]').dataset.revision;
-    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id]')].map(article =>
-      ({id, article, revision, doc}));
+    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id]')].map(article =>
+      ({id, article, revision: article.dataset.version || revision, doc}));
     if (!rows.length) throw Error(id);
     cache.set(id, rows);
     return rows;
-  }
-  function shuffle(list) {
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i+1));
-      [list[i], list[j]] = [list[j], list[i]];
-    }
-    return list;
   }
   let round = [], index = 0, earlier = null;
   function show() {
@@ -136,7 +217,7 @@ if (reader) {
     }
     next.hidden = false;
     next.textContent = index + 1 === round.length ? 'Finish round' : 'Next case';
-    status.scrollIntoView({block:'nearest'});
+    status.scrollIntoView({block:'start'});
   }
   next.onclick = () => {
     if (++index < round.length) show();
@@ -147,17 +228,24 @@ if (reader) {
       start.focus();
     }
   };
+  const challenge = get('round-challenge');
+  challenge.onclick = () => {
+    filter.value = 'challenge';
+    start.click();
+  };
   start.onclick = async () => {
     host.replaceChildren();
     next.hidden = true;
-    start.disabled = scope.disabled = filter.disabled = true;
+    challenge.disabled = start.disabled = scope.disabled = filter.disabled = true;
     status.textContent = 'Loading study cases…';
     try {
       const groups = await Promise.all(units.filter(id => id.startsWith(scope.value)).map(load));
       earlier = filter.value === 'earlier' ? reviewIndex() : null;
       const pools = groups.map(rows => shuffle(rows.filter(({article, revision}) => {
         if (!filter.value) return true;
-        if (filter.value === 'new') return /^(MA-)?V11-/.test(article.id);
+        if (filter.value === 'new') return article.dataset.bank === 'original';
+        if (filter.value === 'sata') return article.dataset.answer.length > 1;
+        if (['challenge', 'speed'].includes(filter.value)) return article.dataset.bank === filter.value;
         if (earlier) {
           const flags = earlier.get(article.id);
           return flags && (flags.size > 1 || !flags.has(revision));
@@ -174,10 +262,12 @@ if (reader) {
         }
       }
       if (round.length) show();
-      else status.textContent = 'No matching cases. Try another selection.';
+      else status.textContent = filter.value === 'challenge'
+        ? 'No eight-option cases in this unit yet. Choose the chapter or Mixed to practice.'
+        : 'No matching cases. Try another selection.';
     } catch {
       status.textContent = 'Could not load cases or review flags. Open the unit directly below.';
-    } finally { start.disabled = scope.disabled = filter.disabled = false; }
+    } finally { challenge.disabled = start.disabled = scope.disabled = filter.disabled = false; }
   };
   for (const link of document.querySelectorAll('[data-review]')) {
     link.onclick = () => {

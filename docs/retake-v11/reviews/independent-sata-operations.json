@@ -1,0 +1,267 @@
+{
+  "auditor_instance": "GPT-sata-ops-dec16-da7fe435-b6da-4621-bc23-a5287d701418",
+  "checked": "2026-12-16",
+  "method": "기준 커밋의 원문항 1개와 작업 트리의 sata-operations.json 초안 18개를 검토했다. 문항 식별자와 단원 위치를 확인한 뒤 줄기와 선택지 문구만 순서대로 추출했다. 지정 단원의 설명으로 먼저 응답을 고정한 다음 기존 키와 해설을 열고 공식 247 CMR 게시본(2024-12-06 표기), Board 정책 및 eCFR Title 21(2026-12-14 갱신본)의 해당 조항과 예외를 대조했다. choice는 최초 응답이며 적용 요건이 불명확한 경우 의도한 경로를 가정한 답이다. solvable은 제시된 사실로 법적 경로까지 확정 가능한지를 나타낸다. hash는 키를 정렬한 문항 전체의 UTF-8 JSON에 대한 SHA-256이다. KEEP은 해당 문항의 한정된 법률 판단이다. 별도의 현실성 평가, 채점, 정식 공개 및 시험일 적용을 승인하지 않는다.",
+  "base": "191844a1d40f428ea19034a01585529ba0827c82",
+  "items": [
+    {
+      "id": "V11-SATA-PAPER-222",
+      "hash": "62df1932beb3aea4980a057b1277ffaec9fb60232dfb866e439ac3f58e41ad49",
+      "choice": "ACEGH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1305.05(a), 1305.12(a)–(d), 1305.13(b), 1305.14(a) | 1304.11(e)(1)(iii)(B)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1304"
+      ],
+      "reason": "C06.02#execute — A의 프린터와 펜, C의 동일 물질·형태·수량 복수 용기, E의 작성 행 수가 허용된다. D의 함량 차이는 별도 품목이다. B처럼 구매자가 한 양식에 공급자 둘을 적을 수 없고, F의 등록번호는 양측 모두 기재 가능하다. G의 유효한 위임장에 따른 서명·날짜와 H의 구매자명 병기는 맞는다. 공급자 간 양도는 별도 절차다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-INVENTORY-DATES",
+      "hash": "22e9594644cf45e325236140b6f575d33c58a8c7a47cea884dfed48ab1259378",
+      "choice": "ACEH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1304.11(a)–(d)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1304"
+      ],
+      "reason": "C06.04#dates — A·B는 활동을 시작하며 재고가 없어도 그 사실을 기록한다. C는 적어도 2년마다다. D·E·G에서 보유하던 비규제 물질이 처음 지정되면 발효일에 조사한다. F·H의 후속 정기 조사에도 포함한다. 기존 규제 등급 간 이동만으로 이 신규 지정 조건이 성립하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-OPENED-STOCK",
+      "hash": "cea7936d13b33cb739d91c591b42514cc067f5a86ad98db9b35a0382aaf469ba",
+      "choice": "ACDFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1304.11(e)(1)(iii)–(iv), (e)(6)(i)–(ii)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1304"
+      ],
+      "reason": "C06.04#measure — A는 정확한 계수, B는 정확한 계량이 필요하다. III–V 개봉 용기의 정제·캡슐은 용기별 1,000개 초과 시 정확히 센다. 따라서 C·D·F는 추정 가능하고 E는 불가하다. G처럼 두 함량을 합칠 수 없으며 H의 용기별 단위·부피 및 용기 수도 기록한다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-REFILL-REPORT",
+      "hash": "752c860fe484377c7fde39c1072012c397685fa157fb3ef49f91dba615db8319",
+      "choice": "ACEFH",
+      "solvable": "NO",
+      "verdict": "REVISE",
+      "citation": "21 CFR 1306.22(f)(3)–(5), (g)–(h)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      ],
+      "reason": "C06.04#refill-evidence — C06.04#file-paper와 함께 보면 종이 원처방 전산 경로에서 A의 72시간, B·C의 각 담당 약사 확인·날짜·서명, D·F의 조제 약국 내 2년 보관, E의 매일 서명하는 대체 기록, H의 장애 시 백업이 맞다. G의 중앙 전송 능력은 48시간이다. 줄기에서 전자처방도 가능해 (h)의 Part 1311과 구별할 수 없다.",
+      "remaining": "원처방이 종이이고 §1306.22(f)의 전산 경로를 택했다고 줄기에 명시한 뒤 새 hash로 재검토한다. 전자처방의 전산 처리만으로 이 요건을 적용할 수 없다."
+    },
+    {
+      "id": "V11-SATA-LOSS-CLOCK",
+      "hash": "fb8c55f3a67e15aa2e4de5f20ea22c22012b2bb0b24872b6aef8166fd2d9c470",
+      "choice": "BCEG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1301.76(b), (d) | DEA final rule 2023-13085 (2023-06-22), PDF p. 4",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+        "https://www.govinfo.gov/content/pkg/FR-2023-06-22/pdf/2023-13085.pdf"
+      ],
+      "reason": "C06.06#clocks — A·G의 기산점은 원인 규명이 아닌 중대한 손실 발견이다. B·C·D는 현지 DEA 지부에 1영업일 내 서면 통지해야 한다. E·F·H는 별도로 완전하고 정확한 Form 106을 발견 후 45일 이내 보안 시스템에 제출한다. 최종규칙 설명에서 달력일임을 확인했다. 중앙조제 운송 중 손실은 이 사례와 다르다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-LINER",
+      "hash": "01a25e85ec32762f23c8a0f4ed2f6a1795013866435f5fc886ba0cf9c3efaac5",
+      "choice": "ACDFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1317.60(a)–(c), 1317.75(g), 1317.80(c)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1317"
+      ],
+      "reason": "C06.07#receptacle-design — A·C·H의 분리 가능성, 방수·내파열성, 훼손 흔적, 외부 크기 표시와 밀봉 후 내용물 은폐가 필요하다. B는 영구 고유번호에 어긋난다. D는 수거자 직원 최소 2명이 설치·제거를 수행하거나 감독한다. E·F는 비우거나 만지지 않고 직원 2명이 제거 즉시 밀봉하며 G의 X선 검사는 금지된다. 장기요양시설의 감독자 조합 예외는 적용되지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-POST-OR-FILE",
+      "hash": "10f87044181e5ec99e0406b6a236ed4b4a3e52a75b25ea542df8ee62e0d472a6",
+      "choice": "ACEG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.19(8)(a)–(d), (9)(a)–(e), (24)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "reason": "C07.03#display — 주내 지역약국은 A·G의 Drug Store 및 해당 Board 약국 면허, C·E의 주 등록증과 DEA 등록증을 내부에 잘 보이게 게시한다. B·D·F·H의 상시명령, 위임장, 협약 및 CPR 카드는 즉시 찾을 수 있게 보관해도 된다. 주외 약국 및 기관 무균조제 약국의 예외는 이 사례에 해당하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-STOCK-LABEL",
+      "hash": "b77ad47e9f38bf267a0a808df429251494d1c02d13372715ae325e5aac1c9dd0",
+      "choice": "ABDEGH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.19(5) | 9.13(1)(b)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "reason": "C07.04#stock — 제조사 원병에서 옮긴 재고에는 A·B의 명칭·함량 또는 농도, D의 NDC, E의 제조사 또는 공급자와 로트, G의 지정 유효기한, H의 실제 이동일이 필요하다. C의 환자 처방번호가 필수는 아니며 F의 다음 조사일로 대체할 수 없다. 미수령 조제약의 재고 복귀와 구분한다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-COLD-LOG",
+      "hash": "44ad5dc8102ec12591c2e735bc37076c364bbe19db4c807777f05abb70661fe2",
+      "choice": "ACDFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.22(1)–(4) | Board Policy 2020-05 (rev. 2020-10-23) V, VII–VIII",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download"
+      ],
+      "reason": "C07.04#temperature — A는 적절한 용량, B는 냉장실 내부 냉동칸 금지다. C·D는 공인 실험실 교정증명서와 제조사 권장 주기를 따른다. E의 하루 한 번으로는 부족하며 각 장비를 하루 최소 두 번 검토·기록한다. F의 폐점일 이탈 감지는 필요하다. G의 원격 경보형은 권고다. H는 장비와 검토자 식별, 조회 가능성 및 최소 1년 보관을 결합했다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-OVERNIGHT",
+      "hash": "3bcc28c5c0e2052bcd3bb318e00c3af46ae409bf8510de1dc6fe0d49e5e21641",
+      "choice": "BCDFG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.22(1), (4) | Board Policy 2020-05 (rev. 2020-10-23) XV.A–F",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download"
+      ],
+      "reason": "C07.04#excursion — A의 현재 정상 온도만으로 출고할 수 없다. B·C·D는 이탈 값·시점·지속시간 기록, 필요시 격리, 제조사 확인이다. E의 외관 변질품과 F의 제조사 확인 불가품은 활성 재고에서 제외한다. G는 복귀 전 안전성·유효성 근거를 보존하며 H의 환자 외에 의료제공자도 통지 대상이다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-BREAK",
+      "hash": "12a3a24a653a53946fac641af7795c71dedd2a0976b27915387beeec231a9893",
+      "choice": "ACDEG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.19(17)(a)–(e)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "reason": "C07.04#meal-rule — A·B·C·D는 약품·기기 보안을 합리적으로 확보한 채 약국 구내에서 6시간당 30분 이하로 서면 절차를 따른다. E·G는 비재량 업무를 계속하고 복귀 후 보조 업무를 전부 검토한다. F의 사전 상담 필요 재조제약은 교부할 수 없다. H의 사후 전화는 신규 처방의 사전 육안 확인과 이용 검토를 대신할 수 없다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-PARTNER-LOG",
+      "hash": "12500f7172800319e07f9919f12fb6d1eaa096c9b188dbcc52af7142d62a6264",
+      "choice": "ACDFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1300.01(b) (Central fill pharmacy), 1304.05(a)–(b), 1306.11(d)(5) | MA Board Policy 2021-02 IV, p. 3",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1300",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+        "https://www.mass.gov/doc/2021-02-shared-pharmacy-service-models-including-central-fill-remote-processing-and-telepharmacy-pdf/download"
+      ],
+      "reason": "C07.05#fill-partners — A·B에서 주법상 허용된 중앙조제와 소매약국 간 해당 계약 또는 공동 소유가 필요하다. C·D·E·F는 양쪽 모두 상대 등록을 확인하고 이름·주소·DEA 번호를 검사에 대비해 보관한다. G의 긴급 구두 II 처방은 소매 약사나 처방자가 전달해도 불가하다. H는 라벨 부착 후 소매약국으로 돌려보내며 MA의 일부 VI 직접 발송 예외는 적용되지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-CENTRAL-LOG",
+      "hash": "8e0e80f4f2030b641b04b622f729b5804347f60d8b64904c15f41b5d96c51dbe",
+      "choice": "ABDEG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "21 CFR 1306.27(a)(1)–(5), (b) | 1306.15(a)(1)",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      ],
+      "reason": "C07.05#fill-trail — IV 처방을 보내는 소매약국은 A·B·D의 원본 CENTRAL FILL 표기, 중앙약국 이름·주소·DEA 번호 및 전송일과 함께 C의 매장번호 대신 전송 약사 이름을 기록한다. E의 기조제·잔여 재조제 횟수를 모두 전송한다. F는 최종 재조제일부터 2년이며 G·H는 발송일과 별도로 실제 수령일·배송 방식·인수자 이름을 기록한다. II의 전자 원본 처리와 구분한다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-QRE-CLOCK",
+      "hash": "54230f8470245a23cfcc5a62d9d4d285af7c4cc5c10590da1cfaad735bdc20bf",
+      "choice": "ACDFG",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 15.03(1), (2)(a)–(b)4",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-15-continuous-quality-improvement-program/download"
+      ],
+      "reason": "C07.07#record — A·B·C는 사건을 발견하거나 통지받은 약사가 그 시점부터 24시간 안에 최초 기록하는 규정이다. 화요일 오전 9시 통지라면 수요일 오전 9시가 한도다. D·E·F는 날짜·통지자, 기록자 및 분석자의 이름과 직함, 분석 가능한 설명이 필요하다. G·H는 환자 또는 대리인, 진료팀과 필요시 처방자 접촉을 기록한다. 즉시 통지 의무는 별개다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-QRE-SYSTEM",
+      "hash": "6681094369bfab04772da0badf5639204f18f5324e48c095ded523bf08afe9a8",
+      "choice": "ACDEG",
+      "solvable": "NO",
+      "verdict": "REVISE",
+      "citation": "247 CMR 15.03(3)(a)1–3, (b) | Board Policy 2025-02 F.i.1",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-15-continuous-quality-improvement-program/download",
+        "https://www.mass.gov/doc/2025-02-definitions-pdf/download"
+      ],
+      "reason": "C07.07#analysis — 오조제 약을 실제 환자가 수령했다는 가정에서만 이 사건에 의무를 적용할 수 있다. A·B는 개별 사건과 종합 자료를 분석해 개인 식별에 그치지 않도록 한다. C·D·E는 인력 수준·교육·절차·기술 지원과 기여 요인 및 개선 권고를 검토한다. F의 기간 없는 지표는 불충분하고 H의 1,000건은 법정 분모가 아니다. G는 권고로 바뀐 사항을 직원에게 알리는 의무다.",
+      "remaining": "C07.07#receipt의 조건대로 두 환자가 잘못 선택된 약을 수령했다고 명시한다. 인도 전 차단 사례와 구별되도록 줄기를 수정하고 새 hash로 재검토한다."
+    },
+    {
+      "id": "V11-SATA-TWO-FILES",
+      "hash": "456243f9edbb9c3725575e73efea4844f2e63ff19d97c793440d15e0f0517f6a",
+      "choice": "ABDEH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 15.04(1)–(4), 20.02(1)–(5)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-15-continuous-quality-improvement-program/download",
+        "https://www.mass.gov/doc/247-cmr-20-reporting/download"
+      ],
+      "reason": "C07.07#retention — A는 프로그램 설명서를 약국 현장에 둔다. B·C·D는 개별 QRE 기록을 보고일부터 최소 2년간 날짜순으로 보관하고 외부 보관도 허용한다. E·G는 중상 관련 자료를 Board 제출일부터 최소 5년간 조회 가능하게 보관한다. F처럼 CQI를 대체할 수 없다. H는 주내 약국 MOR가 부적절한 처방약 조제에 따른 중상 발견 후 7영업일 내 보고한다. 중복 기록도 5년 의무를 충족해야 한다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-FILES",
+      "hash": "b12d14381919fbe4a3e6500911298c5671ab62905a76fa60f14d72e5d00c0701",
+      "choice": "ACDFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.16(2)–(4) | 21 CFR 1300.01(b) (Readily retrievable), 1304.04(h)(1)–(5)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1300",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1304"
+      ],
+      "reason": "C07.09#filing-groups — A·B·C·G는 MA가 종이 처방을 II, III–V, VI로 나누고 전자 기록은 분리 가능하게 요구하므로 연방 검색 대안만으로 주 요건을 면제할 수 없다. D·F는 연방 I–II 재고·기록의 분리와 등록지 II 종이 처방 별도 파일이다. E·H는 III–V에서 등록지 별도 파일 외에 즉시 검색할 수 있는 보관 방법도 허용한다. 전산 요건 충족 시 빨간 C 표기 면제 역시 주 분류를 바꾸지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-SATA-CONTACT-CHANGE",
+      "hash": "92e5f0122ae6976bbec3a567947e3f5037e5424d345ee8b0ddf15a892242217f",
+      "choice": "ACEFH",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 20.01, 20.03(1)–(2)",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-20-reporting/download"
+      ],
+      "reason": "C07.09#profile — A·B·C·D는 우편주소·전화·이메일 변경 후 14일 이내 온라인 면허 프로필을 수정한다. 갱신일까지 기다리거나 영업일로 계산할 수 없다. E·F·G·H에서 개명은 같은 달력일 기준으로 선서 진술서와 유효한 사진 신분증 사본, Board가 요구하는 추가 자료를 제출한다. 이메일 수정으로 대체할 수 없다.",
+      "remaining": ""
+    },
+    {
+      "id": "ma247-9-11-12-01",
+      "hash": "800ed80b195e4e0929cdb107d78c4534da21f2be2aac45f0a1b970740b5637bb",
+      "choice": "ACD",
+      "solvable": "YES",
+      "verdict": "KEEP",
+      "citation": "247 CMR 9.11(1)(a)–(b) | Board Policy 2025-02 E",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://www.mass.gov/doc/2025-02-definitions-pdf/download"
+      ],
+      "reason": "C07.05#technical — 9.11(1)은 C의 계수, D의 바이알·복약 포장 충전과 A의 라벨 부착을 열거한다. B의 독립적 신규 처방 발행은 허용 기능에 없다. 약품 검증 기술을 사용하고 한 셀에서 로트를 혼합한 경우 단일 로트 회수 시 혼합 로트 전체 격리 정책이 필요하다.",
+      "remaining": ""
+    }
+  ]
+}

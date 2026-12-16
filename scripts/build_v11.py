@@ -2,6 +2,7 @@
 import argparse
 from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
+import v11_sata
 import hashlib
 import json
 import re
@@ -70,11 +71,12 @@ for case in unit['cases']:
     assert [c[0] for c in case['choices']] == list('ABCD') and case['answer'] in 'ABCD'
     options = ''.join(f'<li>{e(text)}</li>' for _, text, _ in case['choices'])
     why = ''.join(f'<li>{e(reason)}</li>' for _, _, reason in case['choices'])
-    cases += f'''<article id="{case['id']}"><h3>{e(case['stem'])}</h3><ol type="A">{options}</ol>
-<details><summary>Check your reasoning</summary><p>Proposed answer · {case['answer']}</p>
+    cases += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-bank="original"><h3>{e(case['stem'])}</h3><ol type="A">{options}</ol>
+<details><summary>Review answer</summary><p>Proposed answer · {case['answer']}</p>
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
-operations = build_operations(chapters, cards, load, emit, examples)
+challenges = v11_sata.questions()
+operations = build_operations(chapters, cards, load, emit, examples, challenges)
 drills = build_drills(load, emit)
 
 
@@ -125,10 +127,13 @@ for chapter in chapters:
 practice += '''<a class="hub-card" href="mixed-120.html"><strong>Mixed 120 · Timed practice exam</strong>
 <span>150 minutes · Reuses released questions · Resume or review your first attempt</span></a>'''
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
-<p>Choose your response before revealing the proposed answer. Mark a miss or uncertainty for another pass. Review flags stay on this device. No scores or exam history change.</p>
-<label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
+<p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
+<button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
-<label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original drafts</option>
+<label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original four-option cases</option>
+<option value="challenge">8 options · Select all that apply ({sum(map(len, challenges.values()))})</option>
+<option value="sata">Select all that apply · All lengths</option>
+<option value="speed">Speed Run · From the notes</option>
 <option value="missed">Missed</option><option value="unsure">Uncertain</option>
 <option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
 <button id="round-start">Start round</button>
@@ -228,7 +233,8 @@ emit('site/' + url, f"""<!doctype html>
 <p><a href="?scope=mixed#quiz">All eight boundary checks</a> · <a href="../retake/practice.html">Original ten and backup tools</a> · <a href="../retake/recall.html">Recall backup</a></p>
 <noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
 <section id="cases"><h2>Try new situations</h2>
-<p>Unscored author drafts awaiting independent review. Choose before opening the explanation.</p>{cases}</section>
+<p>Unscored author drafts awaiting independent review. Submit each response to see the explanation.</p>{v11_sata.jump('C04.04', challenges)}{cases}</section>
+{v11_sata.render('C04.04', unit, challenges)}
 <section id="sources"><h2>Check the scope</h2>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
 <p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>

@@ -17,7 +17,7 @@ function readStatus() {
   catch { warn(); }
 }
 readStatus();
-document.querySelectorAll('#quiz details a').forEach(link => {
+document.querySelectorAll('#quiz article details a, #cases article details a, #sata article details a').forEach(link => {
   link.addEventListener('click', () => {
     const article = link.closest('article');
     if (link.hash === '#' + article.id) link.closest('details').open = false;
@@ -28,7 +28,7 @@ document.querySelectorAll('#quiz details a').forEach(link => {
       back.id = 'return-case';
       back.href = '#' + article.id;
       back.textContent = 'Retry this question';
-      back.onclick = () => { link.closest('details').open = false; };
+      back.onclick = () => article.dispatchEvent(new Event('retry-case'));
       target.append(back);
     }
   });

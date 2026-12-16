@@ -16,6 +16,9 @@ paths = ['index.html', 'assets/course.css', 'assets/course.js', 'assets/unit.mjs
 workshop = subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/assets/workshop.mjs'])
 if workshop:
     paths.append('assets/workshop.mjs')
+for path in ('assets/decision-drills.json', 'assets/decision-drills.mjs', 'study-boundaries.html'):
+    if subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/'+path]):
+        paths.append(path)
 readers = [p.removeprefix('site/') for p in subprocess.check_output(
     ['git', 'ls-tree', '-r', '--name-only', commit, 'site/learn'], text=True).splitlines() if p.endswith('.html')]
 assert readers
@@ -57,7 +60,8 @@ with sync_playwright() as pw:
         page.select_option('#round-filter', 'new')
         page.click('#round-start')
         expect(page.locator('#round-status')).to_contain_text('1 of 5', timeout=30000)
-        page.locator('#round-item summary').first.click()
+        page.locator('#round-item input').first.check()
+        page.locator('#round-item .submit-answer').click()
         page.locator('#round-item summary').last.click()
         expect(page.locator('#round-item details details p').first).to_be_visible()
     page.goto(base + 'learn/C04.04.html?scope=mixed#quiz')

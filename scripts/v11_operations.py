@@ -1,12 +1,13 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
+from v11_sata import jump, render, revisions
 import hashlib
 import json
 from html import escape
 from pathlib import Path
 
 
-def build_operations(chapters, cards, load, emit, examples):
+def build_operations(chapters, cards, load, emit, examples, challenges):
     units = load('docs/retake-v11/units/C07.json')
     for path in sorted(Path('docs/retake-v11/units').glob('C??.??.json')):
         if path.stem != 'C04.04':
@@ -99,6 +100,7 @@ def build_operations(chapters, cards, load, emit, examples):
         packet, q = bank[key]
         assert q.get('source', packet['source']) == 'medCDTM'
         assert review[key]['sha256'] == digest
+    repairs = revisions()
     counts = {}
     covered = set()
     for uid, unit in units.items():
@@ -138,14 +140,33 @@ def build_operations(chapters, cards, load, emit, examples):
                     assert row['sha256'] == hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
                     covered.add(key)
                     count += 1
-                    choices = ''.join(f'<li>{escape(o["text"])}</li>' for o in q['options'])
-                    assert [o['id'] for o in q['options']] == list('ABCD')
+                    display = repairs.get(key, q)
+                    choices = ''.join(f'<li>{escape(o["text"])}</li>' for o in display['options'])
+                    assert [o['id'] for o in display['options']] == list('ABCD')
                     context = unit.get('contexts', {}).get(key, '')
                     prompt = ' '.join(filter(None, (context, q['stem'])))
+                    proposed = ''.join(q['answer'])
+                    assert proposed == ''.join(row['expected']), key
+                    assert (q.get('type','SBA') == 'SATA') == (len(proposed) > 1)
+                    version = ''
+                    if key in repairs:
+                        repair = repairs[key]
+                        assert repair['previousHash'] == row['sha256']
+                        assert (repair['unit'], repair['anchor'], repair['answer']) == (uid, anchor, q['answer'])
+                        if repair['stem'] != q['stem']:
+                            prompt = repair['stem']
+                        if (repair['stem'] != q['stem'] or
+                                [o['text'] for o in display['options']] != [o['text'] for o in q['options']]):
+                            version = f' data-version="{hashlib.sha256(json.dumps(repair,sort_keys=True).encode()).hexdigest()[:16]}"'
+                    explanations = [o['rationale'] for o in display['options']]
+                    assert len(set(explanations)) == 4 and all(explanations), key
+                    reasons = '<ol type="A">' + ''.join(f'<li>{escape(r)}</li>' for r in explanations) + '</ol>'
                     rationale = unit.get('teachingExplanations', {}).get(key, q['explanation'])
-                    checks += f'''<article id="{key}"><h3>{count}. {escape(prompt)}</h3>
-<ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
-<p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(rationale)}</p>
+                    if display['explanation'] != q['explanation']:
+                        rationale = display['explanation']
+                    checks += f'''<article id="{key}" data-answer="{proposed}" data-bank="speed"{version}><h3>{count}. {escape(prompt)}</h3>
+<ol type="A">{choices}</ol><details><summary>Review answer</summary>
+<p>Proposed key · {", ".join(row['expected'])}</p><p>{escape(rationale)}</p>{reasons}
 <a href="#{anchor}">Review {escape(row['citation'])}</a> · <a href="#{key}">Try again</a>
 </details></article>\n'''
         originals = unit.get('cases', [])
@@ -158,8 +179,8 @@ def build_operations(chapters, cards, load, emit, examples):
             count += 1
             choices = ''.join(f'<li>{escape(text)}</li>' for _, text, _ in case['choices'])
             reasons = ''.join(f'<li>{escape(reason)}</li>' for _, _, reason in case['choices'])
-            checks += f'''<article id="{case['id']}"><h3>{count}. New case · {escape(case['stem'])}</h3>
-<ol type="A">{choices}</ol><details><summary>Check your reasoning</summary>
+            checks += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-bank="original"><h3>{count}. New case · {escape(case['stem'])}</h3>
+<ol type="A">{choices}</ol><details><summary>Review answer</summary>
 <p>Proposed key · {case['answer']}</p><ol type="A">{reasons}</ol>
 <a href="#{part['anchor']}">Review {escape(part['citation'])}</a> · <a href="#{case['id']}">Try again</a>
 </details></article>'''
@@ -204,7 +225,8 @@ def build_operations(chapters, cards, load, emit, examples):
 <p id="card" aria-live="polite">Loading recall…</p><button id="reveal" disabled>Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Practice · {count} worked questions</h2>
-<p>{origin} Choose before revealing. These unscored examples do not change your timed results.</p>{checks}</section>
+<p>{origin} Submit one question at a time. Review missed choices alongside the rule. These unscored examples do not change your timed results.</p>{jump(uid, challenges)}{checks}</section>
+{render(uid, unit, challenges)}
 <section id="sources"><h2>Official texts</h2>{sources}<p><a href="../retake/recall.html">Original recall and backup</a> · <a href="../#learn">All chapters</a></p></section>
 <script type="application/json" id="unit-map">{json.dumps(dict(deck=deck, additions=additions) if additions else dict(deck=deck)).replace('<', '&lt;')}</script>
 </main></body></html>

@@ -12,7 +12,11 @@ from v11_adjudication import digest, official
 
 
 root = Path('docs/retake-v11')
-proof = json.loads((root/'progress.json').read_text(encoding='utf8'))['readerCorrections']
+progress = json.loads((root/'progress.json').read_text(encoding='utf8'))
+proof = progress['readerCorrections']
+update = progress['submissionReview']['readerEvidence']
+fresh = json.loads((root/update['source']).read_text(encoding='utf8'))
+assert digest(fresh) == update['sha256'] and fresh['auditor_instance']
 cases = {}
 for source in ('blind-scope-current.csv', 'original-current-scope.csv'):
     with (root/'reviews'/source).open(encoding='utf-8-sig') as f:
@@ -34,9 +38,16 @@ for uid, terms in {
     assert report['sources'] and all(official(s['official_url'] if isinstance(s, dict) else s)
                                      for s in report['sources'])
     page = Path(f'site/learn/{uid}.html').read_text(encoding='utf8')
-    assert hashlib.sha256(page.encode()).hexdigest() == report['siteSha256'] == entry['siteSha256']
+    # Keep the Dec 15 packet frozen. Require a complete new blind pass for changed pages.
+    assert report['siteSha256'] == entry['siteSha256']
+    current = fresh['units'][uid]
+    assert hashlib.sha256(page.encode()).hexdigest() == current['siteSha256'] == update['pages'][uid]
+    assert current['legal'] and current['legal'] != 'PENDING'
+    assert current['sources'] and all(official(url) for url in current['sources'])
+    votes = {x['id']:x for x in current['items']}
+    assert len(votes) == len(current['items']) == entry['matches']
     if '--public' in sys.argv:
-        url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + entry['siteSha256']
+        url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + current['siteSha256']
         with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=30) as response:
             assert response.status == 200 and response.read().decode().replace('\r\n', '\n') == page
     soup = BeautifulSoup(page, 'html.parser')
@@ -46,6 +57,9 @@ for uid, terms in {
         assert all(word in section.get_text() for word in words)
     assert len(report['items']) == entry['matches']
     for vote in report['items']:
+        latest = votes.pop(vote['id'])
+        assert latest['choice'] == vote['choice'] and latest['reason']
+        assert latest['verdict'] == 'KEEP' and latest['solvable'] == 'YES', latest
         row = cases.pop(vote['id'])
         assert row['unit'] == uid and row['siteSha256'] == report['siteSha256']
         assert row['choice'].replace('|', '') == vote['choice']
