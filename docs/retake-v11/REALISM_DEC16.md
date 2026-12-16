@@ -10,23 +10,31 @@
 
 ## 이번 검토 결과
 
-[검사 원장](choice-screen.csv)에서 기존 1,084개는 unchanged와 before, 현재 1,186개는 unchanged와 revised와 new를 합친다. 보기를 공백으로 나눈 단어 수가 유일하게 가장 많은 정답과 only, always, never, automatically, solely, every, all, any 중 하나 이상을 포함한 보기 수를 표시했다. 표현 자체가 법적 조건일 수 있어 자동으로 삭제하지 않았다.
+[검사 원장](choice-screen.csv)에서 기존 1,084개는 unchanged와 before, 현재 1,300개는 unchanged와 revised와 new를 합친다. 보기를 공백으로 나눈 단어 수가 유일하게 가장 많은 정답과 only, always, never, automatically, solely, every, all, any 중 하나 이상을 포함한 보기 수를 표시했다. 표현 자체가 법적 조건일 수 있어 자동으로 삭제하지 않았다.
 
 | 집단 | 단일정답 중 정답이 유일하게 가장 김 | 표시어 포함 오답 | 표시어 포함 정답 |
 |---|---:|---:|---:|
 | 기존 1,084 | 396/797 | 1,136/2,915 | 68/1,741 |
 | C06.01 개정 대상 14, 이전 | 6/13 | 26/40 | 1/16 |
 | 같은 14개, 개정 후 | 0/13 | 5/40 | 0/16 |
-| 신규 102 | 22/55 | 46/423 | 5/216 |
+| 신규 216 | 40/101 | 99/862 | 10/548 |
 
-기존 8지 80개 중 78개가 정답 4~5개였다. 새 43개도 3개 21문항, 4개 22문항으로 편중이 남는다. 보기 순서를 바꿔도 정답 개수 단서는 사라지지 않는다. 후속 검토에서는 실제로 성립하는 조건의 수에 따라 2개나 5개 이상도 자연스럽게 나오도록 사례를 다양화하고, 긴 정답에만 예외를 몰아넣지 않는지 확인한다. 전수 자동 검사는 사람이 모든 보기를 법적으로 재심사했다는 의미를 갖지 않는다.
+기존 8지 80개 중 78개가 정답 4~5개였다. 신규 110개는 정답 2개 3문항, 3개 28문항, 4개 50문항, 5개 29문항이다. 4개 정답 편중은 남는다. 보기 순서를 바꿔도 정답 개수 단서는 사라지지 않는다. 후속 검토에서는 실제로 성립하는 조건의 수에 따라 2개나 5개 이상도 자연스럽게 나오도록 사례를 다양화하고, 긴 정답에만 예외를 몰아넣지 않는지 확인한다. 전수 자동 검사는 사람이 모든 보기를 법적으로 재심사했다는 의미를 갖지 않는다.
 
 ## 검토 및 보류 범위
 
-- [검토 원장](applied-review.csv)에 새 102개와 Speed Run 개정 14개를 구분한다. 원안에 이의가 있었던 12개는 별도 수정본과 새 검토 판정을 보존한다. 예를 들어 연방 혼합 보관 문항에서 MA에서 혼합 보관할 수 있다는 전제를 제거했고, PMP 신분 확인 예외는 환자 또는 대리인 중 한 명에게 생길 곤란을 판단하도록 명확히 했다.
-- [절별 연결](lesson-practice.csv)은 451개에서 549개로 늘었다. C06은 150개 중 148개다. wh-apply와 wh-loss에서 신청 경로 및 보고 범위를 단정하는 신규 문제는 제외했다. C07은 105개 중 84개다. 기존 불완전 6개는 [독립 검토](reviews/dec16-six-audit.json)한 별도 수정안과 구분해 유지한다. 병상 수, 시설 승인, 적재 자격, 31일과 101일 부재, 통지 주체를 시험하는 신규 문제 6개를 별도 ID로 제공한다.
+- [검토 원장](applied-review.csv)에 새 216개와 Speed Run 개정 14개를 구분한다. 원안에 이의가 있었던 25개 판정과 추가 명확화 1개는 별도 수정본과 새 검토 판정을 보존한다. 예를 들어 연방 혼합 보관 문항에서 MA에서 혼합 보관할 수 있다는 전제를 제거했고, PMP 신분 확인 예외는 환자 또는 대리인 중 한 명에게 생길 곤란을 판단하도록 명확히 했다.
+- [절별 연결](lesson-practice.csv)은 451개에서 663개로 늘었다. C06은 150개 중 148개다. wh-apply와 wh-loss에서 신청 경로 및 보고 범위를 단정하는 신규 문제는 제외했다. C03, C07, C08, C09는 모든 절에 연결된다. C04는 104개 중 103개다. 기존 불완전 6개는 [독립 검토](reviews/dec16-six-audit.json)한 별도 수정안과 구분해 유지한다. 병상 수, 시설 승인, 적재 자격, 31일과 101일 부재, 통지 주체를 시험하는 신규 문제 6개를 별도 ID로 제공한다.
 - C06.03 공개 페이지 23개와 미통합 후보 27개를 다시 읽었다. [첫 검토](reviews/applied-reader-wholesale.json)에서 미통합 5개에 적용 전제 누락이 발견됐다. [범위 한정안](reviews/wholesale-candidate-scope.json)은 공개·채점에 넣지 않는다. 기존 1,074개는 당시 노트 대조치다. 이 5개를 차감한 보수적 원본 지지 수는 1,069개다.
 - 기존 법률 대기 90개 중 C06 21개는 쟁점별 원문 대조, 나머지는 전체 법률 검토 1개, 일부 근거 대조 24개, 기존 자료 선별 43개 및 별도 수정안 검증 1개다. [화학물질 보고](reviews/dec16-chemical-review.json)와 [투여 경로](reviews/dec16-injection-review.json)는 제한된 수정 문구만 승인했다. [DEA 제정 해설](https://www.govinfo.gov/content/pkg/FR-1996-03-29/pdf/96-7739.pdf)과 [현행 보고 조문](https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.06)을 함께 읽고 잘못된 상호 참조가 고쳐진 것으로 처리하지 않았다. [주 투여 지침](https://www.mass.gov/doc/pharmacist-administration-of-medications-pdf/download)과 [105 CMR 700](https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download)의 범위 차이를 C05.06에 반영했다. 추가 약물군의 개인 MCSR 일괄 면제는 유보한다.
 - 88개 규칙의 실질 판정과 363개 원문에 대한 정식 출시 절차, 응시일 검증, 독립적인 REALISM_REVIEW는 계속 필요하다. 이 검토는 정식 단원 승인이나 새 모의시험 출제 근거가 아니다.
+
+## 두 번째 배치의 근거와 변경
+
+처방 발행 33개, 조제 24개, 운영 21개, 특수 약국 10개, 제품 및 개인정보 26개를 추가했다. 한 사람이 같은 지문을 반복한 횟수는 새 문항으로 세지 않았다. 단원, 장, 혼합 필터가 같은 ID를 공유한다. 선택지 순서는 스크립트가 실행될 때 새 5지와 8지에서 매 시도마다 섞인다. 스크립트가 없으면 원래 순서로 읽는다.
+
+- C03은 [행위 정의](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section1)와 [PMP 추가 지정 조건](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A)을 구분했다. C04는 [§23(d)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23)의 1회 조제량을 명시하고 가정 내 정리 서비스의 정책상 권고를 정리했다. 중단 사유에 따른 처방 효력은 미해결이다.
+- C07은 전자 보고와 서면 양식의 상충을 표시했다. [Part 1310](https://www.ecfr.gov/current/title-21/chapter-II/part-1310)에서 직접 확인할 수 있는 거래 정보와 기한에 한정해 다시 출제했다. C08은 [247 CMR 21](https://www.mass.gov/doc/247-cmr-21-registration-of-outsourcing-facilities/download)의 시설 소재지와 MCSR을 분리했다. 기존 000157 연습문항과 독립 판정은 보존하고 새 교재 해시를 별도로 검증한다.
+- C09는 [21 USC 360eee-1(k)(2)](https://uscode.house.gov/us/usc/t21/s360eee-1/)에 따른 효력 종료와 현행 (g)(1)(F)의 적용 범위를 구분했다. [매사추세츠 §25K](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section25K)의 구매자 교육 안내지 제공을 명시했다. 버전에 민감한 개인정보 접근권 문제는 2026년 12월 문언으로 한정했다.
 
 재현 명령은 저장소 루트에서 `python scripts/check_v11_applied.py`, `python scripts/check_v11_lesson_practice.py`, `python scripts/check_v11_reader_scope.py`, `python scripts/check_v11_submission.py` 순서로 실행한다.

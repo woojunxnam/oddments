@@ -5,8 +5,20 @@ from v11_adjudication import digest, official
 
 
 def packets():
-    for name in ('orders', 'disposal', 'records', 'pmp', 'state', 'federal', 'wholesale', 'facility'):
+    for name in ('orders', 'disposal', 'records', 'pmp', 'state', 'federal', 'wholesale', 'facility',
+                 'dispense', 'packaging', 'issuance', 'transmission', 'oversight', 'logs',
+                 'specialty', 'distribution', 'privacy'):
         packet = load(f'applied-{name}.json')
+        assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
+        assert packet['scoring'] == packet['mock'] == 'EXCLUDED'
+        yield from packet['items']
+
+
+def corrections():
+    for name in ('applied-corrections.json','applied-facility-fix.json', 'applied-dispensing-fix.json',
+                 'applied-issuance-fix.json', 'applied-transmission-fix.json', 'applied-oversight-fix.json',
+                 'applied-logs-fix.json', 'applied-specialty-fix.json', 'applied-distribution-fix.json'):
+        packet = load(name)
         assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
         assert packet['scoring'] == packet['mock'] == 'EXCLUDED'
         yield from packet['items']
@@ -18,13 +30,9 @@ def applied():
     for item in packets():
         assert item['id'] not in rows
         rows[item['id']] = item
-    for name in ('applied-corrections.json','applied-facility-fix.json'):
-        packet = load(name)
-        assert packet['status'] == 'STUDY_PREVIEW' and packet['examDate'] == 'HOLD'
-        assert packet['scoring'] == packet['mock'] == 'EXCLUDED'
-        for row in packet['items']:
-            assert row['previousHash'] == digest(rows[row['id']])
-            rows[row['id']] = row
+    for row in corrections():
+        assert row['previousHash'] == digest(rows[row['id']])
+        rows[row['id']] = row
     for key, row in rows.items():
         expected = 'V11-APPLY-' + row['unit'].replace('.', '') + '-' + row['anchor'].upper()
         assert key == expected or (expected == 'V11-APPLY-C0702-ABSENCE-COMPARE' and key == expected+'-LONG')

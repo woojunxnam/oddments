@@ -9,7 +9,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 from v11_adjudication import digest, official
-from v11_applied import applied, packets
+from v11_applied import applied, packets, corrections
 from v11_sata import load, revisions, ROOT
 
 
@@ -29,7 +29,7 @@ def ledger(name, columns):
 
 def audit_evidence(progress):
     reports = progress['appliedReview']['reports']
-    assert len(reports) == 16
+    assert len(reports) == 30
     assert {'dec16-injection-review.json','dec16-chemical-review.json',
             'applied-reader-wholesale.json','applied-reader-wholesale-final.json'} <= reports.keys()
     reviewers = set()
@@ -79,10 +79,12 @@ def checks(progress):
     assert info['status'] == 'STUDY_PREVIEW'
     current = {q['id']:q for items in applied().values() for q in items}
     speed = load('applied-speed.json')['items']
-    assert len(current) == info['audits']['originalNew'] == 102
+    assert len(current) == info['audits']['originalNew'] == 216
     assert len(speed) == info['audits']['speedRevised'] == 14
     current.update({i['id']:i for i in speed})
-    versions = {digest(q):q for q in list(packets()) + list(current.values())}
+    versions = {digest(q):q for q in [*packets(), *corrections(), *speed]}
+    superseded = {q['previousHash']:q for q in corrections()}
+    assert len(superseded) == len(list(corrections()))
     proof = {}
     for name in progress['appliedReview']['reports']:
         if not name.startswith('applied-audit-'):
@@ -98,10 +100,15 @@ def checks(progress):
                 assert vote['solvable'] == 'YES'
                 assert ''.join(vote['choice']) == ''.join(o['id'] for o in q['options'] if o['correct'])
             else:
-                assert vote['verdict'] in ('HOLD','REVISE') and vote['remaining']
-                assert current[q['id']]['previousHash'] == h
+                assert superseded[h]['id'] == q['id']
+                if q['id'] == 'V11-APPLY-C0709-SPECIAL-LOGS':
+                    # Patient identification was already valid. The new text removes the example number.
+                    assert vote['verdict'] == 'KEEP' and vote['solvable'] == 'YES'
+                else:
+                    assert vote['verdict'] in ('HOLD','REVISE') and vote['remaining']
             proof[h] = name
-    assert len(versions)-len(current) == info['audits']['initialAdverse'] == 12
+    assert len(versions)-len(current) == info['audits']['revisionVotes'] == 26
+    assert all(proof[h] != proof[digest(q)] for h,q in superseded.items())
     assert proof.keys() == versions.keys(), [v['id'] for h,v in versions.items() if h not in proof]
     out = [['id','unit','target','options','kind','itemHash','lessonHash','report','status']]
     for key, q in sorted(current.items()):
@@ -155,7 +162,7 @@ def audit_cards(current):
             audit(page.stem,key,('revised' if key in old else 'new') if key in current else 'unchanged',
                   card['data-answer'], texts)
     assert set(current) <= found
-    assert len(found)==1186 and len(out)==1201
+    assert len(found)==1300 and len(out)==1315
     ledger('choice-screen.csv',out)
     for label, cohorts in [('base',('before','unchanged')),('before',('before',)),('after',('revised',)),('added',('new',))]:
         group = [r for r in out[1:] if r[2] in cohorts]

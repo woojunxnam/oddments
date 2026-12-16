@@ -119,7 +119,19 @@ def build_drills(load, emit):
         for case in traps['items']:
             uid, anchor = case['unit'], case['anchor']
             topic = packet[uid][anchor]
-            assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
+            expected = case['sourceHash']
+            if case.get('requirementId') == 'MA10-R-000157':
+                # Freeze the independently reviewed decision and bind the revised licensing paragraph separately.
+                link = load(root/'reviews/decision-rebinding.json')
+                assert link['priorCaseHash'] == digest(case) and digest(link['oldSection']) == expected
+                assert link['examDate'] == 'HOLD' and link['scoring'] == link['mock'] == 'EXCLUDED'
+                updated = next(s for s in units[uid]['sections'] if s['anchor'] == anchor)
+                assert dict(link['oldSection'], intro=updated['intro']) == updated
+                reviewed, = [q for q in load(root/'reviews/applied-specialty-fix.json')['items']
+                             if q['unit'] == uid and q['anchor'] == anchor]
+                expected = link['newSectionHash']
+                assert expected == reviewed['lessonHash']
+            assert (topic['hash'], topic['cite']) == (expected, case['citation'])
             key = f'V11-TRAP-{uid}-{anchor}'
             if kind == 'Practice decisions':
                 ref = case['requirementId']
@@ -140,7 +152,19 @@ def build_drills(load, emit):
         for case in collection['items']:
             uid, anchor = case['unit'], case['anchor']
             topic = packet[uid][anchor]
-            assert (topic['hash'], topic['cite']) == (case['sourceHash'], case['citation'])
+            expected = case['sourceHash']
+            if case.get('requirementId') == 'MA10-R-000157':
+                # Freeze the independently reviewed decision and bind the revised licensing paragraph separately.
+                link = load(root/'reviews/decision-rebinding.json')
+                assert link['priorCaseHash'] == digest(case) and digest(link['oldSection']) == expected
+                assert link['examDate'] == 'HOLD' and link['scoring'] == link['mock'] == 'EXCLUDED'
+                updated = next(s for s in units[uid]['sections'] if s['anchor'] == anchor)
+                assert dict(link['oldSection'], intro=updated['intro']) == updated
+                reviewed, = [q for q in load(root/'reviews/applied-specialty-fix.json')['items']
+                             if q['unit'] == uid and q['anchor'] == anchor]
+                expected = link['newSectionHash']
+                assert expected == reviewed['lessonHash']
+            assert (topic['hash'], topic['cite']) == (expected, case['citation'])
             if 'related' in case:
                 assert packet[uid][case['related']]['hash'] == case['relatedHash']
             assert len(case['compare']) == 2 and all(len(pair) == 2 and all(pair) for pair in case['compare'])

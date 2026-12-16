@@ -1,0 +1,159 @@
+{
+  "auditor_instance": "GPT-20261216-C04-DISPENSE-4e1084cd",
+  "checked": "2026-12-16",
+  "method": "각 ID, 지문, 보기 문구와 연결 노트로 먼저 답을 고정했다. 이후 기존 정답과 보기별 해설을 대조하고 eCFR, Federal Register, Massachusetts 주법·규정·Board 정책에서 적용 요건과 예외를 확인했다. 최초 검토한 원문 문항과 연결 단락의 SHA-256을 대조했다. 검토 도중 갱신된 SPECIALSUPPLY 노트는 이 판정에 포함하지 않았다. solvable은 노트만으로 의도된 답을 도출할 수 있는지를 나타낸다. REVISE의 choice는 수정 전 의도된 답이다. KEEP은 문항별 판단에 한정되며 시험일 적용 확정, 별도 현실성 심사, 채점과 출시는 포함하지 않는다.",
+  "items": [
+    {
+      "id": "V11-APPLY-C0401-EARLIEST",
+      "hash": "9ebee102287142c691892fed04db0549ee8357c94472dfc0910dcd5350c67956",
+      "choice": "BE",
+      "solvable": "YES",
+      "citation": "21 CFR 1306.12(a), (b)(1)(ii), (iv)–(v), 1306.14(e). MGL c.94C §23(a)–(b). Board/DCP Policy 2018-01 I.E.",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section23",
+        "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "두 번째 Schedule II 처방의 최초 조제 가능일은 6월 10일이다. 여행, 잔량 소진, 환자 동의, 사후 전산 입력으로 앞당길 수 없다. 별개 처방이므로 리필로 처리할 수 없고 발행일부터 계산하는 주법상 30일 유효기간도 재시작하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0401-SPECIALSUPPLY",
+      "hash": "482f326ad2c14b58ed237530628086767d969a81e0d136faaeac488fac591a3f",
+      "choice": "ACEG",
+      "solvable": "YES",
+      "citation": "105 CMR 700.001, 700.011 (Mass. Register 1514, p. 32). MGL c.94C §23(b), (d)(iii). Board/DCP Policy 2024-05, item 3. 21 CFR 1306.12(a).",
+      "sources": [
+        "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section23",
+        "https://www.mass.gov/doc/policy-2024-05-schedules-ii-and-iii-quantity-limits-pdf/download",
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      ],
+      "verdict": "REVISE",
+      "reason": "노트에서 의도한 답은 ACEG다. 이식형 Schedule II·III 펌프의 처방과 투약 지시에는 90일분 조제 상한이 적용되며 Schedule II 리필 권한은 생기지 않는다. 외부 장치와 일반 경구제에는 이 펌프 조항을 적용할 수 없다. F 해설은 상한을 처방·지시 총량으로 단정한다. §23(d)는 1회 조제를 기준으로 하고 700.011도 조제량을 규정한다. Policy 2024-05는 90일분 처방 및 조제를 허용하지만 분할 조제 시 총량과 1회 한도를 구분한 F 해설까지 뒷받침하지 않는다.",
+      "remaining": "노트와 F 해설을 1회 조제 기준으로 고치고 F는 필요성을 기록하면 91일분을 한 번에 조제할 수 있는지 묻도록 바꾼다. §23(d)(iii)와 Policy 2024-05를 연결해 새 해시로 재검토한다."
+    },
+    {
+      "id": "V11-APPLY-C0401-REMOTEID",
+      "hash": "56c8f13780a23bf0d764699a3877a80dfbb5c659e98ab95d7850e6c861bc02e2",
+      "choice": "D",
+      "solvable": "YES",
+      "citation": "21 CFR 1306.51(b)(3)–(5). 90 FR 13410 (effective 2025-12-31).",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+        "https://www.govinfo.gov/content/pkg/FR-2025-03-24/pdf/2025-05007.pdf"
+      ],
+      "verdict": "KEEP",
+      "reason": "§1306.51에 따라 발행된 처방이므로 약사는 최초 조제 전부터 환자 신원을 확인한다. 적격 ultimate user가 신분증을 제시할 수 있어도 확인 시점은 같다. 처방자의 PDMP 확인이나 가족의 수령·결제 시점과 구별되며 다른 원격처방 경로에 일괄 적용되지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0402-TRANSACTION",
+      "hash": "ccc8247891fb82a7241de5943d34e133bf5fd0c00b259d3bed73a754a7b1f586",
+      "choice": "ACEG",
+      "solvable": "YES",
+      "citation": "21 CFR 1306.13(b)(1), (4), (5)(ii), 1306.22(c)(1)–(5).",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      ],
+      "verdict": "KEEP",
+      "reason": "환자 요청에 따른 Schedule II 분할 조제는 해당 전자처방 기록에 요청자와 요청일 및 조제량을 남긴다. 매회 조제일과 조제자 성명 또는 이니셜을 연결하고 처방번호로 필요한 항목을 조회할 수 있어야 한다. 같은 약의 합산 잔량, 매출액, 처방자 이니셜이나 종이 기록만으로 대체할 수 없다. 선택지는 전체 필수항목 중 일부를 묻는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0402-CONTINUITY-COMPARE",
+      "hash": "3245c67e9cbdb260e0118f669339db3f06d08248a18a568e3868a7561bf1a209",
+      "choice": "BDEG",
+      "solvable": "YES",
+      "citation": "Board/DCP Policy 2023-04 (2023-04-06), first paragraph A–D. 247 CMR 9.04(12).",
+      "sources": [
+        "https://www.mass.gov/doc/2023-04-continuity-of-care-pdf/download",
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "잔여 리필이 없고 제때 승인을 받지 못한 상황에서 정책 첫 단락은 PMP 비보고 Schedule VI에 한해 약사 판단으로 최대 30일분 또는 최소 판매 단위 포장을 허용한다. 상황 기록과 약국 절차가 필요하다. Gabapentin과 Schedule V는 제외된다. 처방 갱신이나 분할 조제 권한은 생기지 않는다. 9.04(12)의 14일 문구가 있어 실제 허용량의 우선순위는 이 정책 독해 문항으로 확정하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0402-DISCHARGE-CHECK",
+      "hash": "3551fb6258a9128ea11c96468dce1fc5e0c6f5233cf9800bf564aaeba1ab712b",
+      "choice": "C",
+      "solvable": "YES",
+      "citation": "Board Policy 2024-01 (rev. 2025-02-06), I.C, II.",
+      "sources": [
+        "https://www.mass.gov/doc/2024-01-naloxone-dispensing-pdf/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "Schedule II 오피오이드를 조제할 때마다 약국이 naloxone 조제를 제안한다. 이전 부분 조제에서 거절했더라도 다음 조제가 다시 요건을 충족한다. 마지막 분량, 새 처방, 가족 요청이나 PMP 표시 여부에 달린 의무가 아니다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0404-ORDER",
+      "hash": "ef2c0040f6120e606bdf9ad58b127cc6ff38f34109029393188b4a6b3fb3feac",
+      "choice": "B",
+      "solvable": "YES",
+      "citation": "105 CMR 721.003, 721.010 (Registration Number), 721.020(D)(1)–(2).",
+      "sources": [
+        "https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "일반적인 Schedule VI 전용 처방자로 DEA 등록번호가 없으면 처방자 본인의 MCSR을 쓴다. 발행일인 월요일이 처방에 필요하다. 약국 번호나 NPI로 대신할 수 없고 수요일은 조제일이다. DEA 등록번호가 있는 처방자에게는 같은 예외를 적용하지 않는다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0404-PRINT",
+      "hash": "c2e62c52fadc18e8193e802016fed80347762ac0ca0c68c205f159f5c5c20476",
+      "choice": "ACEH",
+      "solvable": "YES",
+      "citation": "247 CMR 9.04(3). MGL c.94C §21, first paragraph.",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section21"
+      ],
+      "verdict": "KEEP",
+      "reason": "비상 기간에 인쇄 또는 장비 고장이 발생하면 읽을 수 있는 손글씨와 타자가 허용된다. 용기 표시와 용법 등 필수 내용은 유지해야 하므로 안내문이나 구두 설명으로 갈음할 수 없다. 정상화 뒤 업무 적체만으로 예외를 연장할 수 없으며 별도의 접근성 요청은 제시되지 않았다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0404-INTERCHANGE",
+      "hash": "fa1ce5a7aeb9d178e41d7971d11f879f5ae1a5bff8061cdbc1083ea7fcb1bee0",
+      "choice": "ACEG",
+      "solvable": "YES",
+      "citation": "247 CMR 9.05(3)(a)–(e).",
+      "sources": [
+        "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "Drug Store Pharmacy License를 가진 약국에서 저렴한 제네릭으로 대체한 경우 대체 표시, 실제 제네릭명과 제조사가 필요하다. IC 등 통용 약어는 허용된다. 기존 브랜드명, 가격 차이, 도매상명으로 대체할 수 없다. 더 저렴한 브랜드로 바꾸는 경우의 표시 대안과 구별된다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0404-FLAVOR",
+      "hash": "d00c318e5f997422bb14e7ab55304dacaa4f2a399f395d3bd2d30745db6507f7",
+      "choice": "BCEG",
+      "solvable": "YES",
+      "citation": "Board Policy 2023-07 (rev. 2025-02-06), II.B note, III.B–C, V.A–B. Board/DCP Policy 2018-01 (rev. 2024-01-11), II.C.2.",
+      "sources": [
+        "https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download",
+        "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download"
+      ],
+      "verdict": "KEEP",
+      "reason": "시판 비멸균 제품에 향을 넣으면 조제 혼합에 해당한다. Schedule VI에서는 환자 대리인의 요청으로 처방자와 별도 협의 없이 첨가할 수 있다. 기존 표시 외에 비멸균 혼합제임과 향 첨가 사실을 밝혀야 하며 후자는 보조 라벨도 가능하다. 제조사 지시대로 단순 재구성한 경우와 다르며 BUD를 원제품 만료일로 자동 지정하거나 소아라는 이유로 Schedule II에 확대할 수 없다.",
+      "remaining": ""
+    },
+    {
+      "id": "V11-APPLY-C0404-CENTRAL-FILL",
+      "hash": "91170543031f52ef57b2eed08864bd7898f1c97e92e445f3a335b6d572b3b971",
+      "choice": "E",
+      "solvable": "YES",
+      "citation": "21 CFR 1306.24(a)–(c).",
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/chapter-II/part-1306"
+      ],
+      "verdict": "KEEP",
+      "reason": "Schedule III 중앙 조제에서는 접수 소매약국 Oak의 명칭·주소와 중앙 조제 약국 Pine의 DEA 등록번호를 함께 표시한다. Pine의 NPI나 Oak의 DEA 번호로 대체할 수 없다. 기관 내 투여에 관한 (c)의 예외는 (a)의 일반 표시를 다루며 이 사례의 (b) 식별자 조합을 바꾸지 않는다.",
+      "remaining": ""
+    }
+  ]
+}
