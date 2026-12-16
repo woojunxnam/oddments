@@ -4541,7 +4541,7 @@
       "checks": {
         "local": "PASS",
         "public": "PASS",
-        "ci": "PENDING",
+        "ci": "SUCCESS",
         "v11": 49840080905,
         "run": 49840080961
       },
@@ -4565,7 +4565,7 @@
       },
       "checks": {
         "local": "PASS",
-        "public": "QUEUED",
+        "public": "SUPERSEDED BEFORE PUBLICATION",
         "ci": "V11 SUCCESS",
         "v11": 49843952526,
         "run": 49843952521
@@ -4591,16 +4591,19 @@
         "open": 88
       },
       "checks": {
-        "local": "PASS 40 direct links on mobile, entire bank submissions, unit navigation, histories and evidence",
-        "public": "PENDING",
-        "ci": "PENDING"
+        "local": "PASS",
+        "public": "PASS",
+        "ci": "SUCCESS",
+        "v11": 49846214601,
+        "run": 49846214591
       },
       "blockers": "원문항 6개, 도매 미통합 5개, 미해결 규칙 88개, 시험일 및 정식 승인 보류",
       "next": "C05.03 supervision, C06.03 wh-apply 및 wh-loss의 상충 근거를 해소한 뒤 출제한다. 나머지 88건의 범위, USP 현행 전문과 105 CMR 700 개정 시행 여부, 실제 1월 시험일 확인이 필요하다. 11개 원본과 범위 수정안을 구분하고 별도 REALISM_REVIEW 및 독립 단원 승인을 유지한다.",
       "paths": [
         "DISPENSING_OPERATIONS.md",
         "REALISM_DEC16.md"
-      ]
+      ],
+      "sha": "83c25c78c538d95185ccea5eb5379d518cadd028"
     }
   ],
   "planningAdditions": {
@@ -5287,21 +5290,49 @@
     {
       "sha": "e16944c49890d895bc9eb8f0444c7c014cea2c9b",
       "run": 49840080961,
-      "ci": "PENDING",
+      "ci": "SUCCESS",
       "public": "PASS 60 unit pages, 1300 submissions, 190 eight-option cases, keyboard, mobile, storage denied, no JS, retries, mixed practice and navigation",
       "successfulRuns": {
-        "v11": 49840080905
+        "v11": 49840080905,
+        "pages": 49840080961
       },
       "scope": "V11 및 Pages 결과를 분리하고 별도 저장소 전체 시험자료 QA는 제외한다."
+    },
+    {
+      "sha": "83c25c78c538d95185ccea5eb5379d518cadd028",
+      "run": 49846214591,
+      "ci": "SUCCESS",
+      "public": "PASS 60 unit payloads and browser routes, 1374 submissions and retries, 40 paired links, keyboard, mobile, storage denied, no JS, uncertainty, flags, prior revision isolation, 27 inline attempts, 20 comparisons and quiz navigation",
+      "mixedExamCI": "SUCCESS",
+      "successfulRuns": {
+        "pages": 49846214591,
+        "v11": 49846214601,
+        "publicDraft": 49846214719,
+        "practiceDraft": 49846214513,
+        "notes": 49846214473,
+        "onlinePractice": 49846214670,
+        "navigation": 49846214725,
+        "examStudy": 49855769712,
+        "history": 49855769900,
+        "examStudyPush": 49846214964
+      },
+      "scope": "V11, Pages, 공개 페이지 검증과 나열된 워크플로 결과다. 저장소 QA와 push 시험자료 검사는 별도 기록한다.",
+      "otherQA": {
+        "run": 49846214659,
+        "statusAtCheckpoint": "IN_PROGRESS",
+        "workflow": "qa.yml",
+        "note": "동일 브랜치에 다음 push 시 GitHub가 재시작하는 저장소 전체 검사. 배포 성공 판정에서 제외."
+      },
+      "examStudyRetry": "브라우저 설치 중 패키지 저장소 HTTP 403으로 실패한 push 시험자료 검사는 재실행 2회차 통과."
     }
   ],
   "currentRelease": {
-    "site": "e16944c49890d895bc9eb8f0444c7c014cea2c9b",
-    "run": 49840080961,
+    "site": "83c25c78c538d95185ccea5eb5379d518cadd028",
+    "run": 49846214591,
     "public": "PASS",
-    "ci": "PENDING",
-    "lastVerifiedPublic": "e16944c49890d895bc9eb8f0444c7c014cea2c9b",
-    "lastSuccessfulCI": "635ed14ea00b3af2e390fb7a2dc019fc0a5315f9"
+    "ci": "SUCCESS",
+    "lastVerifiedPublic": "83c25c78c538d95185ccea5eb5379d518cadd028",
+    "lastSuccessfulCI": "83c25c78c538d95185ccea5eb5379d518cadd028"
   },
   "firstBlindPass": {
     "site": "4ef7d720d9a0fb63aab83e4715608caefd5b71bd",
@@ -6473,7 +6504,7 @@
     "scoring": "EXCLUDED",
     "mock": "EXCLUDED",
     "examDate": "HOLD",
-    "public": "PENDING",
+    "public": "PASS",
     "coverage": {
       "total": {
         "sections": 740,
@@ -6607,7 +6638,15 @@
     "analysis": "REALISM_DEC16.md",
     "screen": "choice-screen.csv",
     "local": "PASS",
-    "pendingCandidates": 11
+    "pendingCandidates": 11,
+    "sha": "83c25c78c538d95185ccea5eb5379d518cadd028",
+    "checks": {
+      "visibleRows": 304,
+      "reviewVotes": 335,
+      "local": "PASS",
+      "public": "PASS 60 unit payloads and browser routes, 1374 submissions and retries, 40 paired links, keyboard, mobile, storage denied, no JS, uncertainty, flags, prior revision isolation, 27 inline attempts, 20 comparisons and quiz navigation",
+      "transient": "첫 공개 전수 검사에서 Submit 버튼 30초 시간 초과. 동일 커밋 전체 60개 단원 재시도 통과."
+    }
   },
   "pairedPractice": {
     "page": "paired-practice.html",
@@ -6621,6 +6660,7 @@
     "scoring": "EXCLUDED",
     "status": "STUDY_PREVIEW",
     "local": "PASS",
-    "public": "PENDING"
+    "public": "PASS",
+    "sha": "83c25c78c538d95185ccea5eb5379d518cadd028"
   }
 }
