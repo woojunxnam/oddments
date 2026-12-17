@@ -1,0 +1,67 @@
+.decision-guide, #practice-set {
+  margin-block: 2rem 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 10px;
+}
+.decision-guide h2, #practice-set h2 { margin: .25rem 0; }
+.decision-guide li { margin-block: .4rem; }
+.decision-lesson { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.decision-lesson h3 { margin: .25rem 0; font-size: 1.3rem; line-height: 1.4; }
+.case-ready, #practice-set, .decision-lesson { scroll-margin-top: 1rem; }
+.case-options {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+.case-options label {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  padding: .7rem .9rem;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.case-options input { margin: 0; width: 1rem; height: 1rem; flex: none; accent-color: var(--blue); }
+.case-options:enabled label { cursor: pointer; }
+.case-options:enabled label:hover, .case-options label:has(:checked) {
+  border-color: var(--blue);
+  background: #e4efff;
+}
+.case-options label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.case-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.case-actions button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  color: var(--blue);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  background: var(--paper);
+  cursor: pointer;
+}
+.case-actions :is(.case-submit, [aria-pressed="true"]) { background: var(--blue); color: white; }
+.case-actions button:hover:enabled { text-decoration: underline; }
+.case-actions button:disabled { background: #e0e7f1; color: #4b5e78; border-color: var(--line); cursor: default; }
+.case-result { color: #125c49; font-weight: 650; }
+.case-missed .case-result { color: #8b400d; }
+.case-result:empty, .case-empty:empty { margin: 0; }
+.case-ready details { border-top: 1px solid var(--line); }
+.case-return { display: inline-block; margin-block: 1rem; font-weight: 650; }
+.case-ready[hidden], .case-ready [hidden] { display: none; }
+@media print {
+  .case-actions, .case-return, .case-result { display: none; }
+  .case-ready details[hidden] { display: block; }
+}
+@media (max-width: 460px) {
+  #practice-set .case-actions { gap: .375rem; }
+  #practice-set button { padding-inline: .55rem; font-size: .875rem; }
+}

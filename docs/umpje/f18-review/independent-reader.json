@@ -1,0 +1,735 @@
+{
+  "auditor_instance": "u18_reader-0c87d73c-e518-4898-bfe6-27441a2dabdd",
+  "checked": "2026-12-17",
+  "scope": "UNSCORED_STUDY_PREVIEW_ONLY",
+  "method": "별도 AI 검토자가 최초 HTML에서 BeautifulSoup으로 details를 모두 제거한 뒤 문항의 질문과 직계 ol 보기만 읽었다. 문항을 제외한 본문과 관련 표를 근거로 선택을 고정하고 나서 공개된 정답과 보기별 해설을 대조했다. 발행 주체, 업무 절차, 초심자에게 필요한 정보, 대안 해석과 예외를 공식 원문에서 다시 확인했다. 수정본은 기존 선택을 유지하면서 변경한 보기와 본문을 재검토했다. 두 번째 검토는 블라인드 평가가 아니다.",
+  "limits": "지정된 수업과 문항의 판단 범위만 검토했다. 실제 학습자 실험, 전 장 법률 감사, 학습 목표 승격이나 정식 문제 공개 승인을 뜻하지 않는다. eCFR에 표시된 Title 21 기준일은 2026-12-15이며 점검일과 구분했다. DEA FAQ는 지침으로만 사용했다.",
+  "hash_method": "SHA-256: Path.read_text(encoding=\"utf-8\").encode(\"utf-8\"), LF",
+  "pages": {
+    "09": {
+      "sha256": "bd2fc2e45fd86b114c6490779fb5b1134897c7ff5b532fda32602673d1690c45",
+      "blind_sha256": "094060833e00a751c2e5983e977307e27888c8e1037f2981375ed7eab13f3219",
+      "blind_choices": "BCACBACBABCABCAB",
+      "lessons": [
+        {
+          "anchor": "order-purpose",
+          "verdict": "KEEP",
+          "reason": "병동에서 곧바로 투여하려고 조제하는 주문은 연방 처방 정의에서 제외된다. 같은 병원에서 퇴원 후 사용할 약을 내주면 이 제외 사유가 사라진다. 병원이라는 장소만으로 주법상 발행 자격까지 결정하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1300.01(b) Prescription",
+              "url": "https://www.ecfr.gov/current/title-21/section-1300.01"
+            },
+            {
+              "pinpoint": "21 CFR §1306.11(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.11"
+            },
+            {
+              "pinpoint": "21 CFR §1306.21(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.21"
+            }
+          ]
+        },
+        {
+          "anchor": "issuer-check",
+          "verdict": "KEEP",
+          "reason": "관할권의 처방 권한과 DEA 등록 또는 해당 면제를 모두 확인한다. 기관 소속 면제도 권한과 내부 승인 조건이 있다. 직원의 허용된 전달만으로 처방 결정권이 생기지 않는다. 통상 업무 중 정당한 의료 목적도 필요하다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.03(a)–(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.03"
+            },
+            {
+              "pinpoint": "21 CFR §1306.04(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            },
+            {
+              "pinpoint": "21 CFR §1301.22(b)–(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1301.22"
+            },
+            {
+              "pinpoint": "21 CFR §1301.23(a),(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1301.23"
+            }
+          ]
+        },
+        {
+          "anchor": "field-check",
+          "verdict": "KEEP",
+          "reason": "발행일과 서명, 환자·발행자 정보, 약명·함량·제형·수량·용법을 원처방에서 확인한다. GHB 추가 기재, 면제자 별도 식별 및 구두 기록 예외를 일반 서명 처방과 구별한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.05(a),(c)–(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            },
+            {
+              "pinpoint": "21 CFR §1306.21(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.21"
+            }
+          ]
+        },
+        {
+          "anchor": "order-route",
+          "verdict": "KEEP",
+          "reason": "통상 CII 팩스는 조제 전 서명 원본을 확인한다. 특정 주입·LTCF·호스피스와 응급 구두는 각각 별도 요건이 있다. CIII–V 처방의약품의 구두 기록, 전자전송 중 필수 내용 보존, 실패 통지에 따른 출력과 중복 조제 확인을 구분했다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.08(a)–(d)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.08"
+            },
+            {
+              "pinpoint": "21 CFR §1306.11(a),(d)–(g)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.11"
+            },
+            {
+              "pinpoint": "21 CFR §1306.21(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.21"
+            },
+            {
+              "pinpoint": "21 CFR §1311.170(b)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1311.200(g)–(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        },
+        {
+          "anchor": "purpose-check",
+          "verdict": "KEEP",
+          "reason": "허위 발행 확인과 단순 의심을 구분했다. Florida의 인지한 사기 또는 사기라고 믿는 취득·시도는 해당 약국 소재 카운티에 신고하며 두 기한 중 늦은 시점이 기준이다. 사용·제시한 처방전 사본과 확보한 모든 거래 정보가 담긴 경위가 필요하다. Virginia 조항 본문은 의심할 이유가 있으면 현지 수사기관에 신고할 수 있도록 한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.04(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            },
+            {
+              "pinpoint": "Florida Statutes §465.015(3) (2026)",
+              "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0465/Sections/0465.015.html"
+            },
+            {
+              "pinpoint": "Code of Virginia §54.1-3408.2",
+              "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3408.2/"
+            }
+          ]
+        },
+        {
+          "anchor": "cross-border",
+          "verdict": "KEEP",
+          "reason": "타주 등록 그 자체에 대한 DEA 안내와 수용 주의 허용 조건을 분리했다. 외국 면허나 원격진료로 확대하지 않는다. Ohio 외래 반려동물 식별 요건에 서면·전자 통제약 처방의 소유자 성명·주소 및 종 요건이 추가된다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.03(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.03"
+            },
+            {
+              "pinpoint": "21 CFR §1306.04(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            },
+            {
+              "pinpoint": "EO-DEA180, DEA-DC-85 (2024-06-20)",
+              "url": "https://www.deadiversion.usdoj.gov/faq/prescriptions-faq.html"
+            },
+            {
+              "pinpoint": "OAC 4729:5-5-15(B)(4),(J)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15"
+            },
+            {
+              "pinpoint": "ORC §3719.06(C)(7),(D)",
+              "url": "https://codes.ohio.gov/ohio-revised-code/section-3719.06"
+            }
+          ]
+        }
+      ],
+      "context_rechecks": [
+        {
+          "anchor": "UMPJE-R-0367",
+          "verdict": "KEEP",
+          "reason": "소유자 성만으로 불충분한 서면·전자 통제약 처방을 연결했다. 수의사 진단 코드·사용 일수 예외 및 선의의 조제 규정은 소유자 정보 요건을 면제하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-15(B)(4),(14)–(15),(C)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15"
+            },
+            {
+              "pinpoint": "ORC §3719.06(D)",
+              "url": "https://codes.ohio.gov/ohio-revised-code/section-3719.06"
+            }
+          ]
+        },
+        {
+          "anchor": "v4-interstate-authority-09",
+          "verdict": "KEEP",
+          "reason": "Florida는 조문상 환자와 의사의 관계, 진정성, 만성·재발성 질환의 치료 지속 필요성 및 모르는 처방 의사에 대한 합리적 확실성 기준을 확인했다. Ohio 타주 처방은 양 관할권의 발행 자격, 주 규칙과 전송 요건 및 통제약 발행 주의 유효한 DEA 등록이 필요하다.",
+          "sources": [
+            {
+              "pinpoint": "Florida Statutes §893.02(24)(a)–(b) (2026)",
+              "url": "https://www.flsenate.gov/Laws/Statutes/2026/893.02"
+            },
+            {
+              "pinpoint": "OAC 4729:5-5-15(J)(1)–(4)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15"
+            }
+          ]
+        },
+        {
+          "anchor": "purpose-check",
+          "verdict": "KEEP",
+          "reason": "Florida 신고 최소 내용의 추가 문장을 거래 정보와 처방전 사본 요건에 대조했다.",
+          "sources": [
+            {
+              "pinpoint": "Florida Statutes §465.015(3) (2026)",
+              "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0465/Sections/0465.015.html"
+            }
+          ]
+        },
+        {
+          "anchor": "UMPJE-RECALL-09-05",
+          "verdict": "KEEP",
+          "reason": "B의 팩스 전환 명시로 필수 내용을 보존하는 소프트웨어 간 변환과 구별된다. 기존 선택을 유지한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.170(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "UMPJE-RECALL-09-01",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "order-purpose",
+          "reason": "병동에서 간호사가 즉시 투여하는 1회분만 해당한다. 퇴원약과 주말 공급분은 나중에 사용한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1300.01(b) Prescription",
+              "url": "https://www.ecfr.gov/current/title-21/section-1300.01"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-02",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "order-purpose",
+          "reason": "입원 상태나 포장 장소에 관계없이 집에서 사용하도록 내주는 약에는 즉시 투여 제외 사유가 없다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1300.01(b) Prescription",
+              "url": "https://www.ecfr.gov/current/title-21/section-1300.01"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-03",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "issuer-check",
+          "reason": "주법이 해당 약의 처방을 금지했다. DEA 개인 등록 면제나 용량 확인은 이 제한을 해소하지 못한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.03(a)(1)–(2)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.03"
+            },
+            {
+              "pinpoint": "21 CFR §1301.22(c)(2)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1301.22"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-04",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "field-check",
+          "reason": "10 mg과 30개는 각각 함량과 수량이다. 정제와 캡슐을 구분하는 제형을 기재해야 한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.05(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-05",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "order-route",
+          "reason": "중개자가 전자처방을 팩스로 바꾸면 전자 형식을 유지해야 하는 요건에 어긋난다. 중개 이용이나 전자서명 자체는 허용된다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.170(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1306.08(a)–(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.08"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-06",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "order-route",
+          "reason": "허용된 CIV 구두 처방은 약사가 처방자 서명 외의 필수 사항을 신속히 적는다. 환자 주소도 포함한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.21(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.21"
+            },
+            {
+              "pinpoint": "21 CFR §1306.05(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-07",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "purpose-check",
+          "reason": "처방이 발행되지 않은 것으로 확인됐다. 등록 여부나 환자 확인으로 대체할 수 없으므로 조제를 거절하고 별도 신고 규정을 확인한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.03(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.03"
+            },
+            {
+              "pinpoint": "21 CFR §1306.04(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-08",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "cross-border",
+          "reason": "DEA의 타주 등록 안내상 약국과 발행자의 등록 주가 다르다는 사실만으로 금지할 수 없다. 적법한 발행과 수용 주법을 각각 확인한다.",
+          "sources": [
+            {
+              "pinpoint": "EO-DEA180, DEA-DC-85 (2024-06-20)",
+              "url": "https://www.deadiversion.usdoj.gov/faq/prescriptions-faq.html"
+            },
+            {
+              "pinpoint": "21 CFR §1306.03(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.03"
+            },
+            {
+              "pinpoint": "21 CFR §1306.04(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-09",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "cross-border",
+          "reason": "Ohio의 외래 동물 처방 식별 항목은 종을 명시한다. 품종·나이로 종을 대신할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-15(B)(4)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-10",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "cross-border",
+          "reason": "서면 통제약 처방은 소유자의 성명 전체가 필요하다. 동물 종과 소유자 주소가 이미 있어도 성만으로 부족하다.",
+          "sources": [
+            {
+              "pinpoint": "ORC §3719.06(D)",
+              "url": "https://codes.ohio.gov/ohio-revised-code/section-3719.06"
+            },
+            {
+              "pinpoint": "OAC 4729:5-5-15(B)(4)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-11",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "purpose-check",
+          "reason": "Florida의 해당 약국에서 사기에 의한 취득 시도도 신고 대상이다. 알게 된 후 24시간과 다음 영업일 종료 시점 중 늦은 쪽을 적용한다.",
+          "sources": [
+            {
+              "pinpoint": "Florida Statutes §465.015(3) (2026)",
+              "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0465/Sections/0465.015.html"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-12",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "order-route",
+          "reason": "약국이 전송 실패를 알렸다. 목적 약국명·기존 전송 일시·실패 사실을 표시하여 수기 서명용으로 출력할 수 있다. 팩스 전환이나 정보용 사본은 이 경로에 해당하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.170(b)–(c),(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1311.120(b)(21)–(22)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            },
+            {
+              "pinpoint": "21 CFR §1306.05(d)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-VALID-01",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-essentials-09",
+          "reason": "일반 처방의 필수 목록에는 제형이 있다. 보험 단체 번호와 마지막 방문일은 열거되지 않았다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.05(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-VALID-02",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-epcs-09",
+          "reason": "전자서명 후 필수 함량 자료를 바꾸면 발행 시스템이 처방을 취소해야 한다. 두 값을 보관하거나 약국 조제 주석으로 기존 서명을 살릴 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.120(b)(19)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            },
+            {
+              "pinpoint": "21 CFR §1311.200(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            },
+            {
+              "pinpoint": "21 CFR §1306.05(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-VALID-03",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-epcs-09",
+          "reason": "타 약국이 이미 전자 원본을 조제했으므로 종이 대체본은 조제하지 않고 무효 표시한다. 원본이 미조제라면 원 수신 약국이 전자본을 무효화한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.200(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-VALID-04",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v4-modification-pathways-09",
+          "reason": "가정한 주 규칙이 환자명 수정을 금지한다. 처방자나 환자의 동의로 우회할 수 없어 필요한 경우 유효한 새 처방을 받는다. Ohio와 DEA 자료는 비교 근거로만 사용했다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-16(A),(D)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16"
+            },
+            {
+              "pinpoint": "EO-DEA257, DEA-DC-063 (2022-10-18)",
+              "url": "https://www.deadiversion.usdoj.gov/faq/prescriptions-faq.html"
+            }
+          ]
+        }
+      ],
+      "delta_recheck": {
+        "checked": "2026-12-17",
+        "previous_sha256": "9bb8beec8b8b596f3726f69552fe92b0f39be609db5edbc5d777723d6bfa69df",
+        "sha256": "bd2fc2e45fd86b114c6490779fb5b1134897c7ff5b532fda32602673d1690c45",
+        "method": "메모리에서 CO 예정 표기와 해당 장의 변경된 주별 표 행만 이전 문구로 되돌려 직전 검토 SHA-256과 일치함을 확인했다. 문항과 수업 본문은 그대로이며 추가 검토는 표시한 수정 범위에 한정한다.",
+        "verdict": "KEEP",
+        "changes": [
+          {
+            "jurisdiction": "CO",
+            "anchor": "v4-interstate-authority-09",
+            "verdict": "KEEP",
+            "reason": "NABP가 Colorado의 UMPJE 적용 시작일을 2026-12-16으로 공지했다. 기존 Colorado MPJE도 허용한다. 예정 표기만 삭제하며 해당 주의 처방 규칙에 대한 HOLD는 유지한다.",
+            "sources": [
+              {
+                "url": "https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/participating-states/",
+                "pinpoint": "NABP UMPJE Participating States, Colorado row"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "11": {
+      "sha256": "9008ee20de7dd3b1ca25187d99952822f1360f588105b9b4831944bd2142f7ac",
+      "blind_sha256": "7c3fb74c11009c78163084ca7ded05bfa4e9729e17ff1566456c467cea2b14bb",
+      "blind_choices": "BCABABCA",
+      "lessons": [
+        {
+          "anchor": "clock-limits",
+          "verdict": "KEEP",
+          "reason": "CIII·IV는 발행 후 6개월 초과와 재조제 5회 한도를 각각 확인한다. 추가 구두 승인으로 두 한도를 넘길 수 없다. Washington은 CV까지 포함한다. CII 복수 처방의 합산 공급 한도는 각 처방의 유효기간을 정하지 않는다. 즉시 조제할 첫 처방 외에는 최초 허용일을 명시하고, 부당한 전용·남용 위험이 없어야 하며 주법 등도 충족해야 한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.22(a),(e)(1),(4)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.22"
+            },
+            {
+              "pinpoint": "21 CFR §1306.12(a)–(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.12"
+            },
+            {
+              "pinpoint": "21 CFR §1306.14(e)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.14"
+            },
+            {
+              "pinpoint": "WAC 246-945-011(3)(a)",
+              "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-011"
+            },
+            {
+              "pinpoint": "21 USC §829(a)–(b)",
+              "url": "https://uscode.house.gov/us/usc/t21/chapter13-subchapterI-partC.html"
+            }
+          ]
+        }
+      ],
+      "context_rechecks": [
+        {
+          "anchor": "UMPJE-R-0077",
+          "verdict": "KEEP",
+          "reason": "과거 한도 보류 문구를 현행 §1306.07(b) 설명으로 연결해 같은 장의 3일분 상한 및 추가 연장 금지와 일치한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.07(a)–(d)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.07"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "UMPJE-RECALL-11-01",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "clock-limits",
+          "reason": "2월 2일 발행에서 9월 2일까지 7개월이다. 4월 첫 조제나 잔여 승인 횟수는 기산일을 바꾸지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.22(a),(e)(4)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.22"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-02",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "clock-limits",
+          "reason": "최초 조제와 별개로 재조제 5회를 모두 사용했다. 6개월 전이라도 이 처방으로 한 번 더 조제할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.22(a),(e)(1),(4)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.22"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-03",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "clock-limits",
+          "reason": "Washington은 CII–V의 조제일이 발행일로부터 6개월을 넘으면 만료로 본다. 연방 CIII·IV 조항이나 CII 복수 처방이 CV까지 규정하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "WAC 246-945-011(3)(a)",
+              "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-945-011"
+            },
+            {
+              "pinpoint": "21 CFR §1306.22(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.22"
+            },
+            {
+              "pinpoint": "21 CFR §1306.12(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.12"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-04",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "clock-limits",
+          "reason": "90일은 적격 복수 처방의 총 공급량에 적용한다. 각 처방의 유효기간을 정하거나 CII 재조제를 허용하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.12(a)–(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.12"
+            },
+            {
+              "pinpoint": "21 CFR §1306.14(e)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.14"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-PRESCRIBE-01",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-overview-11",
+          "reason": "LTCF 거주자에 대한 적격 CII 팩스는 비마약성이라도 원본 역할을 한다. 주입 및 호스피스 예외에만 마약성 요건이 있다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.11(a),(e)–(g)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.11"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-PRESCRIBE-02",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-emergency-11",
+          "reason": "우편 소인 예외 없이 구두 승인 후 7일 내 후속 처방을 전달하지 못했으므로 약사는 가장 가까운 DEA 사무소에 통지한다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.11(d)(4)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.11"
+            },
+            {
+              "pinpoint": "21 CFR §290.10(a)–(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-290.10"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-PRESCRIBE-03",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-oud-11",
+          "reason": "비OTP 응급 치료 개시를 위한 직접 교부는 의뢰를 준비하는 동안 1회 최대 3일분이며 의뢰가 진행 중이어도 갱신·연장할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.07(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.07"
+            }
+          ]
+        },
+        {
+          "id": "V2-RX-PRESCRIBE-04",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "v2-oud-11",
+          "reason": "해당 환자 지정 주사·이식 약은 의료인이 수령한 날을 기준으로 45일 안에 투여한다. 도매 주문일과 진단일은 기산점이 아니다. 별도의 REMS 경로로 확대하지 않았다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.07(f)(1)–(6)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.07"
+            },
+            {
+              "pinpoint": "21 CFR §1306.04(d)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.04"
+            },
+            {
+              "pinpoint": "21 USC §829a(a)(1)–(6),(b)",
+              "url": "https://uscode.house.gov/us/usc/t21/chapter13-subchapterI-partC.html"
+            }
+          ]
+        }
+      ],
+      "delta_recheck": {
+        "checked": "2026-12-17",
+        "previous_sha256": "77ebacb5074d09ac58622fcc346d52b6c464786281f2beb0b0cd4d8abde8ca8f",
+        "sha256": "9008ee20de7dd3b1ca25187d99952822f1360f588105b9b4831944bd2142f7ac",
+        "method": "메모리에서 CO 예정 표기와 해당 장의 변경된 주별 표 행만 이전 문구로 되돌려 직전 검토 SHA-256과 일치함을 확인했다. 문항과 수업 본문은 그대로이며 추가 검토는 표시한 수정 범위에 한정한다.",
+        "verdict": "KEEP",
+        "changes": [
+          {
+            "jurisdiction": "CO",
+            "anchor": "v4-cii-clock-11",
+            "verdict": "KEEP",
+            "reason": "NABP가 Colorado의 UMPJE 적용 시작일을 2026-12-16으로 공지했다. 기존 Colorado MPJE도 허용한다. 예정 표기만 삭제하며 해당 주의 처방 규칙에 대한 HOLD는 유지한다.",
+            "sources": [
+              {
+                "url": "https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/participating-states/",
+                "pinpoint": "NABP UMPJE Participating States, Colorado row"
+              }
+            ]
+          },
+          {
+            "jurisdiction": "WV",
+            "anchor": "v4-cii-clock-11",
+            "verdict": "KEEP",
+            "reason": "일반 CII 원처방의 유효기간은 발행일부터 90일이다. 이후에도 처방자가 여전히 조제를 원하는지 약사에게 확인하고 약사가 그 확인을 처방전에 기록하면 다른 요건 충족 시 조제할 수 있다. 100일째 예시와 일치한다. 주무부처 최종 공포본의 첫 면과 본문 인쇄 20면을 직접 확인했다.",
+            "sources": [
+              {
+                "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58135&Format=PDF#page=21",
+                "pinpoint": "15 CSR 2 §8.9.1.a, PDF pp.1,21 (effective 2025-07-01)",
+                "sha256": "919c364d7e61d4d8a732743272d8e506e85219f8c73c74a835c89b0e2616acdb"
+              },
+              {
+                "url": "https://apps.sos.wv.gov/adlaw/csr/rule.aspx?rule=15-02",
+                "pinpoint": "WV SOS, 15-02, 2025-07-01"
+              }
+            ]
+          },
+          {
+            "jurisdiction": "OH",
+            "anchor": "v4-cii-clock-11",
+            "verdict": "KEEP",
+            "reason": "통상 첫 조제는 발행 후 6개월 이내이다. 외래 아편유사 진통제의 별도 기준은 용법에 따른 90일분 상한과 발행 후 14일이다. 같은 날 한 처방자가 같은 환자에게 같은 약을 발행할 때 서면 최초 허용일이 있으면 그날부터 14일을 적용하며 복수 처방이면 합계 90일분 이하여야 한다. CIII–V의 적법한 재조제, 기간 내 부분 조제 잔량, 의존·중독 치료와 타주 거주자에게 지정 운송 방식으로 주외 배송하는 경우를 구분했다. 더 짧은 제한도 확인해야 한다.",
+            "sources": [
+              {
+                "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-10",
+                "pinpoint": "OAC 4729:5-5-10(G) (effective 2020-12-01)"
+              },
+              {
+                "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.46",
+                "pinpoint": "ORC §4729.46(B)(1)–(3)(a)–(d), (C)–(D) (effective 2019-03-22)"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

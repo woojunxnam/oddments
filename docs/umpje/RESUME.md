@@ -1,5 +1,11 @@
 # UMPJE — Resume checkpoint and remaining-work roadmap
 
+## 2026-12-17 · F18A · Study Preview
+
+[검토 기록 및 재현](f18-review/F18A.md) · [법률 판정 변경분](f18-review/adjudication-delta.json) · [CH09](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#decisions) · [CH11](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#decisions)
+
+영어 수업 7개, 새 비채점 사례 16개와 기존 8개에 개별 제출·오답·확신 부족 복습을 적용했다. 첫 7개 목표를 독립 검토해 남은 주별 근거를 특정했다. 모두 HOLD를 유지한다. 누적 162 PASS / 138 HOLD, 정식 문제 승인 0건이다. 다음은 F18B의 CH09-U08·09·10 및 CH11-U11이다. 공개 판정은 별도 기록한다.
+
 ## 2026-12-17 · F18 research checkpoint
 
 [UMPJE 전용 계획과 전수 구조 검토](f18-review/README.md) · [29개 목표별 검토표](f18-review/f18-design.csv)
