@@ -64,11 +64,19 @@ assert len(reviews) == len(decisions) == 300 and units.keys()==decisions.keys()
 assert Counter(decisions.values())=={'HOLD':123,'PASS':177}
 assert all(decisions[uid]=='PASS' for uid,value in baseline_decisions.items() if value=='PASS')
 assert {uid for uid in decisions if decisions[uid]!=baseline_decisions[uid]}==set(current['new_F18_objective_ids'])
+before_f19 = decisions
+current = read(AUDIT/'f19-objective-adjudication.json')
+reviews = current['objectives']
+decisions = {o['objective_id']:o['current_disposition'] for o in reviews}
+assert len(reviews) == len(decisions) == 300 and units.keys() == decisions.keys()
+assert Counter(decisions.values()) == {'HOLD':111, 'PASS':189}
+assert all(decisions[uid]=='PASS' for uid,value in before_f19.items() if value=='PASS')
+assert {uid for uid in decisions if decisions[uid]!=before_f19[uid]}==set(current['new_F19_objective_ids'])
 assert current['current_counts']==plan['current_adjudication']['counts']
 assert current['formal_guide_approval']=='HOLD' and not current['questions_changed']
 batches = {o['id']:b['id'] for b in plan['batches'] for o in b['objectives']}
 work = {r['id']:r for r in read(DOC/'closure-worklist-v2.json')['rows']}
-assert len(batches) == sum(len(b['objectives']) for b in plan['batches']) == 123
+assert len(batches) == sum(len(b['objectives']) for b in plan['batches']) == 111
 assert batches.keys() == {k for k,r in work.items() if r['current_disposition']=='HOLD'} == {uid for uid in decisions if decisions[uid]=='HOLD'}
 f18 = {uid for uid,b in batches.items() if b=='F18'}
 assert f18 == set(plan['f18cf']['remaining_holds']) and len(f18)==14
@@ -76,6 +84,8 @@ f18 |= set(current['new_F18_objective_ids'])
 assert len(f18)==29
 for uid in f18:
     batches[uid]='F18'
+for uid in plan['f19']['reviewed']:
+    batches[uid]='F19'
 assert Counter(work[uid]['substatus'] for uid,d in decisions.items() if d=='HOLD')==plan['worklist_status']
 packets = read(AUDIT/'f16/question-preservation-baseline.json')['packets']
 rules, drafts = {}, {}
@@ -143,6 +153,45 @@ for group in ('cd','e','f'):
 assert checked==set(plan['f18cf']['reviewed']) and len(checked)==18
 assert len(reviewed)==61 and sum(k.startswith('UMPJE-RECALL-') for k in reviewed)==46
 print('F18C–F adjudications',len(checked),'preview keys',len(reviewed))
+f19_seen, f19_items, traces = set(), set(), []
+research = (DOC/'v2/adopter-coverage-v4.json').exists()
+for name in ('operations','returns','pdmp'):
+    report = read(DOC/'f19-review'/(name+'.json'))
+    assert report['formal_release_approval'] is False
+    sources = {src['id'] for src in report['sources'] if src['url'].startswith('https://') and src['pinpoint']}
+    for vote in report['objectives']:
+        uid = vote['objective_id']
+        assert uid not in f19_seen and decisions[uid] == vote['decision']
+        assert work[uid]['prior_reason'] == vote['prior_reason'] and work[uid]['scope'] == vote['scope']
+        assert vote['source_ids'] and set(vote['source_ids']) <= sources,uid
+        f19_seen.add(uid)
+        filename = 'chapter-'+uid[8:10]+'.html'
+        page = lesson_docs[filename]
+        for anchor in vote['anchors']:
+            assert page.find(id=anchor.split('#')[-1]), anchor
+        if not research:
+            assert hashlib.sha256((SITE/filename).read_text(encoding='utf8').encode()).hexdigest()==vote['page_sha256_lf'],uid
+        lesson = page.select_one(f'.decision-lesson[data-unit="{uid}"]')
+        assert lesson and lesson.select_one('mark.key') and lesson.select_one('.sources a[href^=https]')
+        linked = [x for x in page.select('#practice-set ~ section.recall') if x.select_one(f'a[href="#{lesson["id"]}"]')]
+        assert linked
+        for case in linked:
+            traces.append(dict(unit=uid, code=units[uid]['outline_code'], scope=vote['scope'], status=vote['decision'],
+                anchor=lesson['id'], decision=lesson.h3.get_text(), case=case['id'], question=case.h3.get_text(),
+                qualifier=lesson.select_one('mark.key').get_text(), evidence=name+'.json'))
+    for item in report['reviewed_items']:
+        key = item['id']
+        assert key not in f19_items
+        f19_items.add(key)
+        card = next(doc.find(id=key) for doc in lesson_docs.values() if doc.find(id=key))
+        answer = card.select_one('details:last-of-type strong').get_text()[8]
+        assert answer == item['independent_answer'] and item['reason'], key
+        assert len(card.select(':scope > ol > li'))==len(card.select('details:last-of-type ol > li'))==3
+assert f19_seen == set(plan['f19']['reviewed']) and len(f19_seen)==20
+assert len(f19_items)==60 and sum(k.startswith('UMPJE-RECALL-') for k in f19_items)==51
+assert {t['case'] for t in traces} == {k for k in f19_items if k.startswith('UMPJE-RECALL-')}
+save('../f19-review/traces.csv',sorted(traces,key=lambda r:r['case']))
+print('F19 adjudications',len(f19_seen),'preview keys',len(f19_items))
 paths = []
 for row in sorted(reviews,key=lambda r:r['objective_id']):
     uid = row['objective_id']

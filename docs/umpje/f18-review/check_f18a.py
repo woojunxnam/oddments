@@ -15,6 +15,8 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 SETS = {"09": (22, 9), "11": (12, 2), "12": (19, 3), "14": (12, 3), "16": (15, 5), "17": (15, 5)}
+SETS.update({"03": (2, 1), "10": (7, 2), "13": (10, 3), "19": (15, 7),
+             "21": (5, 1), "22": (9, 3), "23": (4, 1), "24": (8, 2)})
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"

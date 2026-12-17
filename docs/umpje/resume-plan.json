@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checkpoint_date": "2026-12-17",
   "timezone": "America/New_York",
-  "status": "F18_STUDY_PREVIEW",
+  "status": "F19_STUDY_PREVIEW",
   "repository": "woojunxnam/oddments",
   "baseline_heads": {
     "umpje-v2-scope-reset": {
@@ -15,12 +15,12 @@
     }
   },
   "current_adjudication": {
-    "path": "docs/umpje/audits/2026-12-09-final/f18-objective-adjudication.json",
-    "main_blob": "cd6b46eacb2387d94695e25ef8e96f91d1ef92a2",
-    "research_blob": "cd6b46eacb2387d94695e25ef8e96f91d1ef92a2",
+    "path": "docs/umpje/audits/2026-12-09-final/f19-objective-adjudication.json",
+    "main_blob": "c8d473e11c9fed2ef227bca2bc3eb31481da51d9",
+    "research_blob": "c8d473e11c9fed2ef227bca2bc3eb31481da51d9",
     "counts": {
-      "HOLD": 123,
-      "PASS": 177,
+      "HOLD": 111,
+      "PASS": 189,
       "REVISE": 0,
       "total": 300
     }
@@ -29,9 +29,9 @@
     "path": "docs/umpje/v2/adopter-coverage-v4.json",
     "branch": "umpje-v2-scope-reset",
     "counts": {
-      "conditional": 763,
-      "HOLD": 165,
-      "PENDING": 346,
+      "conditional": 767,
+      "HOLD": 163,
+      "PENDING": 344,
       "total": 1274
     }
   },
@@ -46,17 +46,17 @@
   },
   "worklist": "docs/umpje/closure-worklist-v2.json",
   "worklist_status": {
-    "TRIAGE_REQUIRED": 100,
-    "SCOPE_INCOMPLETE": 20,
-    "SOURCE_BLOCKED": 3
+    "TRIAGE_REQUIRED": 80,
+    "SCOPE_INCOMPLETE": 25,
+    "SOURCE_BLOCKED": 6
   },
   "preserve": {
     "original_objectives": 300,
-    "previous_PASS": 162,
+    "previous_PASS": 177,
     "frozen_question_drafts": 272,
     "original_MA_material": true
   },
-  "next_execution": "F19",
+  "next_execution": "F20A",
   "parallel_dependencies": [
     "F17-RESIDUAL targeted exact-source review",
     "F20A/F20B authorized USP acquisition"
@@ -165,128 +165,56 @@
     {
       "id": "F19",
       "title": "Controlled substances, PDMP, inventory, records, returns and recalls",
-      "action": "Reuse accepted DEA inventory/loss/distribution and PDMP source packets. Resolve current state schedule, query/reporting, records and additional inventory/notification requirements; distinguish quarantine, recalls, reuse, donation and disposal. Coordinate shared storage evidence with F21.",
+      "action": "F19 잔여 8건은 closure-worklist-v2의 구체적인 주별 자료와 예외를 확보한 후 재검토한다.",
       "gate": "Ordinary original-scope independent review",
       "objectives": [
-        {
-          "id": "UMPJE-CH03-U05",
-          "title": "Expiration, damaged stock, contamination and quarantine triggers",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH10-U06",
-          "title": "State additional schedules and tighter state classification differences",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH10-U10",
-          "title": "Prescription versus retail OTC listed-chemical restrictions",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
         {
           "id": "UMPJE-CH13-U08",
           "title": "Reporting covered drugs, required fields, timing and correction",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SCOPE_INCOMPLETE"
         },
         {
           "id": "UMPJE-CH13-U09",
           "title": "Mandatory query triggers, exemptions and delegation",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SCOPE_INCOMPLETE"
         },
         {
           "id": "UMPJE-CH13-U10",
           "title": "Interstate data sharing and access restrictions",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U02",
-          "title": "Recall receipt, affected lot identification and quarantine",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U03",
-          "title": "Patient notification, documentation and completion of recall",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U04",
-          "title": "Return to stock versus patient-returned medication",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U06",
-          "title": "Institutional unopened or unit-dose medication reuse conditions",
-          "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SCOPE_INCOMPLETE"
         },
         {
           "id": "UMPJE-CH19-U07",
           "title": "Donation, drug repository programs and product exclusions",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U08",
-          "title": "Expired, damaged, recalled and counterfeit drug handling",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH19-U09",
-          "title": "Controlled returns and destruction pathway cross-reference",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SOURCE_BLOCKED"
         },
         {
           "id": "UMPJE-CH21-U08",
           "title": "State controlled-substance registrations and practice authority",
           "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SOURCE_BLOCKED"
         },
         {
           "id": "UMPJE-CH22-U06",
           "title": "State additional inventory triggers including ownership or manager change",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH22-U11",
-          "title": "Prescription, inventory, invoice and loss-report record reconciliation",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SCOPE_INCOMPLETE"
         },
         {
           "id": "UMPJE-CH22-U12",
           "title": "State longer retention periods and additional logs",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH23-U09",
-          "title": "Suspicious orders, authorized trading partners and separate DSCSA duties",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
-        },
-        {
-          "id": "UMPJE-CH24-U04",
-          "title": "Documentation of discrepancies, breakage and non-reportable events",
-          "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SOURCE_BLOCKED"
         },
         {
           "id": "UMPJE-CH24-U05",
           "title": "State board, law-enforcement and other notification obligations",
           "scope": "STATE_VARIABLE",
-          "worklist_substatus": "TRIAGE_REQUIRED"
+          "worklist_substatus": "SCOPE_INCOMPLETE"
         }
       ]
     },
@@ -874,7 +802,7 @@
     }
   ],
   "partition_check": {
-    "unique_ids": 123,
+    "unique_ids": 111,
     "exact_match_to_current_HOLD": true,
     "overlap": 0
   },
@@ -1010,5 +938,61 @@
     "pages_run": 50086741856,
     "pages_conclusion": "success",
     "research": "0af60f1acb49df38c5376372c4a3ff4c89a3cbfa"
+  },
+  "f19": {
+    "baseline": {
+      "main": "d5d8eddac30a0ef20032fc4ab3b2c4414ec2db3c",
+      "umpje-v2-scope-reset": "11cf41c600a065f2f82a30c2b8fb891dbf5d2506"
+    },
+    "reviewed": [
+      "UMPJE-CH03-U05",
+      "UMPJE-CH10-U06",
+      "UMPJE-CH10-U10",
+      "UMPJE-CH13-U08",
+      "UMPJE-CH13-U09",
+      "UMPJE-CH13-U10",
+      "UMPJE-CH19-U02",
+      "UMPJE-CH19-U03",
+      "UMPJE-CH19-U04",
+      "UMPJE-CH19-U06",
+      "UMPJE-CH19-U07",
+      "UMPJE-CH19-U08",
+      "UMPJE-CH19-U09",
+      "UMPJE-CH21-U08",
+      "UMPJE-CH22-U06",
+      "UMPJE-CH22-U11",
+      "UMPJE-CH22-U12",
+      "UMPJE-CH23-U09",
+      "UMPJE-CH24-U04",
+      "UMPJE-CH24-U05"
+    ],
+    "new_pass": [
+      "UMPJE-CH03-U05",
+      "UMPJE-CH10-U06",
+      "UMPJE-CH10-U10",
+      "UMPJE-CH19-U02",
+      "UMPJE-CH19-U03",
+      "UMPJE-CH19-U04",
+      "UMPJE-CH19-U06",
+      "UMPJE-CH19-U08",
+      "UMPJE-CH19-U09",
+      "UMPJE-CH22-U11",
+      "UMPJE-CH23-U09",
+      "UMPJE-CH24-U04"
+    ],
+    "remaining_holds": [
+      "UMPJE-CH13-U08",
+      "UMPJE-CH13-U09",
+      "UMPJE-CH13-U10",
+      "UMPJE-CH19-U07",
+      "UMPJE-CH21-U08",
+      "UMPJE-CH22-U06",
+      "UMPJE-CH22-U12",
+      "UMPJE-CH24-U05"
+    ],
+    "new_unscored_cases": 51,
+    "upgraded": 9,
+    "enhanced_cases_total": 155,
+    "publication": "PENDING"
   }
 }
