@@ -80,6 +80,17 @@ assert units.keys()==decisions.keys() and len(reviews)==300
 assert all(decisions[uid]=='PASS' for uid,value in before_f20.items() if value=='PASS')
 assert {uid for uid in decisions if decisions[uid]!=before_f20[uid]}==set(current['new_F20A_objective_ids'])
 assert Counter(decisions.values())=={k:v for k,v in current['current_counts'].items() if k!='total' and v}
+assert current['current_counts']=={'HOLD':102,'PASS':198,'REVISE':0,'total':300}
+for batch in ['f20b']:
+    before = decisions
+    current = read(AUDIT/(batch+'-objective-adjudication.json'))
+    reviews = current['objectives']
+    decisions = {o['objective_id']:o['current_disposition'] for o in reviews}
+    assert units.keys()==decisions.keys() and len(reviews)==300
+    assert all(decisions[uid]=='PASS' for uid,value in before.items() if value=='PASS')
+    assert {uid for uid in decisions if decisions[uid]!=before[uid]}==set(current['new_'+batch.upper()+'_objective_ids'])
+    assert Counter(decisions.values())=={k:v for k,v in current['current_counts'].items() if k!='total' and v}
+    assert current['formal_guide_approval']=='HOLD' and not current['questions_changed']
 assert current['current_counts']==plan['current_adjudication']['counts']
 assert current['formal_guide_approval']=='HOLD' and not current['questions_changed']
 batches = {o['id']:b['id'] for b in plan['batches'] for o in b['objectives']}
@@ -96,6 +107,9 @@ for uid in plan['f19']['reviewed']:
     batches[uid]='F19'
 for uid in plan['f20a']['reviewed']:
     batches[uid]='F21' if uid[8:10]=='28' else 'F20A'
+for batch in ['f20b']:
+    for uid in plan[batch]['reviewed']:
+        batches[uid] = 'F21' if uid[8:10] in ('08','15','29') else batch.upper()
 assert Counter(work[uid]['substatus'] for uid,d in decisions.items() if d=='HOLD')==plan['worklist_status']
 packets = read(AUDIT/'f16/question-preservation-baseline.json')['packets']
 rules, drafts = {}, {}
@@ -133,6 +147,23 @@ for key,q in sorted(drafts.items()):
 save('draft-screen.csv',screen)
 lesson_docs = {p.name:BeautifulSoup(p.read_text(encoding='utf8'),'html.parser') for p in SITE.glob('*.html')}
 assert len(lesson_docs)==40
+def historical_digest(filename):
+    # Rebuild the exact reviewed F18/F19 byte stream. Only the new lesson,
+    # list entry and cases plus the two navigation/footer strings may differ.
+    text = (SITE/filename).read_text(encoding='utf8')
+    if filename in ('chapter-14.html','chapter-24.html'):
+        n = filename[8:10]
+        anchor, prior, total = ('compounded-stage',12,14) if n=='14' else ('dual-waste',8,11)
+        text = text.replace(f'{total} unscored cases',f'{prior} unscored cases')
+        text = re.sub(fr'<li><a href="#{anchor}">[^<]*</a></li>', '', text, count=1)
+        text = re.sub(fr'\n<section class="decision-lesson" id="{anchor}".*?</section>', '', text, count=1, flags=re.S)
+        first = text.index(f'\n<section class="recall" id="UMPJE-RECALL-{n}-{prior+1:02}"')
+        text = text[:first]+text[text.index('<nav class="pager"',first):]
+        if n=='14':
+            text = text.replace('Review flags stay on this browser','No learner records stored')
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 checked = set()
 reviewed = set()
 for group in ('cd','e','f'):
@@ -151,7 +182,7 @@ for group in ('cd','e','f'):
         # The research branch retains two historical V2 introductions.
         published=SITE/filename
         if not (DOC/'v2/adopter-coverage-v4.json').exists() or chapter in ('12','14'):
-            digest=hashlib.sha256(published.read_text(encoding='utf8').encode()).hexdigest()
+            digest=historical_digest(filename)
             assert digest==vote.get('normalized_sha256',vote.get('sha256_lf')), filename
     for item in evidence['reviewed_items']:
         key=item['id']
@@ -180,7 +211,7 @@ for name in ('operations','returns','pdmp'):
         for anchor in vote['anchors']:
             assert page.find(id=anchor.split('#')[-1]), anchor
         if not research:
-            assert hashlib.sha256((SITE/filename).read_text(encoding='utf8').encode()).hexdigest()==vote['page_sha256_lf'],uid
+            assert historical_digest(filename)==vote['page_sha256_lf'],uid
         lesson = page.select_one(f'.decision-lesson[data-unit="{uid}"]')
         assert lesson and lesson.select_one('mark.key') and lesson.select_one('.sources a[href^=https]')
         linked = [x for x in page.select('#practice-set ~ section.recall') if x.select_one(f'a[href="#{lesson["id"]}"]')]
@@ -249,6 +280,48 @@ assert f20_items=={card['id'] for n in ('04','05','06','28') for card in lesson_
 assert {t['case'] for t in traces} == {k for k in f20_items if k.startswith('UMPJE-RECALL-')}
 save('../f20-review/traces.csv',sorted(traces,key=lambda r:r['case']))
 print('F20A + F21 CH28 adjudications',len(f20_seen),'preview keys',len(f20_items))
+for batch, names, total, fresh in [('f20b', ('hazards', 'storage'), 55, 47)]:
+    accepted, checked_items, traces = set(), set(), []
+    group = DOC/'f20b-review'
+    for name in names:
+        report = read(group/(name+'.json'))
+        assert report['formal_release_approval'] is False
+        sources = {src['id'] for src in report['sources'] if src['url'].startswith('https://') and src['pinpoint']}
+        for vote in report['objectives']:
+            uid = vote['objective_id']
+            assert uid not in accepted and decisions[uid] == vote['decision']
+            assert work[uid]['prior_reason'] == vote['prior_reason'] and work[uid]['scope'] == vote['scope']
+            assert vote['source_ids'] and set(vote['source_ids']) <= sources,uid
+            assert vote['decision']=='PASS' or vote['residual']
+            accepted.add(uid)
+            filename = 'chapter-'+uid[8:10]+'.html'
+            page = lesson_docs[filename]
+            for anchor in vote['anchors']:
+                assert page.find(id=anchor.split('#')[-1]), anchor
+            if not research or uid[8:10] not in ('07','24'):
+                digest=hashlib.sha256((SITE/filename).read_text(encoding='utf8').encode()).hexdigest()
+                assert digest==vote['page_sha256_lf'],uid
+            for lesson in page.select(f'.decision-lesson[data-unit="{uid}"]'):
+                assert lesson.select_one('mark.key') and lesson.select_one('.sources a[href^=https]')
+                linked = [x for x in page.select('#practice-set ~ section.recall') if x.select_one(f'a[href="#{lesson["id"]}"]')]
+                assert linked
+                for case in linked:
+                    traces.append(dict(unit=uid,code=units[uid]['outline_code'],scope=vote['scope'],status=vote['decision'],
+                        anchor=lesson['id'],decision=lesson.h3.get_text(),case=case['id'],question=case.h3.get_text(),
+                        qualifier=lesson.select_one('mark.key').get_text(),evidence=name+'.json'))
+        for item in report['reviewed_items']:
+            key = item['id']
+            assert key not in checked_items
+            checked_items.add(key)
+            card = next(doc.find(id=key) for doc in lesson_docs.values() if doc.find(id=key))
+            answer = card.select_one('details:last-of-type strong').get_text()[8]
+            assert answer == item['independent_answer'] and item['reason'],key
+            assert len(card.select(':scope > ol > li'))==len(card.select('details:last-of-type ol > li'))==3
+    assert accepted == set(plan[batch]['reviewed']) and len(accepted)==25
+    assert len(checked_items)==total and len(traces)==fresh
+    assert {t['case'] for t in traces} == {k for k in checked_items if k.startswith('UMPJE-RECALL-')}
+    save('../f20b-review/'+batch+'-traces.csv',sorted(traces,key=lambda r:r['case']))
+    print(batch, 'adjudications',len(accepted),'preview keys',len(checked_items))
 paths = []
 for row in sorted(reviews,key=lambda r:r['objective_id']):
     uid = row['objective_id']
