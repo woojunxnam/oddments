@@ -1,0 +1,155 @@
+"""Recount structural links and question-writing signals without adjudicating any law."""
+import argparse
+import csv
+import io
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
+
+HERE = Path(__file__).resolve().parent
+DOC = HERE.parent
+ROOT = DOC.parents[1]
+SITE = ROOT / 'site/umpje'
+AUDIT = DOC / 'audits/2026-12-09-final'
+WRITE = argparse.ArgumentParser()
+WRITE.add_argument('--write', action='store_true')
+UPDATE = WRITE.parse_args().write
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def save(name, rows):
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    path = HERE / name
+    if UPDATE:
+        path.write_bytes(buf.getvalue().encode())
+    if path.read_text(encoding='utf8') != buf.getvalue():
+        raise SystemExit('Outdated report ' + name)
+
+
+def flags(values):
+    return '|'.join(sorted(values))
+
+
+def tags_for(q):
+    index = 'ABC'.index(q['correct'])
+    lengths = [len(s.split()) for s in q['options']]
+    others = [n for i,n in enumerate(lengths) if i != index]
+    return (lengths[index] > max(others), lengths[index] < min(others))
+
+
+matrix = read(DOC/'coverage-matrix.json')
+units = {u['id']:u for c in matrix['chapters'] for u in c['units']}
+reviews = read(AUDIT/'f16-objective-adjudication.json')['objectives']
+decisions = {o['objective_id']:o['current_disposition'] for o in reviews}
+assert len(reviews) == len(units) == 300 and units.keys() == decisions.keys()
+assert Counter(decisions.values()) == {'HOLD':138, 'PASS':162}
+plan = read(DOC/'resume-plan.json')
+batches = {o['id']:b['id'] for b in plan['batches'] for o in b['objectives']}
+work = {r['id']:r for r in read(DOC/'closure-worklist-v2.json')['rows'] if r['current_disposition']=='HOLD'}
+assert len(batches) == sum(len(b['objectives']) for b in plan['batches']) == 138
+assert batches.keys() == work.keys() == {uid for uid in decisions if decisions[uid]=='HOLD'}
+f18 = {uid for uid,b in batches.items() if b=='F18'}
+assert len(f18)==29
+packets = read(AUDIT/'f16/question-preservation-baseline.json')['packets']
+rules, drafts = {}, {}
+for p in packets:
+    path = p['path']
+    blob = subprocess.check_output(['git','hash-object','--path='+path,path],cwd=ROOT,text=True).strip()
+    assert blob == p['git_blob'], path
+    packet = read(ROOT/path)
+    assert len(packet['questions']) == p['questions']
+    for r in packet['rules']:
+        assert r['rule_id'] not in rules and set(r['unit_ids']) <= units.keys()
+        rules[r['rule_id']] = r
+    for q in packet['questions']:
+        assert q['id'] not in drafts
+        drafts[q['id']] = q
+assert (len(packets),len(rules),len(drafts)) == (26,390,272)
+domains = {c['number']:c['domain'] for c in matrix['chapters']}
+items_by_unit = defaultdict(set)
+screen = []
+seen = Counter(' '.join(q['stem'].lower().split()) for q in drafts.values())
+for key,q in sorted(drafts.items()):
+    assert q['status']=='AUDIT_PENDING' and q['release_eligible'] is False
+    assert q['type']=='SBA' and q['correct'] in ('A','B','C')
+    assert len(q['options']) == len(q['rationales']) == 3
+    touched = {uid for rid in q['rule_ids'] for uid in rules[rid]['unit_ids']}
+    for uid in touched:
+        items_by_unit[uid].add(key)
+    longest,shortest = tags_for(q)
+    screen.append(dict(id=key,chapter=q['chapter'],domain=domains[q['chapter']],scope=q['scope'],
+                       kind=q.get('kind','UNSPECIFIED'),rule_path_units=flags(touched),
+                       f18_path=flags(f18 & touched),hold_path=flags(u for u in touched if decisions[u]=='HOLD'),
+                       key_uniquely_longest=int(longest),key_uniquely_shortest=int(shortest),
+                       repeated_stem=int(seen[' '.join(q['stem'].lower().split())]>1),
+                       empty_rationale=int(not all(s.strip() for s in q['rationales'])),status=q['status']))
+save('draft-screen.csv',screen)
+lesson_docs = {p.name:BeautifulSoup(p.read_text(encoding='utf8'),'html.parser') for p in SITE.glob('*.html')}
+assert len(lesson_docs)==40
+paths = []
+for row in sorted(reviews,key=lambda r:r['objective_id']):
+    uid = row['objective_id']
+    links = row['public_anchors']
+    missing = []
+    for url in links:
+        link = urlsplit(url)
+        page = lesson_docs.get(Path(link.path).name)
+        if not page or (link.fragment and not page.find(id=link.fragment)):
+            missing.append(url)
+    paths.append(dict(id=uid,chapter=row['chapter'],outline_code=units[uid]['outline_code'],
+                      objective=row['objective'],scope=units[uid]['scope_target'],legal=decisions[uid],
+                      batch=batches.get(uid,''),draft_paths=len(items_by_unit[uid]),
+                      draft_ids=flags(items_by_unit[uid]),anchors=flags(links),unresolved_targets=flags(missing),
+                      prior_issue=work[uid]['prior_reason'] if uid in f18 else ''))
+save('objective-paths.csv',paths)
+chapter_rows=[]
+for c in matrix['chapters']:
+    n = c['number']
+    page = lesson_docs[f'chapter-{n:02}.html']
+    bank = [x for x in screen if x['chapter']==n]
+    objectives = [x for x in paths if x['chapter']==n]
+    chapter_rows.append(dict(chapter=n,title=c['title'],domain=c['domain'],objectives=len(objectives),
+        legal_pass=sum(o['legal']=='PASS' for o in objectives),f18=sum(o['batch']=='F18' for o in objectives),
+        draft_items=len(bank),target=c['practice_target'],objectives_with_draft_path=sum(bool(o['draft_paths']) for o in objectives),
+        marked_keys=len(page.select('mark.key')),toggles=len(page.select('#highlight-toggle')),
+        reveal_summaries=sum(bool(re.search(r'answer|reasoning|solution',tag.get_text(),re.I)) for tag in page.select('details > summary')),
+        response_controls=len(page.select('input[type=radio],input[type=checkbox]')),
+        key_uniquely_longest=sum(x['key_uniquely_longest'] for x in bank)))
+save('chapters.csv',chapter_rows)
+for label,group in [('all',paths),('F18',[r for r in paths if r['batch']=='F18'])]:
+    print(label,len(group),'with draft path',sum(bool(r['draft_paths']) for r in group),
+          'unresolved anchors',sum(bool(r['unresolved_targets']) for r in group))
+for k in ['domain','scope','key_uniquely_longest','key_uniquely_shortest','empty_rationale','repeated_stem']:
+    print(k,Counter(r[k] for r in screen))
+print('Drafts touching F18',sum(bool(r['f18_path']) for r in screen),'touching HOLD',sum(bool(r['hold_path']) for r in screen))
+print('Chapter sums',{k:sum(r[k] for r in chapter_rows) for k in ['toggles','marked_keys','reveal_summaries','response_controls']})
+
+with (HERE/'f18-design.csv').open(encoding='utf8') as source:
+    design = list(csv.DictReader(source))
+assert len(design) == len(f18) and {r['id'] for r in design} == f18
+by_id = {x['id']:x for x in paths}
+for item in design:
+    actual = by_id[item['id']]
+    assert item['code'] == actual['outline_code'] and item['scope'] == actual['scope']
+    assert int(item['draft_paths']) == actual['draft_paths']
+    assert item['prior_issue'] == actual['prior_issue'] and item['anchors'] == actual['anchors']
+    assert item['review_question'] and item['change_one_fact']
+print('F18 groups',Counter(r['group'] for r in design))
+jurisdiction_items = [drafts[x['id']]['stem'] for x in screen if x['f18_path'] and x['scope']=='STATE_VARIABLE']
+print('F18 state-variable stems',len(jurisdiction_items),'Ohio',sum('Ohio' in t for t in jurisdiction_items),
+      'Washington',sum('Washington' in t for t in jurisdiction_items))
+for domain in range(1,5):
+    group = [r for r in chapter_rows if r['domain']==domain]
+    print('Domain',domain,{k:sum(r[k] for r in group) for k in
+          ('objectives','legal_pass','objectives_with_draft_path','draft_items','target')})

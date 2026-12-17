@@ -1,5 +1,13 @@
 # UMPJE — Resume checkpoint and remaining-work roadmap
 
+## 2026-12-17 · F18 research checkpoint
+
+[UMPJE 전용 계획과 전수 구조 검토](f18-review/README.md) · [29개 목표별 검토표](f18-review/f18-design.csv)
+
+마지막 확정 판정은 F16의 162 PASS, 138 HOLD다. [F16 공개 기록](audits/2026-12-09-final/f16-publication.json)과 현행 43개 공개 자산의 일치를 확인했다. 아래 12월 11일 스냅샷 및 resume-plan.json의 공개 대기 표기는 과거 상태다. Colorado의 시험 개시일이 지났으므로 주별 근거표 갱신 시 현재 [NABP 참여 목록](https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/participating-states/)과 대조한다. F18A부터 CH09와 CH11의 7개 보류 목표를 검토한다. 이번 기록은 교재, 문제은행, 법률 판정을 변경하지 않는다.
+
+## Historical snapshot
+
 Last verified: 2026-12-11 (America/New_York). This is a durable handoff, not a new legal approval. If the owner says "Continue UMPJE", "UMPJE 계속 진행해줘", or equivalent, start with this file, then read the latest remote README, adjudication and worklist. Do not restart the textbook or rely on this dated snapshot if a later commit exists.
 
 ## Current state
