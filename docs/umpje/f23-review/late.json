@@ -1,0 +1,1535 @@
+{
+  "reviewer": "F23 independent AI review / qlate",
+  "method": "2026-12-17. 먼저 ID·scope·stem·options만 읽고 선택지별로 판단해 독립 답안을 고정했다. 이후 원본 정답과 세 해설, 해당 장의 HTML 본문 및 공식 게시 원문을 대조했다. answer는 최초 가림 풀이이며 Q-0220의 원문 확인 후 판정은 reason에 기록했다. anchor는 원본 chapter에 대응하는 site/umpje/chapter-XX.html의 id다. KEEP은 이 문항의 현 문안에 대한 검토 의견이며 정식 출시나 장 전체 승인이 아니다. 법령집은 표시된 판본, 별도 날짜 없는 안내 자료는 검토 시점 공개 게시본을 기준으로 삼았다. 개정 및 경과 조치는 출시 전에 재확인한다.",
+  "baseline": {
+    "main": "bfefe5aaa673e3588ecdadb9b49fb8d79b394611",
+    "research": "6e67489b2ac7d7c324a13ebcc8dfb6e87ef35680",
+    "manifest": "docs/umpje/audits/2026-12-09-final/f16/question-preservation-baseline.json"
+  },
+  "sources": [
+    {
+      "id": "L000",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-317",
+      "pinpoint": "WAC 246-945-317(1),(2)",
+      "version": "2020-07-01"
+    },
+    {
+      "id": "L001",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-460",
+      "pinpoint": "WAC 246-945-460(1),(2)",
+      "version": "2020-07-01"
+    },
+    {
+      "id": "L002",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-18-05",
+      "pinpoint": "OAC 4729:5-18-05(A)-(C),(F)-(H)",
+      "version": "2026-04-06"
+    },
+    {
+      "id": "L003",
+      "url": "https://srca.nm.gov/parts/title16/16.019.0030.html",
+      "pinpoint": "16.19.30 NMAC .9(D)(4),(5)(a), .10(B)(2)(b)-(c)",
+      "version": "2024-08-13 개정, SRCA 게시 원문 중 관련 조항 발췌 확인"
+    },
+    {
+      "id": "L004",
+      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/20csr/20c2220-2.pdf#page=30",
+      "pinpoint": "20 CSR 2220-2.200(1)(C)2,(G),(H),(3)(B), PDF pp. 31–32",
+      "version": "Missouri CSR 현행 게시본, USP–NF 2023 채택"
+    },
+    {
+      "id": "L005",
+      "url": "https://www.pr.mo.gov/boards/pharmacy/20%20CSR%202220%20Guide%20%28Final%29.pdf",
+      "pinpoint": "CSP Category Level and Maximum Allowable Beyond Use Date, personnel evaluation pp. 5–11",
+      "version": "Missouri Board 2026 안내서, USP 원문 확인 별도"
+    },
+    {
+      "id": "L006",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:7-2-02",
+      "pinpoint": "OAC 4729:7-2-02(A)",
+      "version": "2021-07-01"
+    },
+    {
+      "id": "L007",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:7-1-01",
+      "pinpoint": "OAC 4729:7-1-01(A)-(D)",
+      "version": "2026-06-01"
+    },
+    {
+      "id": "L008",
+      "url": "https://www.pharmacy.ohio.gov/pharmcompound",
+      "pinpoint": "Pharmacy Compounding in Ohio Q1, Q3",
+      "version": "2027-02-28 전환 일정에 대한 Board 결의"
+    },
+    {
+      "id": "L009",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:7-2-03",
+      "pinpoint": "OAC 4729:7-2-03(C)-(D)",
+      "version": "2024-03-07"
+    },
+    {
+      "id": "L010",
+      "url": "https://uscode.house.gov/us/usc/t21/s374/",
+      "pinpoint": "21 USC 374(a)(1),(2)(A)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L012",
+      "url": "https://uscode.house.gov/us/usc/t21/s334/",
+      "pinpoint": "21 USC 334(g)(1)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L013",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-references/fda-form-483-frequently-asked-questions",
+      "pinpoint": "Form 483 FAQ, final determination",
+      "version": "FDA FAQ"
+    },
+    {
+      "id": "L015",
+      "url": "https://uscode.house.gov/us/usc/t21/s880/",
+      "pinpoint": "21 USC 880(b)(4),(c)(1),(d)(3)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L016",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1316/subpart-A",
+      "pinpoint": "21 CFR 1316.06–.08",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L017",
+      "url": "https://uscode.house.gov/us/usc/t21/s824/",
+      "pinpoint": "21 USC 824(c),(d)(1)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L018",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-C/section-160.306",
+      "pinpoint": "45 CFR 160.306(b)(3)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L021",
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-423/subpart-K/section-423.505",
+      "pinpoint": "42 CFR 423.505(i)(2)(iv)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L022",
+      "url": "https://uscode.house.gov/us/usc/t15/s1472/",
+      "pinpoint": "15 USC 1472(a)",
+      "version": "PL 119-138, 2026-11-03"
+    },
+    {
+      "id": "L023",
+      "url": "https://www.cpsc.gov/Poison-Prevention-Packaging-Act",
+      "pinpoint": "PPPA special packaging, 16 CFR 1700",
+      "version": "CPSC PPPA"
+    },
+    {
+      "id": "L024",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.25",
+      "pinpoint": "ORC 4729.25(A)-(B)",
+      "version": "2005-05-18"
+    },
+    {
+      "id": "L026",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.24",
+      "pinpoint": "ORC 4729.24(B)",
+      "version": "2017-09-29"
+    },
+    {
+      "id": "L028",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.16",
+      "pinpoint": "ORC 4729.16(A),(C)(6)",
+      "version": "2023-04-06"
+    },
+    {
+      "id": "L029",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-119.12",
+      "pinpoint": "ORC 119.12(E)",
+      "version": "2023-10-03"
+    },
+    {
+      "id": "L030",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:1-4-02",
+      "pinpoint": "OAC 4729:1-4-02(H)",
+      "version": "2025-03-01"
+    },
+    {
+      "id": "L032",
+      "url": "https://uscode.house.gov/us/usc/t21/s903/",
+      "pinpoint": "21 USC 903",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L033",
+      "url": "https://www.supremecourt.ohio.gov/rod/docs/PDF/4/2017/2017-Ohio-1069.pdf#page=11",
+      "pinpoint": "Halloran ¶22",
+      "version": "2017-Ohio-1069"
+    },
+    {
+      "id": "L034",
+      "url": "https://www.supremecourt.ohio.gov/rod/docs/pdf/13/2025/2025-Ohio-1824.pdf#page=6",
+      "pinpoint": "Courtney ¶¶14–15",
+      "version": "2025-Ohio-1824"
+    },
+    {
+      "id": "L035",
+      "url": "https://www.supremecourt.ohio.gov/rod/docs/pdf/5/2022/2022-Ohio-123.pdf#page=8",
+      "pinpoint": "King ¶¶23–25",
+      "version": "2022-Ohio-123"
+    },
+    {
+      "id": "L036",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-3-22",
+      "pinpoint": "OAC 4729:5-3-22(A),(C)(3),(D)-(E)",
+      "version": "2025-06-06"
+    },
+    {
+      "id": "L037",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-4-02",
+      "pinpoint": "OAC 4729:5-4-02(B)(2)(a),(E)(1)",
+      "version": "2025-03-01"
+    },
+    {
+      "id": "L038",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-415",
+      "pinpoint": "WAC 246-945-415(2)(a),(4)(a)",
+      "version": "WSR 20-12-072"
+    },
+    {
+      "id": "L039",
+      "url": "https://www.pharmacist.com/Code-of-Ethics/is_sso_",
+      "pinpoint": "APhA Code of Ethics III,V,VIII",
+      "version": "APhA 게시 윤리강령"
+    },
+    {
+      "id": "L040",
+      "url": "https://uscode.house.gov/us/usc/t31/s3729/",
+      "pinpoint": "31 USC 3729(a)(1),(b)(1)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L041",
+      "url": "https://uscode.house.gov/us/usc/t42/s1320a-7b/",
+      "pinpoint": "42 USC 1320a-7b(b)(2)(A),(g)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L042",
+      "url": "https://www.deadiversion.usdoj.gov/faq/prescriptions-faq.html",
+      "pinpoint": "DEA Prescriptions FAQ, Schedule II paper changes",
+      "version": "EO-DEA257 / DEA-DC-063, 2022-10-18"
+    },
+    {
+      "id": "L044",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.15(a)(3)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L045",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16",
+      "pinpoint": "OAC 4729:5-5-16(A)-(G)",
+      "version": "2020-12-01"
+    },
+    {
+      "id": "L046",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335",
+      "pinpoint": "WAC 246-945-335 opening, (1),(3),(4)",
+      "version": "WSR 20-12-072"
+    },
+    {
+      "id": "L047",
+      "url": "https://content.govdelivery.com/accounts/WADOH/bulletins/32a5cf7",
+      "pinpoint": "PQAC bulletin, Schedule II adaptations",
+      "version": "2022-08-30"
+    },
+    {
+      "id": "L048",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "pinpoint": "21 CFR 1311.120(b)(19), 1311.200(f)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L049",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.80",
+      "pinpoint": "ORC 4729.80(A)(6)",
+      "version": "2026-03-20"
+    },
+    {
+      "id": "L050",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-08",
+      "pinpoint": "OAC 4729:5-5-08(D)(1),(2),(5),(E),(G)",
+      "version": "2022-11-15"
+    },
+    {
+      "id": "L051",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:8-2-01",
+      "pinpoint": "OAC 4729:8-2-01",
+      "version": "2019-03-15"
+    },
+    {
+      "id": "L052",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:8-2-02",
+      "pinpoint": "OAC 4729:8-2-02(A)",
+      "version": "2019-03-15"
+    },
+    {
+      "id": "L053",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:8-3-01",
+      "pinpoint": "OAC 4729:8-3-01(A)-(B)",
+      "version": "2025-08-01"
+    },
+    {
+      "id": "L054",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:8-3-04",
+      "pinpoint": "OAC 4729:8-3-04(B)-(C)",
+      "version": "2025-08-01"
+    },
+    {
+      "id": "L055",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.77",
+      "pinpoint": "ORC 4729.77(A)(9),(11)",
+      "version": "2017-09-29"
+    },
+    {
+      "id": "L056",
+      "url": "https://www.pharmacy.ohio.gov/Oarrs/FAQ",
+      "pinpoint": "OARRS FAQ, corrections to dispensing data",
+      "version": "Ohio Board FAQ"
+    },
+    {
+      "id": "L057",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-470-030",
+      "pinpoint": "WAC 246-470-030(1),(3)",
+      "version": "WSR 24-16-119"
+    },
+    {
+      "id": "L058",
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=70.225.040",
+      "pinpoint": "RCW 70.225.040(1),(6)",
+      "version": "Washington RCW 게시본"
+    },
+    {
+      "id": "L059",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=246-470-040",
+      "pinpoint": "WAC 246-470-040(1)-(3)",
+      "version": "WSR 16-15-014"
+    },
+    {
+      "id": "L060",
+      "url": "https://www.fda.gov/importeddrugs",
+      "pinpoint": "Personal Importation, three month supply",
+      "version": "FDA 게시 지침"
+    },
+    {
+      "id": "L062",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.512",
+      "pinpoint": "45 CFR 164.512(e)(1)(ii)-(vi),(f)(1)(ii)(C)",
+      "version": "eCFR 2026-12-15 표시본, (f)는 무효화 범위 유의"
+    },
+    {
+      "id": "L063",
+      "url": "https://www.hhs.gov/hipaa/for-individuals/court-orders-subpoenas/index.html",
+      "pinpoint": "Court Orders and Subpoenas, subpoena without order",
+      "version": "HHS OCR 게시 지침"
+    },
+    {
+      "id": "L064",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/faq/what-does-the-privacy-rule-allow-covered-entities-to-disclose-to-law-enforcement-officials/index.html",
+      "pinpoint": "Law enforcement disclosure, administrative request",
+      "version": "HHS OCR 게시 지침"
+    },
+    {
+      "id": "L065",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-15",
+      "pinpoint": "OAC 4729:5-5-15(B)(4),(8),(11),(14)-(15)",
+      "version": "2020-12-01"
+    },
+    {
+      "id": "L066",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.46",
+      "pinpoint": "ORC 4729.46(B)(2)-(3)",
+      "version": "2019-03-22"
+    },
+    {
+      "id": "L067",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-10",
+      "pinpoint": "OAC 4729:5-5-10(G),(J)(1)-(3)",
+      "version": "2020-12-01"
+    },
+    {
+      "id": "L068",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4729.281",
+      "pinpoint": "ORC 4729.281(A)(1)-(2),(B)(1)-(2)",
+      "version": "2022-06-01"
+    },
+    {
+      "id": "L069",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-11",
+      "pinpoint": "OAC 4729:5-5-11(A)(6)",
+      "version": "2020-12-01"
+    },
+    {
+      "id": "L071",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-03",
+      "pinpoint": "OAC 4729:5-5-03(H)",
+      "version": "2020-12-01"
+    },
+    {
+      "id": "L072",
+      "url": "https://www.deadiversion.usdoj.gov/faq/disp-destr-faq.html",
+      "pinpoint": "DEA Disposal Q&A, witnessed breakage/spillage",
+      "version": "DEA FAQ, 70 FR 47096 해설"
+    },
+    {
+      "id": "L073",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-3-02",
+      "pinpoint": "OAC 4729:5-3-02(A)(1),(C)",
+      "version": "2026-08-08"
+    },
+    {
+      "id": "L074",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-C/section-7.40",
+      "pinpoint": "21 CFR 7.40(c)",
+      "version": "eCFR 2026-12-14"
+    },
+    {
+      "id": "L076",
+      "url": "https://uscode.house.gov/us/usc/t21/s360bbb-8d/",
+      "pinpoint": "21 USC 360bbb-8d(a)(1)-(2)",
+      "version": "PL 119-149, 2026-11-23"
+    },
+    {
+      "id": "L077",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.132",
+      "pinpoint": "29 CFR 1910.132(f)(2),(g)",
+      "version": "OSHA 게시본"
+    },
+    {
+      "id": "L078",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151",
+      "pinpoint": "29 CFR 1910.151(c)",
+      "version": "OSHA 게시본"
+    },
+    {
+      "id": "L079",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-9-02.8",
+      "pinpoint": "OAC 4729:5-9-02.8(C)(4)",
+      "version": "2022-02-01"
+    },
+    {
+      "id": "L080",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-06",
+      "pinpoint": "OAC 4729:5-5-06(A)(9)",
+      "version": "2024-04-01"
+    },
+    {
+      "id": "L081",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-9-02.11",
+      "pinpoint": "OAC 4729:5-9-02.11(F)-(G)",
+      "version": "2022-02-01"
+    },
+    {
+      "id": "L082",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-10-04",
+      "pinpoint": "OAC 4729:5-10-04(A)(1),(A)(9)(e),(B)(6)(e),(C)(5)(e)",
+      "version": "2023-05-27"
+    },
+    {
+      "id": "L083",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-2-01",
+      "pinpoint": "OAC 4729:5-2-01(E)(2)-(3)",
+      "version": "2022-04-25"
+    },
+    {
+      "id": "L085",
+      "url": "https://uscode.house.gov/us/usc/t21/s832/",
+      "pinpoint": "21 USC 832(a)(3),(b)(2)",
+      "version": "PL 119-154, 2026-12-02"
+    },
+    {
+      "id": "L087",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301/subject-group-ECFRa7ff8142033a7a2/section-1301.74",
+      "pinpoint": "21 CFR 1301.74(a)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L088",
+      "url": "https://www.deadiversion.usdoj.gov/online_forms_apps.html",
+      "pinpoint": "DEA online forms, 222 and 106",
+      "version": "DEA 양식 목록"
+    },
+    {
+      "id": "L089",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D/section-164.404",
+      "pinpoint": "45 CFR 164.404(b)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L090",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-A/section-7.3",
+      "pinpoint": "21 CFR 7.3(g),(k)",
+      "version": "eCFR 2026-12-15"
+    },
+    {
+      "id": "L092",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/phi-reproductive-health/index.html",
+      "pinpoint": "HIPAA Privacy Rule and Disclosures, vacatur notice",
+      "version": "HHS 공지, 2025-06-18 법원 결정"
+    },
+    {
+      "id": "L093",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title45-vol2/pdf/CFR-2023-title45-vol2-sec164-512.pdf#page=5",
+      "pinpoint": "45 CFR 164.512(f)(1)(ii)(C), PDF p. 5",
+      "version": "2023 연간판, 개정 전 비교용"
+    }
+  ],
+  "items": [
+    {
+      "id": "UMPJE-Q-0181",
+      "sha256": "a9211bdd1fdf4a7f390750575bce05d4a38ef31814c9b9189d7925168faae8f3",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "공급량만 묻는 문구로는 A와 C가 모두 48시간이다. B는 72시간으로 초과한다. 투여 전 면허 보유자의 확인까지 모두 충족하는 카세트를 묻도록 바꾼다.",
+      "anchor": "UMPJE-R-0292",
+      "source_ids": [
+        "L000"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0182",
+      "sha256": "a8bda71e83c52a7f2d917cb5e5875b859fd89e09516105f758ee3e1738439df8",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "적절한 감독이 가능한 비율을 책임 관리자가 정한다. 주 전체 고정 수치나 당직 약사 단독 재량을 정한 조항이 아니다.",
+      "anchor": "UMPJE-R-0293",
+      "source_ids": [
+        "L001"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0183",
+      "sha256": "6881aeafb9922d6afe2b8e26e058e20c8c2462d2df1bf051088078a113410800",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "감독 중 Ohio에 실제로 있어야 한다. A와 C가 모두 타주 체류를 허용해 구별력이 약하다. 하나를 약국과 같은 건물에 있어야 한다는 오해로 바꾼다.",
+      "anchor": "UMPJE-R-0294",
+      "source_ids": [
+        "L002"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0184",
+      "sha256": "948802cea7b05c9fe7bfcdbb5303f1ad6cd6939d0a9f66e1f2ce28f4d3b73b68",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "현장 약사가 없는 상황의 인턴은 상담할 수 없다. 권한 내 기계적 입력과 미리 포장된 약의 재구성 예외가 구별된다.",
+      "anchor": "UMPJE-R-0295",
+      "source_ids": [
+        "L002"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0185",
+      "sha256": "10a10b1e099cf8b65b09b2b973561b37739aea66699bbc9a5c14c2b7cfc14ad6",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "냉장 비보존 수성 비무균 제제라면 14일보다 앞서는 API 만료 8일이 한도다. 35일은 보존 제제다. 지문에 비무균과 controlled cold를 명시한다.",
+      "anchor": "UMPJE-R-0298",
+      "source_ids": [
+        "L003"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0186",
+      "sha256": "203415a2ab75f957081181e628efd3d98338efb6e74391869a5f3fef06401bf7",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "실제 원료 로트와 승인 약사는 조제 기록에 남긴다. 구매 방침과 표준 처방은 실제 제조 기록을 대신할 수 없다. 적용 범위를 비무균 조제로 한정한다.",
+      "anchor": "UMPJE-R-0299",
+      "source_ids": [
+        "L003"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0187",
+      "sha256": "c31c1a2237c6fa4b9976cc59b54c81999221120d84c03020035389aff8d8019d",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "교부한 비무균 제제에는 로트 또는 배치 번호가 추가된다. USP 연도와 일률적인 DEA 번호 의무는 없다. 지문에 비무균 범위를 추가한다.",
+      "anchor": "UMPJE-R-0300",
+      "source_ids": [
+        "L003"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0188",
+      "sha256": "e8c91ab20199b49c679c4f89f893eb1a6d1781e7bd0a56fd7fd86d3beb01c391",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "제조사 지침에 따른 멸균 제품 준비도 포함한다. 즉시사용 예외는 채택되지 않았고 별도 백신 예외는 배제됐다.",
+      "anchor": "UMPJE-R-0301",
+      "source_ids": [
+        "L004"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0189",
+      "sha256": "4d65f30154abebf27a7dff7261061071269dd1ec77394c8fa356d1b4d5d5f8ba",
+      "answer": "B",
+      "decision": "HOLD",
+      "reason": "Board 자료상 냉장 24시간이다. 12시간은 실온이고 10일은 특정 Category 2 조건이다. 채택한 USP 797 원문 접근 및 대조가 남았다.",
+      "anchor": "UMPJE-R-0302",
+      "source_ids": [
+        "L004",
+        "L005"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0190",
+      "sha256": "9d22c9dc5c393000db3196952b93fc375d159b5857132e4cca6f74959b828eef",
+      "answer": "A",
+      "decision": "HOLD",
+      "reason": "무균 원료와 무시험을 전제로 냉장 상한 10일과 실온 4일은 구별된다. 안정성 6일의 우선 적용을 채택한 USP 797 원문으로 확인해야 한다.",
+      "anchor": "UMPJE-R-0303",
+      "source_ids": [
+        "L004",
+        "L005"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0191",
+      "sha256": "fe62daffb4d3e4b4b9f98f126b85a8e1a8d85a67f3a555dc20b3d3c46b9f1804",
+      "answer": "C",
+      "decision": "HOLD",
+      "reason": "Board 표에서 실제 Category 3 조제자는 3개월이다. 6개월은 Category 1·2, 연간 교육은 별개다. 채택한 USP 797 원문 대조가 남았다.",
+      "anchor": "UMPJE-R-0304",
+      "source_ids": [
+        "L004",
+        "L005"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0192",
+      "sha256": "3a1d9b2b86702af7a0d698c1a75607af83ba48dd827d2463d1eaa74c411345ae",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "무균성을 위협하는 결함은 재개 전에 조사하고 고쳐야 한다. 재인증 필요성은 상황에 달렸으며 검토 기록이나 BUD 단축만으로 부족하다.",
+      "anchor": "UMPJE-R-0305",
+      "source_ids": [
+        "L004"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0193",
+      "sha256": "006e8373e3a9fa869d4e290cae218037c914ab647a6f48b8109bddf4eec22e14",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "준비 시작부터 65분이므로 한 시간 요건을 넘긴다. 완료 뒤 50분이라는 계산과 표시사항 준수만으로는 면제되지 않는다.",
+      "anchor": "UMPJE-R-0307",
+      "source_ids": [
+        "L006"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0194",
+      "sha256": "ceb73452b1b52791b6e226510dcbea19076067012bc81910a6e7bed8650f10cb",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "전환기 조기 BUD 적용은 해당 새 기준 준수가 전제다. 위험평가나 남은 기간만으로 부족하다. 2027-02-28 시행 일정과 Board 결의의 기준일을 명시해 전환 종료 뒤 재사용을 막는다.",
+      "anchor": "UMPJE-R-0308",
+      "source_ids": [
+        "L007",
+        "L008"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0195",
+      "sha256": "f8214e76f0e3d889dd83f94c57cd576708d39f498efc986ca2bf2c07b694100b",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "Table 1 항암제 조제에는 (C)가 적용돼 연례 평가와 직원 확인서 어느 쪽도 대체할 수 없다. A의 Neither가 뒤의 선택지를 참조하므로 질문과 보기를 독립적인 완전한 문장으로 고친다.",
+      "anchor": "UMPJE-R-0309",
+      "source_ids": [
+        "L007",
+        "L009"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0196",
+      "sha256": "4fcfd291a6e5082df183ec7d92e244c0d2244bb1864a0c3b104e6d159aba5464",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "USP 800 전체를 권고하는 것과 유출 대응을 포함한 취급 절차 의무가 공존한다. 무방침과 멸균 관리만 하는 방식 모두 부족하다.",
+      "anchor": "UMPJE-R-0310",
+      "source_ids": [
+        "L004"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0197",
+      "sha256": "05c6aae79b32eff3833f125786cfbe6c36398890b1bbe48db2afaa3661fa297a",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "적격 소매약국의 예외는 확대된 점검 권한을 규정한 세 번째 문장에 한정된다. 전면 면제나 통제약 전용 제한은 성립하지 않는다.",
+      "anchor": "UMPJE-R-0312",
+      "source_ids": [
+        "L010"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0198",
+      "sha256": "bc7fe578a6e7a42e23d3fc3f486d3e2d75a443b9d646c7cae614d1e992209b0e",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "약물 억류의 기본 상한은 20일이다. 30일은 별도 연장 시 상한이고 10일은 DEA 영장 기간이다.",
+      "anchor": "UMPJE-R-0313",
+      "source_ids": [
+        "L012",
+        "L015"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0199",
+      "sha256": "58d3a90778611977268b7a1ff168261b2e292c57fa4b5e990c1c1d132a8b5f15",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "관찰된 문제는 추가 평가 대상이다. 최종 위반 확정과 법원 몰수 판결은 모두 Form 483의 효과를 과장한다.",
+      "anchor": "UMPJE-R-0314",
+      "source_ids": [
+        "L013"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0200",
+      "sha256": "e225561851c7594b181d358176de6321422ad7f904273933d64fafbf1d525ff7",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "서면 동의가 없으면 이 조사 권한에서 가격 자료가 제외된다. 영장만으로 예외가 사라지지 않고 이 조항에 가격을 필수 재고 항목으로 정한 내용도 없다.",
+      "anchor": "UMPJE-R-0315",
+      "source_ids": [
+        "L015"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0201",
+      "sha256": "063a314fb10289d87d74709f89a6cdc59afeee26bdd9d82e242328de2fc142dc",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "동의에 기초한 통상 조사에서 Form 82가 통지서다. 222는 주문, 106은 도난·분실용이고 통지만으로 동의를 대신하지 못한다.",
+      "anchor": "UMPJE-R-0316",
+      "source_ids": [
+        "L016",
+        "L088"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0202",
+      "sha256": "ce752e0d1d71461fb1d8941a4e7d0ebc57c0c2dfdb11974294144962e9791b74",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "연장이 없으면 발부일부터 10일 안에 집행과 반환을 마친다. 15영업일 근거는 없으며 30일은 별도 절차에 관한 기간이다.",
+      "anchor": "UMPJE-R-0317",
+      "source_ids": [
+        "L015",
+        "L017"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0203",
+      "sha256": "306d26adc76fb51850b406c83c33a5ff50b179905d42d140a9d50a57f7489125",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "임박한 위험을 인정하면 절차 개시와 동시에 등록을 정지할 수 있다. 통상 소명 기일을 기다릴 필요가 없고 형사 유죄가 확정되지 않는다.",
+      "anchor": "UMPJE-R-0319",
+      "source_ids": [
+        "L017"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0204",
+      "sha256": "3745c638c7c505a389d1d605bc0a25a0976dc28093734eb45ae76a276879f030",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "알았거나 알 수 있었던 때부터 180일이며 정당한 사유에 따른 면제는 배제됐다. 60일은 별도 통지, 10년은 Part D 감독 맥락이다.",
+      "anchor": "UMPJE-R-0320",
+      "source_ids": [
+        "L018",
+        "L021",
+        "L089"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0205",
+      "sha256": "20e3ef75c4b87b23df8760a605da58e1154b1eb9425dce7c12ef31240dfa355f",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "계약기간 마지막 날과 감사 완료일 중 늦은 날부터 10년이다. 조제일이나 첫 청구일은 기준이 아니다. 서명일과 혼동할 final contract date를 final date of the contract period로 고친다.",
+      "anchor": "UMPJE-R-0321",
+      "source_ids": [
+        "L021"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0206",
+      "sha256": "87b2a5b817384148327f6ef10c0e318202e797b9e3600df3eacd88057f1b9ae7",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "특수 포장 기준은 CPSC가 담당한다. 보험 사업과 통제약을 각각 담당하는 CMS와 DEA는 이 기준의 관할 기관이 아니다.",
+      "anchor": "UMPJE-R-0322",
+      "source_ids": [
+        "L022",
+        "L023"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0207",
+      "sha256": "0ac34c4a867582974650b2ce9445bbdce3047a7917fabc57d7924074cd956405",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "위반 가능성이 있으면 조사한다. 경미한 사안은 공익을 충분히 보호할 때 경고로 족할 수 있고 자동 취소나 선행 유죄판결 조건은 없다.",
+      "anchor": "UMPJE-R-0324",
+      "source_ids": [
+        "L024"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0208",
+      "sha256": "280394cc7ef4918b0b8622dc1f7a0f1575ad8a504550ddd65474c61053824ebf",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "담당 임원과 회장 또는 회장이 지정한 위원의 승인 및 법무장관실 협의가 필요하다. 약국장과 보험사 단독 승인은 모두 불충분하다. 지정권자를 밝히고 해설에 별도 상당한 이유 심사도 추가한다.",
+      "anchor": "UMPJE-R-0325",
+      "source_ids": [
+        "L026"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0209",
+      "sha256": "643c5adc86df7489f47b8ae17bd08065c1c2996c7d008539ee4620823c6717d6",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "유사 상황의 약사에게 요구되는 주의 수준을 어긴 행위는 피해가 입증되지 않아도 징계 근거가 된다. 민사 법원의 전속 사안이 아니다.",
+      "anchor": "UMPJE-R-0326",
+      "source_ids": [
+        "L028"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0210",
+      "sha256": "96094895af445a499df8bd02628c9c6b563f6dd64e27e89ea8fa4418ea8631bc",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "항소 접수만으로 처분 효력이 정지되지 않는다. 즉시 업무 복귀와 자동 15일 복권은 모두 별도 정지 결정 없이 인정되지 않는다.",
+      "anchor": "UMPJE-R-0327",
+      "source_ids": [
+        "L029"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0211",
+      "sha256": "c236fea4d46f86ea284c8783332c26fc556d70d0c6f16796af155f4ca4567dc9",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "집행정지 중인 타주 징계도 통지 후 10일 내 보고한다. 패소 때까지 기다리거나 정지 기간을 면제하는 규정이 없다.",
+      "anchor": "UMPJE-R-0329",
+      "source_ids": [
+        "L030"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0212",
+      "sha256": "36eb887ff0c0746319b356ead4fa91d4013293b60c32edccdb59f31f80519948",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "양립 가능한 추가 요건이라 두 법을 모두 지킨다. 주법의 엄격성이나 연방 관할만을 이유로 한쪽을 배제할 수 없다.",
+      "anchor": "UMPJE-R-0330",
+      "source_ids": [
+        "L032"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0213",
+      "sha256": "84a558ca99bcd59bcd1b1b20771aec718d9c43a790aad88c8075d38399a29d97",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "의무와 위반은 이미 주어진 사실이고 손해가 없다. Ohio 판례를 쓰므로 관할을 밝히고 두 오답 중 하나는 지문을 그대로 반복하지 않도록 바꾼다.",
+      "anchor": "UMPJE-R-0331",
+      "source_ids": [
+        "L033"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0214",
+      "sha256": "3f195b9b3732f0771e77c2b1bbfb3e120966f931ecb295e37734fd08557b9e78",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "부작용만으로 위반이 증명되거나 의무가 사라지지 않는다. 위반과 손해 사이 인과관계가 별도 쟁점이라는 일반 원칙을 묻는다.",
+      "anchor": "UMPJE-R-0332",
+      "source_ids": [
+        "L033",
+        "L034"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0215",
+      "sha256": "729e94ba4f8b142f08d71e5339f275efac49df5ff085f9c7ff68e75e5457f53e",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "업무 범위 내 직원의 불법행위에 대한 사용자 책임이 쟁점이다. 과실 배분과 제품 결함 책임은 다르다. Ohio 판례의 적용 범위를 지문에도 표시한다.",
+      "anchor": "UMPJE-R-0333",
+      "source_ids": [
+        "L035"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0216",
+      "sha256": "dbc82984ade79f3041c765779de64a9f68475c4e9821971ff754c22d419153f4",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "무상해 상태에서도 약사 징계가 가능하고 형사 유죄는 전제가 아니다. Q-0209와 핵심 사실 및 정답이 겹치므로 민사 손해배상의 성립 여부까지 함께 판별하게 바꾼다.",
+      "anchor": "UMPJE-R-0334",
+      "source_ids": [
+        "L028",
+        "L033"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0217",
+      "sha256": "888a99a37c5c5e0f5d65d823938bda8a8754305743ae4156c330a59a6980563e",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "최종 확인 뒤 잘못된 함량을 발견하면 환자의 수령이나 복용 전에도 해당한다. 영구 손상이 없으므로 Category G로 단정할 수 없다.",
+      "anchor": "UMPJE-R-0335",
+      "source_ids": [
+        "L036",
+        "L037"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0218",
+      "sha256": "5bd5c052c09d8f19fb6f333cb9799dee8dbd00ea65911cb2e2409bd9e588a700",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "작성일부터 3년이다. 환자 수령이나 QRE 보고 기준은 적용되지 않는다. A 해설의 다른 주 2년 규정은 관할과 출처가 없어 Ohio 작성일 기준으로 직접 설명한다.",
+      "anchor": "UMPJE-R-0336",
+      "source_ids": [
+        "L036"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0219",
+      "sha256": "af542fab652ffe2c42f88d88d8e10edbe7f84fee1b23e423e262ed3e26e85bde",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "약을 받은 환자나 보호자에게 오류와 피해 방지 조치를 알리고 위해 가능성이 있으면 처방자에게도 알린다. A와 B는 한쪽을 누락한다. C에 오류 자체 통지를 명시하고 보기 길이를 맞춘다.",
+      "anchor": "UMPJE-R-0337",
+      "source_ids": [
+        "L036"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0220",
+      "sha256": "141384d6ad01a914d9e52680b0dbb101d8f9baf44a6d000fa9abcc3bbee0cb49",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "독립 풀이 A를 원문 대조로 정정했다. 영구 손상은 Category G이며 (E)(1)에 따라 QA 검토 완료일부터 10일인 기존 B가 맞다. 발견일과 수령일은 모두 기산점이 아니다.",
+      "anchor": "UMPJE-R-0338",
+      "source_ids": [
+        "L037"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0221",
+      "sha256": "7d62962cb76c14532dd5f5ee1c2003eae278dec9e1a6b175470d3e87757a8e23",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "알려진 금기는 안전상 예외이며 적시에 대체 치료를 마련하기 위한 처방자 연락이 가능하다. 방치와 그대로 교부는 모두 부적절하다.",
+      "anchor": "UMPJE-R-0339",
+      "source_ids": [
+        "L038"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0222",
+      "sha256": "256787e0f429adab620425c6cc7c1f7f4409d1d4640620348d637197071eb75a",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "이해하고 거절할 수 있는 환자의 선택은 자율성에 해당한다. 직능 유지와 자원 배분의 공정성과 구분되며 윤리 원칙을 묻는다.",
+      "anchor": "UMPJE-R-0340",
+      "source_ids": [
+        "L039"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0223",
+      "sha256": "a822303b76a99d752c98cc668bccde7480fdc7438aed6b77090e5a33e83ea0f8",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "진위에 대한 무모한 무시도 법정 인식 요건에 포함된다. 실제 인식만 요구하지 않고 별도 기망 목적도 필수 요건이 아니다.",
+      "anchor": "UMPJE-R-0341",
+      "source_ids": [
+        "L040"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0224",
+      "sha256": "630814dd3c16ad69da5d38c8993115838ed378069b554b644536f8d8c7f1bf6d",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "보장 대상 환자 소개를 유도하는 고의적 대가 지급 자체가 쟁점이다. 후속 허위 청구 책임과 정보 공개 문제를 구분한다.",
+      "anchor": "UMPJE-R-0342",
+      "source_ids": [
+        "L041",
+        "L040"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0225",
+      "sha256": "3ad35753527bc2b3ea85a86d44a7734267011d849fcc20e998972bf757bd4d53",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "DEA의 잠정 지침은 Schedule II 종이 처방을 고치기 전 처방자와 구두로 협의하고 주 규정 또는 정책을 따르도록 한다. 연방 기재사항과 약국 자체 절차만으로 허용 범위가 정해지지 않는다.",
+      "anchor": "UMPJE-R-0343",
+      "source_ids": [
+        "L042"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0226",
+      "sha256": "dec8feddf30281e269bd1f2f1a2601dfea6baf46e9ffd0dcc66b71d2c66633f0",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "Schedule II 환자명은 처방자 동의가 있어도 변경할 수 없다. 동일 약의 함량과 수량은 열거된 절대 금지 사항에 해당하지 않으며 다른 제한을 확인해야 한다.",
+      "anchor": "UMPJE-R-0344",
+      "source_ids": [
+        "L045",
+        "L042"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0227",
+      "sha256": "e14db5cfe3e9d1d3bc7423a0a6769768a55bf7fcc9ca6d2eb19d413dedf125fd",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "같은 환자의 성 오기이고 Schedule IV이므로 처방자나 대리인과 협의하고 동의를 얻으면 정정할 수 있다. 신분증만으로는 부족하며 항상 재발행할 필요도 없다.",
+      "anchor": "UMPJE-R-0345",
+      "source_ids": [
+        "L045"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0228",
+      "sha256": "8bec32c7adb58c7162ed61812301848a6713e6ddf330296ab870f303dd6c7362",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "다른 요건 충족 시 수량과 함량 조정은 가능하지만 장시간형과 단시간형 간 전환은 별도 금지된다. 비통제약이라는 범위가 분명하다.",
+      "anchor": "UMPJE-R-0346",
+      "source_ids": [
+        "L045"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0229",
+      "sha256": "c6cecba52cd0b6840cf32c1f50e0d668bfc8e77bdc7cb23ace48636c99beacda",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "협의와 변경을 처방전 또는 환자 기록에 남기고 환자나 보호자에게 알려야 한다. 동의와 동일 용량은 각각 기록과 통지 의무를 면제하지 않는다.",
+      "anchor": "UMPJE-R-0347",
+      "source_ids": [
+        "L045"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0230",
+      "sha256": "efafe89d6e44b634acba2878d331483631aaa48d2b8086c47608208c0a25e6d1",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "처방자의 금지 의사가 경로를 막고 근거가 있는 누락 보완은 허용된다. B는 단순히 구할 수 있는 다른 포장을 원한다는 뜻으로도 읽힌다. 원래 크기가 시판되지 않는다고 명시한다.",
+      "anchor": "UMPJE-R-0348",
+      "source_ids": [
+        "L046"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0231",
+      "sha256": "6b7be9c4067e9bd24a0ac836c0d0ff7d9f9666ee913cf656a4f846b5836950b2",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "Washington 위원회 해석상 적격 Schedule II 변경에도 처방자와의 사전 구두 협의가 추가된다. 사후 통지와 보호자 확인만으로 대체되지 않는다.",
+      "anchor": "UMPJE-R-0349",
+      "source_ids": [
+        "L046",
+        "L047",
+        "L042"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0232",
+      "sha256": "5d8cc46cfb7d9db7f631430fa2a47e9e5369bca336d2d8394d862d17f34138c4",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "디지털 서명 후 필수 정보 변경을 차단해야 하며 실제 변경 시 처방은 취소돼야 한다. 기존 서명을 유지하거나 약사가 사후 확인해도 해결되지 않는다.",
+      "anchor": "UMPJE-R-0350",
+      "source_ids": [
+        "L048"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0233",
+      "sha256": "13242fff593f321fdca3b82a4624376675d1d98be7850dd8b23bc69c5a0ddd86",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "전자 처방에 필요한 조제 주석은 약국의 전자 처방기록이나 연결 파일에 보존한다. 종이 단독 기록과 처방자 측 보관은 약사의 의무를 충족하지 못한다.",
+      "anchor": "UMPJE-R-0351",
+      "source_ids": [
+        "L048"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0234",
+      "sha256": "0fec60b9ff10e1c9a45e506402915b8269246bb5461849b0422dd97ce857e90d",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "이웃이 현재 환자가 아니므로 환자 진료 목적의 조회 경로가 성립하지 않는다. 면허나 조회 뒤 비밀 유지만으로 접근권이 생기지 않는다.",
+      "anchor": "UMPJE-R-0352",
+      "source_ids": [
+        "L049"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0235",
+      "sha256": "84ff47e538260e37bf5e5c60b22988c0eef9876f52f0190babf6c76a40409f0b",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "새 약 추가로 최소 1년분 검토가 다시 필요하다. 직전 검토일과 복수 처방자 판단의 3개월은 대체 기준이 아니다. 적용 대상을 외래 처방으로 명시한다.",
+      "anchor": "UMPJE-R-0353",
+      "source_ids": [
+        "L050"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0236",
+      "sha256": "547bb077f1f6efc19ed5ce0a3ed48182f865759eae6788c4fa6e5eb89730d769",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "같은 물리적 장소에서 진료하는 처방자는 예외이며 발행일 일치는 조건이 아니다. 외래 환자가 최근 3개월 내 양쪽에서 처방을 받았다고 명시해 장소만 판별하게 한다.",
+      "anchor": "UMPJE-R-0354",
+      "source_ids": [
+        "L050"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0237",
+      "sha256": "b2f79ff1763d35beb59cf5943aed367bb19e2f2093a121b06ed46232e4db35ef",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "보고서에 즉시 접근할 수 없으면 조제 적절성과 환자 이익을 약사가 판단한다. 고정된 대기일이나 환자의 말만으로 결정할 수 없고 처방의 적법성 심사는 남는다.",
+      "anchor": "UMPJE-R-0355",
+      "source_ids": [
+        "L050"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0238",
+      "sha256": "e3537cf0ca4d010979d6dd2467a8bc5b39cd3c65047a911aaebf639b12313203",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "Ohio의 추가 보고 목록에는 gabapentin 함유 약물이 명시된다. 외래 교부 시 통제약 여부만으로 범위를 제한하거나 현금 지불을 조건으로 둘 수 없다.",
+      "anchor": "UMPJE-R-0356",
+      "source_ids": [
+        "L051",
+        "L052",
+        "L053"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0239",
+      "sha256": "285a2921617a291053242e279aa77713b732720a02be2febd10f424eb83dd58e",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "개별 건은 교부 후 24시간 이내다. 36시간은 직전 보고 기준의 별도 조건이고 1영업일로 바꿀 수 없다.",
+      "anchor": "UMPJE-R-0357",
+      "source_ids": [
+        "L054"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0240",
+      "sha256": "c766b5dd82137a0d9f344496fa5cdd492e338acdadb62d967200c66ad6638559",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "투약 일수와 지급 출처가 각각 (A)(9)와 (11)에 포함된다. A와 B가 모두 일부 필수 항목에만 한정해 정답이 드러난다. 세 보기를 항목 두 개씩으로 맞춘다.",
+      "anchor": "UMPJE-R-0358",
+      "source_ids": [
+        "L055"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0241",
+      "sha256": "955a84e5821bbc77a48ba8c74b111744094f11871af619679089341f38b5cfc0",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "원자료를 제출한 조제 약국이 오류를 정정해 다시 보고한다. 요청 약사의 조회 계정이나 환자의 보고서 요청으로 원자료를 고칠 수 없다.",
+      "anchor": "UMPJE-R-0359",
+      "source_ids": [
+        "L056"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0242",
+      "sha256": "47fbaf26e957595705dd11e344995458053248ed5f58dea8b5f9981c50b63b75",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "정확히 하루분은 하루 초과 요건을 충족하지 못한다. 통제약 분류만 보거나 하루 이상으로 읽으면 경계를 잘못 적용한다.",
+      "anchor": "UMPJE-R-0360",
+      "source_ids": [
+        "L057"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0243",
+      "sha256": "57e1a965b5d2938fae20f7642a0be80cf30962fc6c46de06cb01b63547d8af04",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "영업일에 보고 대상 교부가 없으면 7일 안에 알린다. 실제 교부 건의 1영업일 마감이나 일률적 24시간 규칙과 구분된다.",
+      "anchor": "UMPJE-R-0361",
+      "source_ids": [
+        "L057"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0244",
+      "sha256": "4baccdd5bb9075b5abb65c7d60198b6389e92fbf94e1cafae86d54750f176702",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "타주에서 받은 정보의 보존·사용·보호·폐기는 Washington 법과 양립하는 범위에서 협약에 따른다. 공개 자료로 전환되지 않으며 송신 주법만 따르지도 않는다.",
+      "anchor": "UMPJE-R-0362",
+      "source_ids": [
+        "L058"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0245",
+      "sha256": "6239a3d94fbc9a3bca0efe96a0675ec5bd3df8af80bc59a70b2ab53106ca6115",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "대리인은 유효한 사진 신분증과 해당 권한 증빙이 필요하다. 구두 진술이나 환자 명의 처방전은 이를 대신하지 못한다. 서면 요청 절차도 별도로 적용된다.",
+      "anchor": "UMPJE-R-0363",
+      "source_ids": [
+        "L059"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0246",
+      "sha256": "c4288bff8a5570ef30f7ac33293b6f7d2dcf04651265dd3b6f1f95577d6d9724",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "FDA는 개인 수입 재량 검토에서 통상 3개월 이내의 양을 한 요소로 고려한다. 이 사실만으로 자동 수입 허가나 제품 승인이 생기지 않는다.",
+      "anchor": "UMPJE-R-0364",
+      "source_ids": [
+        "L060"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0247",
+      "sha256": "453c9327386c85c8fd3b7e9978a150f5d6cc1f4debb0d3203f4f9f4a7b791e34",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "법원 명령 없는 소환과 비밀유지 약속만으로 부족하다. 지문에 HIPAA 적용 약국을 명시하고 해설에서 요청자 보증 또는 약국 자체의 통지·보호명령 노력 경로를 설명한다.",
+      "anchor": "UMPJE-R-0365",
+      "source_ids": [
+        "L062",
+        "L063"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0248",
+      "sha256": "40eeca94e2d410a4d2df15f6957056e757ef03d8b9c9a232ffad319c5078b38e",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "최초 A이나 2024 개정의 응답 강제 문구를 2025-06-18 무효화 이후에도 그대로 법정 필수 요건으로 단정하면 안 된다. 현 교재처럼 별도 법률상 강제와 HIPAA 허용을 나누고 합법적 절차·관련성·한정성·비식별 자료 사용 불가를 묻는다. 단순 요청과 장래 영장 약속은 부족하다.",
+      "anchor": "UMPJE-R-0366",
+      "source_ids": [
+        "L062",
+        "L064",
+        "L092",
+        "L093"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0249",
+      "sha256": "c6330f7d50abc0a568f7f9699e0183cb4b584b396e7c6151a8ba4f295c01acad",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "동물 종은 소유자와 동물 식별사항에 포함된다. 해당 Ohio 면허 수의사는 별도 진단코드 및 처방자 의도 일수 기재 요건에서 제외된다.",
+      "anchor": "UMPJE-R-0367",
+      "source_ids": [
+        "L065"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0250",
+      "sha256": "34926487870e91318df1fd3163b3ca779c7f078053df7e1a2cbca6c26fa0a37d",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "발행 후 15일이면 별도 지시 및 예외가 없는 opioid analgesic의 14일 한도를 넘는다. 일률적 30일이나 일반 6개월을 적용할 수 없다.",
+      "anchor": "UMPJE-R-0368",
+      "source_ids": [
+        "L066",
+        "L067"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0251",
+      "sha256": "9dabee28aeab54cd8e195ff3c6dd0436bbe935de22d6a581d2410d300b54335a",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "Schedule V의 PRN 단독 표시는 유효한 반복조제 승인이 아니다. 비통제약의 조건부 PRN은 가능하다. B는 횟수를 명시한 처방이라 PRN의 유효성을 묻는 지문과 맞지 않아 질문 범위를 바꾼다.",
+      "anchor": "UMPJE-R-0369",
+      "source_ids": [
+        "L065"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0252",
+      "sha256": "b17fa213babe205f0c7d4e67b2d649e5fa6ec52e6f932d5795e9af8160ed9d7b",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "첫 조제는 발행 후 6개월을 넘길 수 없다. 반복조제 허용 기간이 1년이어도 첫 조제로 연장되지 않고 제시일에 다시 시작하지 않는다.",
+      "anchor": "UMPJE-R-0370",
+      "source_ids": [
+        "L067",
+        "L065"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0253",
+      "sha256": "d330662d5e4b7c067b099b070b0f4b42e554162b468e8278e9ab1fd87d063b54",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "담당 처방자의 승인을 제때 받을 수 있어 긴급 경로의 요건이 빠진다. 필수 약이라는 사실과 환자 요청만으로 이 조건을 대신할 수 없다.",
+      "anchor": "UMPJE-R-0371",
+      "source_ids": [
+        "L068"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0254",
+      "sha256": "c5e69d6dae56d0dfb4e592151965aabac4edd41410713338e35c0101687a6089",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "같은 12개월 내 이미 30일분을 받았다. 비연속 두 번째 공급에 분할 가능한 경우 7일 한도가 적용되며 다시 30일이나 통상 72시간을 적용하지 않는다.",
+      "anchor": "UMPJE-R-0372",
+      "source_ids": [
+        "L068"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0255",
+      "sha256": "06c7b55c96f7052657b0dbe1d7a4b6e790a919baf48612115c72b77e1d2debf5",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "자격 변동 전 처방으로 허용된 한 번의 공급 뒤에는 재조제를 막도록 무효 처리한다. 사망 후 남은 반복조제를 복구하거나 이전할 수 없다.",
+      "anchor": "UMPJE-R-0373",
+      "source_ids": [
+        "L067"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0256",
+      "sha256": "02c19eef0017501850d5294b9a4b70c5f3f3c3e23e6260e3577f370562df1b53",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "송신 약국은 원처방으로 추가 조제를 막고 이전 정보를 남긴다. 양쪽 모두 활성화하거나 모든 기록을 삭제하면 요건을 위반한다.",
+      "anchor": "UMPJE-R-0374",
+      "source_ids": [
+        "L069"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0257",
+      "sha256": "40ac0b87a19b7012b3bf1c193138c91405d89b0f3959f521b19202b429ace71e",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "소매약국이 원처방을 조제일부터 2년 보관한다. 중앙조제 약국으로 보존 의무를 넘기거나 전송일부터 계산하면 안 된다.",
+      "anchor": "UMPJE-R-0375",
+      "source_ids": [
+        "L044"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0258",
+      "sha256": "f6e18cd275c1dc675e1a243ab9afc8f7329e6763a3531bba0f637c03f96cf247",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "Ohio 해당 규칙의 보존 기간은 3년이다. 2년과 6년 모두 해당 조문에 없다. 해설에서 연방 최저기간을 모든 처방에 적용하는 듯한 표현과 근거 없는 다른 6년 제도 언급을 삭제한다.",
+      "anchor": "UMPJE-R-0376",
+      "source_ids": [
+        "L071"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0259",
+      "sha256": "cda780575b67924860f1df19f6ec31bf6de471c648a5a0843dbc14640bbeb84b",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "목격되고 전량 설명 가능한 파손은 그 자체로 Form 106 사유가 아니다. 파손 경위와 폐기 관련 기록 의무까지 없어지는 것은 아니다.",
+      "anchor": "UMPJE-R-0377",
+      "source_ids": [
+        "L072",
+        "L088"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0260",
+      "sha256": "db7fd708d82fd77cd3a7e1a4c1df1c95ddafa70519c3f6926fbc3a8c643caeca",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "회수해도 발견 즉시 Board에 알리고 면제 없이는 발견 후 45일 내 보고한다. DEA 통지로 대신할 수 없다. B에 두 기산점을 명시하고 유독 긴 정답과 오답의 길이를 맞춘다.",
+      "anchor": "UMPJE-R-0378",
+      "source_ids": [
+        "L073"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0261",
+      "sha256": "7bab3e3aa0f0ca808a3060f24aab71370716819838cf99d447ce9971dad1af44",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "요청 거부 시 압류나 그 밖의 법원 조치를 추진할 수 있다. 재요청만 가능한 것은 아니며 미시판·직접 통제 조건 없이 재고 회수로 바뀌지 않는다.",
+      "anchor": "UMPJE-R-0379",
+      "source_ids": [
+        "L074",
+        "L090"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0262",
+      "sha256": "764e7b4effc925bc1f36a18fd7c3b8f17670d9ac7035678e45158c9b9adec508",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "적법한 중지 명령은 즉시 이행하고 이후 비공식 심리 기회가 주어진다. 심리 종결이나 자진 회수 공고를 기다리지 않는다.",
+      "anchor": "UMPJE-R-0380",
+      "source_ids": [
+        "L076"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0263",
+      "sha256": "ef5483547d591a5a39c3076daf20c15bf22997c3c365fa58019a54f1f681b35d",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "적용 대상 작업 전 교육 내용 이해와 올바른 사용 능력을 보여야 한다. 출석 서명이나 고정된 연례 USP 교육만으로 능력이 증명되지 않는다.",
+      "anchor": "UMPJE-R-0381",
+      "source_ids": [
+        "L077"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0264",
+      "sha256": "7f40d6ba801ab8903c606e810993ffb4a92fc8f03f4b322c3bc40f9e3410aade",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "부식성 물질이 눈이나 몸에 손상을 줄 수 있으면 작업 구역 안에서 즉시 쓸 세척 설비가 필요하다. 외부 구급함만으로 부족하며 사고 발생 전부터 적용된다.",
+      "anchor": "UMPJE-R-0382",
+      "source_ids": [
+        "L078"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0265",
+      "sha256": "b4a594b6adff73d4e2dad12360bf58f5f1117c19449aa0d98cf2ba31da058108",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "비경구 혼합액의 교부 전 표시에는 만료일 또는 BUD가 들어간다. 재고 조사 예정일과 입고일은 이 항목을 대체하지 못한다.",
+      "anchor": "UMPJE-R-0383",
+      "source_ids": [
+        "L079"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0266",
+      "sha256": "6eb1020eda6d95654d78b1abb2311c71709d2012e516c5f3564f09e3b161f1b5",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "조제 약사는 명시적 요청을 문서화하면 허용된 명칭·함량을 생략할 수 있다. 반드시 생략해야 한다는 B의 인상을 피하도록 생략을 선택했을 때의 조건을 묻고 현 교재처럼 비통제약으로 한정한다. 무기록 일괄 생략과 일률적 거절은 부적절하다.",
+      "anchor": "UMPJE-R-0384",
+      "source_ids": [
+        "L080"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0267",
+      "sha256": "b2d370255b42b0e5a7cfa978d3d91e85ff9b24b8582d1589e744f8cdffea6bfc",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "환자에게 전달되지 않아도 서로 다른 약이 같은 칸에서 직접 접촉했으므로 반품 요건을 충족하지 않는다. 외부 봉인이 그대로여도 이 결함은 남는다.",
+      "anchor": "UMPJE-R-0385",
+      "source_ids": [
+        "L081"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0268",
+      "sha256": "e130c6419598eebc2f8c2d34c2c61d870fb79abb34637a24f4457123565c652d",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "개별 단위 포장이 손상되지 않았다면 외부 포장만 열렸다는 사실로 배제되지 않는다. 외부 포장 절대 봉인이나 제조사 병 단위 제한은 없다.",
+      "anchor": "UMPJE-R-0386",
+      "source_ids": [
+        "L082"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0269",
+      "sha256": "3f1eede6c64740b555f9c30f8a891feabfaf0cc4909ffef8328780b7052ea708",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "세 경로에서 조제 제제는 모두 제외된다. A와 B의 otherwise eligible이 이미 적격성을 알려주므로 구체적 제형·관리 상태로 바꿔 법적 제외 항목을 직접 판별하게 한다.",
+      "anchor": "UMPJE-R-0387",
+      "source_ids": [
+        "L082"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0270",
+      "sha256": "9dba0c4285d6481e33e9fe08765081b632cd8618a61dd416e49a0fbf34263297",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "새 책임자가 발효일인 월요일에 보유 통제약을 전수 조사한다. 10일은 Board 통지 기한이며 다음 정기 조사로 미룰 수 없다.",
+      "anchor": "UMPJE-R-0388",
+      "source_ids": [
+        "L083"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0271",
+      "sha256": "588907412383b6f8b7637a2f268f76b825bbd87ce4d26581ed576d80f6df2da4",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "법정 중앙 데이터베이스 보고로 해당 통지를 충족한다. 도난·분실용 Form 106과 환자별 PDMP 기록으로 의심 주문 통지를 대체할 수 없다.",
+      "anchor": "UMPJE-R-0389",
+      "source_ids": [
+        "L085",
+        "L088"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0272",
+      "sha256": "c1cb2f99c236c64b3c41cd035a1f536b7a7a7920af4078e83feba3a5e8e2b1bf",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "보유 등록 여부를 모르면 유통 전에 DEA 또는 해당 주의 관할 등록기관이 있으면 그곳에 선의의 조회를 한다. 환자 처방전과 주문 규모는 등록권한을 입증하지 않는다.",
+      "anchor": "UMPJE-R-0390",
+      "source_ids": [
+        "L087"
+      ]
+    }
+  ],
+  "formal_release_approval": false
+}

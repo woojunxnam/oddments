@@ -1,0 +1,1722 @@
+{
+  "reviewer": "qearly",
+  "method": "2026-12-17 별도 AI 검토. 0001–0090의 scope·stem·options만 보고 전 문항 최초 답과 선택지별 판단을 먼저 기록했다. answer는 최초 답이다. 이후 정답·선택지별 해설·고정 커밋의 장별 HTML 본문·공식 원문을 대조했다. 0047·0048·0057은 독립 풀이 오류이며 원문 확인 후 각각 초안 C·A·B를 지지한다. anchor는 해당 문항 chapter의 실제 HTML id이다. KEEP은 해당 한정 명제 유지 의견이다. REVISE에는 발문 조건, 오답의 설득력, 근거 연결 개선도 포함한다. 원저자의 수정 후 별도 재검토가 필요하다. 현행성은 각 version에 표시된 원문까지 확인했다. USP 공개 미리보기와 FAQ는 현행 승인본 전체를 대체하지 않는다. 실학습자 검증, 외부 전문 인증, 출시 승인은 포함하지 않았다.",
+  "baseline": {
+    "main": "bfefe5aaa673e3588ecdadb9b49fb8d79b394611",
+    "research": "6e67489b2ac7d7c324a13ebcc8dfb6e87ef35680",
+    "date": "2026-12-17",
+    "manifest": "docs/umpje/audits/2026-12-09-final/f16/question-preservation-baseline.json"
+  },
+  "sources": [
+    {
+      "id": "EP01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.03(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.04(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.05(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.12(b)(1)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP05",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.11(a),(d)–(g)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP06",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.11(d)(4), 1306.13(a),(b)(2)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP07",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.22(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP08",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.13(a),(b)(2)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP09",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.13(a)–(c)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP10",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.08(e)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP11",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.08(h)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP12",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.25(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EI01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "pinpoint": "21 CFR 1304.11(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EI02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "pinpoint": "21 CFR 1304.11(e)(6)(i)–(ii)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EI03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "pinpoint": "21 CFR 1304.11(c)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.76(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ESC01",
+      "url": "https://uscode.house.gov/us/usc/t21/s812/",
+      "pinpoint": "21 USC 812(b)(1),(2),(5)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ES01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
+      "pinpoint": "21 CFR 1308.13(e)(2)(i), 1308.14(c)(61), 1308.15(e)(7)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ES02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
+      "pinpoint": "21 CFR 1308.12(b)(1)(i), 1308.13(e)(1)(ii), 1308.15(c)(1)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP13",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.26(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ET01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1314",
+      "pinpoint": "21 CFR 1314.20(a)–(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EPS01",
+      "url": "https://uscode.house.gov/us/usc/t21/s844/",
+      "pinpoint": "21 USC 844(a)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ET02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1314",
+      "pinpoint": "21 CFR 1314.30(e), 1314.40(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.13(e)(1)(iv)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.13(e)(1)(iv), 1301.35(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.13(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER05",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.22(c)(5)–(6)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP14",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.05(g)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EO01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.05(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ER06",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301",
+      "pinpoint": "21 CFR 1301.11(c)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EMA01",
+      "url": "https://uscode.house.gov/us/usc/t21/s823/",
+      "pinpoint": "21 USC 823(m)(2)(A)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EO02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.12(c)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EO03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.13(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EO04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.15(a),(b),(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EO05",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.16(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EO06",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1305",
+      "pinpoint": "21 CFR 1305.27(a)–(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ED01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1307",
+      "pinpoint": "21 CFR 1307.11(a)(1)(iv),(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EI04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "pinpoint": "21 CFR 1304.21(e)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EX01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1317",
+      "pinpoint": "21 CFR 1317.95(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EX02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1317",
+      "pinpoint": "21 CFR 1317.15(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EX03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1317",
+      "pinpoint": "21 CFR 1317.80(a), 1317.15(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EX04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1317",
+      "pinpoint": "21 CFR 1317.65(a)–(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ES03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308",
+      "pinpoint": "21 CFR 1308.11(e)(6), 1308.13(c)(6)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EXY01",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca",
+      "pinpoint": "Highlights, §5.2",
+      "version": "DailyMed 2025-07-01"
+    },
+    {
+      "id": "ET03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1314",
+      "pinpoint": "21 CFR 1314.115(a)(4)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EPX01",
+      "url": "https://uscode.house.gov/us/usc/t21/s830/",
+      "pinpoint": "21 USC 830(e)(1)(A)(iii)–(iv)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ET04",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1314",
+      "pinpoint": "21 CFR 1314.30(a)–(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EEP01",
+      "url": "https://www.deadiversion.usdoj.gov/faq/pseudoephedrine-faq.html",
+      "pinpoint": "EO-DEA104",
+      "version": "DEA 2020-07-24"
+    },
+    {
+      "id": "EP15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.07(a),(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EWA01",
+      "url": "https://www.deadiversion.usdoj.gov/faq/buprenorphine-faq.html",
+      "pinpoint": "Buprenorphine prescriptions",
+      "version": "DEA, CAA 2023 Q&A, 2026-12-17 조회. 14일 문구는 구법"
+    },
+    {
+      "id": "EP16",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.05(a), 1306.07(d)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EP17",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.07(f)(1)–(6)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EOD01",
+      "url": "https://uscode.house.gov/us/usc/t21/s829a/",
+      "pinpoint": "21 USC 829a(a)(5),(b), 2022 amendments",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EFR01",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-09/html/2026-11526.htm",
+      "pinpoint": "91 FR 34768, 14 to 45 days",
+      "version": "2026-06-09 공고, 2026-07-09 시행"
+    },
+    {
+      "id": "EWA02",
+      "url": "https://www.deadiversion.usdoj.gov/faq/buprenorphine-faq.html",
+      "pinpoint": "DEA Q&A on 21 USC 829a (superseded 14 days)",
+      "version": "DEA, CAA 2023 Q&A, 2026-12-17 조회. 14일 문구는 구법"
+    },
+    {
+      "id": "EK01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "pinpoint": "21 CFR 1311.35",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EK02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "pinpoint": "21 CFR 1311.30(e), 1311.45(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EK03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "pinpoint": "21 CFR 1311.50(a)(2)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EW01",
+      "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-I/part-266/subpart-P",
+      "pinpoint": "40 CFR 266.505",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EW02",
+      "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-I/part-266/subpart-P",
+      "pinpoint": "40 CFR 266.505–506",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EAD01",
+      "url": "https://uscode.house.gov/us/usc/t21/s351/",
+      "pinpoint": "21 USC 351(a)(2)(A)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EAN01",
+      "url": "https://uscode.house.gov/us/usc/t21/s355/",
+      "pinpoint": "21 USC 355(j)(1)–(2)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EEA01",
+      "url": "https://uscode.house.gov/us/usc/t21/s360bbb-3/",
+      "pinpoint": "21 USC 360bbb-3(a)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EOT01",
+      "url": "https://uscode.house.gov/us/usc/t21/s355h/",
+      "pinpoint": "21 USC 355h(a)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EN01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-207",
+      "pinpoint": "21 CFR 207.77(a)–(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ESA01",
+      "url": "https://uscode.house.gov/us/usc/t21/s353/",
+      "pinpoint": "21 USC 353(c)(1)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EP18",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "pinpoint": "21 CFR 1306.14(c)(1), 1306.24(c)(1)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EL01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-290",
+      "pinpoint": "21 CFR 290.5",
+      "version": "up to date as of 12/11/2026"
+    },
+    {
+      "id": "EF01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201",
+      "pinpoint": "21 CFR 201.100(b)(6)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EF02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201",
+      "pinpoint": "21 CFR 201.66(c)(1)–(6)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ESF01",
+      "url": "https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide-chapter-iv-nutrition-labeling",
+      "pinpoint": "Chapter IV, Supplement Facts",
+      "version": "FDA 2026-12-17 조회"
+    },
+    {
+      "id": "EDS01",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee/",
+      "pinpoint": "21 USC 360eee(19)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EDD01",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC 360eee-1(d)(1)(A)(iii)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EI05",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304",
+      "pinpoint": "21 CFR 1304.04(a)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EDD02",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC 360eee-1(d)(1)(D),(d)(4)(B)(ii)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EDD03",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC 360eee-1(d)(4)(A)(i)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EDD04",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC 360eee-1(d)(4)(B)(ii),(d)(1)(D),(d)(4)(B)(v)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ESM01",
+      "url": "https://www.fda.gov/media/194424/download",
+      "pinpoint": "pp. 2–3 and nn. 14–16",
+      "version": "FDA 2026-08-06, 2026-11-27~2027-11-27"
+    },
+    {
+      "id": "EY01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-A/section-7.3",
+      "pinpoint": "21 CFR 7.3(m)(1)–(3)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EY02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-7/subpart-A/section-7.3",
+      "pinpoint": "21 CFR 7.3(g),(j)–(k)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EDD05",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC 360eee-1(g)(1)(F)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EG01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-208",
+      "pinpoint": "21 CFR 208.1(a), 208.24(e), 208.26",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EG02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-208",
+      "pinpoint": "21 CFR 208.26(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EJ01",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-310",
+      "pinpoint": "21 CFR 310.501(b)(2), 310.515(b)(3)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ERE01",
+      "url": "https://uscode.house.gov/us/usc/t21/s355-1/",
+      "pinpoint": "21 USC 355-1(f)(3)(B)–(E)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECL01",
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-removes-risk-evaluation-and-mitigation-strategy-rems-program-antipsychotic-drug-clozapine",
+      "pinpoint": "REMS removal and ANC recommendations",
+      "version": "FDA 2025-06-13 시행"
+    },
+    {
+      "id": "EMG01",
+      "url": "https://www.fda.gov/media/79776/download",
+      "pinpoint": "PDF p. 9, first outpatient professional administration",
+      "version": "FDA guidance 2011-11"
+    },
+    {
+      "id": "EG03",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-208",
+      "pinpoint": "21 CFR 208.24(e), 208.26(b)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "ECB01",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(a)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EAD02",
+      "url": "https://uscode.house.gov/us/usc/t21/s351/",
+      "pinpoint": "21 USC 351(a)(2)(B)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EOF01",
+      "url": "https://www.fda.gov/drugs/human-drug-compounding/questions-and-answers-outsourcing-facility-registration",
+      "pinpoint": "CGMP and approval",
+      "version": "FDA Q&A 2026-12-17 조회"
+    },
+    {
+      "id": "ECA01",
+      "url": "https://uscode.house.gov/us/usc/t21/s353a/",
+      "pinpoint": "21 USC 353a(a)(1)–(2)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECG01",
+      "url": "https://www.fda.gov/drugs/human-drug-compounding/fdc-act-provisions-apply-human-drug-compounding",
+      "pinpoint": "Patient-specific prescriptions",
+      "version": "FDA 비교표 2026-12-17 조회"
+    },
+    {
+      "id": "ECB02",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(d)(4)(A)–(C)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EOF02",
+      "url": "https://www.fda.gov/drugs/human-drug-compounding/questions-and-answers-outsourcing-facility-registration",
+      "pinpoint": "Outsourcing facility definition",
+      "version": "FDA Q&A 2026-12-17 조회"
+    },
+    {
+      "id": "EFA01",
+      "url": "https://www.fda.gov/media/90971/download",
+      "pinpoint": "PDF pp. 7–8",
+      "version": "FDA guidance 2015-08"
+    },
+    {
+      "id": "ECB03",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(a)(2)(A)(ii)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECA02",
+      "url": "https://uscode.house.gov/us/usc/t21/s353a/",
+      "pinpoint": "21 USC 353a(b)(2)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECB04",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(a)(8),(10)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECB05",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(b)(2)(A)(i)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "ECB06",
+      "url": "https://uscode.house.gov/us/usc/t21/s353b/",
+      "pinpoint": "21 USC 353b(b)(5)",
+      "version": "through Public Law 119-154 (December 2, 2026)"
+    },
+    {
+      "id": "EJ02",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-310",
+      "pinpoint": "21 CFR 310.305(c)(1)(i)",
+      "version": "up to date as of 12/15/2026"
+    },
+    {
+      "id": "EADR01",
+      "url": "https://www.fda.gov/media/90997/download",
+      "pinpoint": "PDF pp. 7–8, serious and unexpected",
+      "version": "FDA guidance 2015-10"
+    },
+    {
+      "id": "EU501",
+      "url": "https://doi.usp.org/USPNF/USPNF_M99595_06_01.html",
+      "pinpoint": "<795> §1",
+      "version": "USP-NF M99595_06_01 공개 미리보기"
+    },
+    {
+      "id": "EUQ01",
+      "url": "https://pages.usp.org/rs/711-SXF-172/images/HQS%20-%20USP%20GC%20795%20FAQs.pdf",
+      "pinpoint": "<795> FAQ 10, p. 2",
+      "version": "USP 2023-11-01 FAQ"
+    },
+    {
+      "id": "EU701",
+      "url": "https://doi.usp.org/USPNF/USPNF_M99925_09_01.html",
+      "pinpoint": "<797> §1",
+      "version": "USP-NF M99925_09_01 공개 미리보기"
+    },
+    {
+      "id": "EU801",
+      "url": "https://doi.usp.org/USPNF/USPNF_M7808_07_01.html",
+      "pinpoint": "<800> §1",
+      "version": "USP-NF M7808_07_01 공개 미리보기"
+    },
+    {
+      "id": "ENY01",
+      "url": "https://www.cdc.gov/niosh/newsroom/updates/upd-12-20-25.html",
+      "pinpoint": "NIOSH 2024 update",
+      "version": "CDC 2024-12-19"
+    },
+    {
+      "id": "ENI201",
+      "url": "https://www.cdc.gov/niosh/healthcare/hazardous-drugs/",
+      "pinpoint": "List history and determinations",
+      "version": "CDC 2026-03-03"
+    },
+    {
+      "id": "EOB01",
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+      "pinpoint": "Orange Book Preface",
+      "version": "FDA 2026-12-17 조회"
+    },
+    {
+      "id": "EZ01",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200",
+      "pinpoint": "29 CFR 1910.1200(g)(8)",
+      "version": "OSHA, 91 FR 1696 (2026-01-15) 반영"
+    },
+    {
+      "id": "EZ02",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200",
+      "pinpoint": "29 CFR 1910.1200(h)(1)",
+      "version": "OSHA, 91 FR 1696 (2026-01-15) 반영"
+    },
+    {
+      "id": "EH01",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103",
+      "pinpoint": "45 CFR 160.103, Covered entity (3)",
+      "version": "up to date as of 12/15/2026"
+    }
+  ],
+  "items": [
+    {
+      "id": "UMPJE-Q-0001",
+      "sha256": "f5e1f2b2a30ef54906c114bb9357c782785c9582bd982d9cca65f8a3222fa762",
+      "anchor": "UMPJE-R-0001",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "관할 처방권과 DEA 등록 또는 면제가 함께 필요하다. 기관 특권은 관할권을 대신하지 못하고 면제 없는 처방권만으로도 부족하다.",
+      "source_ids": [
+        "EP01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0002",
+      "sha256": "08006a75d86faecb2774fec28ad80b42fcb6ea4463c4036b0f902f38a62db3d2",
+      "anchor": "UMPJE-R-0002",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통상 진료 밖에서 발행됐음을 안 약사에게도 책임이 있다. 등록 확인과 동료의 서식 검수 모두 해당 하자를 치유하지 못한다.",
+      "source_ids": [
+        "EP02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0003",
+      "sha256": "8dd35e7e61296782aadcdf7585b1b637dca90d0a8f096bf6ae9db40f1a6f14e9",
+      "anchor": "UMPJE-R-0004",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "환자의 전체 주소가 필요하다. 생년월일과 보험번호는 해당 조항의 필수 항목에서 빠진다.",
+      "source_ids": [
+        "EP03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0004",
+      "sha256": "2555baab5632887d0b6b538eff53b18b11a1b4093d2e13c0249fd40f1d2ba142",
+      "anchor": "UMPJE-R-0009",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "복수 발행분 총합은 90일분까지다. 60일분과 30일분 모두 가능한 양이지만 상한은 아니다.",
+      "source_ids": [
+        "EP04"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0005",
+      "sha256": "b8d84f5e3af58cd6373000ab235250ed5640b1e7b5464149e297f7810f388e76",
+      "anchor": "UMPJE-R-0007",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통상 종이 처방의 수기서명 원본을 검토한다. 재전송과 비응급 전화 확인은 원본을 대체할 수 없다.",
+      "source_ids": [
+        "EP05"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0006",
+      "sha256": "dfc98278b09f4e43af4e971aaddf5c649cb28e2e66e7dd72bf6df10da2c62f4a",
+      "anchor": "UMPJE-R-0016",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "구두 승인 후 7일이며 우송 시 소인 기준을 살핀다. 72시간은 별도 경로이고 30일은 적용되지 않는다. 우송하는 종이 처방은 7일 내 소인이 기준이다.",
+      "source_ids": [
+        "EP06"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0007",
+      "sha256": "85149a84b0a21d6fcdbdb1185bf5028556fb3f54533b422ef53866e407251022",
+      "anchor": "UMPJE-R-0018",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "유효기간 내 재조제 상한은 5회다. 3회로 줄일 근거가 없고 최초 조제를 더해 6회로 세면 안 된다.",
+      "source_ids": [
+        "EP07"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0008",
+      "sha256": "a3c3ee6ccc995f121eb3e65576f18b613ba4da70bc80774395edfff9c93fdfe4",
+      "anchor": "UMPJE-R-0019",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "재고 부족 경로는 첫 부분조제부터 계산한다. 발행일은 다른 경로와 혼동한 것이고 통지 시점은 기산점이 아니다. 재고 부족의 72시간은 첫 부분조제 시점에 시작한다.",
+      "source_ids": [
+        "EP08"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0009",
+      "sha256": "e4b6d12329970559127395bae3a172602c93150fc6106658b071eecfe27ba713",
+      "anchor": "UMPJE-R-0022",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "해당 환자의 특별 경로는 조기 중단이 없으면 발행일로부터 60일이다. 요청에 의한 30일 및 재고 부족 72시간과 구분한다.",
+      "source_ids": [
+        "EP09"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0010",
+      "sha256": "45e11ce634c1d5606ceb034f7295774e1564a910101007adba07fdeaa6a477ef",
+      "anchor": "UMPJE-R-0025",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "미조제 전자처방은 최초 조제용으로 한 번만 이전한다. 두 번째 이전이나 환자 요청에 따른 무제한 이전은 허용되지 않는다.",
+      "source_ids": [
+        "EP10"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0011",
+      "sha256": "0689f8e57b5ee0499b5d585c9be51d09cb36388083fed6b050c31198f0c3683b",
+      "anchor": "UMPJE-R-0026",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "최초 조제용 전자처방 이전기록은 이전일부터 보존한다. 발행일과 수신 약국의 첫 조제일은 모두 다른 사건이다. 양도·양수 양쪽이 이전일부터 2년을 계산한다.",
+      "source_ids": [
+        "EP11"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0012",
+      "sha256": "3cb68426b73de155fc568a91baa33b483660c0f623780a95cb1d08ef9159e815",
+      "anchor": "UMPJE-R-0027",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "실시간 공유 조건에서는 합법적으로 남은 재조제 횟수가 상한이다. 통상 1회 제한을 그대로 적용하거나 무제한으로 확대할 수 없다.",
+      "source_ids": [
+        "EP12"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0013",
+      "sha256": "9fcccf71d4f603c3807d721da43ade47a676f774027992d56e1320dbd779dfb4",
+      "anchor": "UMPJE-R-0029",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "개시일 재고 0도 기록한다. 입고나 첫 조제까지 미루는 두 선택지는 최초 조사 시점을 늦춘다.",
+      "source_ids": [
+        "EI01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0014",
+      "sha256": "a8478830f576b8d03f3f3ca9dbc72c676ed6deb72d322ebf75f2ecd48ca1e15b",
+      "anchor": "UMPJE-R-0032",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "개봉한 II는 40정도 실사한다. IV의 500정과 V의 정확히 1000정은 1000 초과가 아니므로 개봉만으로 정확한 수량을 요구하지 않는다. A·C에만 단정 이유를 붙인 표현이 정답을 암시한다. 세 보기를 등급과 개봉 수량만으로 통일한다.",
+      "source_ids": [
+        "EI02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0015",
+      "sha256": "37f93d5d69e95085681092fd10acc4a02c9cdb2f6ca45c560f9fa5588eee1859",
+      "anchor": "UMPJE-R-0030",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "일반 재고조사 간격은 최대 2년이다. 반년과 1년은 허용되는 더 짧은 간격이다.",
+      "source_ids": [
+        "EI03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0016",
+      "sha256": "32c71a1648953fe13716acb0db60b2ffa2975642d62946c01995bd6a43a12225",
+      "anchor": "UMPJE-R-0036",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "도난 발견 후 최초 서면 통지는 1영업일 이내다. 역일 고정은 주말 차이를 놓치며 45일은 후속 보고 기한이다.",
+      "source_ids": [
+        "ER01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0017",
+      "sha256": "7e8b56a9705f1dd423fe74724dcb8fb2c885442cf43aaf4cd86bfe1b0fbba004",
+      "anchor": "UMPJE-R-0036",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "완전한 전자 Form 106은 발견 후 45일 이내다. 30일과 60일은 이 양식의 기한과 다르다.",
+      "source_ids": [
+        "ER01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0018",
+      "sha256": "b5521f010dd9f969911fa4494a701bf6c0ba39c5583f4dd4532b4450f0daa655",
+      "anchor": "UMPJE-R-0035",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "도난은 규모와 무관하게 보고한다. 분실은 중요성 판단이 필요하므로 양쪽 모두에 같은 문턱을 두면 틀린다.",
+      "source_ids": [
+        "ER01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0019",
+      "sha256": "b5f9c73776670fec62b942d1f6a714752cbdc7fe7787bcad7d0b75e62e4f2344",
+      "anchor": "UMPJE-R-0038",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "남용 위험이 높고 미국에서 인정된 의료 용도가 있다. I은 인정된 용도가 없고 V는 상대적으로 위험이 낮다.",
+      "source_ids": [
+        "ESC01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0020",
+      "sha256": "149e67dd83168a18972415636757781f288e3e06f6e3588fbca6ead7fb05a846",
+      "anchor": "UMPJE-R-0039",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "pregabalin은 V, buprenorphine은 III, zuranolone은 IV로 분류된다.",
+      "source_ids": [
+        "ES01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0021",
+      "sha256": "96f71b215bd9adbf83676bec16dd805fbf8541d778b50037926134a8eca1ca21",
+      "anchor": "UMPJE-R-0070",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "단위당 30 mg과 유효 치료량의 비마약성 성분은 III 요건에 맞는다. 단일 성분 II 또는 농도 기준 V와 구별한다. 발문이 §1308.13(e)(1)(ii) 충족을 직접 알려 준다. 조항번호를 빼고 정제 총중량을 제시해 V의 100 g당 200 mg 이하 경로도 배제한다. 기존 R-0040 대신 R-0070의 현행 설명을 연결한다.",
+      "source_ids": [
+        "ES02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0022",
+      "sha256": "3710c1ddc5a731eac38f805be6d1e3082b9fa6db1c226bbf4f20ee60d59fea0f",
+      "anchor": "UMPJE-R-0041",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "허용된 무처방 조제 결정은 약사가 한다. 감독받는 직원도 결정할 수 없고 계산 업무는 별개다.",
+      "source_ids": [
+        "EP13"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0023",
+      "sha256": "1a573a62a2c94eb8a43f995ff3d7783832380d4f2c7895bd8284462f5ce7cf78",
+      "anchor": "UMPJE-R-0043",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "구매자별 하루 3.6 g 염기량이다. 7.5 g과 9 g은 이 판매자의 1일 한도가 아니다. 7.5 g은 이동 판매자 등의 별도 30일 기준이고 구매자 소매 한도는 30일 9 g이다.",
+      "source_ids": [
+        "ET01",
+        "EPS01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0024",
+      "sha256": "bfc003b9aa0d8faf8daadb98a93a0a577d634f9f5e177a8dde958a7fa0a285ae",
+      "anchor": "UMPJE-R-0076",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "최초 배정 기간 이후 매년 갱신한다. 2년 및 3년 주기는 CMEA 자가인증에 맞지 않는다. 문항이 가리키는 R-0045가 해당 장에 없다. R-0076의 후속 연례 갱신 설명에 연결하고 해설에서 기록 보존 2년 및 일반 조제 등록 3년의 근거를 구분한다.",
+      "source_ids": [
+        "ET02",
+        "ER02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0025",
+      "sha256": "430d8423b494bc0de92991de56919bb1774b600f017e3d00151915cb9cc797b0",
+      "anchor": "UMPJE-R-0046",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "약국 신규 등록에는 224를 쓴다. 224a는 갱신용이고 223은 등록증이다.",
+      "source_ids": [
+        "ER03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0026",
+      "sha256": "14cbaddb6454f40b417301db8be1bc8016115511ba97128552cf92e0c8b39dc0",
+      "anchor": "UMPJE-R-0047",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "일반 약국은 만료 전 60일부터 신청할 수 있다. 120일은 과도하며 만료까지 대기할 이유가 없다.",
+      "source_ids": [
+        "ER04"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0027",
+      "sha256": "6a8118b17eb172c244afb8b981f37659d72ec19fa7e83b7be4dc223fb1db6618",
+      "anchor": "v4-02c-05",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "기관 등록번호와 배정된 내부 코드로 처방자를 식별한다. 기관 번호만 쓰거나 주 면허만 쓰면 부족하다. R-0049가 해당 장에 없어 현재 기관 등록 예외 설명으로 연결을 갱신한다. 기관번호 뒤에 하이픈과 내부 코드를 붙이는 방식도 해설에 밝힌다.",
+      "source_ids": [
+        "ER05",
+        "EP14"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0028",
+      "sha256": "418d6a9ea43c05b11200487a2b29f327a8e505fd451366632f318c47add99d36",
+      "anchor": "UMPJE-R-0050",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "법인 임원과 수임자 및 증인 둘이 서명한다. 임원이나 증인을 생략하면 위임장 요건을 채우지 못한다. 법인인 경우 임원 한 명과 수임자 및 증인 둘을 구별한다.",
+      "source_ids": [
+        "EO01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0029",
+      "sha256": "c4748a5eaad39bd977f95c1cf7e387c440e114f1c96129a9f8ba2d9143cc7de5",
+      "anchor": "UMPJE-R-0081",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "최초 등록 때 연방 일회성 요건을 충족했다. 이후 매 갱신과 격회 갱신 모두 반복 교육을 요구하지 않는다. 해당 장에 R-0052가 없다. 현행 R-0081에 다시 연결한다. 이미 충족한 연방 교육의 반복 여부로 한정하고 주별 갱신 교육은 분리한다.",
+      "source_ids": [
+        "ER06",
+        "EMA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0030",
+      "sha256": "894c85fa4bbafd717493ab5aa112b0496949a7f1cec9f9f25cb158b202d8f163",
+      "anchor": "UMPJE-R-0054",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "종이 양식 한 장에는 공급자 하나만 기재한다. 두 곳이나 품목 행 수만큼 공급자를 쓸 수 없다.",
+      "source_ids": [
+        "EO02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0031",
+      "sha256": "bc890e539df7f7edc2e8c38ddfd9e054d8df6cf439a84616dbbbd0f070e62b89",
+      "anchor": "UMPJE-R-0055",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "구매자의 작성일부터 60일이다. 최초 배송과 수령 모두 유효기간을 새로 시작하지 않는다. 일반 주문이라 별도 군 관련 예외는 판단에 필요하지 않다.",
+      "source_ids": [
+        "EO03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0032",
+      "sha256": "b786cb956fa224ad55ea63b186f5d21481daec0ef6a8e55f8e6f339dbd032c5d",
+      "anchor": "UMPJE-R-0056",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "수량 변경이 있는 양식은 새로 작성한다. 공급자의 약식 서명과 전화 확인으로 유효해지지 않는다. 반려 사유와 원본을 기록으로 남기는 절차는 새 양식 작성과 별개다.",
+      "source_ids": [
+        "EO04"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0033",
+      "sha256": "77ae301f09dbed7c800400fefaee180d073801ae93cbe1af92d75969184544f8",
+      "anchor": "UMPJE-R-0057",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "미사용 양식 도난은 발견 즉시 보고한다. 실물 재고 도난에 쓰는 1영업일 및 Form 106의 45일은 해당하지 않는다.",
+      "source_ids": [
+        "EO05",
+        "ER01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0034",
+      "sha256": "77d20231058cf646086cff84aa258dd80106a9a8eadca7723ae7b210d34b55ed",
+      "anchor": "UMPJE-R-0059",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "양 당사자가 전자 원주문과 연결기록을 2년간 보존한다. 1년은 짧고 3년을 요구하는 조항도 아니다.",
+      "source_ids": [
+        "EO06"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0035",
+      "sha256": "9933c7f9595550b934d46d5ad65a93116438c61642106fd286fbf739535b7a93",
+      "anchor": "UMPJE-R-0061",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "지정된 경로의 유통 단위 수를 총 유통 및 조제한 규제약 단위 수와 비교한다. 매출액과 송장 수는 기준이 아니다. 정답만 상세하고 분자에 해당하는 규정이 모호하다. §1307.11과 §1301.25에 따른 연간 유통 단위를 분자로 명시하고 세 보기를 같은 형태의 비율로 제시한다.",
+      "source_ids": [
+        "ED01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0036",
+      "sha256": "2872b2fbaa2e7988eeec839f6d801b1084812862d44fd1f1aea45b495a94c857",
+      "anchor": "v4-02c-08",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "약국 자체 재고 현장 파기에는 직원 둘의 증인 서명을 갖춘 Form 41이 필요하다. 106과 222는 각각 도난·분실 및 주문용이다. R-0063이 해당 장에 없어 v4-02c-08의 Form 41 설명에 연결한다. 즉시 투여 후 잔량 예외와 파기 목적 이전만 하는 경우는 제외한다.",
+      "source_ids": [
+        "EI04",
+        "EX01",
+        "ER01",
+        "EO02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0037",
+      "sha256": "f39101d4e62f430fc9a7a1d89eb00342ad069d15be8b884ca65abda3d541588f",
+      "anchor": "UMPJE-R-0064",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "파기 목적으로 받은 날부터 30역일이다. 영업일로 세거나 60일까지 연장하지 않는다.",
+      "source_ids": [
+        "EX02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0038",
+      "sha256": "cc0f5dc08f7139a271d81e69db5125dd525c326aa552005d2879879aaa6e355d",
+      "anchor": "UMPJE-R-0067",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "영구 중단에 따른 LTCF 수거함 처리는 3영업일 이내다. 역일 3일 또는 역유통업체의 30일과 구분한다. 즉시 처리 의무가 있고 질문은 그 최장 기한을 묻는다.",
+      "source_ids": [
+        "EX03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0039",
+      "sha256": "f68a18440535fe3e0bd71cf680abb79c49c8475ea9a73ce080cea8baac21b907",
+      "anchor": "UMPJE-R-0068",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "권한 있는 법집행기관이 주관하고 협력할 수 있다. 조제 등록이나 개인 면허만으로 단독 행사 권한은 생기지 않는다. B와 C는 법집행기관 부재를 반복하고 A만 협력 가능성을 설명한다. 동일 행사 주관자를 세 보기에서 짧게 비교한다.",
+      "source_ids": [
+        "EX04"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0040",
+      "sha256": "074a6cfdace3921b3a6c4db68223e6b3ab4690d062341a9deb7e6df699145883",
+      "anchor": "UMPJE-R-0073",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "승인된 Xyrem의 sodium oxybate는 III이다. 미승인 GHB의 I을 그대로 대입할 수 없고 V에도 해당하지 않는다. DailyMed의 제품명과 §5.2도 이 승인을 받은 제품의 등급을 확인한다.",
+      "source_ids": [
+        "ES03",
+        "EXY01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0041",
+      "sha256": "79fe58e66c22d27e3aacb0aee3e83ce67f6a1b3d0dd30f817b0928951de7392a",
+      "anchor": "UMPJE-R-0075",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "해당 유효 처방 예외는 특정 보고의무를 대상으로 한다. 주법이나 모든 DEA 수량 제한을 포괄적으로 없애지 않는다. 오답이 모두 전면 면제를 주장해 조문을 몰라도 답을 찾기 쉽다. 비규제 대상자에게 하는 유효 처방 유통을 발문에 넣고 보고·기록·수량 의무를 나란히 비교한다.",
+      "source_ids": [
+        "ET03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0042",
+      "sha256": "d6732e09d2a453a45d30929cc1788e3995d43d659e7252107c31c23ce7486649",
+      "anchor": "UMPJE-R-0076",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "단일 포장 60 mg은 기록부와 연동된 신분·서명 절차의 예외다. CMEA 전체나 주 규제까지 면제하지 않는다. 두 오답 모두 전면 면제를 내세운다. 일반 판매자의 하루 한도와 진열 제한을 구체적인 오답으로 사용한다.",
+      "source_ids": [
+        "EPX01",
+        "ET04",
+        "EEP01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0043",
+      "sha256": "f2f77b543f1fe6b5f3abc6c013f5e7e81c1bca086eb1620f3b9aeb8389b0f0fc",
+      "anchor": "UMPJE-R-0077",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통상 OTP에서 II 유지치료제는 직접 투여 또는 교부한다. 일반 외래 처방이나 폐지된 X-waiver는 근거가 될 수 없다. 별도 OTP 등록과 관련 DEA 규정 준수를 전제로 한다.",
+      "source_ids": [
+        "EP15",
+        "EWA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0044",
+      "sha256": "05e319f4c5fef309850b8eb5b13d35dfce08d0551346b3ad136e86c1c5c03389",
+      "anchor": "UMPJE-R-0078",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "폐지된 것은 DATA-waiver의 X번호다. 기존 등록·면제 식별 요건과 환자 주소는 별도로 남는다. C의 환자 주소는 발문이 묻는 과거 처방자 식별번호와 유형이 다르다. 기관 내부 코드처럼 별도 요건에 쓰이는 식별자로 교체한다.",
+      "source_ids": [
+        "EP16",
+        "EWA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0045",
+      "sha256": "8ebfc1bb198502fddd984c952805f31c5fad03638d0134d96ff8069ead84cc7c",
+      "anchor": "UMPJE-R-0079",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "해당 주사제는 의료인이 받은 뒤 45일 이내 투여한다. 14일은 과거 기준이고 처방 발행일은 기산점이 아니다. 허용 경로에 필요한 마약성 약물이라는 조건을 명시한다. DEA FAQ의 14일 문구는 구법이다. 2022년 법 개정과 2026-07-09 시행 규정이 모두 45일을 뒷받침한다.",
+      "source_ids": [
+        "EP17",
+        "EOD01",
+        "EFR01",
+        "EWA02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0046",
+      "sha256": "27417e27c75024bb6d51384e2d1805c20860e0fa703d527db513d156d35793d0",
+      "anchor": "UMPJE-R-0082",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "주문 장소별 등록에 맞춘 인증서가 필요하다. 동일 소유로 합칠 수 없고 개별 환자 처방마다 발급하지도 않는다.",
+      "source_ids": [
+        "EK01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0047",
+      "sha256": "f06deba183b157ae51020fa44da870ae778c7225989c963c4c9bf5eec6acb125",
+      "anchor": "UMPJE-R-0083",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "독립 풀이에서는 두 신고 기한을 뒤바꿔 A를 골랐다. §1311.30(e)에 따라 정정한 답은 C다. 인증서 보유자가 유출 확인 후 24시간 이내 취소를 요청한다. 6시간은 수임자 퇴직 등이고 45일은 재고 손실 보고 기한이다.",
+      "source_ids": [
+        "EK02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0048",
+      "sha256": "8f440d84b6d367af6f91b74e8ed4958297f3f8fc49d53574194282a5e21ac955",
+      "anchor": "UMPJE-R-0085",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "독립 풀이에서는 키 유출 기한을 적용해 B를 골랐다. §1311.45(a)에 따라 정정한 답은 A다. 퇴직 시 위임한 등록자가 6시간 이내 보고하며 사전 통지도 가능하다. 키 유출의 24시간이나 2영업일은 적용하지 않는다.",
+      "source_ids": [
+        "EK02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0049",
+      "sha256": "f74494b3002541fac88d3edaf635d6c60779bb2f19ecc872f0b55dfd7dcb3c95",
+      "anchor": "UMPJE-R-0086",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "서명 당시 인증서 유효성을 본다. 재고조사 및 환자 처방 날짜는 주문 서명과 무관하다.",
+      "source_ids": [
+        "EK03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0050",
+      "sha256": "ed231ad355089a89f6bd1061d75da946578bd9f31cbaf51a61324be5af261811",
+      "anchor": "UMPJE-R-0089",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "의료기관 중 극소량 발생자도 하수 배출 금지 대상이다. 대량 발생자 또는 역유통업체만으로 제한할 수 없다. 두 오답에만 배타적 표현을 넣어 정답을 드러낸다. 공공 처리시설로 연결되는 하수관이라는 적용 범위를 제시하고 대상 조합을 비교한다.",
+      "source_ids": [
+        "EW01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0051",
+      "sha256": "d2bf5eb1113cc49770716fd27645915c14ea5bf376f160f3f311dbd149b4617d",
+      "anchor": "UMPJE-R-0090",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "지정 조건을 충족해야 면제된다. 규제약 여부나 V 분류만으로는 부족하다. 두 오답이 모두 무조건적 면제를 전제한다. 규제약 준수만 한 경우와 하수 배출 금지·지정 파기 조건까지 충족한 경우를 비교한다.",
+      "source_ids": [
+        "EW02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0052",
+      "sha256": "f5a567fd0a5449e344eddf4d1a854f4fe40fad4d14541c66e85b061c8a97cfb9",
+      "anchor": "UMPJE-R-0091",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "비위생적 보관에 따른 오염 가능성이 adulteration에 해당한다. 표시의 정확성 및 신약 승인 여부는 별개다.",
+      "source_ids": [
+        "EAD01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0053",
+      "sha256": "32007b5ceb10ac62d2de5151cbe24d239f8f6541e9978816e41837a775d436ad",
+      "anchor": "UMPJE-R-0095",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통상 기등재 의약품의 제네릭은 ANDA 경로를 쓴다. NDA만 강제하지 않고 긴급사용승인은 목적이 다르다.",
+      "source_ids": [
+        "EAN01",
+        "EEA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0054",
+      "sha256": "49b32c0716aaad15e27b0cf33c9fdc2a5ddf8efa894648ea60b749148b1a518f",
+      "anchor": "UMPJE-R-0096",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "해당 모노그래프와 법정 요건을 지키면 개별 허가 없이 판매할 수 있다. ANDA 의무나 시험약 지위가 자동 발생하지 않는다.",
+      "source_ids": [
+        "EOT01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0055",
+      "sha256": "8c28b809a512559758972e5dd30853e2facf37b17a2773944468b8ae1ca16708",
+      "anchor": "UMPJE-R-0098",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "NDC는 승인 증명이 아니다. 제조소 등록이 있어도 NDC만으로 적법한 판매나 허가 사실을 보장하지 않는다.",
+      "source_ids": [
+        "EN01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0056",
+      "sha256": "94a52e1641c68c4aa3d6172ac7599d621f41ce5dd672400261d7bbba93fe9a35",
+      "anchor": "UMPJE-R-0100",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "판촉용 처방약 견본 매매는 금지된다. 처방번호 부여나 유효기간 잔존으로 금지가 풀리지 않는다.",
+      "source_ids": [
+        "ESA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0057",
+      "sha256": "62daf27e90ede80e54213043c0a97b70cad6fc7fe840afe01bca640f1df10e0c",
+      "anchor": "UMPJE-R-0105",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "독립 풀이에서 상한 비교를 거꾸로 읽어 A를 골랐다. §1306.24(c)(1)에 따라 정정한 답은 B다. 두 수량 중 작은 값이 상한이며 큰 값은 이를 넘을 수 있다. 7일분은 II에 별도로 적용된다.",
+      "source_ids": [
+        "EP18"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0058",
+      "sha256": "b856ae8fdf68704692fe3ebb4f6bd67b24263e14313acbd01ea672c5dca0bfb0",
+      "anchor": "UMPJE-R-0106",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "해당 경고 대상은 II–IV이므로 V만 빠진다. III와 IV는 모두 포함된다. 맹검 임상시험에 관한 표시 예외는 대상 등급의 구분을 바꾸지 않는다.",
+      "source_ids": [
+        "EL01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0059",
+      "sha256": "15fab34adee6198b4979d41573663fb9da10520b501a33f953410cdefc833fb4",
+      "anchor": "UMPJE-R-0107",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "제조 이력은 로트 또는 관리번호로 추적한다. 환자 처방 일련번호와 처방자 등록번호는 목적이 다르다.",
+      "source_ids": [
+        "EF01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0060",
+      "sha256": "a10f5ca6f067d6d604b616e331f224cb377b531f43fe536aab64c6d013ef75ce",
+      "anchor": "UMPJE-R-0108",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통상 일반약은 Drug Facts에 표시한다. 영양보충제 표기나 규제약 주문서로 대체하지 않는다.",
+      "source_ids": [
+        "EF02",
+        "ESF01",
+        "EO02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0061",
+      "sha256": "cd46fd337367964279e90a10da0a4a479a1ea116e40019f3d6a2cff846f59707",
+      "anchor": "UMPJE-R-0111",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "특정 환자의 처방 충족 목적이다. 예상 재고 보충과 다르고 소유권 변경 모두에 적용되는 면제도 아니다.",
+      "source_ids": [
+        "EDS01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0062",
+      "sha256": "7b204d89068f8852941b98bb1cf6fe529586e6a4fe4ad4547824b91508559dcb",
+      "anchor": "UMPJE-R-0112",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "해당 거래기록 보존기간은 6년이다. 2년 또는 3년은 DSCSA 기준에 모자란다. 거래일 이후 최소 6년임을 해설에서 확인했다.",
+      "source_ids": [
+        "EDD01",
+        "EI05"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0063",
+      "sha256": "2afaf615e7d830d13efd4c5587c4dcf04342b2ceece8f01d5af2224ac78b0cee",
+      "anchor": "UMPJE-R-0114",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "적법한 추적 요청 후 2영업일이 원칙이다. 위법품 판정 후 24시간 신고와 45일 보고는 다른 의무다.",
+      "source_ids": [
+        "EDD02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0064",
+      "sha256": "6704c964dc01fc63b3d90ce0ac6686b20aa87332f1163f9f30f02451ff20e0ec",
+      "anchor": "UMPJE-R-0115",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "의심품은 격리하고 신속하게 조사한다. 조사 중 교부도 즉각적인 위법 확정도 부적절하다. 약국이 실제 보유·통제 중인 DSCSA 대상 제품임을 명시한다. 해설에 해당 거래 상대방과의 공조 및 조사 완료 전 유통 차단을 포함한다.",
+      "source_ids": [
+        "EDD03",
+        "ESM01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0065",
+      "sha256": "5c332343b6fa0e565babdeac68a9717e7d3f79ca7ed5af07481c4fbd6de9b0d4",
+      "anchor": "UMPJE-R-0117",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "위법품 판정 후 24시간 내 통지한다. 별도 요청을 기다리거나 기록 보존기간을 적용하지 않는다. 보유·통제 제품과 그 제품을 받았다고 볼 이유가 있는 직접 거래 상대방이라는 두 조건을 발문 또는 해설에 명시한다. 소규모 면제도 이 통지까지 없애지 않는다.",
+      "source_ids": [
+        "EDD04",
+        "ESM01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0066",
+      "sha256": "9b5cebef4a6cba1ac4e49448d94f4dd47a6b9b95bda932a0346e947dafd78bbb",
+      "anchor": "UMPJE-R-0118",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "점포별 분리와 전체 직원 100명 기준은 모두 틀리므로 A다. FDA 2026-08-06 공문은 소유 법인의 상근 면허 약사와 자격 있는 약국 기술자를 합산한다. A에서 pharmacy technicians로 범위를 분명히 하고 해설에 2026-11-27 기준일과 2027-11-27 종료일을 추가한다.",
+      "source_ids": [
+        "ESM01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0067",
+      "sha256": "4d5b3a249d982575d99a7d7d113dff5ea018e939ee2e895e025d5d0729f5cb8e",
+      "anchor": "UMPJE-R-0120",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "중대한 위해 또는 사망의 합리적 개연성은 Class I이다. II와 III는 위험도가 더 낮다. Class II는 일시적·회복 가능한 위해나 중대한 결과의 희박한 가능성이고 III는 위해 가능성이 낮다.",
+      "source_ids": [
+        "EY01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0068",
+      "sha256": "caeb77b177396bfa51aaf19a19a2f7188f688d5b6068f86fa75864ae3331ce44",
+      "anchor": "UMPJE-R-0121",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "출고 전 제조사 직접 통제 상태의 회수는 stock recovery다. 결함만으로 Class I을 정할 수 없고 유통 후 철수도 아니다.",
+      "source_ids": [
+        "EY02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0069",
+      "sha256": "d7b157f337aab78bdc2569ff8311f1ebd7ea708641f32f54bdb684fa93434f69",
+      "anchor": "UMPJE-R-0123",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "판매 가능한 반품은 TI와 TS를 연계한다. 처방만으로도 NDC만으로도 거래정보를 충족하지 못한다. 문항에서 면제 대상은 명시적으로 제외했다.",
+      "source_ids": [
+        "EDD05",
+        "ESM01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0070",
+      "sha256": "e651293f3d10a9517d00de0f907255d3a653d64ac50c2642eb2cabd118cc49b6",
+      "anchor": "UMPJE-R-0125",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "가정사용 재조제 시 다시 제공한다. 용량 변경이나 최초 처방에 한정되지 않는다.",
+      "source_ids": [
+        "EG01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0071",
+      "sha256": "bad9c64c5446a9f547e40c7d842fb68424607e60846c7f0564df68d63516b632",
+      "anchor": "UMPJE-R-0127",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "환자가 정보를 요청하면 제공한다. 보류 지시에 계속 따르거나 새 허가를 기다릴 필요가 없다.",
+      "source_ids": [
+        "EG02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0072",
+      "sha256": "7c6ded34ba38da4512a319251a98f251e655e7dbffbed77dcd74391b2b6ed58b",
+      "anchor": "UMPJE-R-0130",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "두 약물군 모두 최초 투여 전 및 계속 투여 중 매 30일 제공 방식이 있다. 어느 한 약물군으로만 한정하지 않는다. 같은 방식은 장기요양시설에도 인정되며 이 문제는 급성기 병원을 묻는다.",
+      "source_ids": [
+        "EJ01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0073",
+      "sha256": "c39eba0239c676d8c3ef1a5226e88e42b2697ba18efedf036ccca35ef1be5f3f",
+      "anchor": "UMPJE-R-0133",
+      "answer": "A",
+      "decision": "REVISE",
+      "reason": "약국 특별 인증은 가능한 ETASU다. 일률적인 임신검사나 유효 처방 후 모니터링 자동 종료는 아니다. 오답의 일률적 검사와 자동 종료가 너무 극단적이다. 특정 REMS의 인증, 검사 증빙, 모니터링 중 어느 조건이 충족되지 않았는지 묻는 사례로 바꾼다.",
+      "source_ids": [
+        "ERE01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0074",
+      "sha256": "754888d81f52f2a584f1d945f18c32094d7629638f28795f24a7e7b3b669a589",
+      "anchor": "UMPJE-R-0135",
+      "answer": "C",
+      "decision": "REVISE",
+      "reason": "폐지된 등록과 프로그램 보고 절차만 제거한다. 기존 절차 유지와 ANC 위험 관리 전면 중단 모두 잘못이다. 정답만 균형 잡힌 두 절로 쓰였다. 세 보기에서 프로그램 등록·보고와 임상 모니터링 여부를 같은 형식으로 묻고 2025-06-13 폐지일을 유지한다.",
+      "source_ids": [
+        "ECL01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0075",
+      "sha256": "2d058010a43efbb49dac7d40e548ed1ba6b5c8fff53482ab7591e12bb2826078",
+      "anchor": "UMPJE-R-0128",
+      "answer": "B",
+      "decision": "REVISE",
+      "reason": "외래 의료인 투여용 최초 교부에는 안내서 제공이 FDA 정책에 맞는다. 의료인 투여만으로 생략하거나 이상반응까지 기다리지 않는다. 근거가 FDA의 비구속적 배포 지침인데 scope는 FEDERAL_ONLY이고 해설은 의무로 단정한다. AGENCY_GUIDANCE_ONLY로 정렬하고 지침상 집행 방침으로 표현한다.",
+      "source_ids": [
+        "EMG01",
+        "EG03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0076",
+      "sha256": "6520a15882551f98825497fbed4c0a18e7b9e0cc43613138ce49e370d81af645",
+      "anchor": "UMPJE-R-0136",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "503B 면제에도 CGMP는 남는다. 적격 제품은 개별 사전 승인과 §582 의무의 면제 대상이다.",
+      "source_ids": [
+        "ECB01",
+        "EAD02",
+        "EOF01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0077",
+      "sha256": "254101fc334c99e9f7e0063df035ebed60e5fdf2b8d10994ff7bc1d9a8ac06bb",
+      "anchor": "UMPJE-R-0137",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "제한된 선조제가 가능해도 불특정 환자용 공급은 개별 처방 요건에 어긋난다. 조제 개시 시점과 기존 관계 자체는 장애가 아니다. 기존 관계 및 유효한 처방 이력은 미리 준비하는 근거로만 작용한다.",
+      "source_ids": [
+        "ECA01",
+        "ECG01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0078",
+      "sha256": "2945a141b6e4e320bf0a6e2cc6d500c9def619490b2a105322f9eaaf1b667c2c",
+      "anchor": "UMPJE-R-0139",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "무균 조제를 해야 하며 비무균도 함께 할 수 있다. 비무균 전용으로는 부족하며 모든 배치에 개별 처방을 요구하지 않는다.",
+      "source_ids": [
+        "ECB02",
+        "EOF02",
+        "EFA01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0079",
+      "sha256": "765a4c9327b01f006cfa9b87afb0c6dab718f3d8af968a127a074c7b7b3b5caf",
+      "anchor": "UMPJE-R-0142",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "조제·유통·교부 시 모두 목록에 있어야 한다. 구매와 시험 완료 또는 조제 시점만으로는 부족하다. 별도 집행 재량을 묻지 않는다는 점에서 세 시점이 모두 결정적이다.",
+      "source_ids": [
+        "ECB03"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0080",
+      "sha256": "15a8a8d86190342c9022d4f3ce5872b404b6cdcab95698112f25aba9cc7dcc0e",
+      "anchor": "UMPJE-R-0143",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "개별 환자에 대한 유의한 차이는 해당 처방자가 판단한다. 약사의 독자 선택이나 환자의 가격 선호는 대체 근거가 아니다.",
+      "source_ids": [
+        "ECA02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0081",
+      "sha256": "af7af9a5dc93e6b1b1a6431be05f6bc61aefb114ccc820087dc5459e257223e2",
+      "anchor": "UMPJE-R-0146",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "의료현장 환자 투여는 허용되는 행위다. 중개 재판매나 타 업체의 통상 재판매를 위한 이전은 해당하지 않는다.",
+      "source_ids": [
+        "ECB04"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0082",
+      "sha256": "552d343c4e91e42e96830e794c4a99adfd7e32c830c0fa0abca2ec71f10473cd",
+      "anchor": "UMPJE-R-0148",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "최초 등록 이후 6월과 12월에 직전 6개월 자료를 보고한다. 1월·7월이나 3월·9월이 아니다.",
+      "source_ids": [
+        "ECB05"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0083",
+      "sha256": "b0dbab3b647db1953f98b03b6b9b6d5bf64ad3f356beabe3f8aea6bb8aedcbc7",
+      "anchor": "UMPJE-R-0149",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "중대하고 예상 밖인 자발 보고는 최초 접수 후 15역일 이내다. 영업일로 연장하거나 인과관계 확정까지 미루지 않는다. §353b(b)(5)의 연결 규정과 FDA 위탁시설 지침을 대조했다. 가능한 한 신속히 보고하고 기한은 최후 한도다.",
+      "source_ids": [
+        "ECB06",
+        "EJ02",
+        "EADR01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0084",
+      "sha256": "6fe8521c2dbc25ae52ff5b60b665aa745774fbc9fbaadbd0b102a98985769488",
+      "anchor": "UMPJE-R-0152",
+      "answer": "B",
+      "decision": "HOLD",
+      "reason": "표시대로 하는 재구성은 조제 정의 밖으로 보인다. 혼합 자체로 결정되지 않고 상업 생산만으로 CSP가 되지 않는다. USP 공개 §1과 2023 FAQ 10은 B를 지지한다. 정식 검증 담당자가 현행 승인본으로 단순 재구성의 범위 및 조제 키트 예외를 대조해야 한다. 발문에는 승인된 표시와 일반 제조품임을 명시한다.",
+      "source_ids": [
+        "EU501",
+        "EUQ01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0085",
+      "sha256": "ba4a75e19e5d57a8e928f941c6bce3722815dea781475ad7003413eb1a1893bb",
+      "anchor": "UMPJE-R-0153",
+      "answer": "B",
+      "decision": "HOLD",
+      "reason": "무균 조제 품질은 <797>에 해당한다. <795>는 비무균, <800>은 유해약물 취급을 다룬다. 공개 §1에서 장 구분은 확인했다. 정식 검증 담당자의 현행 승인본과 적용 판본 확인이 남아 있다. 주법상 강제성까지 추론하지 않는다.",
+      "source_ids": [
+        "EU701",
+        "EU501",
+        "EU801"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0086",
+      "sha256": "bb3ca40505f748d8dbade76c4855545160e9417c6dd00496c8cc08c45459c926",
+      "anchor": "UMPJE-R-0154",
+      "answer": "C",
+      "decision": "HOLD",
+      "reason": "유해약물 보관과 교부는 <800> 범위다. 비무균 또는 무균 조제 기준만으로 한정되지 않는다. 공개 §1에 보관과 교부가 명시돼 있다. 정식 검증 담당자의 현행 승인본 및 적용 판본 대조가 남아 있다. 별도 주 채택 여부는 묻지 않는다.",
+      "source_ids": [
+        "EU801",
+        "EU501",
+        "EU701"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0087",
+      "sha256": "a0db4814b72ccc498fd2e51a17ad1648381a8c3d4a0d9cbd74efa66d811bce8e",
+      "anchor": "UMPJE-R-0155",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "NIOSH 2024 목록과 후속 변경을 확인한다. DEA 등급과 Orange Book은 작업장 유해약물 목록이 아니다. NIOSH의 2024 발표와 2026-03-03 변경 안내를 함께 확인했다.",
+      "source_ids": [
+        "ENY01",
+        "ENI201",
+        "EOB01",
+        "ESC01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0088",
+      "sha256": "2e3c2d7cd690659021ea25e125a3d4e82964d80696b32654c38e9c16790bcd62",
+      "anchor": "UMPJE-R-0157",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "근무 중 즉시 접근 가능해야 한다. 인쇄본 중복이 일률적으로 필요하지 않고 근무 종료 뒤 요청은 늦다.",
+      "source_ids": [
+        "EZ01"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0089",
+      "sha256": "4b2cb5a0b3a40e5806e46ecc678af7805f635200e88ff92c3ae9d2c1a8da7414",
+      "anchor": "UMPJE-R-0158",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "최초 배치와 기존 교육에 없는 화학적 위험 도입 때 교육한다. 매년 고정일이나 사고 뒤에만 하는 것은 부족하다.",
+      "source_ids": [
+        "EZ02"
+      ]
+    },
+    {
+      "id": "UMPJE-Q-0090",
+      "sha256": "d1d14825822594904d9a9b0e17c50b944d750e132fd64ffa69b891f9dd18beb2",
+      "anchor": "UMPJE-R-0160",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "적용 전자거래에서 보건정보를 전송하는 제공자가 해당한다. 수기 처방 수령 또는 가입자의 방문만으로 성립하지 않는다.",
+      "source_ids": [
+        "EH01"
+      ]
+    }
+  ],
+  "formal_release_approval": false
+}
