@@ -38,3 +38,13 @@ python -c "from pathlib import Path;from scripts.check_study_hub import check_um
 python docs/umpje/f18-review/check_f18a.py
 python docs/umpje/f18-review/check_f18a.py --public <main-content-sha>
 ```
+
+## 2026-12-17 공개 확인
+
+[Pages 실행](https://github.com/woojunxnam/oddments/actions/runs/50099518814) 성공. [배포 기록](../audits/2026-12-09-final/f19-publication.json)에는 공개판 b2c53952, 연구판 59397036, 별도 CI의 관찰 시점 상태를 보존했다. [45개 공개 파일의 SHA-256](public.json)이 배포 커밋과 일치했다. 로컬과 공개판의 390px·1280px에서 14개 장의 155문항을 각각 제출하고 해설·오답·확신 부족 복습·본문 왕복·재시도를 확인했다. 저장 차단 및 JavaScript 비활성 상태도 별도로 확인했다.
+
+40개 HTML의 내부 참조 1,935개, 300개 학습 목표의 연결 오류 0개, 기존 정식 초안 중 HOLD 연결 113개를 확인했다. 연구판에만 있던 CH13 추가 예제 5개는 보존하고 집계에서 제외했다. 이 검사는 정식 문제 출시나 교재 전체에 대한 승인과 별개다.
+
+외부 링크는 별도로 점검했다. 미국 하원의 404 경로 4종을 같은 조문의 현행 경로로 교체하고 HTTP 200을 확인했다. 신규 본문 URL 87종 가운데 Ohio의 일시적 요청 제한은 간격을 두고 재검사해 25종 모두 열렸다. eCFR 27종, FDA 2종, NC 2종은 자동 접근 차단 또는 시간 초과가 있어 직접 HTTP 검사를 통과했다고 기록하지 않았다. 조문 검토는 별도의 공식 원문과 검토 기록에 근거했다.
+
+다음 F20A의 기술 기준에는 적용 시점의 승인된 USP 원문이 필요하다. [USP 안내](https://pages.usp.org/rs/711-SXF-172/images/USP22_USP_HQS_Compounding_Compendium_FAQ_V4_4_8_2025_2.pdf)와 [기존 자료 확인 기록](../v2/batches/v4-1-f2-01-usp-reconciliation.md)은 수치 검증을 대체하지 않는다. 원문 접근이 필요한 부분은 분리하고 확인 가능한 규정과 F21·F22 작업을 이어간다.

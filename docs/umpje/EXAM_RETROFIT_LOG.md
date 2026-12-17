@@ -4,7 +4,7 @@
 
 [8개 장의 수업과 독립 검토](f19-review/README.md) · [누적 판정](audits/2026-12-09-final/f19-objective-adjudication.json) · [주별 근거 변경](audits/2026-12-09-final/f19-state-evidence-delta.json)
 
-원래 20개 목표 중 12개 PASS, 8개 HOLD를 기록했다. 누적 189 PASS / 111 HOLD / 0 REVISE다. 새 비채점 사례 51개와 기존 9개를 본문에 연결했다. F18 포함 14개 장 155개 사례다. 정식 초안 272개는 미출시다. 다음 F20A는 비무균·무균 조제 25개 목표다. 현행 USP 원문과 시행일 확인이 필요한 항목은 보류한다. F19 공개 검증 대기.
+원래 20개 목표 중 12개 PASS, 8개 HOLD를 기록했다. 누적 189 PASS / 111 HOLD / 0 REVISE다. 새 비채점 사례 51개와 기존 9개를 본문에 연결했다. F18 포함 14개 장 155개 사례다. 정식 초안 272개는 미출시다. 다음 F20A는 비무균·무균 조제 25개 목표다. 현행 USP 원문과 시행일 확인이 필요한 항목은 보류한다. F19 [공개 배포 검증](https://github.com/woojunxnam/oddments/actions/runs/50099518814) 성공. b2c53952의 공개 파일 45개를 대조하고 14개 장의 155문항을 두 화면 크기에서 확인했다.
 
 ## 2026-12-17 · F18C–F · Study Preview
 
