@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checkpoint_date": "2026-12-17",
   "timezone": "America/New_York",
-  "status": "F22_STUDY_PREVIEW",
+  "status": "F23_STUDY_PREVIEW",
   "repository": "woojunxnam/oddments",
   "baseline_heads": {
     "umpje-v2-scope-reset": {
@@ -15,12 +15,12 @@
     }
   },
   "current_adjudication": {
-    "path": "docs/umpje/audits/2026-12-09-final/f22-objective-adjudication.json",
-    "main_blob": "885dbd4d63eb8b9dc49d035bb0ba97e1611d2dc6",
-    "research_blob": "885dbd4d63eb8b9dc49d035bb0ba97e1611d2dc6",
+    "path": "docs/umpje/audits/2026-12-09-final/f23-objective-adjudication.json",
+    "main_blob": "12142c80dd88dbc2f218d325fd56e10e24f69278",
+    "research_blob": "12142c80dd88dbc2f218d325fd56e10e24f69278",
     "counts": {
-      "HOLD": 82,
-      "PASS": 218,
+      "HOLD": 81,
+      "PASS": 219,
       "REVISE": 0,
       "total": 300
     }
@@ -46,16 +46,16 @@
   },
   "worklist": "docs/umpje/closure-worklist-v2.json",
   "worklist_status": {
-    "SCOPE_INCOMPLETE": 50,
+    "SCOPE_INCOMPLETE": 49,
     "SOURCE_BLOCKED": 32
   },
   "preserve": {
     "original_objectives": 300,
-    "previous_PASS": 211,
+    "previous_PASS": 218,
     "frozen_question_drafts": 272,
     "original_MA_material": true
   },
-  "next_execution": "F17-RESIDUAL",
+  "next_execution": "F18",
   "parallel_dependencies": [
     "F17-RESIDUAL targeted exact-source review",
     "F20A/F20B authorized USP acquisition"
@@ -575,9 +575,9 @@
     },
     {
       "id": "F17-RESIDUAL",
-      "title": "Five finite prior residuals",
-      "action": "Read the saved F17 evidence and F16 distinct review; independently review the exact candidate corrections and seek only missing authoritative evidence. No repeated generic state surveys. Park unanswered Board/statutory interpretation questions until new evidence; no Board outreach claimed.",
-      "gate": "Exact operative authority and distinct reviewer; none of the five has yet been promoted.",
+      "title": "Four F17 residuals after CH29-U02",
+      "action": "남은 4건은 각 next_action에서 지정한 공식 근거를 확보한 뒤 재심한다.",
+      "gate": "CH29-U02 passed. Require exact operative authority and distinct review for each remaining scope.",
       "objectives": [
         {
           "id": "UMPJE-CH02-U07",
@@ -602,12 +602,6 @@
           "title": "Remote processing, telepharmacy, remote supervision and site authorization",
           "scope": "STATE_VARIABLE",
           "worklist_substatus": "SCOPE_INCOMPLETE"
-        },
-        {
-          "id": "UMPJE-CH29-U02",
-          "title": "After-hours, emergency, institutional and authorized access exceptions",
-          "scope": "STATE_VARIABLE",
-          "worklist_substatus": "SCOPE_INCOMPLETE"
         }
       ]
     },
@@ -627,7 +621,7 @@
     }
   ],
   "partition_check": {
-    "unique_ids": 82,
+    "unique_ids": 81,
     "exact_match_to_current_HOLD": true,
     "overlap": 0
   },
@@ -1037,5 +1031,41 @@
     "upgraded": 8,
     "enhanced_cases_total": 315,
     "publication": "DEPLOYED_AND_UMPJE_PUBLIC_BYTES_VERIFIED"
+  },
+  "f23": {
+    "baseline": {
+      "main": "bfefe5aaa673e3588ecdadb9b49fb8d79b394611",
+      "umpje-v2-scope-reset": "6e67489b2ac7d7c324a13ebcc8dfb6e87ef35680"
+    },
+    "reviewed": [
+      "UMPJE-CH02-U07",
+      "UMPJE-CH18-U03",
+      "UMPJE-CH21-U09",
+      "UMPJE-CH27-U04",
+      "UMPJE-CH28-U06",
+      "UMPJE-CH29-U02"
+    ],
+    "new_pass": [
+      "UMPJE-CH29-U02"
+    ],
+    "remaining_holds": [
+      "UMPJE-CH02-U07",
+      "UMPJE-CH18-U03",
+      "UMPJE-CH21-U09",
+      "UMPJE-CH27-U04",
+      "UMPJE-CH28-U06"
+    ],
+    "new_unscored_cases": 43,
+    "upgraded": 6,
+    "enhanced_cases_total": 364,
+    "publication": "PENDING",
+    "question_review": {
+      "path": "docs/umpje/f23-review/question-review.csv",
+      "independent_AI_first_read": 272,
+      "KEEP": 180,
+      "REVISE": 86,
+      "HOLD": 6,
+      "released": 0
+    }
   }
 }
