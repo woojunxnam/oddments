@@ -4,7 +4,7 @@
 
 [검토 기록 및 재현](F18A.md) · [법률 판정 변경분](adjudication-delta.json) · [CH09](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#decisions) · [CH11](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#decisions)
 
-영어 수업 7개, 새 비채점 사례 16개와 기존 8개에 개별 제출·오답·확신 부족 복습을 적용했다. 첫 7개 목표를 독립 검토해 남은 주별 근거를 특정했다. 모두 HOLD를 유지한다. 누적 162 PASS / 138 HOLD, 정식 문제 승인 0건이다. 다음은 F18B의 CH09-U08·09·10 및 CH11-U11이다. 공개 판정은 별도 기록한다.
+영어 수업 7개, 새 비채점 사례 16개와 기존 8개에 개별 제출·오답·확신 부족 복습을 적용했다. 첫 7개 목표를 독립 검토해 남은 주별 근거를 특정했다. 모두 HOLD를 유지한다. 누적 162 PASS / 138 HOLD, 정식 문제 승인 0건이다. 다음은 F18B의 CH09-U08·09·10 및 CH11-U11이다. 2026-12-17 08:51 EST 기준 [공개 자산 45개](f18a-public.json)가 main 3c70c05e와 일치하고 실제 브라우저 검사도 통과했다. [배포 및 UMPJE 단계](https://github.com/woojunxnam/oddments/actions/runs/50067241201)는 성공했고 후속 사이트 전체 검사는 진행 중이었다.
 
 2026-12-17 · 연구 및 설계 검토 · F18 시작점 · Study Preview 유지
 
