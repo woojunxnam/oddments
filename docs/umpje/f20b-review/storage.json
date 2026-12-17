@@ -1,0 +1,934 @@
+{
+  "schema": "F20B_STORAGE_1",
+  "reviewer": "storageaudit",
+  "review_type": "INDEPENDENT_AI",
+  "checked_at": "2026-12-17",
+  "timezone": "America/New_York",
+  "baseline": {
+    "main": "ccf8bd9c7f6b4c85d5838b54c891ea724e10b149",
+    "research": "2ca8fdba5eb28f7617768fb12202f8ed8ddf5f67",
+    "worklist_blob": "bcea09cd9e174d8f335471c5b34933f19bf0f39f",
+    "chapters": {
+      "08": {
+        "path": "site/umpje/chapter-08.html",
+        "main_blob": "6b85f08a801beda44df5858323196612316cac35",
+        "research_blob": "6b85f08a801beda44df5858323196612316cac35",
+        "page_sha256_lf": "ff9811bd32244c6b01c1d4c16ce3432a730c4ffd0ee11362a2f753ea031d1d27"
+      },
+      "15": {
+        "path": "site/umpje/chapter-15.html",
+        "main_blob": "2ea5f1afc47ef9ed687d284fb07b8619416b7dd4",
+        "research_blob": "2ea5f1afc47ef9ed687d284fb07b8619416b7dd4",
+        "page_sha256_lf": "de9ee2fffbc56f7f0956729c2756971536449082e14a65173563c4834185c31c"
+      },
+      "29": {
+        "path": "site/umpje/chapter-29.html",
+        "main_blob": "95d292943f3db2110ef8accf92b0cfdee5b45864",
+        "research_blob": "95d292943f3db2110ef8accf92b0cfdee5b45864",
+        "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7"
+      }
+    }
+  },
+  "method": "F21 잔여 12개 원래 목표 및 기존 보류 사유를 고정하고, 두 브랜치의 원본과 작성자가 수정한 3개 장을 구분했다. 신규 결정 단락과 기존 해당 설명을 공식 법령, 표시사항, 지침과 대조했다. 작성자의 용어·검사·보관 위치·배송 기한·기기 보완 뒤 최종 본문을 재확인했다. 검토자는 교재와 문항을 작성하거나 수정하지 않았다. 원래 목표별 독립 AI 검토이며 전문 인증이나 출시 승인이 아니다.",
+  "case_method": "세 장의 #practice-set 이후 section.recall 29개에서 details 전체를 제외해 먼저 풀고 선택지를 기록한 다음 해설과 근거를 대조했다. 신규 25개와 기존 보안 4개의 독립 응답이 모두 일치했다. 기존 가정형 2개는 지문 조건을 적용했다. 실제 학습자 시험은 하지 않았다.",
+  "participation": "Ohio, Washington, Virginia 및 Rhode Island의 명시된 적용 사례와 예외를 비교했다. 개별 관할의 근거는 다른 주에 적용하거나 참여 관할 전수 검증으로 환산하지 않았다.",
+  "sources": [
+    {
+      "id": "C160.202",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.202",
+      "pinpoint": "45 CFR §160.202 Contrary (1)–(2), More stringent (1)–(6)",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C160.203",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.203",
+      "pinpoint": "45 CFR §160.203 General rule, exceptions (a)–(d)",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C164.508",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.508",
+      "pinpoint": "45 CFR §164.508 (a), (b)(2), (c)(1)(v)",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C164.530",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.530",
+      "pinpoint": "45 CFR §164.530 (c), (j)(1)–(2)",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C1700.14",
+      "url": "https://www.ecfr.gov/current/title-16/section-1700.14",
+      "pinpoint": "16 CFR §1700.14 (a)(10) oral prescription drugs and exceptions",
+      "version": "eCFR current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C1700.15",
+      "url": "https://www.ecfr.gov/current/title-16/section-1700.15",
+      "pinpoint": "16 CFR §1700.15 (c) nonreuse of covered special packaging",
+      "version": "eCFR current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C211.130",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.130",
+      "pinpoint": "21 CFR §211.130 (a)–(e) packaging and labeling operations",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C211.134",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.134",
+      "pinpoint": "21 CFR §211.134 (a)–(c) in-process and completion inspections",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C211.188",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.188",
+      "pinpoint": "21 CFR §211.188 (a), (b)(1)–(13) master reproduction and batch records",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C211.56",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.56",
+      "pinpoint": "21 CFR §211.56 (a)–(d) sanitation including contractors",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C211.67",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.67",
+      "pinpoint": "21 CFR §211.67 (a)–(c) cleaning, maintenance, records",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C7.49",
+      "url": "https://www.ecfr.gov/current/title-21/section-7.49",
+      "pinpoint": "21 CFR §7.49 (a)–(d) recall communication and recipient responsibility",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C1301.75",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.75",
+      "pinpoint": "21 CFR §1301.75 (b) secure storage and pharmacy dispersion",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C1301.76",
+      "url": "https://www.ecfr.gov/current/title-21/section-1301.76",
+      "pinpoint": "21 CFR §1301.76 (a) controlled access and felony restriction",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "C1307.03",
+      "url": "https://www.ecfr.gov/current/title-21/section-1307.03",
+      "pinpoint": "21 CFR §1307.03 Discretionary exceptions",
+      "version": "eCFR 2026-12-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHpriv",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-3-05",
+      "pinpoint": "OAC 4729:5-3-05 (A)(1)–(9), (B)–(D)",
+      "version": "2024-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHrx",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-03",
+      "pinpoint": "OAC 4729:5-5-03 (H)",
+      "version": "2020-12-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHrepack",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-17",
+      "pinpoint": "OAC 4729:5-5-17 (A)–(G), especially (B)(6), (D)–(G)",
+      "version": "2020-12-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHcold",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-9-02.2",
+      "pinpoint": "OAC 4729:5-9-02.2 (D)(1)–(3)",
+      "version": "2022-02-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHout",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-23",
+      "pinpoint": "OAC 4729:5-5-23 (A)(5), (B)(1)–(3)",
+      "version": "2020-12-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHstock",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-3-06",
+      "pinpoint": "OAC 4729:5-3-06 Opening paragraph, (A)–(C)",
+      "version": "2024-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHship",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-26",
+      "pinpoint": "OAC 4729:5-5-26 (A)–(H), including (B)(8) and (E)(5)",
+      "version": "2025-06-30",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHtools",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-02",
+      "pinpoint": "OAC 4729:5-5-02 (B)(2), (7)",
+      "version": "2024-05-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHkit",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-9-03.1",
+      "pinpoint": "OAC 4729:5-9-03.1 (G)(1)–(3), (H)",
+      "version": "2022-02-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "OHshift",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-9-03.2",
+      "pinpoint": "OAC 4729:5-9-03.2 (C), (D)(1)–(3), (E)",
+      "version": "2023-01-23",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA020",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-020",
+      "pinpoint": "WAC 246-945-020(1)",
+      "version": "2020-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA018",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-018",
+      "pinpoint": "WAC 246-945-018(1)–(5)",
+      "version": "2024-06-13",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA410",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-410",
+      "pinpoint": "WAC 246-945-410(1)–(2)",
+      "version": "2026-08-16",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA415",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-415",
+      "pinpoint": "WAC 246-945-415(6)",
+      "version": "2020-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA430",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-430",
+      "pinpoint": "WAC 246-945-430(7)",
+      "version": "2020-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "WA560",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-560",
+      "pinpoint": "WAC 246-945-560(1)(a)–(h)",
+      "version": "2020-07-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA10",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section10/",
+      "pinpoint": "18VAC110-20-10 Unit dose container, package and system",
+      "version": "VAC current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA150",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section150/",
+      "pinpoint": "18VAC110-20-150 D, G–H",
+      "version": "2022-12-21",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA200",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section200/",
+      "pinpoint": "18VAC110-20-200 D",
+      "version": "2026-07-15",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA210",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section210/",
+      "pinpoint": "18VAC110-20-210 1–2",
+      "version": "VAC current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA340",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section340/",
+      "pinpoint": "18VAC110-20-340 A, B(1)–(2)",
+      "version": "2009-09-02",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA355",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section355/",
+      "pinpoint": "18VAC110-20-355 A–C",
+      "version": "VAC current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA535",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section535/",
+      "pinpoint": "18VAC110-20-535 1–4",
+      "version": "2009-09-02",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "VA540",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section540/",
+      "pinpoint": "18VAC110-20-540 A(1)–(5), B",
+      "version": "2026-11-05",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "RI",
+      "url": "https://rules.sos.ri.gov/Regulations/part/216-40-15-1",
+      "pinpoint": "216-RICR-40-15-1 §1.5.19(A)–(C), including non-reclosure and same-patient exception",
+      "version": "RI current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "HHS",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/faq/580/does-hipaa-require-covered-entities-to-keep-medical-records-for-any-period/index.html",
+      "pinpoint": "FAQ 580, medical records vs Privacy Rule documents",
+      "version": "HHS current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "CPSC",
+      "url": "https://www.cpsc.gov/s3fs-public/PoisonPreventionPackagingAGuideforHealthcareProfessionals.pdf",
+      "pinpoint": "PDF p.13, refill FAQ",
+      "version": "CPSC staff guide",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "FDAunits",
+      "url": "https://www.fda.gov/media/75182/download",
+      "pinpoint": "Program 7356.002B, Part II Definitions, PDF p.5",
+      "version": "02-01, inspection terminology only",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "FDA17",
+      "url": "https://www.fda.gov/media/90978/download",
+      "pinpoint": "Conditions 6–9, especially 8(c) and footnotes 24–27",
+      "version": "2017-01",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "FDA20",
+      "url": "https://www.fda.gov/media/70985/download",
+      "pinpoint": "Commercial solid oral unit dose guidance pp.2–3",
+      "version": "2020-07",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "HB",
+      "url": "https://www.fda.gov/media/74274/download",
+      "pinpoint": "RECOMBIVAX HB §16, temporary excursions",
+      "version": "Revised 2018-12",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "FDArelief",
+      "url": "https://www.fda.gov/media/194424/download",
+      "pinpoint": "pp.2–3, footnotes 13–16, §582(d)(4) proportion only and (g)(1)",
+      "version": "2026-08-06, applies 2026-11-27 to 2027-11-27",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "CDC",
+      "url": "https://www.cdc.gov/vaccines/hcp/downloads/storage-handling-toolkit.pdf",
+      "pinpoint": "PDF pp.12–19, 22 and transport section. Temperature monitoring, calibration, excursion response, vaccine deliveries",
+      "version": "2026-07",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "PRADAXA",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+      "pinpoint": "PRADAXA Capsules §16 and Medication Guide, original packaging and bottle after opening",
+      "version": "DailyMed 2025-06-25",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "DSdefs",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee/",
+      "pinpoint": "21 USC §360eee(3), (8), (13), (21)",
+      "version": "USC current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "DSdisp",
+      "url": "https://uscode.house.gov/us/usc/t21/s360eee-1/",
+      "pinpoint": "21 USC §360eee-1(d)(4)(A)–(C), (5)",
+      "version": "USC current",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "DScompare",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title21/html/USCODE-2024-title21-chap9-subchapV-partH-sec360eee-1.htm",
+      "pinpoint": "§360eee-1(d)(4)–(5), comparison",
+      "version": "USC 2024",
+      "date": "2026-12-17"
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "UMPJE-CH08-U10",
+      "objective": "State privacy protections, retention and federal preemption",
+      "prior_reason": "No universal medical-record retention period is inferred. Full state privacy/preemption and retention comparison remains independently unverified.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "preemption-check",
+        "retention-key"
+      ],
+      "source_ids": [
+        "C160.202",
+        "C160.203",
+        "C164.508",
+        "C164.530",
+        "HHS",
+        "OHpriv",
+        "OHrx",
+        "WA020"
+      ],
+      "decision": "PASS",
+      "reason": "동시 준수 가능성, 연방 목적 방해와 §160.203의 예외를 대조했다. 공개 제한의 장관·본인 예외와 Ohio의 열거 외 수령인에 대한 서명·날짜 요건 및 응급 구두 공개 메모를 구분한다. HIPAA 필수 문서는 작성·마지막 효력 중 늦은 때부터 6년, Ohio 해당 기록과 처방은 각각 3년, Washington 별도 기준 없는 증빙은 작성·수령 중 늦은 때부터 최소 2년이다.",
+      "residual": "",
+      "boundary": "Ohio 동의는 HIPAA 승인 요소를 대신하지 않는다. 병력기록 일반의 연방 보존기한으로 확대하지 않는다.",
+      "page_sha256_lf": "ff9811bd32244c6b01c1d4c16ce3432a730c4ffd0ee11362a2f753ea031d1d27",
+      "item_ids": [
+        "UMPJE-RECALL-08-01",
+        "UMPJE-RECALL-08-02",
+        "UMPJE-RECALL-08-03",
+        "UMPJE-RECALL-08-04"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH15-U05",
+      "objective": "Unit-dose, unit-of-use and multiple-drug compliance packaging",
+      "prior_reason": "Federal repackaging scope supported; full unit-of-use/multiple-drug compliance packaging and state exceptions remain held.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "pocket",
+        "UMPJE-R-0185",
+        "v4-packaging-dur-15"
+      ],
+      "source_ids": [
+        "FDAunits",
+        "FDA17",
+        "VA10",
+        "VA340",
+        "RI",
+        "WA018",
+        "C1700.14"
+      ],
+      "decision": "PASS",
+      "reason": "FDA 점검 용어에서 일회 투여 비재사용 용기와 여러 투여 단위 포장을 구별한다. Virginia의 환자 요청 또는 병원·장기요양 조건, 분리 포켓별 약품명과 주 라벨의 고형제 외관을 확인했다. Rhode Island의 원포장 필수·비호환·특수포장·II/III 배제 및 Washington의 별도 기록 예외도 대조했다.",
+      "residual": "",
+      "boundary": "유형 구분과 관할별 표시·배제 요건의 판정이다. Virginia가 별도로 요구하는 현행 USP–NF 전체 기술 적합성이나 임의 혼합을 승인하지 않는다.",
+      "page_sha256_lf": "de9ee2fffbc56f7f0956729c2756971536449082e14a65173563c4834185c31c",
+      "item_ids": [
+        "UMPJE-RECALL-15-01",
+        "UMPJE-RECALL-15-02"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH15-U06",
+      "objective": "Repackaging expiration or BUD and appropriate container selection",
+      "prior_reason": "Correctly limits the commercial 2020 guidance and avoids a universal pharmacy BUD. Complete 2017 policy branches, current USP and state container/dating rules remain unverified.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "date-source",
+        "UMPJE-R-0186",
+        "UMPJE-R-0187"
+      ],
+      "source_ids": [
+        "FDA17",
+        "FDA20",
+        "OHrepack",
+        "VA340",
+        "VA355"
+      ],
+      "decision": "HOLD",
+      "reason": "직접 환자별 비무균 조제 예외, Ohio의 FDA 지침 채택, 최초 개봉·천공 기산점, 표시 사용시간과 원래 만료의 비교, 비무균 분기 및 위탁시설 대안을 대조했다. 상업용 정책의 6개월과 잔여 기간 25% 중 짧은 제한은 조건부다.",
+      "residual": "무균 시설별 조건과 적용 판본의 USP <797>, <659>, <671> 원문을 대조해 용기 성능·사용기한 및 채택 범위를 확정해야 한다.",
+      "boundary": "2017년 지침의 과거 제안문 인용은 현재 기준의 증거로 쓰지 않는다.",
+      "page_sha256_lf": "de9ee2fffbc56f7f0956729c2756971536449082e14a65173563c4834185c31c",
+      "item_ids": [
+        "UMPJE-RECALL-15-03",
+        "UMPJE-RECALL-15-04"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH15-U07",
+      "objective": "Repackaging records, lot traceability, label and quality checks",
+      "prior_reason": "CGMP versus retail-pharmacy records are distinguished. Complete operative Part211 fields and all applicable pharmacy repackaging records/labels were not independently checked.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "source-lot",
+        "UMPJE-R-0188",
+        "v4-packaging-dur-15"
+      ],
+      "source_ids": [
+        "OHrepack",
+        "C211.130",
+        "C211.134",
+        "C211.188",
+        "VA355",
+        "WA018"
+      ],
+      "decision": "PASS",
+      "reason": "Ohio D–G의 내부 라벨, 출고 시 환자용 라벨, 원공급원과 약국 관리번호, 최종 검증과 추가 코드·라벨 연결 약사 식별, 3년과 제조사 만료 후 1년 중 긴 보존기간을 확인했다. 제조기록의 원본 사본과 13개 단계 항목, 작업 중 검사와 종료 시 대표표본 육안검사 기록을 구별한다.",
+      "residual": "",
+      "boundary": "Washington의 별도 기록 허용 항목이나 Virginia의 보존기한을 Ohio에 적용하지 않는다. 제조 CGMP는 적용 대상에 한한다.",
+      "page_sha256_lf": "de9ee2fffbc56f7f0956729c2756971536449082e14a65173563c4834185c31c",
+      "item_ids": [
+        "UMPJE-RECALL-15-05",
+        "UMPJE-RECALL-15-06"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH15-U08",
+      "objective": "Reusable containers, original packaging and storage constraints",
+      "prior_reason": "Federal special-package nonreuse and consumer-container scope corroborated. Reusable planner, same-patient repackaging, compatibility and state storage exceptions remain held.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "moisture",
+        "UMPJE-R-0183",
+        "v4-packaging-dur-15"
+      ],
+      "source_ids": [
+        "C1700.14",
+        "C1700.15",
+        "CPSC",
+        "PRADAXA",
+        "VA535",
+        "VA340",
+        "RI"
+      ],
+      "decision": "HOLD",
+      "reason": "연방 특수포장 재사용 금지와 PRADAXA 캡슐의 원포장·방습·병 개봉 후 4개월, Virginia의 주 공급약국 내 동일 거주자 재포장과 잔량 분리는 확인했다.",
+      "residual": "일반 재사용 일정별 약통을 약국이 다시 충전할 수 있는 조건과 세척·혼입 방지 및 약물별 적합성 기준을 해당 관할 원문과 교재에서 추가 확인해야 한다.",
+      "boundary": "동일 환자 약의 재포장, 특수포장 재사용과 일반 약통의 반복 사용은 다른 판단이다.",
+      "page_sha256_lf": "de9ee2fffbc56f7f0956729c2756971536449082e14a65173563c4834185c31c",
+      "item_ids": [
+        "UMPJE-RECALL-15-07",
+        "UMPJE-RECALL-15-08"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U05",
+      "objective": "Temperature categories and product-specific storage conditions",
+      "prior_reason": "CDC vaccine 2–8°C refrigerator and −50 to −15°C freezer guidance confirmed. Authorized current full USP <659>, general excursion definitions and adoption were unavailable.",
+      "scope": "PROFESSIONAL_STANDARD",
+      "anchors": [
+        "label-range",
+        "UMPJE-R-0266"
+      ],
+      "source_ids": [
+        "PRADAXA",
+        "CDC",
+        "HB",
+        "VA150",
+        "OHtools"
+      ],
+      "decision": "HOLD",
+      "reason": "캡슐의 통상 온도와 허용 이탈을 구별하고 백신 장비별 지침 및 개별 제품 조건을 확인했다.",
+      "residual": "현행 적용 USP <659> 전문으로 온도 범주 및 일반 이탈 정의와 관할별 채택 판본을 확인해야 한다.",
+      "boundary": "CDC 백신 권장범위나 특정 제품의 허용 이탈을 모든 약의 범주 정의로 확장하지 않는다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-01"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U06",
+      "objective": "Cold chain monitoring, excursions and quarantine",
+      "prior_reason": "CDC excursion workflow verified as guidance. Product-specific viability and state cold-chain/record obligations are incomplete; broad all-drug or binding-law extrapolation is not supported.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "alarm",
+        "temperature-log",
+        "UMPJE-R-0266",
+        "UMPJE-R-0268"
+      ],
+      "source_ids": [
+        "CDC",
+        "HB",
+        "OHcold",
+        "OHout",
+        "VA150"
+      ],
+      "decision": "PASS",
+      "reason": "이탈 시 즉시 보고, 적정온도 내 표시·격리, 시간·온도·제품 및 과거 이력 기록, 지침 조회와 최종 처분 기록을 확인했다. RECOMBIVAX HB의 동결 금지와 0–25°C 72시간 자료의 한계를 Ohio 이상 대응절차와 구분했다.",
+      "residual": "",
+      "boundary": "표시 온도 회복만으로 출고·폐기를 결정하지 않는다. 특정 로트의 실제 사용 가능성 판정은 개별 자료가 필요하다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-02",
+        "UMPJE-RECALL-29-03",
+        "UMPJE-RECALL-29-04",
+        "UMPJE-RECALL-29-05"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U07",
+      "objective": "Refrigerator/freezer logs, calibration and appropriate storage equipment",
+      "prior_reason": "CDC timing and three-year advice verified. General pharmacy equipment, calibration and state log requirements remain incomplete and must not be replaced by vaccine guidance.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "temperature-log",
+        "UMPJE-R-0266",
+        "UMPJE-R-0268"
+      ],
+      "source_ids": [
+        "CDC",
+        "OHcold",
+        "OHout",
+        "VA150"
+      ],
+      "decision": "PASS",
+      "reason": "냉장 약품을 취급하는 Virginia 약국의 모니터링 온도계·일일 기록·2년 보존과 Ohio 기관 및 외래 약국의 일일 관찰 기록 또는 감지·알림 시스템을 확인했다. CDC의 30분 이하 기록 간격, 2–3년 또는 제조사 지시 교정, 업무일 점검과 3년 로그는 백신 지침이다.",
+      "residual": "",
+      "boundary": "프로그램별 추가 조건을 확인한다. Virginia에서 Ohio의 알림 대안만으로 일일 기록이 대체되지 않는다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-04",
+        "UMPJE-RECALL-29-05"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U08",
+      "objective": "Expired, damaged, recalled and segregated stock management",
+      "prior_reason": "DSCSA primary requirements and complete state quarantine/disposition rules were not independently checked; ordinary expiration is correctly not automatically called illegitimacy.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "hold-stock",
+        "UMPJE-R-0269",
+        "premises"
+      ],
+      "source_ids": [
+        "VA200",
+        "VA210",
+        "OHstock",
+        "WA560",
+        "C7.49",
+        "DSdefs",
+        "DSdisp",
+        "DScompare",
+        "FDArelief"
+      ],
+      "decision": "PASS",
+      "reason": "Virginia의 만료 처방약 조제부 내 지정구역과 Ohio의 안전 분리·처분 경로를 확인했다. 손상과 리콜 범위 확인을 DSCSA 의심품 격리·조사와 구별한다. 불법 판정 시 24시간 내 통지, 수령 통지 후 조사, 종료 절차와 각 기록 최소 6년이 별개다. 2026-11-27 기준 소유 법인의 해당 정규직 합계 25명 이하 대상 식별자 비율 면제도 확인했다.",
+      "residual": "",
+      "boundary": "해당 한시적 면제는 2027-11-27까지다. 일반 만료만으로 불법 판정이 성립하지 않는다. 적용 대상 조제자에 한한다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-06",
+        "UMPJE-RECALL-29-07",
+        "UMPJE-RECALL-29-08",
+        "UMPJE-RECALL-29-11"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U09",
+      "objective": "Receipt, transportation, delivery and protection from contamination",
+      "prior_reason": "CDC vaccine receipt/transport controls supported. WA §415 direct retrieval failed and all-state delivery/product-specific obligations remain incomplete.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "delivery",
+        "UMPJE-R-0270",
+        "alarm"
+      ],
+      "source_ids": [
+        "OHship",
+        "WA415",
+        "CDC",
+        "HB"
+      ],
+      "decision": "PASS",
+      "reason": "수령 시 상태와 온도 확인 및 분리, Ohio의 사전 동의·환불 경로, 온도 보호 종점, 규제약 배송 증명, 지연 통지 2영업일·대체 공급, 반품 제한, 배송 시도자 정보·3년 기록과 계약 예외를 대조했다. Washington의 폐점 후 보안구역 요건은 원문 §415(6)에서 직접 확인했다.",
+      "residual": "",
+      "boundary": "Ohio의 59–86°F 기준은 배송 조항의 정의다. Washington의 허가 약국 내 별도 보안 구역 접근이 일반 약품 저장실 출입을 허용하지 않는다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-02",
+        "UMPJE-RECALL-29-03",
+        "UMPJE-RECALL-29-09",
+        "UMPJE-RECALL-29-10"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U10",
+      "objective": "Sanitation, pest control, premises and equipment maintenance",
+      "prior_reason": "WA §410 bounded rule verified. Detailed pest control, maintenance, compounding standards and other state requirements remain incomplete.",
+      "scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "anchors": [
+        "premises",
+        "UMPJE-R-0271"
+      ],
+      "source_ids": [
+        "WA410",
+        "WA560",
+        "OHtools",
+        "C211.56",
+        "C211.67"
+      ],
+      "decision": "PASS",
+      "reason": "Washington의 일반 시설 청결과 도매시설의 해충·격리 조건, Ohio 외래 약국의 장비 수리와 위생 상태, 제조시설의 폐기물·해충 관리와 계약자 적용, 장비 세척·점검·기록을 각각 확인했다.",
+      "residual": "",
+      "boundary": "일반 시설과 장비의 관리에 관한 판정이다. 별도 무균 조제시설 기술 표준의 적합성이나 채택을 승인하지 않는다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-11"
+      ],
+      "formal_release_approval": false
+    },
+    {
+      "objective_id": "UMPJE-CH29-U11",
+      "objective": "Emergency kits, institutional access and inventory safeguards",
+      "prior_reason": "Only KS/OH/VA have bounded author-conditionals, MD held and ten others pending. No universal 96-hour, monthly or six-month kit rule can be approved.",
+      "scope": "STATE_VARIABLE",
+      "anchors": [
+        "kit-clocks",
+        "UMPJE-R-0265"
+      ],
+      "source_ids": [
+        "VA540",
+        "OHkit",
+        "OHshift"
+      ],
+      "decision": "PASS",
+      "reason": "Virginia 장기요양의 생존 위협 요건, 허용 제형 예외와 접근자, 봉인·개봉 기록, 72시간 내 반납과 필요한 서명 처방의 별개 시한을 확인했다. Ohio 기관 규제약 키트의 투약 전 유효한 외래처방 수령, 다회분 환자명, 조제기록, 교대 대조와 변조 확인 키트 예외는 별도다.",
+      "residual": "",
+      "boundary": "국가 공통 시한이나 전 관할 통과를 주장하지 않는다. 자동화 장비의 접근 조건과 다른 주의 조사 상태는 별개다.",
+      "page_sha256_lf": "817ce433b1e9e2e09701076849d3fbcecd1bbea6e9b8c39a5e75b6301dcd97f7",
+      "item_ids": [
+        "UMPJE-RECALL-29-12",
+        "UMPJE-RECALL-29-13"
+      ],
+      "formal_release_approval": false
+    }
+  ],
+  "reviewed_items": [
+    {
+      "id": "UMPJE-RECALL-08-01",
+      "independent_answer": "C",
+      "reason": "두 규정을 동시에 준수할 수 있는 경우 주의 동의 요건도 따른다.",
+      "anchor": "preemption-check"
+    },
+    {
+      "id": "UMPJE-RECALL-08-02",
+      "independent_answer": "C",
+      "reason": "응급 구두 공개 메모에 공개한 사람과 받은 사람의 이름이 필요하다.",
+      "anchor": "preemption-check"
+    },
+    {
+      "id": "UMPJE-RECALL-08-03",
+      "independent_answer": "A",
+      "reason": "작성보다 늦은 마지막 효력 시점인 2026년이 기산점이다.",
+      "anchor": "retention-key"
+    },
+    {
+      "id": "UMPJE-RECALL-08-04",
+      "independent_answer": "A",
+      "reason": "별도 기준이 없고 6월 수령이 4월 작성보다 늦다.",
+      "anchor": "retention-key"
+    },
+    {
+      "id": "UMPJE-RECALL-15-01",
+      "independent_answer": "C",
+      "reason": "분리한 각 포켓에서 그 안의 각 약을 식별할 수 있어야 한다.",
+      "anchor": "pocket"
+    },
+    {
+      "id": "UMPJE-RECALL-15-02",
+      "independent_answer": "C",
+      "reason": "주 라벨에 각 고형제의 외관 설명을 더해야 한다.",
+      "anchor": "pocket"
+    },
+    {
+      "id": "UMPJE-RECALL-15-03",
+      "independent_answer": "B",
+      "reason": "표시된 사용 중 기간 10일보다 6일 뒤 만료가 먼저다.",
+      "anchor": "date-source"
+    },
+    {
+      "id": "UMPJE-RECALL-15-04",
+      "independent_answer": "A",
+      "reason": "원래 용기를 연 월요일부터 계산한다.",
+      "anchor": "date-source"
+    },
+    {
+      "id": "UMPJE-RECALL-15-05",
+      "independent_answer": "C",
+      "reason": "제조사 만료 후 1년이면 제시된 조건에서 총 5년이므로 3년보다 길다.",
+      "anchor": "source-lot"
+    },
+    {
+      "id": "UMPJE-RECALL-15-06",
+      "independent_answer": "A",
+      "reason": "공급원 관리번호와 약국 관리번호를 연결하면 원래 로트를 추적할 수 있다.",
+      "anchor": "source-lot"
+    },
+    {
+      "id": "UMPJE-RECALL-15-07",
+      "independent_answer": "C",
+      "reason": "PRADAXA 캡슐의 방습 조건은 짧은 사용기간이나 잠금장치로 대체할 수 없다.",
+      "anchor": "moisture"
+    },
+    {
+      "id": "UMPJE-RECALL-15-08",
+      "independent_answer": "B",
+      "reason": "보관한 잔량은 원래 라벨 용기 그대로 해당 거주자 전용으로 분리한다.",
+      "anchor": "moisture"
+    },
+    {
+      "id": "UMPJE-RECALL-29-01",
+      "independent_answer": "A",
+      "reason": "15–30°C는 일시적 이탈 허용치이고 통상 20–25°C다.",
+      "anchor": "label-range"
+    },
+    {
+      "id": "UMPJE-RECALL-29-02",
+      "independent_answer": "C",
+      "reason": "현재 온도가 회복돼도 이전 노출을 평가할 때까지 적정 온도에서 표시하고 분리한다.",
+      "anchor": "alarm"
+    },
+    {
+      "id": "UMPJE-RECALL-29-03",
+      "independent_answer": "A",
+      "reason": "RECOMBIVAX HB의 자료는 일시적 이탈 평가용이다.",
+      "anchor": "alarm"
+    },
+    {
+      "id": "UMPJE-RECALL-29-04",
+      "independent_answer": "B",
+      "reason": "일일 관찰 기록과 이상 감지·직원 알림 중 하나가 필요하다.",
+      "anchor": "temperature-log"
+    },
+    {
+      "id": "UMPJE-RECALL-29-05",
+      "independent_answer": "C",
+      "reason": "냉장 대상 약을 취급하면 매일 기록하고 2년간 보존한다.",
+      "anchor": "temperature-log"
+    },
+    {
+      "id": "UMPJE-RECALL-29-06",
+      "independent_answer": "C",
+      "reason": "만료 자체로 분리 및 판매 금지 대상이며 DSCSA상 불법 판정에는 별도 근거가 필요하다.",
+      "anchor": "hold-stock"
+    },
+    {
+      "id": "UMPJE-RECALL-29-07",
+      "independent_answer": "A",
+      "reason": "표본 비율 검증의 한시적 면제에도 격리와 신속한 조사는 계속된다.",
+      "anchor": "hold-stock"
+    },
+    {
+      "id": "UMPJE-RECALL-29-08",
+      "independent_answer": "B",
+      "reason": "화요일 정오 판정부터 24시간 내 장관과 해당 직거래 상대에게 통지한다.",
+      "anchor": "hold-stock"
+    },
+    {
+      "id": "UMPJE-RECALL-29-09",
+      "independent_answer": "C",
+      "reason": "제조사 권고 온도를 지키기 위한 조치는 배송 완료까지 지속된다.",
+      "anchor": "delivery"
+    },
+    {
+      "id": "UMPJE-RECALL-29-10",
+      "independent_answer": "C",
+      "reason": "허가 약국 안의 약품 보관 구역 밖에 별도 보안·감시 구역이 필요하다.",
+      "anchor": "delivery"
+    },
+    {
+      "id": "UMPJE-RECALL-29-11",
+      "independent_answer": "C",
+      "reason": "도매시설에는 위조 의심품도 격리할 구역이 필요하다.",
+      "anchor": "premises"
+    },
+    {
+      "id": "UMPJE-RECALL-29-12",
+      "independent_answer": "A",
+      "reason": "처방에 서명해도 키트 개봉 후 안전 보관과 72시간 내 반납 의무가 남는다.",
+      "anchor": "kit-clocks"
+    },
+    {
+      "id": "UMPJE-RECALL-29-13",
+      "independent_answer": "A",
+      "reason": "Ohio의 공급 약국은 투약 전에 유효한 외래처방을 받아야 한다.",
+      "anchor": "kit-clocks"
+    },
+    {
+      "id": "V2-SECURITY-RECALL-01",
+      "independent_answer": "A",
+      "reason": "일반 약국은 도난·전용을 방해하도록 비규제 재고에 분산할 수 있다.",
+      "anchor": "v2-security-29"
+    },
+    {
+      "id": "V2-SECURITY-RECALL-02",
+      "independent_answer": "B",
+      "reason": "가정한 주의 분산 금지와 연방 기준을 모두 충족하는 잠금 보관을 택한다.",
+      "anchor": "v2-security-29"
+    },
+    {
+      "id": "V2-SECURITY-RECALL-03",
+      "independent_answer": "C",
+      "reason": "가정된 시스템 장애 시 복구 또는 현장 약사 감독까지 일반인의 이용을 중단한다.",
+      "anchor": "v2-overview-29"
+    },
+    {
+      "id": "V2-SECURITY-RECALL-04",
+      "independent_answer": "A",
+      "reason": "DEA의 재량 예외 신청만으로 규제약물 접근 금지가 해제되지 않는다.",
+      "anchor": "v2-essentials-29"
+    }
+  ],
+  "counts": {
+    "PASS": 9,
+    "HOLD": 3,
+    "REVISE": 0,
+    "reviewed_items": 29
+  },
+  "formal_release_approval": false,
+  "state_cells_changed": false
+}

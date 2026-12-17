@@ -18,6 +18,8 @@ SETS = {"09": (22, 9), "11": (12, 2), "12": (19, 3), "14": (12, 3), "16": (15, 5
 SETS.update({"03": (2, 1), "10": (7, 2), "13": (10, 3), "19": (15, 7),
              "21": (5, 1), "22": (9, 3), "23": (4, 1), "24": (8, 2)})
 SETS.update({"04": (8, 3), "05": (11, 10), "06": (12, 9), "28": (20, 8)})
+SETS.update({"02": (8, 2), "07": (13, 10), "14": (14, 4), "24": (11, 3),
+             "08": (4, 2), "15": (8, 4), "29": (17, 7)})
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"
@@ -190,14 +192,14 @@ def run(base):
             page.locator('nav.study-route a[href="#practice-set"]').first.click()
             assert page.url.endswith(f"chapter-{chapter}.html#practice-set")
             assert page.locator(".case-submit").first.is_visible()
-            nxt = f"chapter-{int(chapter)+1:02}.html"
+            nxt = "appendix-a01.html" if chapter=="29" else f"chapter-{int(chapter)+1:02}.html"
             page.locator(f'a[href="{nxt}"]').last.click()
             page.wait_for_url(base + nxt, wait_until="domcontentloaded")
             page.locator("h1").wait_for(state="visible")
             assert page.url == base + nxt and page.locator("h1").inner_text().strip()
             print(f"CH{chapter} next page loaded: {page.url}")
             page.close()
-        for chapter in ("01", "02", *SETS):
+        for chapter in ("01", *SETS):
             page = browser.new_page()
             page.goto(base + f"chapter-{chapter}.html")
             doc = BeautifulSoup(page.content(), "html.parser")
