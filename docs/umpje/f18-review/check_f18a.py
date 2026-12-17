@@ -65,7 +65,7 @@ def check(browser, base, chapter, size, count):
     page.reload()
     cards = page.locator(".case-ready")
     assert cards.count() == count
-    assert page.locator(".decision-lesson").count() == (6 if chapter == "09" else 1)
+    assert page.locator(".decision-lesson").count() == (9 if chapter == "09" else 2)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.locator(".case-submit:disabled").count() == count
     assert page.locator(".case-ready details:visible").count() == 0
@@ -183,7 +183,7 @@ def run(base):
             button.click()
             assert button.get_attribute("aria-pressed") == "true"
             page.close()
-        for chapter, count in (("09", 16), ("11", 8)):
+        for chapter, count in (("09", 22), ("11", 12)):
             fallback(browser, base, chapter, count)
             for size in (390, 1280):
                 check(browser, base, chapter, size, count)

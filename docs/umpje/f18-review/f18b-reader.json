@@ -1,0 +1,434 @@
+{
+  "auditor_instance": "u18_reader-f18b-98c726b5-5f4f-46fb-b31e-a4c7e3ace6a9",
+  "checked": "2026-12-17",
+  "base_commit": "3c70c05e50063a41935e5ead6a7e38a7e74c2b77",
+  "scope": "UNSCORED_STUDY_PREVIEW_ONLY",
+  "method": "본문 저자와 별도인 AI 세션에서 BeautifulSoup으로 details를 제거한 뒤 신규 수업을 읽고 신규 문항의 질문과 직계 ol 보기만으로 선택을 기록했다. 이후 해설 및 공식 근거를 확인했다. 3c70c05e의 기존 문항과 비교했다. 중복을 지적한 후 11-06 및 11-07의 판단 대상이 교체됐고 11-08의 문맥이 보강됐다. 수정된 세 문항은 다시 해설을 가리고 풀었다. 초기 판본의 정답과 해당 법령은 이미 확인한 상태였다.",
+  "limits": "F18B 지정 변경분만 확인했다. 학습자 시험, 전 장 감사나 정식 문항 승인이 아니다. eCFR 표시 기준일은 2026-12-15이며 열람일과 구분했다. 주별 적용 범위와 전자처방 수정 권한 전반은 미해결이다.",
+  "hash_method": "SHA-256: Path.read_text(encoding=\"utf-8\").encode(\"utf-8\"), LF",
+  "pages": {
+    "09": {
+      "sha256": "5784e2fc6b9fb4f4f1f4af6a2822174617623b307dacd9c127a6fbbe733fb2c5",
+      "blind_sha256": "49aeb08ae4b70de8e1ce814519b7f76afe29400090296160109786f96209a6f0",
+      "blind_choices": "CABCAB",
+      "lessons": [
+        {
+          "anchor": "field-authority",
+          "verdict": "KEEP",
+          "reason": "Ohio 외래에서 CII는 환자명·서명·약 변경이 금지되고, 별도 적법한 대체조제 이외의 허용된 수정에는 처방자와의 상담 및 합의가 필요하다. CIII–V에서는 같은 환자의 이름을 처방자 또는 그 대리인과 상담·합의해 바로잡을 수 있다. 상담과 관련 변경을 기록하고 환자 또는 돌봄 제공자에게 알린다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-16(A)–(D),(G)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16"
+            },
+            {
+              "pinpoint": "DEA-DC-063, EO-DEA257 (2022-10-18)",
+              "url": "https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-063%29%28EO-DEA257%29_Changes_to_a_Prescription_Guidance_-_Final.pdf"
+            }
+          ]
+        },
+        {
+          "anchor": "adaptation",
+          "verdict": "KEEP",
+          "reason": "Washington의 비통제약 예시에서 환자 동의와 처방자의 금지 여부 외에도 각 사유를 확인한다. 시판 불가와 한 약국의 품절을 구분한다. 재조제 통합은 최초 90일분 미만, 같은 양의 정기 재조제, 최초 30일분 사용 또는 동일 약 이전 90일분 계속 복용, 처방자의 제한과 전문적 판단을 확인한다. 남은 승인 총량과 회당 90일분 중 작은 양까지 허용한다. 증량 통지·기록과 보험 적용도 구분했다.",
+          "sources": [
+            {
+              "pinpoint": "WAC 246-945-335(1)–(4)",
+              "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335"
+            },
+            {
+              "pinpoint": "RCW 18.64.520(1)–(4)",
+              "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.64.520"
+            },
+            {
+              "pinpoint": "RCW 48.43.096(1)–(3)",
+              "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=48.43.096"
+            }
+          ]
+        },
+        {
+          "anchor": "signed-record",
+          "verdict": "KEEP",
+          "reason": "서명 전 준비 표시 후 필수 자료 변경은 재검토와 준비 재표시, 전자서명 후 변경은 취소가 적용된다. 전송 또는 최초 조제 이관 중 내용 누락은 무효지만 내용을 유지한 구조 변환은 허용된다. 허용된 직원의 전자 주석과 자료 변경 권한을 구별했다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.120(b)(9)–(10),(19)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            },
+            {
+              "pinpoint": "21 CFR §1311.170(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1306.08(c)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.08"
+            },
+            {
+              "pinpoint": "21 CFR §1311.200(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        }
+      ],
+      "context_rechecks": [
+        {
+          "anchor": "v4-modification-pathways-09",
+          "verdict": "KEEP",
+          "reason": "Ohio의 비통제약 무상담 수정 제한과 상담·관련 변경 기록 및 전달 의무를 구별했다. 기존 장단시간형 변경 금지 사례와 일치한다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-16(C)–(G)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16"
+            }
+          ]
+        },
+        {
+          "anchor": "v4-modification-pathways-09",
+          "verdict": "KEEP",
+          "reason": "Rhode Island는 약사의 전문적 판단, 처방 용량과의 생물학적 동등성 및 환자 적합성을 요구한다. 같은 mg 수치만으로 판단할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "216-RICR-40-15-1 §1.6.21(A), effective 2026-04-12",
+              "url": "https://rules.sos.ri.gov/regulations/part/216-40-15-1"
+            }
+          ]
+        },
+        {
+          "anchor": "v4-modification-pathways-09",
+          "verdict": "KEEP",
+          "reason": "West Virginia의 비통제약 재조제 수량 변경은 대상 용도, 최대 90일분과 승인량, 환자 상담, 유지약 사용 이력과 안정성 판단 조건을 전제로 한다. 같은 약의 다른 용량으로 교체할 때에는 총용량을 유지하고 차이를 설명한 뒤 교체일 기준 5영업일 안에 처방자에게 알린다.",
+          "sources": [
+            {
+              "pinpoint": "W. Va. Code §30-5-35(a)–(b)",
+              "url": "https://code.wvlegislature.gov/30-5-35/"
+            }
+          ]
+        },
+        {
+          "anchor": "UMPJE-R-0348",
+          "verdict": "KEEP",
+          "reason": "시판 여부와 단일 약국의 재고를 구별하고 별도 증량 상한을 연결했다. Washington 위원회의 종이 CII 구두 상담 해석을 일반 비통제약 문제에 적용하지 않았다.",
+          "sources": [
+            {
+              "pinpoint": "WAC 246-945-335(1)–(4)",
+              "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335"
+            },
+            {
+              "pinpoint": "RCW 18.64.520(1)–(4)",
+              "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.64.520"
+            },
+            {
+              "pinpoint": "WA PQAC 2022-08-30, Schedule II adaptation",
+              "url": "https://content.govdelivery.com/accounts/WADOH/bulletins/32a5cf7"
+            }
+          ]
+        },
+        {
+          "anchor": "UMPJE-MA-0092",
+          "verdict": "KEEP",
+          "reason": "MA 한정 정책에서 사전 상담 없는 조제 일수 변경은 전문적인 판단 하에 PMP 보고 대상이 아닌 Schedule VI에 한정한다. 우려 약물군 상담 권고와 변경 시 날짜, 항목, 해당 시 승인 처방자 이름 및 담당 약사 이름의 기록 의무를 구별한다. 변경된 본문과 링크는 기록 조항이 시작되는 2면 및 이어지는 3면과 일치한다.",
+          "sources": [
+            {
+              "pinpoint": "Policy 2018-01, rev. 2024-01-11, II(C)(3)(a)–(c), III(A)–(D), pp.2–3",
+              "url": "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "UMPJE-RECALL-09-13",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "field-authority",
+          "reason": "Ohio CII에서는 단순 오탈자도 환자명을 고칠 수 없다. 처방자의 전화 동의나 대리인 서명으로 우회할 수 없어 수정이 필요하면 적법한 새 처방을 받아야 한다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-16(A),(D)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-14",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "field-authority",
+          "reason": "같은 환자의 CIV 이름은 처방자의 대리인과 상담·합의해 정정할 수 있다. 상담 및 변경을 기록하고 환자나 돌봄 제공자에게 알린다.",
+          "sources": [
+            {
+              "pinpoint": "OAC 4729:5-5-16(B),(D),(G)",
+              "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-15",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "adaptation",
+          "reason": "해당 포장을 인근에서 구할 수 있다. 동의와 금지 부재만으로 시판되지 않는 규격에 대한 조항을 적용할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "WAC 246-945-335 introductory clause, (1)(a)",
+              "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-16",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "adaptation",
+          "reason": "재조제 잔량 120일분 중 이번에 줄 수 있는 상한은 90일분이다. 최초 복용한 30일분은 이번 상한을 줄이지 않는다. 증량을 통지하고 변경을 기록한다.",
+          "sources": [
+            {
+              "pinpoint": "RCW 18.64.520(1)–(3)",
+              "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.64.520"
+            },
+            {
+              "pinpoint": "WAC 246-945-335(1)(c),(4)",
+              "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-17",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "signed-record",
+          "reason": "수량은 검토해야 할 필수 자료다. 서명 전 준비 표시 뒤 변경했으므로 재검토와 준비 재표시가 필요하다. 서명 후 취소나 조제 시 주석 단계에 이르지 않았다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.120(b)(9)(iv),(10),(19)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-09-18",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "signed-record",
+          "reason": "필수 내용을 유지한 프로그램 버전 간 필드 구조 변환은 가능하다. 종이 재발행이나 서명 전 검토를 반복할 근거가 없다. 팩스 전환은 별도로 금지된다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.170(e)–(f)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            }
+          ]
+        }
+      ],
+      "existing_key_conflicts": []
+    },
+    "11": {
+      "sha256": "c43c852f2707a77f634e8dc53ac362c8488ebcebfdcbdc00d5e484453a0bca20",
+      "blind_sha256": "2aeab4e86319324f9cc647541c37b0700371db4b923d8597493e1807f3a32f23",
+      "blind_choices": "BACB",
+      "lessons": [
+        {
+          "anchor": "failed-delivery",
+          "verdict": "KEEP",
+          "reason": "2007년 전문의 필수 항목 구두 수정 제한, 2022년 비구속적 종이 CII 지침과 현행 최초 조제일 금지를 분리했다. 통상 사본과 지정 약국·중개자의 실패 통지 후 수기 서명용 출력 요건을 대조했다. 당초 수신 약국이 같은지, 원본을 수신·조제했는지에 따라 중복을 막는 조치의 주체와 무효 처리 대상이 달라진다.",
+          "sources": [
+            {
+              "pinpoint": "72 FR 64926 (2007-11-19)",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2007-11-19/html/E7-22558.htm"
+            },
+            {
+              "pinpoint": "DEA-DC-063, EO-DEA257 (2022-10-18)",
+              "url": "https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-063%29%28EO-DEA257%29_Changes_to_a_Prescription_Guidance_-_Final.pdf"
+            },
+            {
+              "pinpoint": "21 CFR §1306.12(b)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.12"
+            },
+            {
+              "pinpoint": "21 CFR §1306.14(e)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.14"
+            },
+            {
+              "pinpoint": "21 CFR §1311.120(b)(20)–(22)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            },
+            {
+              "pinpoint": "21 CFR §1311.170(b)–(d)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1311.200(g)–(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        }
+      ],
+      "context_rechecks": [
+        {
+          "anchor": "v4-modification-epcs-11",
+          "verdict": "KEEP",
+          "reason": "RESOLVED. 전송 후 출력물 전체를 조제 불가 사본으로 해석할 수 있던 문장을 통상 사본으로 한정했다. 바로 연결한 수업에서 지정 약국 또는 중개자의 실패 통지, 수기 서명, 목적지·전송 일시·실패 표시, 동일 약국과 타 약국의 중복 방지를 확인했다. 전송 실패 예외 누락은 해소됐다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.120(b)(19),(21)–(22)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+            },
+            {
+              "pinpoint": "21 CFR §1311.170(b)–(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            },
+            {
+              "pinpoint": "21 CFR §1311.200(g)–(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        },
+        {
+          "anchor": "v4-modification-epcs-11",
+          "verdict": "KEEP",
+          "reason": "West Virginia 원문 인쇄 18면에서 환자 주소 검증, 제형·함량·수량·용법·발행일의 처방자 상담과 합의, 상담 및 관련 변경의 처방전 기록 권고, 환자명·처방약·서명 변경 금지와 적법한 제네릭 대체 예외를 확인했다. 주 규정이 연방 발행일 요건을 대체하지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "15 CSR 2 §§8.5.1.a–d, PDF p.19 (effective 2025-07-01)",
+              "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58135&Format=PDF#page=19"
+            },
+            {
+              "pinpoint": "21 CFR §1306.05(a)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.05"
+            }
+          ]
+        },
+        {
+          "anchor": "UMPJE-MA-0091",
+          "verdict": "KEEP",
+          "reason": "MA 정책 1면에서 환자 교체, 일반명 대체 예외 외 처방약 교체, 처방자명·서명 또는 CII 최초 조제일 변경은 새 처방이 필요하다. 누락 발행일을 상담 후 추가하는 경우와 구별하고 본문과 링크의 항목 번호를 재확인했다.",
+          "sources": [
+            {
+              "pinpoint": "Policy 2018-01, rev. 2024-01-11, I(A)–(E), II(A)(1)(a), p.1",
+              "url": "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download"
+            }
+          ]
+        },
+        {
+          "anchor": "recall-11-3",
+          "verdict": "KEEP",
+          "reason": "MA 비교의 기존 답은 유지된다. 최초 허용일 변경과 누락한 실제 발행일 추가에 서로 다른 조항을 정확히 연결했다.",
+          "sources": [
+            {
+              "pinpoint": "Policy 2018-01 I(E), II(A)(1)(a), p.1",
+              "url": "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download"
+            },
+            {
+              "pinpoint": "21 CFR §1306.14(e)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.14"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "UMPJE-RECALL-11-05",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "failed-delivery",
+          "reason": "환자의 지연 호소로는 대체본을 출력할 수 없다. 지정 약국이나 중개자가 처방자에게 미전달 사실을 통지해야 하며 기존 정보 사본에 메모해도 효력이 생기지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.170(b)–(c)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-06",
+          "choice": "A",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "failed-delivery",
+          "reason": "당초 목적지와 종이본을 받은 곳이 같은 약국이다. 자체 기록을 확인하고 두 본을 모두 수신했으므로 한 쪽을 무효 처리한다. 보험 청구나 타 약국 처리는 이 조건과 무관하다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.200(g)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-07",
+          "choice": "C",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "failed-delivery",
+          "reason": "복수 CII 처방에 명시된 최초 허용일은 금요일이다. 목요일에 처방자와 통화해 기록하거나 일반적인 주법상 정정 절차를 거쳐도 이 처방을 금요일 전에 조제할 수 없다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1306.12(b)(1)(ii)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.12"
+            },
+            {
+              "pinpoint": "21 CFR §1306.14(e)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1306.14"
+            },
+            {
+              "pinpoint": "72 FR 64926 (2007-11-19)",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2007-11-19/html/E7-22558.htm"
+            }
+          ]
+        },
+        {
+          "id": "UMPJE-RECALL-11-08",
+          "choice": "B",
+          "solvable": "YES",
+          "verdict": "KEEP",
+          "anchor": "failed-delivery",
+          "reason": "원 수신 약국이 전자본을 받았으나 조제하지 않았으므로 그 약국에서 전자본을 무효화하거나 취소한다. 이관하거나 활성 상태로 남겨 두지 않는다.",
+          "sources": [
+            {
+              "pinpoint": "21 CFR §1311.200(h)",
+              "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+            }
+          ]
+        }
+      ],
+      "existing_key_conflicts": [],
+      "blind_repeat": {
+        "sha256": "c43c852f2707a77f634e8dc53ac362c8488ebcebfdcbdc00d5e484453a0bca20",
+        "ids": [
+          "UMPJE-RECALL-11-06",
+          "UMPJE-RECALL-11-07",
+          "UMPJE-RECALL-11-08"
+        ],
+        "choices": "ACB",
+        "reason": "동일 약국의 중복본 처리와 복수 CII의 최초 조제일 판단이 각각 전송 실패 출력 기재 사항과 타 약국의 기조제 확인을 대체했다. 08은 원 약국이 미조제 상태인 전자본을 무효 처리하는 대조 사례다."
+      },
+      "material_error": {
+        "anchor": "v4-modification-epcs-11",
+        "verdict": "RESOLVED",
+        "reason": "RESOLVED. 전송 후 출력물 전체를 조제 불가 사본으로 해석할 수 있던 문장을 통상 사본으로 한정했다. 바로 연결한 수업에서 지정 약국 또는 중개자의 실패 통지, 수기 서명, 목적지·전송 일시·실패 표시, 동일 약국과 타 약국의 중복 방지를 확인했다. 전송 실패 예외 누락은 해소됐다.",
+        "sources": [
+          {
+            "pinpoint": "21 CFR §1311.120(b)(19),(21)–(22)",
+            "url": "https://www.ecfr.gov/current/title-21/section-1311.120"
+          },
+          {
+            "pinpoint": "21 CFR §1311.170(b)–(c)",
+            "url": "https://www.ecfr.gov/current/title-21/section-1311.170"
+          },
+          {
+            "pinpoint": "21 CFR §1311.200(g)–(h)",
+            "url": "https://www.ecfr.gov/current/title-21/section-1311.200"
+          }
+        ],
+        "objective": "CH11-U11",
+        "objective_status": "HOLD",
+        "remaining": "이 수정은 실패 통지 후 허용되는 출력과 중복 방지로 한정된다. 각 관할권의 수정 가능 항목, 상담 주체와 승인·기록 범위 및 전자처방 변경과의 관계 전반을 확정하지 않는다."
+      }
+    }
+  }
+}
