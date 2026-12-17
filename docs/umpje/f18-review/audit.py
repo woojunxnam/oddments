@@ -2,6 +2,7 @@
 import argparse
 import csv
 import io
+import hashlib
 import json
 import re
 import subprocess
@@ -54,13 +55,28 @@ reviews = read(AUDIT/'f16-objective-adjudication.json')['objectives']
 decisions = {o['objective_id']:o['current_disposition'] for o in reviews}
 assert len(reviews) == len(units) == 300 and units.keys() == decisions.keys()
 assert Counter(decisions.values()) == {'HOLD':138, 'PASS':162}
+baseline_decisions = decisions
 plan = read(DOC/'resume-plan.json')
+current = read(AUDIT/'f18-objective-adjudication.json')
+reviews = current['objectives']
+decisions = {o['objective_id']:o['current_disposition'] for o in reviews}
+assert len(reviews) == len(decisions) == 300 and units.keys()==decisions.keys()
+assert Counter(decisions.values())=={'HOLD':123,'PASS':177}
+assert all(decisions[uid]=='PASS' for uid,value in baseline_decisions.items() if value=='PASS')
+assert {uid for uid in decisions if decisions[uid]!=baseline_decisions[uid]}==set(current['new_F18_objective_ids'])
+assert current['current_counts']==plan['current_adjudication']['counts']
+assert current['formal_guide_approval']=='HOLD' and not current['questions_changed']
 batches = {o['id']:b['id'] for b in plan['batches'] for o in b['objectives']}
-work = {r['id']:r for r in read(DOC/'closure-worklist-v2.json')['rows'] if r['current_disposition']=='HOLD'}
-assert len(batches) == sum(len(b['objectives']) for b in plan['batches']) == 138
-assert batches.keys() == work.keys() == {uid for uid in decisions if decisions[uid]=='HOLD'}
+work = {r['id']:r for r in read(DOC/'closure-worklist-v2.json')['rows']}
+assert len(batches) == sum(len(b['objectives']) for b in plan['batches']) == 123
+assert batches.keys() == {k for k,r in work.items() if r['current_disposition']=='HOLD'} == {uid for uid in decisions if decisions[uid]=='HOLD'}
 f18 = {uid for uid,b in batches.items() if b=='F18'}
+assert f18 == set(plan['f18cf']['remaining_holds']) and len(f18)==14
+f18 |= set(current['new_F18_objective_ids'])
 assert len(f18)==29
+for uid in f18:
+    batches[uid]='F18'
+assert Counter(work[uid]['substatus'] for uid,d in decisions.items() if d=='HOLD')==plan['worklist_status']
 packets = read(AUDIT/'f16/question-preservation-baseline.json')['packets']
 rules, drafts = {}, {}
 for p in packets:
@@ -97,6 +113,36 @@ for key,q in sorted(drafts.items()):
 save('draft-screen.csv',screen)
 lesson_docs = {p.name:BeautifulSoup(p.read_text(encoding='utf8'),'html.parser') for p in SITE.glob('*.html')}
 assert len(lesson_docs)==40
+checked = set()
+reviewed = set()
+for group in ('cd','e','f'):
+    evidence=read(HERE/f'f18{group}-independent.json')
+    assert not evidence['formal_release_approval']
+    for vote in evidence['objectives']:
+        uid=vote['objective_id']
+        assert uid not in checked and uid in f18 and decisions[uid]==vote['decision']
+        assert vote['prior_reason']==work[uid]['prior_reason']
+        checked.add(uid)
+        chapter=uid[8:10]
+        filename=f'chapter-{chapter}.html'
+        lesson=lesson_docs[filename]
+        for target in vote['anchors']:
+            assert lesson.find(id=target.split('#')[-1]), target
+        # The research branch retains two historical V2 introductions.
+        published=SITE/filename
+        if not (DOC/'v2/adopter-coverage-v4.json').exists() or chapter in ('12','14'):
+            digest=hashlib.sha256(published.read_text(encoding='utf8').encode()).hexdigest()
+            assert digest==vote.get('normalized_sha256',vote.get('sha256_lf')), filename
+    for item in evidence['reviewed_items']:
+        key=item['id']
+        assert key not in reviewed
+        reviewed.add(key)
+        card=next(doc.find(id=key) for doc in lesson_docs.values() if doc.find(id=key))
+        answer=card.select_one('details:last-of-type strong').get_text()[8]
+        assert answer==(item.get('independent_answer') or item.get('blind_answer') or item.get('editorial_answer')),key
+assert checked==set(plan['f18cf']['reviewed']) and len(checked)==18
+assert len(reviewed)==61 and sum(k.startswith('UMPJE-RECALL-') for k in reviewed)==46
+print('F18C–F adjudications',len(checked),'preview keys',len(reviewed))
 paths = []
 for row in sorted(reviews,key=lambda r:r['objective_id']):
     uid = row['objective_id']

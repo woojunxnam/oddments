@@ -53,9 +53,9 @@
   }
 
   function enhance(card) {
-    const heading = card.querySelector("h3");
+    const heading = card.querySelector(":scope > h2, :scope > h3");
     const choices = card.querySelector(":scope > ol");
-    const answer = card.querySelector(":scope > details");
+    const answer = card.querySelector(":scope > details:last-of-type");
     const key = answer?.querySelector("strong")?.textContent.match(/^Answer: ([ABC])\./)?.[1];
     const link = answer?.querySelector('a[href^="#"]');
     const lesson = link && document.getElementById(link.hash.slice(1));
@@ -144,7 +144,7 @@
     card.tabIndex = -1;
   }
 
-  document.querySelectorAll('section.recall[id^="UMPJE-RECALL-"], section.recall[id^="V2-RX-"]').forEach(enhance);
+  document.querySelectorAll('#practice-set ~ section.recall[id]').forEach(enhance);
   if (!cases.length) return;
   for (const mode of ["All", "Missed", "Unsure"]) {
     const button = element("button", mode);
