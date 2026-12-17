@@ -1,8 +1,14 @@
 # Uniform MPJE — Curriculum and Study Preview
 
-> **Resume UMPJE from here:** [Current checkpoint and next-step roadmap](RESUME.md) · [Exact remaining-objective assignments](resume-plan.json). Read the latest adjudication before using the dated plan; F17 is author evidence only, and F18 is next.
+## 2026-12-17 · F18A · Study Preview
 
-## Current F16 compact combined closure — December 11, 2026
+[검토 기록 및 재현](f18-review/F18A.md) · [법률 판정 변경분](f18-review/adjudication-delta.json) · [CH09](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#decisions) · [CH11](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#decisions)
+
+영어 수업 7개, 새 비채점 사례 16개와 기존 8개에 개별 제출·오답·확신 부족 복습을 적용했다. 첫 7개 목표를 독립 검토해 남은 주별 근거를 특정했다. 모두 HOLD를 유지한다. 누적 162 PASS / 138 HOLD, 정식 문제 승인 0건이다. 다음은 F18B의 CH09-U08·09·10 및 CH11-U11이다. 공개 판정은 별도 기록한다.
+
+> **Resume UMPJE from here:** [Current checkpoint and next-step roadmap](RESUME.md) · [Exact remaining-objective assignments](resume-plan.json). Read the latest adjudication before using the dated plan; F17 is author evidence only. Continue at F18B.
+
+## F16 compact combined closure — December 11, 2026
 
 **162 PASS / 138 HOLD / 0 REVISE of the original 300 objectives.** F16 reviewed twenty original HOLD objectives together: **15 newly PASS; 5 retain finite material blockers**. Different AI reviewers checked the exact authored changes and complete original scopes. The prior 147 PASS decisions and 272 frozen question drafts remain intact.
 
