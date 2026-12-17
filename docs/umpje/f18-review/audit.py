@@ -81,7 +81,7 @@ assert all(decisions[uid]=='PASS' for uid,value in before_f20.items() if value==
 assert {uid for uid in decisions if decisions[uid]!=before_f20[uid]}==set(current['new_F20A_objective_ids'])
 assert Counter(decisions.values())=={k:v for k,v in current['current_counts'].items() if k!='total' and v}
 assert current['current_counts']=={'HOLD':102,'PASS':198,'REVISE':0,'total':300}
-for batch in ['f20b']:
+for batch in ['f20b', 'f22']:
     before = decisions
     current = read(AUDIT/(batch+'-objective-adjudication.json'))
     reviews = current['objectives']
@@ -107,7 +107,7 @@ for uid in plan['f19']['reviewed']:
     batches[uid]='F19'
 for uid in plan['f20a']['reviewed']:
     batches[uid]='F21' if uid[8:10]=='28' else 'F20A'
-for batch in ['f20b']:
+for batch in ['f20b', 'f22']:
     for uid in plan[batch]['reviewed']:
         batches[uid] = 'F21' if uid[8:10] in ('08','15','29') else batch.upper()
 assert Counter(work[uid]['substatus'] for uid,d in decisions.items() if d=='HOLD')==plan['worklist_status']
@@ -280,7 +280,7 @@ assert f20_items=={card['id'] for n in ('04','05','06','28') for card in lesson_
 assert {t['case'] for t in traces} == {k for k in f20_items if k.startswith('UMPJE-RECALL-')}
 save('../f20-review/traces.csv',sorted(traces,key=lambda r:r['case']))
 print('F20A + F21 CH28 adjudications',len(f20_seen),'preview keys',len(f20_items))
-for batch, names, total, fresh in [('f20b', ('hazards', 'storage'), 55, 47)]:
+for batch, names, total, fresh in [('f20b', ('hazards', 'storage'), 55, 47), ('f22', ('practice',), 54, 46)]:
     accepted, checked_items, traces = set(), set(), []
     group = DOC/'f20b-review'
     for name in names:
