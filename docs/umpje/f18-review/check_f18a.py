@@ -20,6 +20,7 @@ SETS.update({"03": (2, 1), "10": (7, 2), "13": (10, 3), "19": (15, 7),
 SETS.update({"04": (8, 3), "05": (11, 10), "06": (12, 9), "28": (20, 8)})
 SETS.update({"02": (8, 2), "07": (13, 10), "14": (14, 4), "24": (11, 3),
              "08": (4, 2), "15": (8, 4), "29": (17, 7)})
+SETS.update({"01": (14, 7), "26": (13, 6), "20": (9, 4), "25": (18, 8)})
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"
@@ -199,7 +200,7 @@ def run(base):
             assert page.url == base + nxt and page.locator("h1").inner_text().strip()
             print(f"CH{chapter} next page loaded: {page.url}")
             page.close()
-        for chapter in ("01", *SETS):
+        for chapter in SETS:
             page = browser.new_page()
             page.goto(base + f"chapter-{chapter}.html")
             doc = BeautifulSoup(page.content(), "html.parser")

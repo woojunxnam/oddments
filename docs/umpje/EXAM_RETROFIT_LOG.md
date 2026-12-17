@@ -1,5 +1,13 @@
 # UMPJE examiner-first retrospective upgrade log
 
+## 2026-12-17 · F22 · Study Preview
+
+[교재·문항 검토](f20b-review/f22.md) · [누적 판정](audits/2026-12-09-final/f22-objective-adjudication.json) · [미해결 목표](resume-plan.json)
+
+F22 25개를 독립 AI 검토했다. 이번에 7개가 PASS를 받아 누적 218 PASS / 82 HOLD / 0 REVISE다. 신규 46개와 기존 8개를 연결해 27개 장에서 315개 비채점 문항의 제출과 복습을 지원한다. 정식 문제 초안 272개는 미출시다. 다음은 F17 잔여 5건과 F23 연방 근거 보류 1건이다. 기존 미완료 사유는 각 목표의 next_action을 따른다.
+
+F22 공개 검증 대기 중이다.
+
 ## 2026-12-17 · F20B + F21 · Study Preview
 
 [교재·문항 검토](f20b-review/f20b.md) · [누적 판정](audits/2026-12-09-final/f20b-objective-adjudication.json) · [미해결 목표](resume-plan.json)
