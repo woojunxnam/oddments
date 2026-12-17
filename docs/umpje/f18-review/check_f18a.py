@@ -23,6 +23,7 @@ SETS.update({"02": (8, 2), "07": (13, 10), "14": (14, 4), "24": (11, 3),
 SETS.update({"01": (14, 7), "26": (13, 6), "20": (9, 4), "25": (18, 8)})
 SETS.update({"02": (12, 3), "18": (10, 3), "21": (9, 2), "27": (12, 3),
              "28": (28, 10), "29": (28, 10)})
+SETS.update({"08": (10, 4), "09": (31, 12)})
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"

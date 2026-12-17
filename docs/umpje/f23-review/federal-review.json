@@ -1,0 +1,232 @@
+{
+  "reviewer": "Codex / federal23 (independent AI review)",
+  "method": "f23-r1의 19문항에서 id, stem, options만 보고 답을 임시 파일에 고정했다. 이후 키와 각 보기 해설, 범위, early.json의 원본 해시 및 source_ids, 각 장의 anchor와 관련 설명을 대조했다. eCFR, 미국 하원 법전, Federal Register, DEA와 FDA 원문에서 적용 조건과 예외를 확인했다. 0035·0045·0051·0073은 최초 키를 이미 본 상태에서 f23-r2를 재검토했다. check_bank.fingerprint에서 sha256 필드만 제외해 최종 후보 해시를 검산했다. note_sufficient는 교재의 풀이 근거에 대한 AI 판단이며 실제 학습자 시험이나 정식 출시 승인이 아니다.",
+  "date": "2026-12-17",
+  "formal_release_approval": false,
+  "blind_answers_sha256": "caef88d2bb74f4bb1a628518de8727ec7afb3a23f246ead720667b9a9e9f89b0",
+  "items": [
+    {
+      "id": "UMPJE-Q-0014",
+      "sha256": "7ca4d6d9fc061341ecc126218cca44d85ad0136091e320c8bf5a23ec262edf2f",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "개봉한 Schedule II는 40정도 정확히 센다. Schedule IV 500정과 V 1,000정은 21 CFR 1304.11(e)(6)의 1,000정 초과 조건에 해당하지 않는다.",
+      "source_ids": [
+        "EI02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0021",
+      "sha256": "b045dab41ad305f4730bf596a5bc596f311298b2791ef3a513fecb51fb776742",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "정제 500 mg당 무수 유리 알칼로이드 30 mg은 100 g당 6,000 mg이므로 Schedule V 한도 200 mg을 넘는다. 단위당 90 mg 이하이고 유효 치료량의 비마약성 성분이 있어 Schedule II 일반 분류에 앞서 III 조합 기준이 적용된다.",
+      "source_ids": [
+        "ES02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0024",
+      "sha256": "a2edc383ce09d9d8b0f96bef011dfb2988d4a911ac6896dbb27bcecec05a2975",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "최초 배정 기간 이후 §1314.40(b)의 자가인증 갱신은 매년이다. 기록부 보존 최소 2년과 통상 조제 등록 3년을 구분한 해설도 타당하다.",
+      "source_ids": [
+        "ET02",
+        "ER02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0027",
+      "sha256": "523538bdf82b13df012e674ef61984a60f28080d089496acf7078789805e6ecd",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "§§1301.22(c), 1306.05(g)에 따라 등록 예외가 적용되는 전공의는 기관 DEA 번호에 하이픈과 본인의 내부 코드를 붙인다. 부서 내선과 진료번호는 개인별 처방자를 식별하지 못한다.",
+      "source_ids": [
+        "ER05",
+        "EP14"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0035",
+      "sha256": "4eb256816dc014ae8587c2407671d52a98aa22894b85a0f8afd6ca2fcf431958",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "r2에서 §1307.11(c)의 해당 장기요양시설 자동조제시스템 예외를 배제했다. 분자는 두 지정 경로의 유통 단위 합계, 분모는 같은 역년 전체 유통 및 조제 단위 합계다. 정확히 5%는 초과가 아니다.",
+      "source_ids": [
+        "ED01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0036",
+      "sha256": "98f5a2a857d520163c04d2056e1e8ac267908b08df58bed7080af6333e0fa8e5",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "현장 재고 파기는 Form 41에 두 입회 직원의 성명과 서명을 남긴다. 단순 이전과 즉시 투여 잔량을 제외했다. Form 106은 도난 또는 중대한 분실용이다. EO02의 공급자 기재 조항에 더해 §§1305.03–.04에서 Schedule I·II 주문용 Form 222를 확인했다.",
+      "source_ids": [
+        "EI04",
+        "EX01",
+        "ER01",
+        "EO02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0039",
+      "sha256": "77e1c879ed28f6d404fdc6e3eda42c3d7ead7e5768a73db010c58403e11d6ccf",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§1317.65(a)–(b)는 법집행기관이 행사를 주관하고 소속 권한 있는 직원이 인수한 물질을 안전하게 넘기거나 보관·파기할 때까지 통제하도록 한다. 약국이나 병원은 협력할 수 있으나 자체 등록만으로 그 역할을 대신하지 못한다.",
+      "source_ids": [
+        "EX04"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0041",
+      "sha256": "c5de1d97dc6836a39579d5886161b61bfb9818eeed15bd2e139e3b59d13f8584",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "비규제 대상자에 대한 유효 처방 유통은 §1314.115(a)(4)상 §1314.110 보고의 예외다. 처방기록 또는 수량 규제 전반을 면제하지 않는다. (b)의 개별 철회 가능성을 고려해도 질문은 (a)(4)의 대상 의무에 한정된다.",
+      "source_ids": [
+        "ET03"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0042",
+      "sha256": "1cc66377684e581811987f4b9a80384311f973bf717af97fdf28aca536199115",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "단일 포장 60 mg은 기록부 예외의 상한을 포함한다. DEA EO-DEA104가 연동된 신분 확인과 서명 면제를 설명한다. §§1314.20(a), 1314.25(b)의 하루 판매 한도와 진열 제한은 남는다.",
+      "source_ids": [
+        "EPX01",
+        "ET04",
+        "EEP01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0044",
+      "sha256": "d27baa4e1c2c79febf54cf46415b4578489251c69c30e3457c57e0dab9f882b6",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "폐지된 치료별 식별자는 DATA-waiver X-number다. 개인 DEA 등록번호 요건은 유지되며 §1306.05(g)의 기관 내부 코드는 기관 등록 예외에만 관계된다.",
+      "source_ids": [
+        "EP16",
+        "EWA01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0045",
+      "sha256": "c39124e0ce19308b82855a805b5207e33c7b800af6469e4cc75058706209b2ac",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "r2에서 Schedule III 마약성 유지요법 주사제로 범위를 명시했다. 21 USC 829a(a)(5)와 2026-07-09 시행 §1306.07(f)(5)의 기산점은 의료인 수령일이고 한도는 45일이다. 처방일과 DEA FAQ에 병존하는 구법 14일 표현을 배제한다.",
+      "source_ids": [
+        "EP17",
+        "EOD01",
+        "EFR01",
+        "EWA02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0050",
+      "sha256": "ca005b9f5a671ed13af2b7c7e0496d0d111888ece96cbc3abc95f8fb91207003",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "40 CFR 266.505는 공공 처리시설로 연결되는 하수에 대한 금지 대상을 극소량 발생 의료기관까지 포함한 의료기관과 역유통업체로 정한다. 자기 폐기물을 처리하는 가정은 이 조항의 대상이 아니다.",
+      "source_ids": [
+        "EW01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0051",
+      "sha256": "c0d5421d5c951291f7b23abcaf604459f4ebc1cbb129b724dee04a3849185147",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "r2는 적격 소각을 제외하고 §266.506(b)(3)의 파기 방식 인정 주체와 형식을 묻는다. DEA의 공개 서면 인정이 필요하며 제조사나 등록업체가 이를 대체하지 못한다. CH24 #dual-waste와 #v4-02c-08도 서면 요건을 명시한다. 비채점 사례와 판단 기준이 겹친다.",
+      "source_ids": [
+        "EW02"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0064",
+      "sha256": "ae508bb89400b859815a9586b9331659cc1e911a23bfa4f4e3b6cba446b6536d",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "통제 중인 의심 제품 전체를 격리하고 해당 거래 상대방과 신속히 조사한다. 21 USC 360eee-1(d)(4)(A)(i)–(ii)는 일부만 보관한 뒤 나머지를 출고하거나 조사 전에 폐기하는 조치를 뒷받침하지 않는다. 소규모 업체의 일부 검증 면제도 이 의무를 유지한다.",
+      "source_ids": [
+        "EDD03",
+        "ESM01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0065",
+      "sha256": "a843cb2b193148e29655821def6fd2636ea79fc738e33f18c83576812041f84e",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "통제 중인 위법품 판정부터 24시간 이내 FDA와 해당 제품을 받았을 가능성이 있다고 볼 이유가 있는 모든 직접 거래 상대방에 통지한다. 처분 완료와 자료 요청에 대한 영업일 기한은 기산점이나 기한을 바꾸지 않는다.",
+      "source_ids": [
+        "EDD04",
+        "ESM01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0066",
+      "sha256": "67a16f8e1048ec200fabf5d884f321d1c08d124700e335318aac671b31bfa37c",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "FDA 2026-08-06 공문 2쪽과 각주 14–16은 2026-11-27 현재 소유 법인 전체의 상근 면허 약사와 자격 있는 약국 기술자를 합쳐 25명 이하로 정한다. 점포별 또는 직종별 한도가 아니다. 2027-11-27까지의 한정 면제는 의심품 대응을 없애지 않는다.",
+      "source_ids": [
+        "ESM01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0073",
+      "sha256": "2e6ae774b6087bec1cc12efc2ec7d32ad6ad2bd0f77ce93802bb5428a69ab3d3",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "r2는 21 USC 355-1(f)(3)(B)가 허용하는 특별 조제자 인증을 묻는다. 보험자 계약과 제조사 직구매가 그 인증을 입증하지 않는다. 교재에서 해당 anchor가 속한 본문은 개별 REMS의 채택 여부를 구분한다.",
+      "source_ids": [
+        "ERE01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0074",
+      "sha256": "59acf9670af3ba4392cd98bcacc9bc52951f9741d98999a63076b5b10b111bdd",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "FDA는 2025-06-13부터 clozapine REMS 등록 및 해당 프로그램으로의 ANC 보고를 폐지했다. 중증 호중구감소증 위험은 남아 처방정보에 따른 처방자의 ANC 모니터링을 계속 권고한다.",
+      "source_ids": [
+        "ECL01"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0075",
+      "sha256": "cb8ddb42ed61e171247185815cb8a950a5ecd4270e566de66d0515b7411f7a34",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "FDA 지침 9쪽의 집행 방침은 외래 주입센터에서 전문가 투여용으로 처음 교부할 때 안내서를 제공하도록 한다. 용량 변경이나 향후 요청을 기다리지 않는다. §208.26(b)의 개별 보류 예외를 배제했으며 지침과 법적 의무를 구별했다.",
+      "source_ids": [
+        "EMG01",
+        "EG03"
+      ],
+      "note_sufficient": true
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # UMPJE — Resume checkpoint and remaining-work roadmap
 
+## 2026-12-17 · F23B · Study Preview
+
+[검토 기록](f23-review/README.md) · [교재별 15문항](f23-review/f23b-traces.csv) · [수정본 86개](f23-review/candidate-review.csv)
+
+CH01·08·20의 설명 공백 네 곳을 보완하고 CH08 6문항, CH09 9문항을 추가했다. 29개 장의 비채점 연습은 총 379개다. CH09-U09의 승인과 전자 기록 연결을 검토했으며 11개 관할의 별도 근거가 남았다. 법률 목표는 219 PASS / 81 HOLD다. 정식 초안 272개는 그대로 보존했다. 수정 대상 86개에 별도 후보를 작성해 독립 AI 검토에서 KEEP 의견을 받았다. 이 중 25개는 미해결 법률 목표와 연결되어 있다. 정식 출시 0개다. 다음은 F18 근거 공백과 USP 적용판 확인이다.
+
+F23B 공개 검증 대기 중이다.
+
 ## 2026-12-17 · F17 잔여 및 F23 · Study Preview
 
 [독립 검토 기록](f23-review/README.md) · [누적 판정](audits/2026-12-09-final/f23-objective-adjudication.json) · [후속 작업](resume-plan.json)

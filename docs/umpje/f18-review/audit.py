@@ -151,6 +151,21 @@ def historical_digest(filename):
     # Rebuild the exact reviewed F18/F19 byte stream. Only the new lesson,
     # list entry and cases plus the two navigation/footer strings may differ.
     text = (SITE/filename).read_text(encoding='utf8')
+    # Restore the F23 baseline to verify older signatures independently.
+    n = filename[8:10]
+    if n in ('01', '08', '09', '20'):
+        for old, revised in read(DOC/'f23-review/teaching-edits.json').get(n, []):
+            assert text.count(revised) == 1
+            text = text.replace(revised, old)
+        if n in ('08', '09'):
+            prior, total = (4, 10) if n == '08' else (22, 31)
+            text = text.replace(f'{total} unscored cases', f'{prior} unscored cases')
+            for section in lesson_docs[filename].select('.decision-lesson[data-review="f23b"]'):
+                text = re.sub(fr'<li><a href="#{section["id"]}">[^<]*</a></li>', '', text, count=1)
+            text = re.sub(r'\n<section class="decision-lesson" id="[^"]+" data-review="f23b".*?</section>', '', text, flags=re.S)
+            text = re.sub(r'<section class="recall" data-review="f23b".*?</section>\n', '', text, flags=re.S)
+            text = text.replace('\n<nav class="pager"', '<nav class="pager"', 1)
+        assert hashlib.sha256(text.encode()).hexdigest()==read(DOC/'f23-review/f23-public.json')['sha256'][filename], filename
     # Undo only the F23 insertions before checking prior independent hashes.
     if filename in ('chapter-02.html','chapter-21.html','chapter-28.html','chapter-29.html'):
         prior, total = {'02':(8,12),'21':(5,9),'28':(20,28),'29':(17,28)}[filename[8:10]]
@@ -382,8 +397,48 @@ for label, chapters in [('authority', ('18','21','28')), ('access', ('02','27','
 assert agreed==set(plan['f23']['reviewed']) and len(agreed)==6
 assert len(item_ids)==49 and sum(x.startswith('UMPJE-RECALL-') for x in item_ids)==43
 save('../f23-review/lesson-traces.csv',sorted(traces,key=lambda r:r['id']))
-assert sum(len(h.select('#practice-set ~ section.recall:has(> ol)')) for h in lesson_docs.values())==364
-print('F17 residual / F23',len(agreed),'objectives',len(item_ids),'cases, 364 interactive')
+print('F17 residual / F23',len(agreed),'objectives',len(item_ids),'cases, 364 interactive at first deployment')
+traces = []
+for name, n, size in [('privacy','08',6), ('epcs','09',9)]:
+    report = read(reports/(name+'.json'))
+    assert report['formal_release_approval'] is False and report['method'] and report['findings']
+    assert report['sources'] and all(s['url'].startswith('https://') and s['pinpoint'] and s['version'] for s in report['sources'])
+    filename = f'chapter-{n}.html'
+    page = lesson_docs[filename]
+    assert hashlib.sha256((SITE/filename).read_text(encoding='utf8').encode()).hexdigest()==report['page_sha256_lf']
+    historical_digest(filename)
+    lessons = {l['id']:l for l in page.select('.decision-lesson[data-review=f23b]')}
+    reviews_by_id = {i['id']:i for i in report['reviewed_items']}
+    cards = page.select('section.recall[data-review=f23b]')
+    assert len(cards)==len(reviews_by_id)==size and len(lessons)==size//3
+    links = Counter()
+    for card in cards:
+        key = card['id']
+        assert len(page.find_all(id=key))==1
+        item = reviews_by_id[key]
+        answer = card.select_one('details:last-of-type')
+        assert item['reason'] and item['independent_answer']==answer.strong.get_text()[8]
+        assert len(card.select(':scope > ol > li'))==len(answer.select('ol > li'))==3
+        anchor = answer.select_one('a[href^="#"]')['href'][1:]
+        lesson = lessons[anchor]
+        assert lesson.select_one('mark.key') and lesson.select_one('.sources a[href^=https]')
+        links[anchor] += 1
+        uid = lesson['data-unit']
+        assert uid == ('UMPJE-CH08-U06' if n=='08' else 'UMPJE-CH09-U09')
+        traces.append(dict(id=key,unit=uid,anchor=anchor,objective_status=decisions[uid],
+                           question=card.h3.get_text(),review=name+'.json',release='UNSCORED'))
+    assert links=={anchor:3 for anchor in lessons}
+    if n=='09':
+        assert report['decision']==decisions[uid]=='HOLD' and report['residual']
+        assert work[uid]['next_action']==report['residual']
+save('../f23-review/f23b-traces.csv',traces)
+patches = read(reports/'operations-review.json')['page_sha256_lf']
+assert set(patches)=={'site/umpje/chapter-01.html','site/umpje/chapter-20.html'}
+for name, digest in patches.items():
+    assert hashlib.sha256((ROOT/name).read_text(encoding='utf8').encode()).hexdigest()==digest
+assert sum(len(h.select('#practice-set ~ section.recall:has(> ol)')) for h in lesson_docs.values())==379
+assert plan['f23b']['enhanced_cases_total']==379 and plan['f23b']['new_unscored_cases']==len(traces)
+print('F23B', len(traces), 'new cases, 379 interactive')
 
 paths = []
 for row in sorted(reviews,key=lambda r:r['objective_id']):
