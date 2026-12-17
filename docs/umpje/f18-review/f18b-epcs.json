@@ -1,0 +1,312 @@
+{
+  "schema": "F18B_INDEPENDENT_ORIGINAL_SCOPE_1",
+  "reviewer": "u18_limits",
+  "checked_at": "2026-12-17",
+  "timezone": "America/New_York",
+  "outline": "2.A.2",
+  "review_type": "INDEPENDENT_AI_ORIGINAL_ONLY",
+  "main": "3c70c05e50063a41935e5ead6a7e38a7e74c2b77",
+  "research": "c1375f1185a6e0c2a4ff36ac2c7158851f521a8c",
+  "baseline": {
+    "f12_adjudication_blob": "5ce6a5e469ca282a1dac9ac7971ac0c0a9993ae7",
+    "f16_adjudication_blob": "4db29483abe7f76113d620e777abaae3bc09cd98",
+    "worklist_blob": "2877ce690f6f713ff04cd2489850ca5ec8ffae9e",
+    "research_state_matrix_blob": "e336169d1cd4e114ff107c3d6c764b5e4387b83f",
+    "prior_report": "docs/umpje/audits/2026-12-09-final/controlled_review.md#L153,L176",
+    "chapter_note": "CH09 양쪽 동일. CH11 연구본 fcf98ee7722173f1bb017dd3c7463fb631a17301에는 마지막 빈 줄이 하나 더 있다. 아래 위치와 판정은 main 원문 기준이다.",
+    "f18a_delta_blob": "1d5defe46b0f6f92772175d314bf635cb3d66e61",
+    "prior_state_evidence": "docs/umpje/v2/batches/v4-02b-02-prescription-modification.md"
+  },
+  "scope_note": "F18A 후 고정된 두 목표의 법적 범위와 기존 본문·연습을 대조했다. source 확인일은 모두 checked_at이며 버전 표시는 과거 최초 시행일을 추정한 값이 아니다. 새 교재 집필·개정본 승인, 정식 문항 검증, 실제 학습자 시험 또는 주별 근거표 변경은 포함하지 않았다.",
+  "participation": {
+    "url": "https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/participating-states/",
+    "version": "2026-12-17",
+    "note": "CO의 시작일은 2026-12-16이다. 기존 비교표의 scheduled CO를 갱신한다. MA는 별도 비교다. 참여 범위는 공통 법규의 증거가 아니다."
+  },
+  "sources": {
+    "US": {
+      "pinpoint": "21 USC §829(a)",
+      "version": "House OLRC through PL 119-124, 2026-10-15",
+      "url": "https://uscode.house.gov/us/usc/119-124/t21/s829/",
+      "finding": "일반 약국의 처방전 전용 CII에는 발행자가 작성한 처방이 필요하다. 약사 외 의료인의 직접 교부와 규정상 긴급 구두 예외를 별도 판단한다. 상담이 새 CII 구두 처방이나 재조제 권한을 만들지 않는다."
+    },
+    "ISSUE": {
+      "pinpoint": "21 CFR §§1306.04(a), .05(a),(c)–(h), .08(a)–(f), .11(a),(d), .12(b), .14(e)",
+      "version": "eCFR 2026-12-15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "finding": "발행 당일 날짜·서명, 환자 성명·주소, 의약품명·강도·제형·수량·용법, 발행자 성명·주소·등록번호가 기본이다. GHB 필요성 표시와 등록 면제자의 대체 기재는 별도다. 보조자는 준비할 수 있으나 발행자가 서명·책임을 지며 조제 약사도 형식·목적을 확인한다. 종이 CII의 수기서명과 적법한 EPCS를 구분한다. 복수 CII 처방의 최초 허용일 전에는 조제할 수 없다. 주법의 날짜 보정이 발행일을 다시 정하거나 최초 허용일을 앞당길 권한을 주지 않는다."
+    },
+    "SIGN": {
+      "pinpoint": "21 CFR §§1311.120(b)(10),(12),(19)–(21), .140(a), .145",
+      "version": "eCFR 2026-12-15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "finding": "준비 표시 후 DEA 항목을 바꾸면 재검토·재표시가 필요하다. 지정 발행자만 2단계 인증으로 서명한다. 발행 시스템은 디지털서명 후 Part 1306 필수정보 편집을 막고 변경 시 처방을 취소해야 한다. 단순 오류 발견 자체가 자동 취소라는 의미는 아니다. 인쇄한 원본의 전자 송신과 송신한 처방의 일반 사본 출력을 구분한다."
+    },
+    "TRANSIT": {
+      "pinpoint": "21 CFR §§1311.170(a)–(f), .200(g)–(i), see also §1306.08(d)–(f)",
+      "version": "eCFR 2026-12-15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "finding": "전송 중 필수 내용 변경·잘림·누락은 무효다. 필드 구조·기계언어의 무손실 변환은 가능하나 중개자가 팩스로 전환할 수 없다. 일반 송신 사본은 조제 불가 표시가 필요하다. 중개자나 지정 약국이 발행자에게 지정 약국 전달 실패를 통지하면 발행 시스템은 발행자의 자필서명을 받기 위한 출력이 가능하다. 원래 송신한 특정 약국명, 송신 일시, 실패 사실을 넣는다. 원래 전자 송신 표시가 있는 종이·구두 처방은 같은 약국이면 기록을 확인하고 중복 수신 시 하나를 무효화한다. 타 약국이면 그 약국에 수신·조제 여부를 확인하고 미조제 원본은 그곳에서 무효화·취소한다. 이미 조제되었다면 종이본은 조제하지 않고 무효 표시한다. 구두 경로의 허용 여부는 별도다."
+    },
+    "ARCHIVE": {
+      "pinpoint": "21 CFR §§1311.200(e)–(f), .205(b)(1)–(3),(5)–(6),(13)–(18), .210, .305(a)–(c)",
+      "version": "eCFR 2026-12-15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1311",
+      "finding": "약국이 권한을 지정하고 시스템이 사용자·역할별 접근을 제한한다. 기술적 편집 기능이 처방 변경 권한을 주지는 않는다. 처음 수신한 디지털 기록을 보관하고 전자서명 전달 여부에 맞춰 확인한다. 약사는 종이본이었다면 Part 1306상 처방에 적어야 할 사항을 전자로 기록하고 원래 전자 기록 또는 연결 파일에 전자로 보존한다. 전자 발행·서명·송수신 건의 관련 기록도 전자 보존한다. 이 하위규정의 필수기록은 작성·수신부터 2년이며 더 긴 법정 기간은 유지된다. 즉시 검색·판독 가능해야 하고 주석·변경 등 감사기록도 남긴다. 종이 출력이나 화면 이미지만으로 복원할 수 없다."
+    },
+    "NOTES": {
+      "pinpoint": "21 CFR §§1306.08(c), .13(b)(1)–(5), .22(c)–(f)",
+      "version": "eCFR 2026-12-15",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306",
+      "finding": "약사의 전자 주석에는 Part 1306 요구정보를 처방 기록에 넣는다. 예를 들어 CII 발행 후 발행자가 약사와 상담하여 부분조제를 지시하면 Authorized by Practitioner to Partial Fill 표시, 발행자명, 상담일시와 약사 이니셜이 필요하다. 전자본에는 매회 조제량·일자·조제자 정보를 연결하고 추가 기록 요건을 따른다. 주법 허용·총량 제한과 작성 후 30일, 긴급 구두 발행 후 72시간 경계가 적용된다. 별도로 III–IV 원처방에 원발행자 구두 재조제 추가승인을 받은 약사는 날짜, 회당 수량, 추가 횟수, 수신자를 종이 뒷면 또는 전자기록에 남긴다. 회당 최초량 이내, 발행 후 6개월·총 재조제 5회 한도이며 초과분은 새 처방이다. 종이 원본에는 (f)의 시스템 대안이 있다."
+    },
+    "PREAMBLE": {
+      "pinpoint": "72 FR 64921, 64926, DEA response",
+      "version": "2007-11-19 PREAMBLE",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2007-11-19/html/E7-22558.htm",
+      "finding": "복수 CII 최종규칙의 해설에서 약명·강도·제형·수량과 복수 처방의 최초 허용일 등 본질적 사항의 구두 변경을 부정했다. 이 해설과 2022년의 더 최근 종이 상담 지침 사이의 긴장을 명시한다. 규정 본문에 모든 필드의 전국 공통 변경표가 생겼거나 이후 지침이 법규를 폐지했다고 볼 수 없다."
+    },
+    "DEA63": {
+      "pinpoint": "EO-DEA257, DEA-DC-063, p.1",
+      "version": "2022-10-18 GUIDANCE",
+      "url": "https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-063%29%28EO-DEA257%29_Changes_to_a_Prescription_Guidance_-_Final.pdf",
+      "finding": "종이 CII 변경 시 발행자와 구두 상담한 뒤 해당 주 규정 또는 정책을 따르도록 안내한다. 개정 규칙 성문화 또는 지침 변경·철회 전까지의 비구속 해석이다. 개별 필드를 허용하지 않으며 모든 상담을 연방 법정 의무로 규정하지 않는다."
+    },
+    "FAQ": {
+      "pinpoint": "DEA Prescriptions Q&A, Schedule II paper",
+      "version": "2022-10-18 GUIDANCE, live index checked",
+      "url": "https://www.deadiversion.usdoj.gov/faq/prescriptions-faq.html",
+      "finding": "위 종이 CII 지침의 질문·답변과 식별번호를 재확인했다."
+    },
+    "DEA10": {
+      "pinpoint": "DEA-DC-10, Questions and Answers for Pharmacies (EPCS), transmission restrictions",
+      "version": "2010-03-31 / 2020-01-29 GUIDANCE",
+      "url": "https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-10%29%20Questions%20and%20Answers%20for%20Pharmacies%20%28EPCS%29.pdf",
+      "finding": "송신 중 변경 금지와 수신 후 약국의 변경은 구별된다. 후자에는 종이와 같은 법령을 적용한다는 설명이다. 별도 전자 무결성·보존 요건을 제거하거나 종이에 특정한 비구속 지침 전체를 전자 처방에 이식하지 않는다."
+    },
+    "PORTAL": {
+      "pinpoint": "DEA Guidance Document Portal, DEA-DC-63 and DEA-DC-10",
+      "version": "2026-12-17",
+      "url": "https://apps.deadiversion.usdoj.gov/guidance/",
+      "finding": "두 지침이 등재됨을 확인했다. 063의 목록상 표기는 DEA-DC-63이다."
+    },
+    "MANUAL": {
+      "pinpoint": "DEA Pharmacist’s Manual p.38, Acceptable Changes to a Prescription",
+      "version": "2022 GUIDANCE",
+      "url": "https://www.deadiversion.usdoj.gov/GDP/%28DEA-DC-046R1%29%28EO-DEA154R1%29_Pharmacist%27s_Manual_DEA.pdf",
+      "finding": "해당 항목은 Reserved다. 과거 필드 목록의 재승인 근거가 아니다."
+    },
+    "RIN": {
+      "pinpoint": "RIN 1117-AB72, Changes to a Prescription",
+      "version": "Publication ID 2026, Proposed Rule Stage",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?RIN=1117-AB72&operation=OPERATION_PRINT_RULE&pubId=202510",
+      "finding": "제안 단계 의제와 예상 일정이다. 현행 §1306.05(a)에서 약사 또는 기사에게 새 변경 권한을 주는 문언을 확인하지 못했다. 새 최종규정 시행이나 지침 변경 시 재검토한다."
+    },
+    "NEXT": {
+      "pinpoint": "91 FR 77660, telemedicine special registration",
+      "version": "published 2026-12-02, future 2027-01-01",
+      "url": "https://www.federalregister.gov/documents/full_text/html/2026/12/02/2026-24421.html",
+      "finding": "특별등록 처방이 §1306.05(a)를 인용하지만 일반 처방 수정 규칙의 시행과 구분한다."
+    },
+    "OH": {
+      "pinpoint": "OAC 4729:5-5-16(A)–(G)",
+      "version": "effective 2020-12-01, updated 2026-05-19",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:5-5-16",
+      "finding": "CII는 환자명·처방자 서명·약물 변경 금지이며 적법한 대체는 별도다. 기타 변경은 처방자 상담·동의가 필요하다. III–V는 처방자 또는 그 대리인과 상담·동의 후 동일 환자명 정정 등 허용 범위에서 가능하다. 비통제약의 (E)는 동일 약물·빈도·기간, 사람 환자, DAW 없음, 약사의 선택 책임, 장·단시간형 상호 전환 금지가 모두 필요하다. (F) 수량 경로는 별도다. (G)는 모든 상담과 관련 변경을 약사가 처방 또는 프로필에 기록하고 환자 또는 보호자에게 알리도록 한다. 상담이 없는 변경까지 이 문구 하나로 단정하지 않는다."
+    },
+    "VA": {
+      "pinpoint": "18VAC110-20-290(D)",
+      "version": "effective 2019-12-11, displayed 2026-12-17",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency110/chapter20/section290/",
+      "finding": "CII 환자 주소 추가·정정 및 이름 정정은 확인 후 가능하고 DEA 번호 추가가 가능하다. 제형·강도·용법·수량·발행일은 처방자와 직접 구두 상담·동의가 필요하며 상담과 관련 변경을 처방에 기록해야 한다. 서명은 추가·변경 불가, 약물 변경은 법이 허용하는 치료적 동등 대체 예외를 구별한다."
+    },
+    "IA": {
+      "pinpoint": "481 IAC 553.10(1)–(2), chapter delay note p.7",
+      "version": "ARC 9339C, 2025-07-16 delayed, delay lifted 2025-08-11",
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/481.553.pdf",
+      "finding": "CII 환자명, 약물(제네릭 대체 제외), 처방자 성명·서명 추가·변경 금지다. 나머지 항목은 처방자와 상담 후 가능하다. 구 657 규칙의 대리인 경로를 차용할 수 없다."
+    },
+    "NE2": {
+      "pinpoint": "Neb. Rev. Stat. §28-414(2)(a)–(c)",
+      "version": "current online, history through Laws 2024 LB1215 §4",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=28-414",
+      "finding": "이전 근거표의 미확인 사유를 해소할 구체적인 CII 조항이다. 발행자와 상담 후 약사가 제형·강도·수량·용법·발행일을 추가·변경할 수 있다. 종이에는 발행자 수기서명, 전자에는 (a)의 모든 필드·디지털서명·전자 송수신이 필요하다. 기재된 연방 법령의 정적 참조는 2014-01-01 기준이므로 현행 연방 규정도 별도 확인한다. 필수 정보 누락 EPCS를 사후 복구하는 권한은 추론하지 않는다."
+    },
+    "NE3": {
+      "pinpoint": "Neb. Rev. Stat. §28-414.01(2)–(3)",
+      "version": "official text 2026-12-17",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=28-414.01",
+      "finding": "III–V는 합리적 주의와 환자 동의 아래 시판되지 않는 포장·수량 또는 제형 변경에 따른 수량 조정, 환자 최선 이익과 동등한 양을 위한 용법 조정에 따른 제형 변경, 충분한 리필에 한해 여러 달 공급이 가능하다. 환자 약국 기록에 남긴다. 보험 처방집에 따른 화학적 동등품 대체에는 금지표시 확인, 처방자 또는 지정인 통지 등이 별도로 필요하다."
+    },
+    "WV": {
+      "pinpoint": "15 CSR 2 §8.5.1.a–d, printed p.18",
+      "version": "effective 2025-07-01, sunset 2035-08-01",
+      "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=58135&Format=PDF#page=19",
+      "finding": "공식 이미지 원본을 시각적으로 확인했다. 통제약물 환자 주소는 확인 후 추가·변경, 제형·강도·수량·용법·발행일은 발행자 상담·동의 후 추가·변경이 가능하다. 환자명·약물·서명 변경 금지, 적법한 제네릭 대체 예외다. (c) 처방상 상담·변경 기록 표현은 should이며 VA의 shall과 구별한다."
+    },
+    "WA": {
+      "pinpoint": "WAC 246-945-335(1)–(4)",
+      "version": "effective 2020-07-01",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=246-945-335",
+      "finding": "환자 동의와 처방자 금지 없음이 전제다. 시판 불가 수량·포장, 제형 관련 수량, 법정 총량·동기화 경로, 환자 최선 이익과 동등량의 용법에 맞춘 제형 변경, 증거가 있는 누락 보충을 구분한다. 약사는 환자 기록에 남긴다."
+    },
+    "WAQ": {
+      "pinpoint": "WA PQAC Schedule II Controlled Substance Prescription changes",
+      "version": "2022-08-30 INTERPRETATION",
+      "url": "https://content.govdelivery.com/accounts/WADOH/bulletins/32a5cf7",
+      "finding": "기존 미회수 공지를 직접 확인했다. CII 적응 조정에 WAC 조건 외 처방자 구두 상담을 해석상 요구하며 범위 밖이면 적법한 새 처방을 받도록 한다. 10월 DEA 문서보다 이른 주 해석이다. 공지 자체는 CII 전반을 설명하므로 종이 사례에 적용하는 한정과 공지 원문의 적용 표현을 구분한다. 후속 해석의 전면 폐기 여부는 별도 확인한다."
+    },
+    "KS": {
+      "pinpoint": "KS Board FAQ, Changing a CII Prescription",
+      "version": "GUIDANCE, indexed official FAQ 2026-12-17",
+      "url": "https://www.pharmacy.ks.gov/forms-faqs/faqs",
+      "finding": "공식 FAQ 검색 본문에 누락 발행일·DEA 번호 추가, 누락 제형 선택, 처방자나 대리인 상담 후 강도·수량·용법 추가·변경이 있다. 환자명·약물(허용 제네릭 예외)·서명·기재된 날짜 변경은 금지한다. 처방에 기록하는 표현은 should이다. 대리인만으로 DEA63 상담을 충족했다고 할 수 없다. 직접 열람 요청은 실패해 최신 게시판 대조가 필요하다."
+    },
+    "MT": {
+      "pinpoint": "Montana Board of Pharmacy, DEA Update",
+      "version": "POLICY, August 2022 context, live 2026-12-17",
+      "url": "https://boards.bsd.dli.mt.gov/pharmacy/",
+      "finding": "환자 주소 및 생년월일을 추가·변경할 수 있다. 제형·강도·수량·용법에는 처방자 구두 상담을 명시하고, 변경과 구두 상담 표시를 처방에 남기도록 한다. 주소·생년월일에 대한 무상담 허용을 명시한 것으로 추론하지 않는다."
+    },
+    "NC": {
+      "pinpoint": "NC Board FAQ, Changes to Controlled Substance Prescriptions",
+      "version": "GUIDANCE, live 2026-12-17",
+      "url": "https://www.ncbop.org/faqs/general-pharmacy-faqs.html",
+      "finding": "CII 발행자와 직접 상담한다. 누락 발행일 추가만 가능하며 주소·강도·제형·용법, 강도 변경에 수반되고 원래 총 용량을 넘지 않는 수량 변경을 구분한다. 환자명·약물명(적절한 제네릭 예외)·서명 변경은 금지다. 인접 복합제 예시는 직접 확인한 의도를 처방에 기록하는 제한된 정정 사례다."
+    },
+    "FL": {
+      "pinpoint": "Fla. Stat. §893.04(2)(d),(f)",
+      "version": "2026",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/893.04",
+      "finding": "FL 내 작성 II–IV 수량·날짜 표기에는 처방자 확인 후 약사 기재 경로와 처방자 부재·기존 조제 이력에 따른 별도 조건이 있다. 이를 위조를 알면서 조제하거나 다른 실질 항목을 수정하는 일반 허가로 확장하지 않는다."
+    },
+    "MA": {
+      "pinpoint": "MA Policy 2018-01 §§I(A)–(E), II(A)(1)–(2), II(B), II(C)(3), III(A)–(D)",
+      "version": "revised 2024-01-11 POLICY",
+      "url": "https://www.mass.gov/doc/2018-01-permitted-prescription-changes-and-additions-pdf/download",
+      "finding": "다른 환자, 약물(제네릭 제외), 발행자명·서명, CII 최초 허용일 변경 시 새 처방이다. CII 누락 발행일은 발행자 상담 후 추가만 가능하다. 누락 환자 주소·DEA 번호 추가는 무상담 예외, 기존 환자 주소 변경은 발행자 또는 권한 있는 대리인 상담이다. 종이 CII의 DEA63과 별도로 판정한다. VI의 무상담 공급일 변경은 약사의 적정 판단과 PMP 미보고 조건에 한한다. 각 변경의 날짜·항목·해당 시 승인 발행자명·담당 약사명을 전산 또는 서면 처방에 기록한다. EPCS의 전자보존도 준수한다."
+    }
+  },
+  "reviews": [
+    {
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "prior_substatus": "TRIAGE_REQUIRED",
+      "decision": "HOLD",
+      "owner": "D / F18B integrator",
+      "objective_id": "UMPJE-CH09-U09",
+      "objective": "Prescriber authorization, pharmacist documentation and EPCS constraints",
+      "prior_reason": "Verify state authority for the proposed change before relying on an electronic annotation.",
+      "main_path": "site/umpje/chapter-09.html",
+      "main_blob": "beda9513a1c1d869b0e71b8f70b541008eb51c3b",
+      "anchors": {
+        "v2-epcs-09": 104,
+        "v4-modification-pathways-09": 103
+      },
+      "additional_anchors": {
+        "UMPJE-R-0350": 102,
+        "UMPJE-R-0351": 103,
+        "V2-RX-VALID-02": 118,
+        "V2-RX-VALID-04": 120,
+        "recall-09-3": 126,
+        "UMPJE-MA-0092": 138,
+        "UMPJE-R-0344": 145,
+        "UMPJE-R-0345": 146,
+        "UMPJE-R-0346": 147,
+        "UMPJE-R-0347": 148,
+        "UMPJE-R-0348": 149
+      },
+      "sources": [
+        "US",
+        "ISSUE",
+        "SIGN",
+        "TRANSIT",
+        "ARCHIVE",
+        "NOTES",
+        "PREAMBLE",
+        "DEA63",
+        "FAQ",
+        "DEA10",
+        "PORTAL",
+        "RIN",
+        "OH",
+        "VA",
+        "IA",
+        "NE2",
+        "NE3",
+        "WV",
+        "WA",
+        "WAQ",
+        "MA"
+      ],
+      "substatus": "SCOPE_INCOMPLETE",
+      "decision_test": "누가 어떤 변경을 승인할 수 있는지 먼저 묻고, 약국에서 해당 행위를 한 뒤 어디에 무엇을 남기며 누구에게 알릴지 판단한다.",
+      "supported": "발행 시스템의 서명 후 변경 취소, 전송 중 무효, 약국의 적법한 전자 주석을 구분하는 설명은 타당하다. OH는 주별 허용·금지와 기록 장소, 통지 대상의 좋은 대비다. WA와 NE의 환자 동의는 처방자 상담·승인과 서로 다른 조건이다.",
+      "boundary_trace": "동일 환자의 이름 철자 오류에 대해 OH CII 종이본은 처방자도 변경을 승인할 수 없다. 이미 적법하게 수신된 CII 전자본으로 바꿔도 전자 주석 기능으로 주법상 금지를 넘을 수 없다. III–V라면 OH는 처방자 또는 대리인과 상담·합의를 구별하고 그에 따른 변경을 기록·통지한다. 이 조건은 전송 중 손상된 전자본을 되살리지 않는다. 기존 연습은 서명 후 발행자 수정은 판단하게 하지만, 약국 수신 후 합법적 승인·기록의 전 과정을 시험하지 않는다.",
+      "material_finding": "#UMPJE-MA-0092의 §III(C)(iii) 및 §IV는 연결 PDF의 §II(C)(3)과 §III(A)–(D)로 바로잡아야 한다. OH 요약에서 비상담 (E) 경로의 기록·통지까지 (G)의 문언보다 강하게 확대하지 않는다.",
+      "residual": "CS-RX-ADAPT-003의 OH·NE·WV 외 11개 관할은 CIII–V 승인 주체·기록·통지에 대한 기존 공백이 있다. 다른 스케줄에서 자동 전용하지 않는다. 수신 후 적용 법령과 전자기록 요건의 연결, 필드별 귀속 및 구체적 전자 기록 예가 빠졌다.",
+      "next_action": "주별 비교와 실제 문서화를 분리하고 NOTES의 후속 부분조제 승인 또는 III–IV 재조제 승인에서 승인자·약사·기재항목·기록 연결을 확인한다. 전송 중 무효와 수신 후 적법 주석을 별도 사례로 검증한다.",
+      "dependency": "주별 변경의 항목·승인자·기록 의무 및 전자 무결성 경계가 연결된 개정본을 다른 검토자가 확인한다."
+    },
+    {
+      "frozen_scope": "MIXED_REQUIRES_SEPARATE_CLAIMS",
+      "prior_substatus": "TRIAGE_REQUIRED",
+      "decision": "HOLD",
+      "owner": "D / F18B integrator",
+      "objective_id": "UMPJE-CH11-U11",
+      "objective": "Controlled prescription changes and current agency guidance",
+      "prior_reason": "Audit the exact proposed field against applicable current state law and any agency guidance.",
+      "main_path": "site/umpje/chapter-11.html",
+      "main_blob": "cce0e53d155895f45dce04013a2dd63fe0e82699",
+      "anchors": {
+        "v4-modification-epcs-11": 38,
+        "UMPJE-R-0343": 157
+      },
+      "additional_anchors": {
+        "v41-epcs-oud-11": 24,
+        "UMPJE-R-0011": 77,
+        "UMPJE-MA-0091": 199,
+        "recall-11-3": 199,
+        "UMPJE-R-0349": 215
+      },
+      "sources": [
+        "US",
+        "ISSUE",
+        "SIGN",
+        "TRANSIT",
+        "ARCHIVE",
+        "NOTES",
+        "PREAMBLE",
+        "DEA63",
+        "FAQ",
+        "DEA10",
+        "PORTAL",
+        "RIN",
+        "OH",
+        "VA",
+        "IA",
+        "NE2",
+        "NE3",
+        "WV",
+        "WA",
+        "WAQ",
+        "MA",
+        "MANUAL",
+        "NEXT",
+        "KS",
+        "MT",
+        "NC",
+        "FL"
+      ],
+      "substatus": "MATERIAL_ERROR",
+      "decision_test": "변경하려는 필드, 처방 형태, 진행 단계, 주별 권한과 해당 문서의 구속력을 먼저 확인한다.",
+      "supported": "R-0343은 종이 CII에 대한 현행 비구속 지침의 성격과 전국 공통 목록 부재를 올바로 설명한다. 2026 규제 의제는 새 권한이 아니다. 2007 해설과 최근 지침을 구별하고 최초 허용일을 구두로 앞당길 수 없다는 법규는 보존한다.",
+      "boundary_trace": "VA CII 종이본의 확인된 동일 환자 이름 오기는 주 조항상 정정 대상이다. 필드만 처방자 서명으로 바꾸면 상담 후에도 추가·변경할 수 없다. OH에서는 전자의 이름 정정마저 불가하다. 별도로 통상 송신 사본과 전송 실패 통지 뒤의 자필서명용 출력은 같은 결과가 아니다. 앞부분의 실패 언급만으로는 후자의 필수 표시와 발행자가 식별되지 않는다.",
+      "material_finding": "line 38의 송신 후 출력은 모두 조제 불가 사본이라는 표현은 §1311.170(b) 실패 통지 경로를 누락했다. line 24에 실패 경로가 간략히 있으나 line 38의 무조건 문장을 한정해야 한다. 서명 뒤 오류 발견과 실제 필수정보 변경도 구분한다. #UMPJE-MA-0091 본문·출처·회상의 §II와 §III(A)(i)(a)는 각각 §I(A)–(E)와 §II(A)(1)(a)다. WV 기록은 should, VA는 shall이다.",
+      "residual": "CS-RX-ADAPT-002에서 NE의 직접 조문과 WA의 주 해석을 회수했다. AZ의 비통제 조정 제외, FL 표기 예외, MD 일반 유효성, RI 일반 제형 조정, CO 일반 경미 조정으로는 CII 주요 필드 변경 권한을 결정할 수 없다. KS·MT·NC는 기관 안내의 한계가 있다. CIII–V 및 EPCS의 독립 범위도 남는다.",
+      "next_action": "전송 실패 요건과 중복 확인을 명시하고 잘못된 MA 정책 인용을 정정한다. NE·WA는 근거표 재검토 후보로 보내고 남은 관할의 필드·허용 주체·기록·변경 금지를 구체화한다. 주별 상담 규정과 DEA의 권고를 같은 법적 강도로 표시하지 않는다.",
+      "dependency": "수정된 경계 사례와 전체 원범위를 별도 검토한다. RIN 진행, 공식 FAQ와 규정·주 해석 변경 시 이 결론을 재점검한다."
+    }
+  ],
+  "promotions": 0,
+  "formal_release_approval": false
+}

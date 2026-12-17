@@ -1,5 +1,11 @@
 # UMPJE — Resume checkpoint and remaining-work roadmap
 
+## 2026-12-17 · F18B · Study Preview
+
+[처방 변경 및 전자처방 검토](f18-review/F18B.md) · [목표별 근거](f18-review/f18b-delta.json) · [CH09 연습 22개](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#practice-set) · [CH11 연습 12개](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#practice-set)
+
+F18A와 B를 합쳐 영어 수업 11개와 신규 비채점 사례 26개, 기존 사례 8개에 개별 제출 및 복습을 적용했다. CH11의 전송 실패 예외 누락을 수정했다. 전체 범위는 162 PASS / 138 HOLD를 유지한다. 다음 F18C는 CH12의 4개 목표다. F18B 공개 확인은 대기 중이다.
+
 ## 2026-12-17 · F18A · Study Preview
 
 [검토 기록 및 재현](f18-review/F18A.md) · [법률 판정 변경분](f18-review/adjudication-delta.json) · [CH09](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#decisions) · [CH11](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#decisions)
