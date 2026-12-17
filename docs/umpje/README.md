@@ -1,5 +1,11 @@
 # Uniform MPJE — Curriculum and Study Preview
 
+## 2026-12-17 · F18C–F · Study Preview
+
+[CH12·14·16·17 및 독립 판정](f18-review/F18CF.md) · [최신 누적 판정](audits/2026-12-09-final/f18-objective-adjudication.json)
+
+18개 중 15개 PASS, 3개 HOLD. 누적 177 PASS / 123 HOLD / 0 REVISE다. 신규 46개와 기존 15개를 합쳐 네 장에서 61개, CH09·11 포함 95개 비채점 연습을 제공한다. 정식 은행 미출시. F18은 29개 목표 검토를 마쳤고 보류 14개가 남았다. 다음 F19는 20개 목표다. F18C–F 공개 검증 대기.
+
 ## 2026-12-17 · F18B · Study Preview
 
 [처방 변경 및 전자처방 검토](f18-review/F18B.md) · [목표별 근거](f18-review/f18b-delta.json) · [CH09 연습 22개](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#practice-set) · [CH11 연습 12개](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#practice-set)
@@ -12,7 +18,7 @@ F18A와 B를 합쳐 영어 수업 11개와 신규 비채점 사례 26개, 기존
 
 영어 수업 7개, 새 비채점 사례 16개와 기존 8개에 개별 제출·오답·확신 부족 복습을 적용했다. 첫 7개 목표를 독립 검토해 남은 주별 근거를 특정했다. 모두 HOLD를 유지한다. 누적 162 PASS / 138 HOLD, 정식 문제 승인 0건이다. 다음은 F18B의 CH09-U08·09·10 및 CH11-U11이다. 2026-12-17 08:51 EST 기준 [공개 자산 45개](f18-review/f18a-public.json)가 main 3c70c05e와 일치하고 실제 브라우저 검사도 통과했다. [배포 및 UMPJE 단계](https://github.com/woojunxnam/oddments/actions/runs/50067241201)와 후속 Pages 검사 모두 성공했다.
 
-> **Resume UMPJE from here:** [Current checkpoint and next-step roadmap](RESUME.md) · [Exact remaining-objective assignments](resume-plan.json). Read the latest adjudication before using the dated plan; F17 is author evidence only. Continue at F18C.
+> **Resume UMPJE from here:** [Current checkpoint and next-step roadmap](RESUME.md) · [Exact remaining-objective assignments](resume-plan.json). Read the latest adjudication before using the dated plan; F17 is author evidence only. Continue at F19.
 
 ## F16 compact combined closure — December 11, 2026
 

@@ -1,5 +1,11 @@
 # UMPJE 전용 학습서와 연습문제 개발 계획
 
+## 2026-12-17 · F18C–F · Study Preview
+
+[CH12·14·16·17 및 독립 판정](F18CF.md) · [최신 누적 판정](../audits/2026-12-09-final/f18-objective-adjudication.json)
+
+18개 중 15개 PASS, 3개 HOLD. 누적 177 PASS / 123 HOLD / 0 REVISE다. 신규 46개와 기존 15개를 합쳐 네 장에서 61개, CH09·11 포함 95개 비채점 연습을 제공한다. 정식 은행 미출시. F18은 29개 목표 검토를 마쳤고 보류 14개가 남았다. 다음 F19는 20개 목표다. F18C–F 공개 검증 대기.
+
 ## 2026-12-17 · F18B · Study Preview
 
 [처방 변경 및 전자처방 검토](F18B.md) · [목표별 근거](f18b-delta.json) · [CH09 연습 22개](https://woojunxnam.github.io/oddments/umpje/chapter-09.html#practice-set) · [CH11 연습 12개](https://woojunxnam.github.io/oddments/umpje/chapter-11.html#practice-set)

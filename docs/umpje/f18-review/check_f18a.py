@@ -14,6 +14,7 @@ from urllib.request import urlopen
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
+SETS = {"09": (22, 9), "11": (12, 2), "12": (19, 3), "14": (12, 3), "16": (15, 5), "17": (15, 5)}
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"
@@ -65,10 +66,10 @@ def check(browser, base, chapter, size, count):
     page.reload()
     cards = page.locator(".case-ready")
     assert cards.count() == count
-    assert page.locator(".decision-lesson").count() == (9 if chapter == "09" else 2)
+    assert page.locator(".decision-lesson").count() == SETS[chapter][1]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.locator(".case-submit:disabled").count() == count
-    assert page.locator(".case-ready details:visible").count() == 0
+    assert page.locator(".case-ready details:last-of-type:visible").count() == 0
     assert page.locator(".case-ready fieldset").count() == count
     assert page.locator(".case-ready .case-result[role=status]").count() == count
     assert page.locator("#practice-set button").all_text_contents() == [
@@ -76,7 +77,7 @@ def check(browser, base, chapter, size, count):
     for idx, card in enumerate(cards.all()):
         radios = card.get_by_role("radio")
         submit = card.locator(".case-submit")
-        answer = card.locator("details")
+        answer = card.locator("details:last-of-type")
         key = answer.locator("strong").first.text_content().split()[1][0]
         right = "ABC".index(key)
         wrong = (right + 1) % 3
@@ -90,8 +91,8 @@ def check(browser, base, chapter, size, count):
             submit.click()
         assert answer.is_visible() and radios.first.is_disabled()
         assert "Review needed" in card.locator(".case-result").inner_text()
-        assert page.locator(".case-ready details:visible").count() == idx + 1
-        link = answer.locator('a[href^="#"]').last
+        assert page.locator(".case-ready details:last-of-type:visible").count() == idx + 1
+        link = answer.locator('a[href^="#"]').first
         target = link.get_attribute("href")
         link.click()
         assert page.url.endswith(target) and page.locator(target).is_visible()
@@ -112,10 +113,10 @@ def check(browser, base, chapter, size, count):
     page.get_by_role("button", name="Missed (1)", exact=True).click()
     assert page.locator(".case-ready:visible").count() == 1 and cards.first.is_visible()
     a = cards.first
-    k = a.locator("details strong").first.text_content().split()[1][0]
+    k = a.locator("details:last-of-type strong").first.text_content().split()[1][0]
     a.locator('input[value="' + k + '"]').check()
     a.locator(".case-submit").click()
-    assert a.locator("details").is_visible()
+    assert a.locator("details:last-of-type").is_visible()
     page.get_by_role("button", name="Missed (0)", exact=True).click()
     assert page.locator(".case-empty").is_visible()
     assert page.evaluate("""localStorage.getItem('oddments.ma.test') === 'preserve'
@@ -130,7 +131,7 @@ def fallback(browser, base, chapter, count):
     url = base + f"chapter-{chapter}.html"
     page = browser.new_page(java_script_enabled=False)
     page.goto(url)
-    answers = page.locator('section.recall:has(> ol) > details')
+    answers = page.locator('#practice-set ~ section.recall:has(> ol) > details:last-of-type')
     assert answers.count() == count
     for detail in answers.all():
         detail.locator("summary").click()
@@ -146,14 +147,14 @@ def fallback(browser, base, chapter, count):
     assert page.locator(".case-ready:visible").count() == 1
     page.locator(".case-ready:visible input").first.check()
     page.locator(".case-ready:visible .case-submit").click()
-    assert page.locator(".case-ready:visible details").is_visible()
+    assert page.locator(".case-ready:visible details:last-of-type").is_visible()
     page.close()
 
 
 def run(base):
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        for chapter in ("09", "11"):
+        for chapter in SETS:
             page = browser.new_page(viewport={"width": 390, "height": 840})
             page.set_default_timeout(8000)
             page.goto(base)
@@ -168,7 +169,7 @@ def run(base):
             page.locator(f'a[href="{nxt}"]').last.click()
             assert page.url.endswith(nxt) and page.locator("h1").is_visible()
             page.close()
-        for chapter in ("01", "02", "09", "11", "28"):
+        for chapter in ("01", "02", *SETS, "28"):
             page = browser.new_page()
             page.goto(base + f"chapter-{chapter}.html")
             doc = BeautifulSoup(page.content(), "html.parser")
@@ -183,7 +184,7 @@ def run(base):
             button.click()
             assert button.get_attribute("aria-pressed") == "true"
             page.close()
-        for chapter, count in (("09", 22), ("11", 12)):
+        for chapter, (count, _) in SETS.items():
             fallback(browser, base, chapter, count)
             for size in (390, 1280):
                 check(browser, base, chapter, size, count)
