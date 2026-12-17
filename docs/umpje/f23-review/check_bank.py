@@ -39,6 +39,7 @@ def review_drafts(write):
     assert len(originals) == 272 and len(packets) == 26
     pages = {}
     rows = []
+    source_ids = {}
     with (DOC/'f18-review/draft-screen.csv').open(encoding='utf8') as source:
         paths = {r['id']: r for r in csv.DictReader(source)}
     for label, start, end in [('early', 1, 90), ('middle', 91, 180), ('late', 181, 272)]:
@@ -51,6 +52,7 @@ def review_drafts(write):
         for result in report['items']:
             uid = result['id']
             q = originals[uid]
+            source_ids[uid] = result['source_ids']
             assert result['sha256'] == fingerprint(q), uid
             assert result['decision'] in ('KEEP', 'REVISE', 'HOLD') and result['reason'].strip()
             assert result['answer'] in ('A','B','C','?')
@@ -76,6 +78,65 @@ def review_drafts(write):
         path.write_bytes(out.getvalue().encode())
     assert path.read_text(encoding='utf8') == out.getvalue()
     print('Independent draft dispositions',Counter((r['disposition'],bool(r['linked_hold'])) for r in rows))
+    review_candidates(rows, originals, source_ids, write)
+
+
+def review_candidates(rows, originals, source_ids, write):
+    earlier = {q['id']: q for q in read(HERE/'superseded.json')['items']}
+    assert len(earlier) == 7
+    pending = {r['id']: r for r in rows if r['disposition'] == 'REVISE'}
+    output = []
+    seen = set()
+    stems = set()
+    for label, count in [('revision', 20), ('federal', 19), ('practice', 23), ('operations', 24)]:
+        draft = read(HERE / (label + '-candidates.json'))
+        verdict = read(HERE / (label + '-review.json'))
+        assert draft['formal_release_approval'] is False and draft['status'] == 'DRAFT_ONLY'
+        assert verdict['formal_release_approval'] is False and verdict['reviewer'] and verdict['method']
+        checked = {item['id']: item for item in verdict['items']}
+        assert len(draft['items']) == len(checked) == len(verdict['items']) == count
+        for item in draft['items']:
+            uid = item['id']
+            assert uid not in seen and uid in pending, uid
+            seen.add(uid)
+            source = pending[uid]
+            report = checked[uid]
+            digest = item.pop('sha256')
+            assert fingerprint(item) == digest == report['sha256'], uid
+            assert digest != source['item_sha256'] == item['base_sha256'], uid
+            assert item['chapter'] == originals[uid]['chapter'] and item['release_eligible'] is False
+            assert item['review_packet'] == source['review']
+            assert item['anchor'] == source['note'].split('#')[1]
+            if uid == 'UMPJE-Q-0075':
+                assert item['scope'] == 'AGENCY_GUIDANCE_ONLY'
+            else:
+                assert item.get('scope', originals[uid]['scope']) == originals[uid]['scope']
+            assert item['revision'] in ('f23-r1', 'f23-r2')
+            if item['revision'] == 'f23-r2':
+                prior = earlier.pop(uid)
+                assert item['prior_candidate_sha256'] == prior.pop('sha256') == fingerprint(prior) != digest
+                assert prior['release_eligible'] is False and prior['base_sha256'] == item['base_sha256']
+            assert item['stem'].strip() and item['stem'] not in stems
+            stems.add(item['stem'])
+            assert len(item['options']) == len(set(item['options'])) == len(item['rationales']) == 3
+            assert all(x.strip() for x in item['options'] + item['rationales'])
+            assert item['correct'] == report['answer'] == originals[uid]['correct']
+            assert report['reason'] and report['decision'] == 'KEEP' and report['note_sufficient'] is True
+            assert set(item['source_ids']) == set(report['source_ids']) == set(source_ids[uid])
+            output.append(dict(id=uid, candidate=label+'-candidates.json', revision=item['revision'],
+                               item_sha256=digest, review=label+'-review.json', decision=report['decision'],
+                               note=source['note'], linked_hold=source['linked_hold'],
+                               note_sufficient=True, release_eligible=False))
+    assert not earlier and seen == set(pending) and len(output) == 86
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=list(output[0]), lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(sorted(output, key=lambda r:r['id']))
+    path = HERE/'candidate-review.csv'
+    if write:
+        path.write_bytes(out.getvalue().encode())
+    assert path.read_text(encoding='utf8') == out.getvalue()
+    print('Reviewed candidate versions', Counter(r['revision'] for r in output), 'released 0')
 
 
 if __name__ == '__main__':

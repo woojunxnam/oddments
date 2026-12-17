@@ -1,0 +1,308 @@
+{
+  "reviewer": "Codex / opsrev (independent AI review)",
+  "method": "f23-r1 24개 지문과 보기, ID만으로 답을 정해 임시 파일에 고정한 뒤 정답과 보기별 설명, 적용 범위, middle.json과 late.json의 원본 해시, source_ids 및 교재의 해당 anchor를 대조했다. 공식 eCFR, Ohio 법령·판결·약사위원회 결의, Idaho 법전, New Mexico SRCA 원문을 확인했다. New Mexico는 원본 주소 직접 열람 실패 후 www 도메인의 공식 검색 수록 본문에서 대조했다. 0165 f23-r2는 기존 정답을 알고 재검토했다. 최종 후보의 sha256 필드만 제외하고 check_bank.fingerprint로 검산했다. note_sufficient는 수정 후 교재를 근거로 한 AI 판단이며 실제 학습자 시험이나 정식 출시 승인이 아니다.",
+  "date": "2026-12-17",
+  "formal_release_approval": false,
+  "source_access": {
+    "L003": "https://www.srca.nm.gov/parts/title16/16.019.0030.html"
+  },
+  "initial_findings": [
+    {
+      "id": "UMPJE-Q-0165",
+      "anchor": "UMPJE-R-0273",
+      "prior_candidate_sha256": "68af37455caeae0e1cf57096ce48d5b8f11f0e19c09d8c1e419632413a14ee55",
+      "finding": "교재에 감독의 최소 승인 인원이 빠졌고 최초 질문은 전원 동의도 충분조건으로 읽혔다.",
+      "resolution": "교재에 한 명 이상임을 명시하고 f23-r2에서 최소 요건을 물었다."
+    },
+    {
+      "id": "UMPJE-Q-0168",
+      "anchor": "UMPJE-R-0276",
+      "finding": "교재에 비규제약 대리 처방의 허용 전달 방식이 빠졌다.",
+      "resolution": "서면, 구두, 수기 서명한 팩스와 전자 처방 경로 및 약물 범위를 확인했다."
+    },
+    {
+      "id": "UMPJE-Q-0208",
+      "anchor": "UMPJE-R-0325",
+      "finding": "교재에 대체 위원 지정권자가 빠졌다.",
+      "resolution": "회장이 위원을 지정한다는 문구가 추가되어 조사자 지정 선택지를 배제할 수 있다."
+    }
+  ],
+  "blind_answers_sha256": "6c282d13fd4499177c630aaa0a2967437333f8f86fe0bfa37f4955529ab465f5",
+  "page_sha256_lf": {
+    "site/umpje/chapter-01.html": "7a57499f664a2cacae7565a2c06924654330352391c37d8d64a6ebbde7471b39",
+    "site/umpje/chapter-20.html": "4ea64ed9ddc71ed4e39d9682c339dd2224fb986035b8d248a2881f0efbb659dd"
+  },
+  "items": [
+    {
+      "id": "UMPJE-Q-0152",
+      "sha256": "5b3ab3d16706f8d0f5a444dabf97f0a59471385d94c072e0ecfe6a78221155eb",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§1306.27(a)(3)은 Schedule IV의 central fill 전송 때 사용한 리필 횟수와 남은 횟수를 모두 요구한다. 수령 희망일과 회당 수량은 어느 횟수도 대신하지 못한다.",
+      "source_ids": [
+        "M148_1"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0155",
+      "sha256": "2d21e2a0e259a10dd47dacdf6b3c625fe09773a0ab213e85fe35fdac83568acc",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§1301.75(b)의 일반 Schedule III 약국 분산 방식은 비규제약 재고 사이에 놓고 절취나 전용을 방해해야 한다. 규제약 전용 선반과 등급별 전용 통은 그 요건을 충족하지 않는다.",
+      "source_ids": [
+        "M155",
+        "M155_1"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0156",
+      "sha256": "390d40ad508fe20dc78d2016df0d7b0343c2431cd01f334b5f4a5efc15854d64",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "§1301.76(a)상 규제약 관련 중범죄 유죄 판결은 접근 직무를 제한한다. §1307.03의 재량 예외를 신청했거나 약사가 현장 감독한다는 사유만으로 접근할 수 없다.",
+      "source_ids": [
+        "M156",
+        "M156_1"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0158",
+      "sha256": "2ae440623a871f7365d734509d303b511449724eb2e854f3c9237e2bf5f32064",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "(H)(2)는 비상 재고에 없는 약이 즉시 필요한 경우 시설 직원 최소 2명이 서로 입회하고 그중 1명 이상이 처방권자나 적격 면허 간호사일 것을 요구한다. 두 보조직원이나 사후 영상 검토만으로는 부족하다.",
+      "source_ids": [
+        "M158"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0160",
+      "sha256": "17326c88941b4f7d30600f336f0c721b5c6dd043b9a8a942faebc961a1dd7761",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "(D)(2)(e)는 개봉 흔적을 확인할 수 있는 응급 키트에서 (a)의 실물 계수 및 사용 기록 대조만 제외한다. 포장 검사와 참여자 신원 확인은 (b)와 (c)에 남는다.",
+      "source_ids": [
+        "M160"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0161",
+      "sha256": "4f8987c871e8e8391cf37d475b56ff2da9b47ad1b9320046ad51615882e411bc",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "(B)(1)의 자동 경보는 온도 감시 방법이다. (B)(2)는 개별 범위 이탈에 대응할 절차의 수립과 시행도 요구하므로 정비 시 열람이나 즉흥 조치로 대체할 수 없다.",
+      "source_ids": [
+        "M157"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0165",
+      "sha256": "300c10661f2b3ea219f1a559e2f24c960bd53918537ff51d842e1167fb6c9a99",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§4729.39(B)(2)는 감독의 중 한 명 이상이 승인하도록 한다. 수정본은 최소 요건을 물어 전원 동의를 배제한다. 진료에 참여한 사실만으로 감독의 자격을 갖추지는 않는다.",
+      "source_ids": [
+        "M165"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0168",
+      "sha256": "df31edb6c65f9bb9c7f671dcce278262f01f7c66e3ed176987f59fb253885cdf",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "(C)(1)(b)의 대리 경로에서 비규제 처방약의 서면과 전자 처방은 모두 허용된다. 별도 처방권이 없으므로 서명과 신원 확인을 마쳐도 규제약을 지시할 수 없다.",
+      "source_ids": [
+        "M166"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0171",
+      "sha256": "e0d94f6b16af46eb975c0e8579d7160480ef96928798f5b699d12b158e7ab51a",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "§54-1734(1)(a),(d)의 역량 전제를 충족하지 않고 (2)의 예외도 없다. 적절한 의뢰가 타당하며 환자 동의나 단기 처방 후 협의는 역량 요건을 해소하지 않는다.",
+      "source_ids": [
+        "M171"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0172",
+      "sha256": "01cc5624e46b3b25c66efc031e8e31f2d16c080c3f7f68b1fa103d1ccceff1bf",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§54-1735(2),(3)(a)의 선의와 합리적 주의를 전제로 opioid antagonist를 투여한 사람이 가능한 한 빨리 EMS에 연락해야 한다. 약효 소실이나 약국 승인을 기다릴 이유가 없다.",
+      "source_ids": [
+        "M171",
+        "M172"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0175",
+      "sha256": "2b86acf8464e116d9a1176d0d2cf4068e9839fceeb60ce801c5438e9fa92bc3f",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "Ohio의 certified technician 전화 수령 권한은 비규제약에 한정된다. Schedule IV는 처방자 본인이 전화하거나 약사가 사후 서명해도 수령할 수 없어 주문 전에 적격자에게 연결한다.",
+      "source_ids": [
+        "M175",
+        "M176_1"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0179",
+      "sha256": "3456aa4b11b5895061755a3f02b1764545348628b5c9071a04d29b2d38ee8fb4",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "(F)(2)는 해당 허가 장소에서 필수 교육을 마친 날부터 18개월로 한정한다. 19개월째에는 등록 갱신일과 인증 대기 여부에 관계없이 해당 경로의 무균 조제를 중단한다.",
+      "source_ids": [
+        "M173_1"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0183",
+      "sha256": "b6a4b157ee56fd2a169467eb3944c5eaf159f9fa36c79b062ddb473505df0dc6",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "(B)(2)는 감독 중 Ohio 안에 물리적으로 있을 것을 요구한다. 원격 약국과 건물이 같아야 하는 요건은 없으며 영상 연결로 타주 감독을 허용하지 않는다.",
+      "source_ids": [
+        "L002"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0185",
+      "sha256": "afa8c06d7022a984bbef3c718192c8f1c451255058a48c911933a386fbff785f",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "16.19.30.9(D)(5)(a)(iii)의 냉장 비보존 수성 제제는 14일과 최초 API 만료 사이의 짧은 기간을 적용해 8일이다. 35일은 보존 수성 제제에 해당한다.",
+      "source_ids": [
+        "L003"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0186",
+      "sha256": "6a3e3a4e29770f4dac1741881844df06b6d19c9dc9e2ccaa9b78c0c2b9715d46",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "16.19.30.10(B)(2)(b)–(c)는 실제 원료 로트와 승인 약사를 해당 조제 기록에 남긴다. 구매 기록이나 표준 제조법만으로 이 조제의 두 사실을 모두 확정하지 못한다.",
+      "source_ids": [
+        "L003"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0187",
+      "sha256": "fff8f69b72bd32ae66b44dce6bf07290f1caab74ec00297eeaf0bfcd367f7ce9",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "16.19.30.9(D)(4)가 교부하는 비무균 제제 라벨에 요구하는 식별자는 로트 또는 배치 번호다. 제조법 개정 번호나 공급자 계정은 해당 배치를 식별하지 못한다.",
+      "source_ids": [
+        "L003"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0194",
+      "sha256": "339a33511cc2ef47b27597a3112ae25957c1ecc8c3d4d29be7f75abfe94a745e",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "2026-05-11 지침 Q1에 수록된 결의는 2027-02-28 이전 새 BUD를 쓰는 경우 해당 신판 준수를 입증하도록 한다. 위험평가만 하거나 나머지 요건을 미룰 수 없다. 특정 결의의 해석으로 한정했다.",
+      "source_ids": [
+        "L007",
+        "L008"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0195",
+      "sha256": "b18b20fcb04a56dbf1a286d25a4168444b5f7d8ea3cdbaa58f2864679cea9932",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "(C)의 Table 1 항암성 위험약 조제에는 USP 800 준수가 요구된다. (D)의 별도 경로는 해당 항암제를 포함하지 않아 연간 평가나 직원 확인서로 갈음할 수 없다.",
+      "source_ids": [
+        "L007",
+        "L009"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0205",
+      "sha256": "f7d9500a8a821e771a3e0917baeb4ea42cdabbad7d8df18d6af33b38c13ca84d",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "§423.505(i)(2)(iv)의 하위 계약자 감사권은 계약기간 최종일과 감사 완료일 중 늦은 날부터 10년이다. 계약 서명, 첫 청구, 조제, 감사 개시는 기산점이 아니다.",
+      "source_ids": [
+        "L021"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0208",
+      "sha256": "fabede2a045ee343337918ef7c2d6e15364c3ce8f5f446d127d061ca9bec5568",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "§4729.24(B)는 사무국장과 회장 또는 회장 지정 위원의 승인 및 법무장관실 협의를 요구한다. 조사자에게 지정권이 없으며 사설 변호사와의 협의도 부족하다. 상당한 이유 심사는 별도다.",
+      "source_ids": [
+        "L026"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0213",
+      "sha256": "1d826209a608128503cd0e0d803e45fe9129f8d39255da3de85634fa361256cf",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "Halloran ¶22의 일반 과실 법리에 따르면 의무와 위반만으로 손해배상을 받을 수 없다. 위반에서 비롯된 손해가 없다는 사실이 결정적이며 가해 의도나 선행 징계는 요건이 아니다.",
+      "source_ids": [
+        "L033"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0215",
+      "sha256": "e41868e5741683853498fb4279dda8de2f7bea8522e0322fe323c39526b70810",
+      "answer": "A",
+      "decision": "KEEP",
+      "reason": "King ¶¶23–25가 설명한 업무 범위 내 직원의 불법행위에 대한 사용자의 대위책임이다. 사용자의 채용상 과실이나 당사자 간 과실 배분을 묻지 않는다.",
+      "source_ids": [
+        "L035"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0216",
+      "sha256": "b6fc8f823fef87856ae06d12392d9d7205ed4cae676bd8a394a1622e77c991f9",
+      "answer": "B",
+      "decision": "KEEP",
+      "reason": "§4729.16(C)(6)은 실제 환자 상해가 없어도 약사의 통상적인 주의 기준 위반에 대한 징계를 허용한다. Halloran ¶22에 따른 민사상 과실 손해배상은 위반이 초래한 손해가 필요하므로 두 결론이 다르다.",
+      "source_ids": [
+        "L028",
+        "L033"
+      ],
+      "note_sufficient": true
+    },
+    {
+      "id": "UMPJE-Q-0218",
+      "sha256": "c3e2a14da1f97ae69697f92aa37be9ba386e7d4974a2ffd50c9d0ae1338ae727",
+      "answer": "C",
+      "decision": "KEEP",
+      "reason": "(C)(3)은 품질보증 프로그램 기록의 작성일부터 3년간 쉽게 조회 가능한 상태로 보관하도록 한다. 오류 발견일과 환자 수령일은 기산점이 아니다.",
+      "source_ids": [
+        "L036"
+      ],
+      "note_sufficient": true
+    }
+  ]
+}
