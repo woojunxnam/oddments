@@ -4,7 +4,7 @@
 
 [CH12·14·16·17 및 독립 판정](f18-review/F18CF.md) · [최신 누적 판정](audits/2026-12-09-final/f18-objective-adjudication.json)
 
-18개 중 15개 PASS, 3개 HOLD. 누적 177 PASS / 123 HOLD / 0 REVISE다. 신규 46개와 기존 15개를 합쳐 네 장에서 61개, CH09·11 포함 95개 비채점 연습을 제공한다. 정식 은행 미출시. F18은 29개 목표 검토를 마쳤고 보류 14개가 남았다. 다음 F19는 20개 목표다. F18C–F 공개 검증 대기.
+18개 중 15개 PASS, 3개 HOLD. 누적 177 PASS / 123 HOLD / 0 REVISE다. 신규 46개와 기존 15개를 합쳐 네 장에서 61개, CH09·11 포함 95개 비채점 연습을 제공한다. 정식 은행 미출시. F18은 29개 목표 검토를 마쳤고 보류 14개가 남았다. 다음 F19는 20개 목표다. F18C–F [공개 배포 검증](https://github.com/woojunxnam/oddments/actions/runs/50086741856) 성공. b28c44f1의 공개 파일 45개를 대조하고 여섯 장의 95문항을 두 화면 크기에서 확인했다.
 
 Baseline: `e113ba794139145eacd2069ffe64b57dbecd061a` · 2026-12-03. See [assessment map](EXAM_ASSESSMENT_MAP.md). Nineteen existing chapter source structures inspected; Chapter 16 has the preceding Exam essentials pilot. The map records baseline gaps, not a full independent legal audit. Future entries must identify exact new source-backed teaching, answerability checks, legal changes, remaining holds and actual deployment status. No new rule/question count merely for editorial material.
 

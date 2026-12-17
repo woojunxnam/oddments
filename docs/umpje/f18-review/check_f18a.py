@@ -167,7 +167,10 @@ def run(base):
             assert page.locator(".case-submit").first.is_visible()
             nxt = f"chapter-{int(chapter)+1:02}.html"
             page.locator(f'a[href="{nxt}"]').last.click()
-            assert page.url.endswith(nxt) and page.locator("h1").is_visible()
+            page.wait_for_url(base + nxt, wait_until="domcontentloaded")
+            page.locator("h1").wait_for(state="visible")
+            assert page.url == base + nxt and page.locator("h1").inner_text().strip()
+            print(f"CH{chapter} next page loaded: {page.url}")
             page.close()
         for chapter in ("01", "02", *SETS, "28"):
             page = browser.new_page()
