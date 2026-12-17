@@ -139,7 +139,23 @@ def review_candidates(rows, originals, source_ids, write):
     print('Reviewed candidate versions', Counter(r['revision'] for r in output), 'released 0')
 
 
+
+def check_state_evidence():
+    source = HERE / 'state-followup.json'
+    audit = read(HERE / 'state-check.json')
+    assert audit['source_sha256_lf'] == hashlib.sha256(source.read_text(encoding='utf8').encode()).hexdigest()
+    for record in (audit, read(source)):
+        assert record['formal_release_approval'] is False and record['state_cells_changed'] == 0
+        assert record['objective_id'] == 'UMPJE-CH09-U09' and record['cell'] == 'CS-RX-ADAPT-003'
+        assert len(record['rows']) == 11
+        assert {item['state'] for item in record['rows']} == set('AZ CO FL IA KS MD MT NC RI VA WA'.split())
+    for row in audit['rows']:
+        assert row['verdict'] == 'HOLD' and row['limited_evidence'] == 'KEEP'
+        assert row['confirmed'] and row['limits']
+
+
 if __name__ == '__main__':
+    check_state_evidence()
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
     review_drafts(parser.parse_args().write)

@@ -1,6 +1,6 @@
 # F17 잔여와 F23 · 2026-12-17
 
-F17 residual + F23 공개 검증 대기 중이다.
+[F17 residual + F23 Pages 실행](https://github.com/woojunxnam/oddments/actions/runs/50147821352)이 성공했다. 공개 파일 45개가 main fde07c4a와 일치했다. 29개 장의 비채점 364문항을 390px와 1280px에서 제출·복습·재시도했다. 연구 브랜치 10045577에 판정과 교재 변경을 동기화했다.
 
 [판정 원장](../audits/2026-12-09-final/f23-objective-adjudication.json) · [후속 조치](../closure-worklist-v2.json) · [문항별 교재 위치](lesson-traces.csv)
 
@@ -36,7 +36,7 @@ py -X utf8 docs/umpje/f18-review/check_f18a.py
 
 ## F23B · 문항을 풀며 발견한 설명 공백
 
-F23B 공개 검증 대기 중이다.
+[F23B Pages 실행](https://github.com/woojunxnam/oddments/actions/runs/50151736255)이 성공했다. 공개 파일 45개가 main 6c7ce8d3와 일치했다. 29개 장의 비채점 379문항을 390px와 1280px에서 제출·복습·재시도했다. 연구 브랜치 9c0ffad0에 판정과 교재 변경을 동기화했다.
 
 [교재 연결 15건](f23b-traces.csv) · [후보별 판정](candidate-review.csv) · [교재 문구 변경](teaching-edits.json) · [이전 후보 7개](superseded.json)
 
@@ -47,3 +47,9 @@ F23B 공개 검증 대기 중이다.
 정식 초안의 최초 86 REVISE에 새 버전을 만들었다. 각 후보는 원문 ID와 해시를 유지하며 원본 파일을 교체하지 않는다. [고위험 20개](revision-review.json), [연방 19개](federal-review.json), [실무 23개](practice-review.json), [운영 등 24개](operations-review.json)는 담당자별로 분리해 먼저 선택지만으로 풀고 공식 근거와 오답 해설, 교재 위치를 확인했다. 첫 버전에서 7개를 다시 고쳤다. 이미 답을 본 검토자가 수정본을 재확인했으므로 새 블라인드 풀이로 집계하지 않았다. 79개 r1과 7개 r2에서 KEEP 및 교재 충족 의견을 받았다. 75번은 FDA 지침으로 법적 성격을 정정했다. 51번은 같은 판단을 다루는 교재 사례가 있어 추가 학습목표로 집계하지 않았다.
 
 원본 180 KEEP과 수정 후보 86 KEEP을 함께 볼 때 76개는 HOLD 경로가 있다. 나머지 190개도 정식 승인된 문항이 아니다. 6개 근거 보류, 원래 범위의 교재 검증, 적용 판본, 정식 승인과 시험일 재확인이 남아 있다. 비채점 연습과 정식 초안은 별도로 관리한다.
+
+## CH09-U09 · 11개 관할 추가 검토
+
+[공식 자료와 범위](state-followup.json) · [독립 판정과 반대 근거](state-check.json)
+
+Florida의 수량·날짜 기록, Iowa의 대리 전달, Maryland의 추가 리필 승인, Kansas의 전자처방 보존을 별도 판단으로 대조했다. 원문이 허용하는 기록과 전송만으로 내용 변경 승인권을 추정하지 않는다. Colorado는 공식 목록상 2026-08-21 정정판과 2025-12-31 이력으로 끝나는 PDF의 동일성이 확인되지 않았다. 11개 관할의 제한적 근거는 KEEP, 원래 항목별 권한 판정은 11개 모두 HOLD다. 이번 검토로 주별 근거표나 채점 기준은 변경하지 않았다.
