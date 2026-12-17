@@ -1,5 +1,7 @@
 # V4-02B-07 — Generic substitution and biological products
 
+> 2026-12-17 정정 · 아래 Ohio CS-SUB-004의 5일·(E) 표기는 [Ohio §4729.38(F)](https://codes.ohio.gov/ohio-revised-code/section-4729.38)에 따라 조제 후 5영업일로 정정한다. 교환 가능 제품이 있으면 대체 여부와 무관하게 적용되며 동일 처방에서 직전과 같은 제품을 재조제하는 경우는 제외된다. [F18 근거 기록](../../f18-review/f18f-independent.json)을 우선한다.
+
 Checked 2026-12-07. Chapter 17, NABP 2.B.9. Author-source review only; not independently approved or final. [NABP participation](https://nabp.pharmacy/programs/examinations/mpje/uniform-mpje/participating-states/): 13 operational adopters, Colorado scheduled December 16, 2026. State laws are not made uniform by the exam. No national/core approval, no new formal questions.
 
 ## Federal framework
