@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 SETS = {"09": (22, 9), "11": (12, 2), "12": (19, 3), "14": (12, 3), "16": (15, 5), "17": (15, 5)}
 SETS.update({"03": (2, 1), "10": (7, 2), "13": (10, 3), "19": (15, 7),
              "21": (5, 1), "22": (9, 3), "23": (4, 1), "24": (8, 2)})
+SETS.update({"04": (8, 3), "05": (11, 10), "06": (12, 9), "28": (20, 8)})
 ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "site"
 PUBLIC = "https://woojunxnam.github.io/oddments/umpje/"
@@ -153,9 +154,31 @@ def fallback(browser, base, chapter, count):
     page.close()
 
 
+def appendix_check(browser, base):
+    for size in (390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={"width": size, "height": 840})
+        url = base + "appendix-a06.html#decision-index"
+        page.goto(url)
+        assert page.locator("#decision-index table").is_visible()
+        assert page.locator("#usp-technical-research-hold[open]").count() == 0
+        assert not page.locator("#sterile-bud").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        links = page.locator('#decision-index a[href^="chapter-"]')
+        assert links.count() >= 3
+        for i in range(links.count()):
+            href = links.nth(i).get_attribute("href")
+            links.nth(i).click()
+            page.wait_for_url(base + href)
+            assert page.locator("#" + href.split("#")[1]).is_visible()
+            page.goto(url)
+        page.close()
+        print(f"A06 {size}px source comparison links and technical disclosure checked")
+
+
 def run(base):
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        appendix_check(browser, base)
         for chapter in SETS:
             page = browser.new_page(viewport={"width": 390, "height": 840})
             page.set_default_timeout(8000)
@@ -174,7 +197,7 @@ def run(base):
             assert page.url == base + nxt and page.locator("h1").inner_text().strip()
             print(f"CH{chapter} next page loaded: {page.url}")
             page.close()
-        for chapter in ("01", "02", *SETS, "28"):
+        for chapter in ("01", "02", *SETS):
             page = browser.new_page()
             page.goto(base + f"chapter-{chapter}.html")
             doc = BeautifulSoup(page.content(), "html.parser")
