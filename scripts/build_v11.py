@@ -153,7 +153,7 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="regulations">Round-only · 247 and 105 CMR topics (includes repeats)</option>
 <option value="transfer">Round-only · Unseen cases on past mistakes</option>
 <option value="focus">Round-only · Dispensing and operations (unseen)</option>
-<option value="revised">Revised chapter cases · Dispensing and operations</option>
+<option value="revised">Revised cases · Staffing, dispensing and operations</option>
 <option value="due">Round-only · due</option><option value="repeat">Round-only · seen</option>
 <option value="five">5 options · Applied cases ({v11_applied.count(challenges, 5)})</option>
 <option value="challenge">8 options · Select all that apply ({v11_applied.count(challenges, 8)})</option>
@@ -218,6 +218,14 @@ for chapter in chapters:
         core = next((t['id'] for t in v12_core.topics if t['unit'] == uid), None)
         if core:
             resources = f'<small><a href="ma-core.html#{core}">Core decisions · Recall and traps</a></small>' + resources
+        extension = {
+            'C01.06': ('247', 30, 'Staffing ratios and dedicated training'),
+            'C06.04': ('105', 26, 'State and federal inventory dates'),
+            'C06.05': ('105', 23, 'Personnel and parcel security')
+        }.get(uid)
+        if extension:
+            code, section, topic = extension
+            resources += f'<small><a href="ma-{code}.html#law-{section}">{code} CMR · {topic}</a></small>'
         toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small>{resources}</div>'
     checks = [i for uid, topics in drills.items() if uid.startswith(cid)
               for topic in topics.values() for i in topic['items']]

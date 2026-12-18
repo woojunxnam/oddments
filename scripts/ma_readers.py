@@ -6,16 +6,27 @@ from pathlib import Path
 
 ROOT = Path("docs/retake-v12")
 PDF = {
+    '8': '8-pharmacy-interns-and-technicians',
     '700': '700-implementation-of-mgl-c94c-0', '720': '720-list-of-interchangeable-drug-products',
     '721': '721-standards-for-prescription-format-and-security-in-massachusetts',
     '722': '722-dispensing-procedures-for-clinic-and-hospital-pharmacies',
     '9': '9-professional-practice-standards', '15': '15-continuous-quality-improvement-program',
 }
-TARGETS = {'105': [(2,3),(9,10),(13,),(17,18)], '247': [(7,8),(9,),(17,18),(23,24)]}
+TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28)],
+           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,)]}
 GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 · Interchangeability'),
-                  (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics')],
+                  (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics'),
+                  (20,22,'700 · Registration, exemption and termination'),
+                  (23,28,'700 · Security, records and inventories')],
           '247': [(1,5,'Intake and dispensing'),(6,10,'Packaging and automation'),
-                  (11,15,'Patient review and records'),(16,22,'Operations and oversight'),(23,24,'Quality events')]}
+                  (11,15,'Patient review and records'),(16,22,'Operations and oversight'),(23,24,'Quality events'),
+                  (25,32,'8 · Interns, technicians and supervision')]}
+
+SUPPORT = {
+    ('247',28): ('Board extension form','https://www.mass.gov/doc/pharmacy-technician-in-training-extension-request/download'),
+    ('105',25): ('21 CFR 1304.04','https://www.ecfr.gov/current/title-21/section-1304.04'),
+    ('105',26): ('21 CFR 1304.11','https://www.ecfr.gov/current/title-21/section-1304.11'),
+}
 
 
 def read(name):
@@ -53,11 +64,19 @@ def exercise(uid, row, options, key, links):
 <p>Key · {', '.join(key)}</p><ol type="A">{''.join(analysis)}</ol>{links}</details></form>"""
 
 
+def reviewed_book(code):
+    # Append new material to keep previous URLs and saved revision keys stable.
+    book = {'lessons': [], 'cases': []}
+    for name in ('textbook-' + code, 'extension-' + code):
+        part, reviews = read(name), read(name+'-review')
+        for field in book:
+            verify(part[field], reviews[field], 'cite')
+            book[field].extend(part[field])
+    return book
+
+
 def textbook(code):
-    name = 'textbook-' + code
-    book, reviews = read(name), read(name+'-review')
-    for field in ('lessons','cases'):
-        verify(book[field], reviews[field], 'cite')
+    book = reviewed_book(code)
     lessons = book['lessons']
     menu, blocks, quizzes = [], [], []
     for first,last,title in GROUPS[code]:
@@ -68,9 +87,15 @@ def textbook(code):
             row = lessons[number-1]
             cite = esc(row['cite'])
             source = f'https://www.mass.gov/doc/{code}-cmr-{PDF[cite.split(".")[0]]}/download'
+            more = ''
+            if (code,number) in SUPPORT:
+                label,url = SUPPORT[code,number]
+                more = f' · <a href="{url}">{label}</a>'
+            if 'Policy 2026-02' in cite:
+                more = ' · <a href="https://www.mass.gov/doc/2026-02-ratios-supervision-and-dedicated-training-personnel/download">Board policy</a>'
             related = ''.join(f'<a href="#sata-{j}">Apply it · Case {j}</a> · '
                               for j,pair in enumerate(TARGETS[code],1) if number in pair)
-            blocks.append(f"""<section id="law-{number}"><small><a href="{source}">{code} CMR {cite}</a></small>
+            blocks.append(f"""<section id="law-{number}"><small><a href="{source}">{code} CMR {cite}</a>{more}</small>
 <h2>{esc(row['title'])}</h2><p>{esc(row['rule'])}</p>
 <p class="example">{esc(row['caseText'])}</p>
 <details><summary>{esc(row['question'])}</summary><p>{esc(row['answer'])}</p></details>
@@ -79,7 +104,7 @@ def textbook(code):
     for i,(row,targets) in enumerate(zip(book['cases'],TARGETS[code],strict=True),1):
         links = ' · '.join(f'<a href="#law-{n}">Read {esc(lessons[n-1]["cite"])}</a>' for n in targets)
         quizzes.append(exercise('sata-'+str(i),row,row['options'],row['key'],links))
-    scope = ('Selected sections of 9 and 15. For other chapters use the source directory below.' if code=='247'
+    scope = ('Selected sections of 8, 9 and 15. For other chapters use the source directory below.' if code=='247'
              else 'Selected sections of 700, 720, 721 and 722. The final status of proposed 700 changes, PMP reporting time and oral follow-up clocks require further verification.')
     extra = ''
     if code == '105':

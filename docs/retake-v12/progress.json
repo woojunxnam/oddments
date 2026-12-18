@@ -124,13 +124,13 @@
     "roundOnlyItems": 154,
     "originalChapterLongest": 437,
     "chapterSBA": 925,
-    "revisedSubsetLongest": 2,
-    "priorSubsetLongest": 20,
+    "revisedSubsetLongest": 5,
+    "priorSubsetLongest": 24,
     "roundLongest": 9,
     "roundSBA": 100
   },
   "roundSATA": 54,
-  "chapterRevisions": 30,
+  "chapterRevisions": 38,
   "unitsWithoutV12Core": 26,
   "proxyReview": {
     "mode": {
@@ -745,7 +745,35 @@
         "verify_ma_readers --public",
         "verify_v12 --public",
         "verify_mixed_120 --public"
-      ]
+      ],
+      "pagesPostCheck": {
+        "status": "FAIL",
+        "test": "verify_ch30_browser.py",
+        "detail": "Random 10 missing revision after New Random 10 and reload",
+        "fix": "batch03"
+      }
+    },
+    "batch03": {
+      "base": "faee5241",
+      "checked": "2026-12-18",
+      "newLessons": {
+        "247": 8,
+        "105": 9
+      },
+      "totalRegulationLessons": 60,
+      "newEightChoiceSATA": 6,
+      "totalRegulationSATA": 14,
+      "chapterRevisions": 8,
+      "independentReview": "KEEP_PREVIEW_ONLY",
+      "formalChanges": 0,
+      "holdsRechecked": [
+        "MA10-R-000807",
+        "MA10-R-001101"
+      ],
+      "holdsCleared": 0,
+      "holdsRemaining": 88,
+      "deployment": "PENDING",
+      "random10": "Pin current revisions for every new set. No reconstruction of previously lost responses."
     }
   }
 }

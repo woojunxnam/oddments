@@ -26,9 +26,9 @@ def check():
     assert supplement() == Path('site/assets/ma-supplement.mjs').read_text(encoding='utf8')
     evidence = json.loads((docs/'dispensing-review.json').read_text(encoding='utf8'))
     assert evidence['followupsVerdict']=='KEEP' and evidence['followupsSha256']==digest(followups)
-    reviewed_edits = {r['id']:r for file in ('revisions-review.json','improved-review.json','v13-review.json')
+    reviewed_edits = {r['id']:r for file in ('revisions-review.json','improved-review.json','v13-review.json','team-review.json')
                       for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
-    assert len(edits) == len(reviewed_edits) == 30
+    assert len(edits) == len(reviewed_edits) == 38
     assert set(reviewed_edits) == {q['id'] for q in edits}
     cases = {r['title']:r for r in json.loads((docs/'casebook-review.json').read_text(encoding='utf8'))['reviews']}
     assert len(cases) == sum(map(len, CASES.values())) == 5

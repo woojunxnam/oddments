@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, expect
-from ma_readers import read, orders
+from ma_readers import read, orders, reviewed_book
 from v12_core import render
 from verify_v11_rounds import site_url
 
@@ -14,8 +14,9 @@ def check(base, public):
     held = {r['requirementId']:r['ruleHash'] for r in csv.DictReader(
         Path('docs/retake-v11/legal-dispositions.csv').read_text(encoding='utf-8-sig').splitlines())
         if r['currentLegalStatus']=='HOLD'}
-    for item in read('v13-hold-review')['items']:
-        assert held[item['id']] == item['ruleHash']
+    for report in ('v13-hold-review','v13-03-holds'):
+        for item in read(report)['items']:
+            assert held[item['id']] == item['ruleHash'] and item['verdict']=='HOLD'
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         p = browser.new_page(reduced_motion='reduce')
@@ -40,7 +41,7 @@ def check(base, public):
             p.locator(f'a[href="{path}"]:visible,a[href="{path}#challenge"]:visible').first.click()
             p.wait_for_url(base+path+'*')
             cards = p.locator('form.drill')
-            expected = read('replacement-candidates')['items'] if path=='ma-orders.html' else read('textbook-'+path[3:6])['cases']
+            expected = read('replacement-candidates')['items'] if path=='ma-orders.html' else reviewed_book(path[3:6])['cases']
             expect(cards).to_have_count(len(expected))
             for width in (390,768,1440):
                 p.set_viewport_size(dict(width=width,height=840))

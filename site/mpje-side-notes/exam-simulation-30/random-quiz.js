@@ -132,7 +132,11 @@
       };
     }
   } catch (_) { /* Local storage optional. */ }
-  if (!state) state = {ids: drawDifferent(null, 'unseen'), answers: {}, checked: {}, submitted: false, mode: 'unseen', revisions: {}};
+  function freshState(ids, mode) {
+    const revisions = Object.fromEntries(ids.map(id => [id, Number(byId.get(id).revision) || 1]));
+    return {ids, answers: {}, checked: {}, submitted: false, mode, revisions};
+  }
+  if (!state) state = freshState(drawDifferent(null, 'unseen'), 'unseen');
   if (state.submitted) state.ids.forEach(id => { state.checked[id] = true; });
   state.ids.forEach(id => {
     const current = Number(byId.get(id)?.revision) || 1;
@@ -208,7 +212,7 @@
       message.textContent = 'No other unique ten-question combination is available yet.';
       return;
     }
-    state = {ids, answers: {}, checked: {}, submitted: false, mode, revisions: {}};
+    state = freshState(ids, mode);
     save();
     render();
     $('random-practice').scrollIntoView({block: 'start', behavior: 'auto'});

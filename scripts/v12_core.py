@@ -3,6 +3,7 @@ import json
 from html import escape as e
 from pathlib import Path
 from v12_regulations import chapter
+from ma_readers import reviewed_book
 
 topics = json.loads(Path('site/assets/ma-rounds.json').read_text(encoding='utf8'))
 anchors = dict(access='print', pack='container', **{'practice-name': 'practice-name'},
@@ -21,6 +22,11 @@ edits = json.loads(Path('site/assets/ma-revisions.json').read_text(encoding='utf
 
 def supplement():
     data = {t['id']:dict(t, **followups.get(t['id'], {})) for t in topics}
+    staff = reviewed_book('247')['lessons']
+    for topic, index in [('ordinary-team',29),('training-team',30)]:
+        lesson = staff[index]
+        data[topic] = dict(note=lesson['rule'], recall=lesson['question'], response=lesson['answer'],
+                           follow='How does the policy apply during this shift?', solution=lesson['caseText'])
     revisions = {q['id']:dict(q, lesson={k:data[q['topic']][k] for k in
                  ('recall','response','follow','solution','note')}) for q in edits}
     return 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (

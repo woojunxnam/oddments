@@ -234,6 +234,11 @@ def verify(base_url: str) -> None:
         page.locator("#random-new-top").click()
         after = random_ids_and_counts()
         assert before != after, "New Random 10 repeated the same question combination"
+        assert page.evaluate("""() => {
+          const state = JSON.parse(localStorage.getItem('mpje-side-notes-ch30-random10-v1'));
+          const live = new Map(window.MPJE_CH30_QUESTIONS.map(q => [q.id, Number(q.revision)||1]));
+          return state.ids.every(id => state.revisions[id] === live.get(id));
+        }"""), "New Random 10 did not pin the current revision of every question"
         first_random = random_cards.first
         first_random.locator('input[value="A"]').check()
         first_random.get_by_role("button", name="Check this answer").click()

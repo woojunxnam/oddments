@@ -780,6 +780,214 @@ export const revisions = {
       "solution": "The provision covers theft or significant loss. Significance qualifies loss.",
       "note": "For a pharmacy registrant discovering theft or significant loss of controlled substances, give written notice to the local DEA Field Division Office within one business day. File a complete accurate Form 106 electronically through the DEA Diversion Control Division secure application within 45 days of discovery. The initial notice does not replace the form. Assess significance using business-relative quantity, particular substances, access or unusual activities, patterns and efforts to resolve losses, diversion potential and local trends. There is no universal tablet threshold in this list. Separately check Massachusetts duties."
     }
+  },
+  "ma247-8-d-03": {
+    "id": "ma247-8-d-03",
+    "topic": "ordinary-team",
+    "revision": "v13-3",
+    "stem": "One pharmacist is filling with an intern and two ordinary technicians. The intern leaves and a third ordinary technician arrives. Which shifts meet the ordinary three-person composition requirement?",
+    "options": [
+      "Both, because the headcount stays at three",
+      "The first, because the intern fills the qualifying role",
+      "The second, because all three are technicians",
+      "Neither, because two qualifying staff are needed"
+    ],
+    "answer": "B",
+    "why": [
+      "Headcount alone misses the qualifying credential.",
+      "At three, one intern or certified technician suffices.",
+      "The replacement removes the only qualifying credential.",
+      "That applies at four support personnel."
+    ],
+    "lesson": {
+      "recall": "Does one intern and three ordinary technicians satisfy the ordinary four-person rule?",
+      "response": "No. One qualifying credential suffices at three. At four the team needs the qualifying pair.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For one pharmacist with three support staff require at least one licensed intern or licensed certified technician. For four use two certified technicians, two interns, or an intern plus a certified technician. Check intern supervision separately. The Board policy has a special vaccination-services pathway with a six-person ceiling and separate composition conditions. Do not borrow that ceiling for ordinary dispensing.",
+      "note": "Keep a current roster of technicians, certified technicians and trainees and written descriptions of delegated duties and responsibility limits available through the manager or institutional director for Board requests. Maintain written on-the-job training guidelines available on request. For the ordinary filling ratio count licensed support actually assisting professional preparation. Exclude a cashier doing only sales. The policy requires names and roles on the posted schedule for excluded licensed personnel."
+    }
+  },
+  "ma247-8-d-04": {
+    "id": "ma247-8-d-04",
+    "topic": "ordinary-team",
+    "revision": "v13-3",
+    "stem": "A pharmacist has three ordinary technicians helping fill prescriptions. Which single change produces a compliant ordinary filling team without reducing the size of the team?",
+    "options": [
+      "Add one certified technician to the three",
+      "Add one licensed intern to the three",
+      "Replace one technician with a licensed intern",
+      "Replace one technician with a licensed trainee"
+    ],
+    "answer": "C",
+    "why": [
+      "Four helpers need a qualifying pair.",
+      "A single intern is insufficient at four.",
+      "Three helpers now include an intern.",
+      "A trainee does not fill the required credential slot."
+    ],
+    "lesson": {
+      "recall": "Does one intern and three ordinary technicians satisfy the ordinary four-person rule?",
+      "response": "No. One qualifying credential suffices at three. At four the team needs the qualifying pair.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For one pharmacist with three support staff require at least one licensed intern or licensed certified technician. For four use two certified technicians, two interns, or an intern plus a certified technician. Check intern supervision separately. The Board policy has a special vaccination-services pathway with a six-person ceiling and separate composition conditions. Do not borrow that ceiling for ordinary dispensing.",
+      "note": "Keep a current roster of technicians, certified technicians and trainees and written descriptions of delegated duties and responsibility limits available through the manager or institutional director for Board requests. Maintain written on-the-job training guidelines available on request. For the ordinary filling ratio count licensed support actually assisting professional preparation. Exclude a cashier doing only sales. The policy requires names and roles on the posted schedule for excluded licensed personnel."
+    }
+  },
+  "ma247-8-d-06": {
+    "id": "ma247-8-d-06",
+    "topic": "ordinary-team",
+    "revision": "v13-3",
+    "stem": "One licensed intern and three ordinary technicians assist one pharmacist. No special vaccination arrangement applies. Which change lets all four positions stay staffed for filling?",
+    "options": [
+      "Replace the intern with a certified technician",
+      "Replace an ordinary technician with a trainee",
+      "Replace the intern with another licensed intern",
+      "Replace an ordinary technician with a certified technician"
+    ],
+    "answer": "D",
+    "why": [
+      "One qualifying person remains at four.",
+      "A trainee does not create a second qualifying credential.",
+      "The total number of interns remains one.",
+      "The intern and certified technician form the required pair."
+    ],
+    "lesson": {
+      "recall": "Does one intern and three ordinary technicians satisfy the ordinary four-person rule?",
+      "response": "No. One qualifying credential suffices at three. At four the team needs the qualifying pair.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For one pharmacist with three support staff require at least one licensed intern or licensed certified technician. For four use two certified technicians, two interns, or an intern plus a certified technician. Check intern supervision separately. The Board policy has a special vaccination-services pathway with a six-person ceiling and separate composition conditions. Do not borrow that ceiling for ordinary dispensing.",
+      "note": "Keep a current roster of technicians, certified technicians and trainees and written descriptions of delegated duties and responsibility limits available through the manager or institutional director for Board requests. Maintain written on-the-job training guidelines available on request. For the ordinary filling ratio count licensed support actually assisting professional preparation. Exclude a cashier doing only sales. The policy requires names and roles on the posted schedule for excluded licensed personnel."
+    }
+  },
+  "ma247-8-d-07": {
+    "id": "ma247-8-d-07",
+    "topic": "ordinary-team",
+    "revision": "v13-3",
+    "stem": "Two licensed certified technicians and two ordinary technicians fill prescriptions. A cashier handles sales and a licensed technician is listed on the posted schedule by name and role solely for nonprofessional inventory work. What is the minimum required support count under Policy 2026-02?",
+    "options": [
+      "Four, including both certified technicians",
+      "Five, including the inventory technician",
+      "Five, including the sales cashier",
+      "Six, including both non-filling workers"
+    ],
+    "answer": "A",
+    "why": [
+      "Count the four providing professional filling support.",
+      "The scheduled inventory role gives no professional support.",
+      "Sales alone does not count as filling support.",
+      "Count by actual duties with the policy conditions satisfied."
+    ],
+    "lesson": {
+      "recall": "Does one intern and three ordinary technicians satisfy the ordinary four-person rule?",
+      "response": "No. One qualifying credential suffices at three. At four the team needs the qualifying pair.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For one pharmacist with three support staff require at least one licensed intern or licensed certified technician. For four use two certified technicians, two interns, or an intern plus a certified technician. Check intern supervision separately. The Board policy has a special vaccination-services pathway with a six-person ceiling and separate composition conditions. Do not borrow that ceiling for ordinary dispensing.",
+      "note": "Keep a current roster of technicians, certified technicians and trainees and written descriptions of delegated duties and responsibility limits available through the manager or institutional director for Board requests. Maintain written on-the-job training guidelines available on request. For the ordinary filling ratio count licensed support actually assisting professional preparation. Exclude a cashier doing only sales. The policy requires names and roles on the posted schedule for excluded licensed personnel."
+    }
+  },
+  "ma247-8-e-01": {
+    "id": "ma247-8-e-01",
+    "topic": "training-team",
+    "revision": "v13-3",
+    "stem": "A pharmacy has written training procedures and badges. The trainer provides continuous oversight without separate filling duties. Which scheduling step supports the dedicated training arrangement?",
+    "options": [
+      "List both roles and their time block before training day",
+      "List both roles when the training shift starts",
+      "List the trainer before the day and learner at arrival",
+      "List both names in advance without roles or hours"
+    ],
+    "answer": "A",
+    "why": [
+      "Designate the pair in advance with dates and times.",
+      "Same-day designation misses the advance requirement.",
+      "Both designations must precede training day.",
+      "Names alone do not identify the roles or the interval."
+    ],
+    "lesson": {
+      "recall": "When can computer training be excluded?",
+      "response": "Designate the trainee, Computer Training and the time on the schedule. Limit the block to modules with no professional support. Under the policy this block needs neither ratio counting nor supervision. Reassess if the person starts helping fill prescriptions.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For dedicated training use written procedures. Designate Trainer and Trainee with dates and times on the schedule before training day, retain it for Board requests and use identifying badges. A dedicated trainer directly oversees the trainee throughout and is excluded only while confined to training. Count the supervised trainee as a technician even if certified or an intern. A pharmacy technician trainee (PTT) must hold a Board PTT license before training or working.",
+      "note": "The ordinary direct preceptor limit is two interns. Board policy permits up to four for an exclusively immunization clinic assignment. Do not count a general vaccination-service shift as that clinic automatically. Verify Massachusetts intern licensure before placement. Policy II describes direct supervision by another pharmacist during preceptor absence. Whether a substitute needs separate preceptor approval remains under review. Do not infer permission for remote-only supervision. For patient or practitioner consultation and safety-sensitive work the preceptor must be actively present under the policy."
+    }
+  },
+  "ma247-8-e-05": {
+    "id": "ma247-8-e-05",
+    "topic": "training-team",
+    "revision": "v13-3",
+    "stem": "A certified technician is the designated hands-on learner under Policy 2026-02. A second licensee is the dedicated trainer with no independent duties. Both are properly scheduled and badged. Which minimum count does the policy allow for this pair?",
+    "options": [
+      "Count the learner as certified and exclude the trainer",
+      "Count the trainer and exclude the supervised learner",
+      "Count the learner as a technician and exclude the trainer",
+      "Count both participants as ordinary technicians"
+    ],
+    "answer": "C",
+    "why": [
+      "The learner cannot supply a certified slot in this block.",
+      "This reverses the two roles.",
+      "The dedicated trainer stays within the training role.",
+      "The qualifying trainer may be excluded."
+    ],
+    "lesson": {
+      "recall": "When can computer training be excluded?",
+      "response": "Designate the trainee, Computer Training and the time on the schedule. Limit the block to modules with no professional support. Under the policy this block needs neither ratio counting nor supervision. Reassess if the person starts helping fill prescriptions.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For dedicated training use written procedures. Designate Trainer and Trainee with dates and times on the schedule before training day, retain it for Board requests and use identifying badges. A dedicated trainer directly oversees the trainee throughout and is excluded only while confined to training. Count the supervised trainee as a technician even if certified or an intern. A pharmacy technician trainee (PTT) must hold a Board PTT license before training or working.",
+      "note": "The ordinary direct preceptor limit is two interns. Board policy permits up to four for an exclusively immunization clinic assignment. Do not count a general vaccination-service shift as that clinic automatically. Verify Massachusetts intern licensure before placement. Policy II describes direct supervision by another pharmacist during preceptor absence. Whether a substitute needs separate preceptor approval remains under review. Do not infer permission for remote-only supervision. For patient or practitioner consultation and safety-sensitive work the preceptor must be actively present under the policy."
+    }
+  },
+  "ma247-8-e-07": {
+    "id": "ma247-8-e-07",
+    "topic": "training-team",
+    "revision": "v13-3",
+    "stem": "A licensed employee completes a properly designated computer-only training hour. The next hour is supervised hands-on training under the dedicated policy. Which block qualifies for exclusion of the learner from the ratio?",
+    "options": [
+      "Both blocks because the learner is scheduled for training",
+      "The second block because direct oversight is provided",
+      "Neither block because the learner has an active license",
+      "The first block because no professional support occurs"
+    ],
+    "answer": "D",
+    "why": [
+      "Hands-on learners count as technicians.",
+      "Oversight is required during hands-on work but does not remove the learner.",
+      "The computer-only exception is activity-specific.",
+      "The scheduled modules meet the exception. Hands-on training changes the count."
+    ],
+    "lesson": {
+      "recall": "When can computer training be excluded?",
+      "response": "Designate the trainee, Computer Training and the time on the schedule. Limit the block to modules with no professional support. Under the policy this block needs neither ratio counting nor supervision. Reassess if the person starts helping fill prescriptions.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For dedicated training use written procedures. Designate Trainer and Trainee with dates and times on the schedule before training day, retain it for Board requests and use identifying badges. A dedicated trainer directly oversees the trainee throughout and is excluded only while confined to training. Count the supervised trainee as a technician even if certified or an intern. A pharmacy technician trainee (PTT) must hold a Board PTT license before training or working.",
+      "note": "The ordinary direct preceptor limit is two interns. Board policy permits up to four for an exclusively immunization clinic assignment. Do not count a general vaccination-service shift as that clinic automatically. Verify Massachusetts intern licensure before placement. Policy II describes direct supervision by another pharmacist during preceptor absence. Whether a substitute needs separate preceptor approval remains under review. Do not infer permission for remote-only supervision. For patient or practitioner consultation and safety-sensitive work the preceptor must be actively present under the policy."
+    }
+  },
+  "ma247-8-e-09": {
+    "id": "ma247-8-e-09",
+    "topic": "training-team",
+    "revision": "v13-3",
+    "stem": "An inspector requests the schedule supporting yesterday’s dedicated trainer exclusion. Which document directly answers the Board request under Policy 2026-02?",
+    "options": [
+      "The schedule showing each training role, date and time",
+      "The signed policy describing how to assign training roles",
+      "The attendance report listing both workers’ shift times",
+      "The completion certificate identifying the learner and topic"
+    ],
+    "answer": "A",
+    "why": [
+      "Provide a copy of the actual designated schedule.",
+      "A procedure cannot identify yesterday’s assignments.",
+      "Attendance does not establish the designated roles.",
+      "The certificate does not show both assigned roles and times."
+    ],
+    "lesson": {
+      "recall": "When can computer training be excluded?",
+      "response": "Designate the trainee, Computer Training and the time on the schedule. Limit the block to modules with no professional support. Under the policy this block needs neither ratio counting nor supervision. Reassess if the person starts helping fill prescriptions.",
+      "follow": "How does the policy apply during this shift?",
+      "solution": "For dedicated training use written procedures. Designate Trainer and Trainee with dates and times on the schedule before training day, retain it for Board requests and use identifying badges. A dedicated trainer directly oversees the trainee throughout and is excluded only while confined to training. Count the supervised trainee as a technician even if certified or an intern. A pharmacy technician trainee (PTT) must hold a Board PTT license before training or working.",
+      "note": "The ordinary direct preceptor limit is two interns. Board policy permits up to four for an exclusively immunization clinic assignment. Do not count a general vaccination-service shift as that clinic automatically. Verify Massachusetts intern licensure before placement. Policy II describes direct supervision by another pharmacist during preceptor absence. Whether a substitute needs separate preceptor approval remains under review. Do not infer permission for remote-only supervision. For patient or practitioner consultation and safety-sensitive work the preceptor must be actively present under the policy."
+    }
   }
 };
 export const followups = {
