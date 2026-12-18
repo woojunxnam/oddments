@@ -5,6 +5,7 @@ from v11_operations import build_operations
 import v11_sata
 import v11_applied
 import v11_pairs
+import v12_core
 import hashlib
 import json
 import re
@@ -116,7 +117,8 @@ def priority_badge(stars):
 legend = ('<p class="study-key"><strong>Study priority</strong> ' +
           ' '.join(f'<span>{priority_badge(stars)} {label}</span>' for stars, label in focus_labels.items()) +
           '</p>')
-toc += legend
+emit('site/ma-core.html', v12_core.render())
+toc += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>' + legend
 options = ''
 for chapter in chapters:
     available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
@@ -135,7 +137,10 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
 <button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
-<label>Include <select id="round-filter"><option value="">All examples</option><option value="new">Original four-option cases</option>
+<label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
+<option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
+<option value="ma">Round-only · MA requirements (unseen)</option>
+<option value="due">Round-only · due</option><option value="repeat">Round-only · seen</option>
 <option value="five">5 options · Applied cases ({v11_applied.count(challenges, 5)})</option>
 <option value="challenge">8 options · Select all that apply ({v11_applied.count(challenges, 8)})</option>
 <option value="sata">Select all that apply · All lengths</option>
@@ -143,6 +148,10 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="missed">Missed</option><option value="unsure">Uncertain</option>
 <option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
 <button id="round-start">Start round</button>
+<p><button id="round-fresh">New round-only cases</button> <button id="round-daily">Daily mix</button>
+ <a href="ma-core.html">Core decisions</a></p>
+<p>Round-only cases use separate questions for labels, management, orders, inventory, hazardous drugs and practitioner authority. Choose Mixed for all topics. Confidence and first attempts stay on this device. Review misses and guesses tomorrow. Confident correct answers progress through 1, 3, 7 and 14 days. Retrying early cannot advance a review.</p>
+<p id="round-counts" aria-live="polite"></p>
 <p role="status" id="round-status"></p><div id="round-item"></div>
 <button id="round-next" hidden>Next case</button></section>'''
 practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})') + legend
@@ -183,6 +192,9 @@ for chapter in chapters:
         resources = ' · '.join(f'<a href="{e(path)}">{e(title)}</a>' for path, title in originals)
         if resources:
             resources = '<small>Original references · ' + resources + '</small>'
+        core = next((t['id'] for t in v12_core.topics if t['unit'] == uid), None)
+        if core:
+            resources = f'<small><a href="ma-core.html#{core}">Core decisions · Recall and traps</a></small>' + resources
         toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small>{resources}</div>'
     checks = [i for uid, topics in drills.items() if uid.startswith(cid)
               for topic in topics.values() for i in topic['items']]

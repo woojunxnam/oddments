@@ -8,6 +8,10 @@ on:
       - 'docs/retake-v10/census/**'
       - 'docs/retake-v11/**'
       - 'scripts/*v11*.py'
+      - 'scripts/*v12*.py'
+      - 'docs/retake-v12/*.json'
+      - 'site/assets/ma-rounds.*'
+      - 'site/ma-core.html'
       - 'scripts/verify_decision_drills.py'
       - 'site/learn/**'
       - 'site/assets/decision-drills.*'
@@ -50,3 +54,4 @@ jobs:
           python scripts/verify_decision_drills.py
           python scripts/check_v11_submission.py
           python scripts/check_v11_pairs.py
+          python scripts/verify_v12.py

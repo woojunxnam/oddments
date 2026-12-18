@@ -1,0 +1,96 @@
+// Isolated study history. No exam attempt, score, or chapter completion writes.
+const prefix = 'oddments.mpje.v12.';
+const today = () => {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+};
+const storageKey = row => prefix + row.item.id + '@' + row.revision;
+function history(row) {
+  return JSON.parse(localStorage.getItem(storageKey(row)) || '{}');
+}
+let bank;
+export async function scoped(scope) {
+  if (!bank) {
+    const response = await fetch(new URL('ma-rounds.json', import.meta.url));
+    if (!response.ok) throw Error('rounds');
+    bank = (await response.json()).flatMap(topic => topic.items.map(item =>
+      ({id:topic.unit, revision:topic.revision, topic, item})));
+  }
+  return bank.filter(row => row.id.startsWith(scope));
+}
+export function counts(rows) {
+  let fresh = 0, due = 0, first = 0, repeat = 0;
+  for (const row of rows) {
+    const h = history(row);
+    if (!h.opened) fresh++;
+    if (h.due <= today()) due++;
+    if (h.first) first++;
+    repeat += Math.max(0, (h.attempts || 0) - 1);
+  }
+  return 'Round-only · ' + fresh + ' unseen · ' + due + ' due · ' +
+    (rows.length - fresh - first) + ' unfinished · ' + first + ' first submissions · ' +
+    repeat + ' repeat submissions';
+}
+export function select(rows, mode, size, shuffle) {
+  const due = [], unfinished = [], fresh = [], seen = [];
+  // Spread paired variants across the round before repeating a topic.
+  const used = new Set();
+  const deferred = [];
+  for (const row of shuffle(rows)) {
+    if (mode === 'ma' && !row.topic.citation.startsWith('MA ')) continue;
+    const h = history(row);
+    if (h.opened) seen.push(row);
+    if (!h.opened) {
+      (used.has(row.topic.id) ? deferred : fresh).push(row);
+      used.add(row.topic.id);
+    } else if (!h.first) unfinished.push(row);
+    else if (h.due <= today()) due.push(row);
+  }
+  fresh.push(...deferred);
+  return ({daily:[...due,...unfinished,...fresh], ma:fresh, fresh, due, repeat:seen})[mode].slice(0,size);
+}
+export function submit(row, exact, confidence, choices) {
+  const h = history(row);
+  const day = today();
+  h.attempts = (h.attempts || 0) + 1;
+  h.last = {day, exact, confidence, choices};
+  h.first ||= h.last;
+  if (!exact || confidence !== 'confident') {
+    h.step = -1;
+    h.due = day + 1;
+  } else if (h.due === undefined || h.due <= day) {
+    h.step = Math.min(3, (h.step ?? -1) + 1);
+    h.due = day + [1,3,7,14][h.step];
+  }
+  localStorage.setItem(storageKey(row), JSON.stringify(h));
+  return 'Review in ' + (h.due - day) + ' day(s)';
+}
+function element(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+function list(values) {
+  const ol = document.createElement('ol');
+  ol.type = 'A';
+  for (const value of values) ol.append(element('li',value));
+  return ol;
+}
+export function render(row) {
+  const {topic, item} = row;
+  const h = history(row);
+  if (!h.opened) localStorage.setItem(storageKey(row), JSON.stringify({opened:true}));
+  const article = document.createElement('article');
+  article.dataset.bank = 'round-only';
+  article.dataset.answer = item.answer;
+  article.id = item.id;
+  const details = document.createElement('details');
+  const link = element('a','Review the decision and sources · ' + topic.unit);
+  link.href = 'ma-core.html#' + topic.id;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  details.append(element('summary','Reasoning'),element('p',''),list(item.why),
+    element('strong',topic.focus),element('p',topic.note),element('p',topic.recall),link);
+  article.append(element('h3',item.stem),list(item.options),details);
+  return article;
+}

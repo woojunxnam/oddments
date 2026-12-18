@@ -1,4 +1,4 @@
-// Only self-review flags. Scored attempts stay in the original engines.
+import * as rounds from './ma-rounds.mjs';
 const get = id => document.getElementById(id);
 const flagPrefix = 'oddments.mpje.learn.flag.';
 const key = (article, revision) => flagPrefix + article.id + '@' + revision;
@@ -25,7 +25,7 @@ function button(text, click) {
   return node;
 }
 // Compare selections locally. No score or attempt is written to an exam bank.
-function enhance(article, revision) {
+function enhance(article, revision, row, update) {
   const details = article.querySelector('details');
   const flag = key(article, revision);
   const status = document.createElement('p');
@@ -80,6 +80,14 @@ function enhance(article, revision) {
   const feedback = document.createElement('p');
   feedback.className = 'selection-result';
   feedback.tabIndex = -1;
+  const confidence = document.createElement('select');
+  if (row) {
+    const label = document.createElement('label');
+    label.textContent = 'How sure are you? ';
+    for (const value of ['unsure','confident','guessed']) confidence.add(new Option(value,value));
+    label.append(confidence);
+    details.before(label);
+  }
   const submit = button('Submit', () => {
     const selected = [], missed = [], extra = [];
     for (const {input,letter,outcome,li} of choices) {
@@ -100,7 +108,16 @@ function enhance(article, revision) {
     if (extra.length) messages.push('Remove ' + extra.join(', '));
     feedback.textContent = messages.join(' · ');
     feedback.dataset.match = String(exact);
-    if (!exact) mark('missed', true);
+    if (row) {
+      confidence.disabled = true;
+      try {
+        const chosen = choices.filter(c => c.input.checked).map(c => c.input.value).sort().join('');
+        feedback.textContent += ' · ' + rounds.submit(row, exact, confidence.value, chosen);
+        update();
+      } catch { feedback.textContent += ' · Could not save review.'; }
+    }
+    if (!exact) mark('missed', !row);
+    else if (row && confidence.value !== 'confident') mark('unsure', true);
     else refresh();
     submit.hidden = true;
     feedback.hidden = details.hidden = false;
@@ -115,7 +132,9 @@ function enhance(article, revision) {
   list.onchange = () => { submit.disabled = !choices.some(c => c.input.checked); };
   function prepare() {
     // Shuffle only newly written options. Older explanations can refer to fixed letters.
-    if (['challenge', 'five'].includes(article.dataset.bank)) shuffle(choices);
+    confidence.disabled = false;
+    confidence.value = 'unsure';
+    if (['challenge', 'five', 'round-only'].includes(article.dataset.bank)) shuffle(choices);
     const proposed = [];
     choices.forEach(({input,li,letter,outcome,why}, i) => {
       letter.textContent = String.fromCharCode(65+i);
@@ -174,8 +193,44 @@ if (reader) {
     return rows;
   }
   let round = [], index = 0, earlier = null;
+  const counter = get('round-counts');
+  async function update() {
+    const selection = scope.value;
+    try {
+      const rows = await rounds.scoped(selection);
+      if (selection === scope.value) counter.textContent = rounds.counts(rows);
+    } catch { counter.textContent = 'Round-only cases or device history unavailable.'; }
+  }
+  scope.addEventListener('change', update);
+  update();
+  for (const mode of ['fresh','daily']) get('round-' + mode).onclick = () => {
+    if (start.disabled) return;
+    filter.value = mode;
+    start.click();
+  };
   function show() {
-    const {id, article, revision, doc} = round[index];
+    const row = round[index];
+    if (row.topic) {
+      const item = rounds.render(row);
+      item.querySelector('details').append(' ',button('Retry', () => reset(item)));
+      enhance(item, row.revision, row, update);
+      host.replaceChildren(item);
+      update();
+    } else {
+      showChapter(row);
+    }
+    status.textContent = row.id + ' · ' + (index+1) + ' of ' + round.length +
+      (row.topic ? ' · Round-only' : '') + ' · Study Preview';
+    if (earlier) {
+      const old = [...earlier.get(row.article.id)].filter(([rev]) => rev !== row.revision);
+      status.textContent += ' · Earlier flags: ' + [...new Set(old.map(([, value]) => value))].join(', ') +
+        '. Showing the current case. Flag changes affect this revision only.';
+    }
+    next.hidden = false;
+    next.textContent = index + 1 === round.length ? 'Finish round' : 'Next case';
+    status.scrollIntoView({block:'start'});
+  }
+  function showChapter({id, article, revision, doc}) {
     const item = article.cloneNode(true);
     const details = item.querySelector('details');
     const anchor = details.querySelector('a').hash;
@@ -209,15 +264,6 @@ if (reader) {
     item.querySelector('h3').textContent = item.querySelector('h3').textContent.replace(/^\d+\. /, '');
     enhance(item, revision);
     host.replaceChildren(item);
-    status.textContent = id + ' · ' + (index+1) + ' of ' + round.length + ' · Study Preview';
-    if (earlier) {
-      const old = [...earlier.get(article.id)].filter(([rev]) => rev !== revision);
-      status.textContent += ' · Earlier flags: ' + [...new Set(old.map(([, value]) => value))].join(', ') +
-        '. Showing the current case. Flag changes affect this revision only.';
-    }
-    next.hidden = false;
-    next.textContent = index + 1 === round.length ? 'Finish round' : 'Next case';
-    status.scrollIntoView({block:'start'});
   }
   next.onclick = () => {
     if (++index < round.length) show();
@@ -238,7 +284,17 @@ if (reader) {
     next.hidden = true;
     challenge.disabled = start.disabled = scope.disabled = filter.disabled = true;
     status.textContent = 'Loading study cases…';
+    update();
     try {
+      const size = Number(get('round-size').value);
+      if (['fresh','daily','due','repeat','ma'].includes(filter.value)) {
+        earlier = null;
+        round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
+        index = 0;
+        if (round.length) show();
+        else status.textContent = 'No matching round-only cases. Try Mixed, Daily mix or Seen.';
+        return;
+      }
       const groups = await Promise.all(units.filter(id => id.startsWith(scope.value)).map(load));
       earlier = filter.value === 'earlier' ? reviewIndex() : null;
       const pools = groups.map(rows => shuffle(rows.filter(({article, revision}) => {
@@ -253,9 +309,14 @@ if (reader) {
         const value = localStorage.getItem(key(article, revision));
         return filter.value === 'flagged' ? ['missed','unsure'].includes(value) : value === filter.value;
       })));
+      if (['missed','unsure','flagged'].includes(filter.value)) {
+        pools.push(shuffle((await rounds.scoped(scope.value)).filter(row => {
+          const value = localStorage.getItem(key(row.item,row.revision));
+          return filter.value === 'flagged' ? ['missed','unsure'].includes(value) : value === filter.value;
+        })));
+      }
       round = [];
       index = 0;
-      const size = Number(get('round-size').value);
       while (round.length < size && pools.some(pool => pool.length)) {
         for (const pool of shuffle(pools)) {
           if (pool.length && round.length < size) round.push(pool.pop());
