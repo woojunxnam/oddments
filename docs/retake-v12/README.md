@@ -37,3 +37,11 @@ dispensing-review.json, operations-review.json, revisions-review.json은 현재 
 [Missouri 및 Texas 경험담](https://www.youtube.com/watch?v=Mw8npMSd6ps)과 [Oregon 준비 경험담](https://www.youtube.com/watch?v=yp4mqQ5vuYA)은 공개 설명 수준에서 일정과 준비 자료를 비교할 후보로만 검토했다. 영상 전체, 실제 시험 문항, 타 주 법령은 채점 근거로 사용하지 않았다. [Board 목록](https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-mpje-review-information/download)과 [NABP 응시일별 안내](https://nabp.pharmacy/programs/examinations/mpje/prepare-for-the-exam/)를 기준으로 한다.
 
 기존 HOLD 88개는 그대로 유지한다. 구두 처방 후속 제출은 기존 C03.04의 미확정 비교를 유지하고 연방 종이 경로만 별도 연습한다. PMP 보고 시점도 미해결이다.
+
+## V13-01 · 2026-12-18
+
+C03 5개와 C06 7개를 같은 ID의 별도 학습 리비전으로 수정했다. 수정 누계 30개에서 단어 수 단독 최장 정답은 원본 20개, 수정본 2개다. 이번 12개만 비교하면 2개에서 1개로 바뀌었다. 105 CMR 및 247 CMR의 기존 공유 카드 앞에 5개 사례를 추가했다. 두 검토 기록은 비채점 범위다. 공식 법률 승인, 독립적인 블라인드 시험 및 응시일 확인은 별도다.
+
+scripts/screen_ma_released.py가 생성하는 released-screen.csv는 RELEASED 397개를 대상으로 한다. 별도 배포 보류 여부는 deliveryHold에 기록한다. SBA 247개 중 문자 수 기준 단독 최장 정답은 152개다. Mixed 120 두 취약 영역에서 해당하는 33개에 제출 후 회상 질문을 추가했다. 독립 대조 후 세 문구를 명확하게 다듬었다. 기존 보기와 해설, 점수, 응시 기록은 그대로다. 이 검사는 난이도나 합격 가능성을 측정하지 않는다.
+
+기존 부분 연결 검사의 해시 불일치 2건은 MA-Q-0147의 단회 포장과 MA-CASE-0205의 펌프 1회 공급 상한을 현재 단원과 대조하고 연결을 갱신했다. 판정 범위는 AUTHOR_PARTIAL_DECISION으로 유지했다. 로컬 build_v11, verify_v12, check_v11_submission, verify_mixed_120, check_mixed_coverage 통과. 다음은 정식 문항 개정 및 새 해시별 법률·현실성 재감사다.

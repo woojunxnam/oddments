@@ -1,5 +1,6 @@
 """Group the student text by issuing authority. Preserve canonical unit IDs."""
 import csv
+from ma_casebook import casebook
 import re
 from collections import defaultdict
 from html import escape as e, unescape
@@ -92,7 +93,8 @@ section{{border-top:2px solid #bad1e6;margin:1.6rem 0;padding-top:1rem}}h1,h2{{l
 <body><main><a href="./#learn">← Learn</a> · <a href="ma-{other}.html">{other} CMR</a> · <a href="./#practice">Practice</a>
 <h1>{title}</h1><strong>Study Preview · Selected decisions · December 2026</strong>
 <p>{ROUTES[code]}</p><p>Say the rule aloud, then open each follow-up to check the boundary. CMR means Code of Massachusetts Regulations. MOR means Manager of Record. NDC means National Drug Code.</p>
-<nav>{'<br>'.join(links)}<br><a href="#recap">Closed-book review</a><br><a href="#directory">More lessons by section</a></nav>
+<nav><a href="#casebook">Work through a prescription</a><br>{'<br>'.join(links)}<br><a href="#recap">Closed-book review</a><br><a href="#directory">More lessons by section</a></nav>
+{casebook(code)}
 {''.join(sections)}
 <h2 id="recap">Closed-book review</h2>{tests}
 <h2 id="directory">More lessons by section</h2>

@@ -107,7 +107,8 @@ def verify(base):
                 card.locator('details a').first.click()
                 expect(page.locator('#'+anchor+' #return-case')).to_have_attribute('href', '#'+key)
                 page.locator('#return-case').click()
-                expect(card.locator('details')).to_be_hidden()
+                expect(card.locator(':scope > details')).to_be_hidden()
+                expect(card.locator('details:visible')).to_have_count(0)
                 expect(card.locator('.submit-answer')).to_be_disabled()
                 assert page.url.endswith('#'+key), page.url
         print('PASS', base, len(data), totals, 'wrong, partial, extra, exact, reason order and reset')

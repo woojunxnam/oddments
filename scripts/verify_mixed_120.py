@@ -24,7 +24,7 @@ def verify(public):
         p = browser.new_page(viewport={'width':390, 'height':840}, reduced_motion='reduce')
         p.on('pageerror', lambda error: print('Browser error', error))
         if public:
-            for path in ('mixed-120.json', 'mixed-120.html', 'assets/mixed-120.mjs'):
+            for path in ('mixed-120.json', 'mixed-120.html', 'assets/mixed-120.mjs', 'assets/mixed-recall.mjs'):
                 res = p.request.get(base + path)
                 assert res.ok and res.body().decode().replace('\r\n','\n') == (Path('site') / path).read_text(encoding='utf8'), path
         p.goto(base + '#practice')
@@ -76,6 +76,15 @@ def verify(public):
                 page, anchor = url.split('#')
                 assert f'id="{anchor}"' in (Path('site') / page).read_text(encoding='utf8'), url
         print('PASS 13 extra review links for 11 cases')
+        expect(p.locator('#review button[aria-expanded=false]')).to_have_count(33)
+        trial = p.locator('#review details:has(#feedback-MA-Q-0061)')
+        trial.locator('summary').click()
+        expect(trial.locator('div')).to_be_hidden()
+        trial.locator('button').press('Enter')
+        expect(trial.locator('div')).to_contain_text('Correct')
+        trial.locator('button').click()
+        expect(trial.locator('div')).to_be_hidden()
+        trial.locator('summary').click()
         p.check('#priority')
         expect(p.locator('#review details:visible')).to_have_count(2)
         p.locator('#review summary').first.click()

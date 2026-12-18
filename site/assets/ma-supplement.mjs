@@ -466,6 +466,320 @@ export const revisions = {
       "solution": "No. The closed pharmacy must be separately alarmed.",
       "note": "A pharmacy needs a centrally monitored system designed to detect breaches and prevent theft. Activate it when closed. Maintain surveillance cameras to record theft and diversion. Retain video at least 14 days normally and at least two years for known or suspected theft or diversion. A pharmacy inside another retailer needs a floor-to-ceiling barrier, secure locking and separate alarm protection whenever the pharmacy is closed, even if the surrounding store is trading."
     }
+  },
+  "V11-RECORD-COUNT": {
+    "id": "V11-RECORD-COUNT",
+    "topic": "format-choice",
+    "revision": "v13-1",
+    "stem": "A Massachusetts office outside a hospital orders two different drug products. Both have the same directions. Which change would allow one prescription record under 721.050?",
+    "options": [
+      "Use a hospital setting with clear use and interchange directions for each product.",
+      "Use the office setting with separate interchange instructions for each product.",
+      "Use a hospital setting with clear use directions but no interchange instructions.",
+      "Use the office setting with separate prescriber signatures for each product."
+    ],
+    "answer": "A",
+    "why": [
+      "The hospital exception requires both kinds of instructions for each product.",
+      "Complete instructions alone do not change the setting.",
+      "Directions for use cover just one of the two decisions.",
+      "Separate signatures do not create separate records."
+    ],
+    "lesson": {
+      "recall": "Can a doctor sign once to create the substitution instruction?",
+      "response": "No. Keep a separate instruction.",
+      "follow": "Does matching dosing alone justify combining two outpatient retail orders?",
+      "solution": "No. The exception turns on the hospital setting and instructions.",
+      "note": "For Massachusetts-generated prescriptions use an electronic prescription with electronic signature unless an exception applies. Enable a separate, deliberate no-substitution instruction. It cannot be the default or be supplied by the signature. Include the required statement explaining mandated interchange unless the practitioner lawfully indicates no substitution. Clearly identify the practitioner and address and for a hospital or clinic prescription identify the facility and address too. Separate products into separate forms or records even with identical directions. The hospital setting permits a shared form or record with clear use and interchange instructions for each product. Invalid format or security means do not fill."
+    }
+  },
+  "V11-WAIVER-REVIEW": {
+    "id": "V11-WAIVER-REVIEW",
+    "topic": "exception-test",
+    "revision": "v13-1",
+    "stem": "A Massachusetts facility documents technical limits outside its reasonable control and shows that temporary noncompliance is safe. Which safeguard satisfies the remaining compensating-measures condition for a time-limited waiver?",
+    "options": [
+      "A funded plan to install controls immediately after approval",
+      "Controls already in place that the Commissioner finds acceptable",
+      "Existing controls awaiting evaluation by the Commissioner",
+      "Controls accepted in principle for rollout during the waiver period"
+    ],
+    "answer": "B",
+    "why": [
+      "Funding is a plan. The measures must already operate.",
+      "Both implementation and acceptability matter. The Commissioner still decides whether to grant the waiver.",
+      "Installation alone leaves acceptability unresolved.",
+      "Acceptance of a future plan leaves the implementation step missing."
+    ],
+    "lesson": {
+      "recall": "Does applying for a waiver equal receiving one?",
+      "response": "No. The waiver exception specifies an obtained waiver.",
+      "follow": "Does the exception excuse an invalid prescription?",
+      "solution": "No. The pharmacist's relief concerns verifying the exception for an otherwise valid order.",
+      "note": "For example, veterinary orders, temporary technical or electrical inability to e-prescribe, an obtained waiver, out-of-state issuance and Schedule VI are listed exceptions. Do not use an exception to evade e-prescribing. For an otherwise valid written or oral order the pharmacist need not independently verify that an exception applies, including an existing waiver. Other validity duties remain. For a time-limited waiver the Commissioner considers demonstrable economic hardship, technical limits outside reasonable control or other exceptional circumstances. Require safety for individuals and the public, acceptable compensating measures already in place and written support from the applicant. Oral follow-up deadlines remain outside this lesson pending statutory reconciliation."
+    }
+  },
+  "V11-APPLY-C0302-FOLLOWUP": {
+    "id": "V11-APPLY-C0302-FOLLOWUP",
+    "topic": "exception-test",
+    "revision": "v13-1",
+    "stem": "An otherwise valid written Massachusetts prescription arrives without a copy of the prescriber’s electronic prescribing waiver. Under 721.070(C), what must the pharmacist establish about the exception?",
+    "options": [
+      "Confirm the waiver directly with the prescriber before dispensing.",
+      "Proceed without separate verification of the claimed exception.",
+      "Obtain the waiver number for the patient’s prescription record.",
+      "Confirm the waiver date with the issuing agency before dispensing.",
+      "Obtain a signed exception statement from the prescriber’s office."
+    ],
+    "answer": "B",
+    "why": [
+      "A callback may address a separate concern. It is not required to prove this waiver.",
+      "The rule expressly includes waivers. The prescription must otherwise be valid.",
+      "This provision imposes no waiver-number check.",
+      "The prescriber’s waiver process is distinct from the pharmacist’s duty.",
+      "A signed statement would add a proof requirement absent here."
+    ],
+    "lesson": {
+      "recall": "Does applying for a waiver equal receiving one?",
+      "response": "No. The waiver exception specifies an obtained waiver.",
+      "follow": "Does the exception excuse an invalid prescription?",
+      "solution": "No. The pharmacist's relief concerns verifying the exception for an otherwise valid order.",
+      "note": "For example, veterinary orders, temporary technical or electrical inability to e-prescribe, an obtained waiver, out-of-state issuance and Schedule VI are listed exceptions. Do not use an exception to evade e-prescribing. For an otherwise valid written or oral order the pharmacist need not independently verify that an exception applies, including an existing waiver. Other validity duties remain. For a time-limited waiver the Commissioner considers demonstrable economic hardship, technical limits outside reasonable control or other exceptional circumstances. Require safety for individuals and the public, acceptable compensating measures already in place and written support from the applicant. Oral follow-up deadlines remain outside this lesson pending statutory reconciliation."
+    }
+  },
+  "V11-PURPOSE-1": {
+    "id": "V11-PURPOSE-1",
+    "topic": "purpose",
+    "revision": "v13-1",
+    "stem": "A practitioner writes a controlled prescription for a reserve to dispense to unspecified future patients. Office staff would collect the order, pay from the practice account and store it at the office. What prevents the pharmacy from treating it as a valid federal prescription?",
+    "options": [
+      "The order would supply the practitioner for general dispensing.",
+      "The order would be collected by a member of the office staff.",
+      "The reserve would be stored away from the dispensing pharmacy.",
+      "The payment would come from the practice operating account."
+    ],
+    "answer": "A",
+    "why": [
+      "A prescription cannot be used to acquire a general dispensing supply. Use the proper stock acquisition process.",
+      "Changing the courier leaves the general supply purpose unchanged.",
+      "Moving the stock does not turn it into patient treatment.",
+      "A different payer would not cure the purpose defect."
+    ],
+    "lesson": {
+      "recall": "Does a complete signature prove legitimate purpose?",
+      "response": "No. Form and purpose are different checks.",
+      "follow": "Does a familiar office become exempt from the stock rule?",
+      "solution": "No. The intended use controls.",
+      "note": "For a controlled prescription to be effective it must serve a legitimate medical purpose and be issued by an individual practitioner acting in the usual course of professional practice. The prescriber bears responsibility and the filling pharmacist has a corresponding responsibility. Knowingly filling a purported prescription outside legitimate practice can expose the pharmacist as well as the issuer to penalties. Do not use a prescription to obtain a practitioner's supply for general dispensing to patients. Check separate lawful acquisition procedures."
+    }
+  },
+  "V11-EMERGENCY-2": {
+    "id": "V11-EMERGENCY-2",
+    "topic": "emergency-call",
+    "revision": "v13-1",
+    "stem": "An unfamiliar practitioner calls in a qualifying emergency Schedule II order for a familiar patient. The pharmacist immediately writes down the required information. Which plan meets both federal identity and quantity conditions?",
+    "options": [
+      "Confirm the patient’s identity and supply the emergency period.",
+      "Verify the practitioner in good faith and supply the full course extending beyond the emergency.",
+      "Verify the practitioner in good faith and supply the emergency period.",
+      "Confirm the patient’s identity and supply the course extending past the emergency."
+    ],
+    "answer": "C",
+    "why": [
+      "Knowing the patient does not establish the caller’s authority.",
+      "Verification does not expand the emergency quantity.",
+      "Make reasonable good-faith efforts, such as an independently sourced callback. Limit supply to emergency needs.",
+      "Both the person checked and the period supplied are wrong."
+    ],
+    "lesson": {
+      "recall": "Can staff use a week's supply simply because follow-up uses seven days?",
+      "response": "No. Supply tracks the emergency period.",
+      "follow": "Is the retail pharmacist's call enough to authorize central fill here?",
+      "solution": "No. The federal emergency paragraph excludes that route.",
+      "note": "Assume an actual qualifying emergency and oral Schedule II authorization from the prescribing individual practitioner. Limit quantity to adequate treatment during the emergency period. The pharmacist immediately reduces the order to writing with the otherwise required information except prescriber signature. For an unfamiliar prescriber make reasonable good-faith efforts to establish authorized identity, for example an independently sourced callback. The federal oral emergency provision does not authorize central fill preparation from a retail pharmacist or individual practitioner call."
+    }
+  },
+  "V11-ORDER-2": {
+    "id": "V11-ORDER-2",
+    "topic": "paper",
+    "revision": "v13-1",
+    "stem": "A pharmacy orders one Schedule II item from each of two suppliers using paper DEA Forms 222. Which preparation meets both the supplier and writing rules?",
+    "options": [
+      "One form with two supplier lines, completed in pen",
+      "Two forms with one supplier each, completed in erasable pencil",
+      "Two forms with one supplier each, completed in pen",
+      "One form with two supplier lines, completed by computer printer"
+    ],
+    "answer": "C",
+    "why": [
+      "Pen is acceptable. Separate lines do not separate suppliers onto distinct forms.",
+      "Use indelible pencil if choosing a pencil.",
+      "Each supplier has a separate form and pen is allowed.",
+      "Printing is allowed but the supplier limit still applies."
+    ],
+    "lesson": {
+      "recall": "Could the purchaser fill in the supplier number before sending?",
+      "response": "Yes. Either supplier or purchaser may enter that supplier's DEA number.",
+      "follow": "Can a second supplier share unused lines?",
+      "solution": "No. A paper form lists one supplier.",
+      "note": "Use a typewriter, computer printer, pen or indelible pencil. Enter one supplier's name and address per form. Either the purchaser or that supplier may enter the supplier's DEA registration number. This is a paper order check, separate from electronic ordering."
+    }
+  },
+  "ma247-9-21-b-18": {
+    "id": "ma247-9-21-b-18",
+    "topic": "count",
+    "revision": "v13-1",
+    "stem": "At federal inventory a dispenser checks two opened commercial bottles. One contains 120 Schedule II tablets and one contains 120 Schedule IV tablets. Where does the federal rule require an exact count?",
+    "options": [
+      "For both commercial bottles",
+      "For the Schedule IV bottle alone",
+      "For neither commercial bottle",
+      "For the Schedule II bottle alone"
+    ],
+    "answer": "D",
+    "why": [
+      "The opened IV bottle is below the threshold for a mandatory exact count.",
+      "The stricter rule here applies to II.",
+      "Schedule II requires precision even for a small bottle.",
+      "Count II exactly. The dispenser may estimate IV here, though counting it exactly is also allowed."
+    ],
+    "lesson": {
+      "recall": "What changes between 1,000 and 1,001 capsules?",
+      "response": "For an open Schedule III–V container, 1,000 permits estimation under this federal rule. At 1,001 an exact count is required.",
+      "follow": "Does the same cutoff apply to open Schedule II stock?",
+      "solution": "No. Count or measure Schedule II exactly even below that threshold.",
+      "note": "In a federal dispenser inventory, count or measure opened Schedule I or II stock exactly. For opened III–V stock an estimate is allowed unless the container holds more than 1,000 tablets or capsules. Then count exactly. Do not combine separate bottles to reach the cutoff or apply this tablet threshold to milliliters. Check state overlays separately."
+    }
+  },
+  "ma247-9-21-b-19": {
+    "id": "ma247-9-21-b-19",
+    "topic": "count",
+    "revision": "v13-1",
+    "stem": "A dispenser has two opened Schedule IV commercial bottles at federal inventory. Bottle X holds exactly 1,000 tablets and Y holds 1,001. For which may the dispenser estimate the contents?",
+    "options": [
+      "Both X and Y qualify",
+      "Bottle Y qualifies alone",
+      "Bottle X qualifies alone",
+      "Neither X nor Y qualifies"
+    ],
+    "answer": "C",
+    "why": [
+      "Y exceeds the tablet limit by one.",
+      "The larger bottle is the one requiring a count.",
+      "The cutoff is more than 1,000 in a container. X is at the boundary.",
+      "Do not pool bottles or treat exactly 1,000 as above the cutoff."
+    ],
+    "lesson": {
+      "recall": "What changes between 1,000 and 1,001 capsules?",
+      "response": "For an open Schedule III–V container, 1,000 permits estimation under this federal rule. At 1,001 an exact count is required.",
+      "follow": "Does the same cutoff apply to open Schedule II stock?",
+      "solution": "No. Count or measure Schedule II exactly even below that threshold.",
+      "note": "In a federal dispenser inventory, count or measure opened Schedule I or II stock exactly. For opened III–V stock an estimate is allowed unless the container holds more than 1,000 tablets or capsules. Then count exactly. Do not combine separate bottles to reach the cutoff or apply this tablet threshold to milliliters. Check state overlays separately."
+    }
+  },
+  "ma247-9-21-b-08": {
+    "id": "ma247-9-21-b-08",
+    "topic": "fed-loss",
+    "revision": "v13-1",
+    "stem": "A pharmacy discovers a significant controlled-substance loss on Friday morning. The next business day is Monday, followed by Tuesday. Which federal initial notification meets the deadline?",
+    "options": [
+      "Call the local DEA Field Division on Friday without written notice.",
+      "Send written notice to the local DEA Field Division on Tuesday.",
+      "Send written notice to the state pharmacy board on Monday.",
+      "Send written notice to the local DEA Field Division on Monday."
+    ],
+    "answer": "D",
+    "why": [
+      "A call by itself leaves the written step undone.",
+      "Tuesday is the second business day after discovery.",
+      "A state report cannot serve as notice to DEA.",
+      "The first business day after Friday is Monday here. The separate Form 106 still matters."
+    ],
+    "lesson": {
+      "recall": "Does filing the notice restart the 45 days?",
+      "response": "No. Count both from discovery.",
+      "follow": "Does a small confirmed theft have to meet a significance test?",
+      "solution": "The provision covers theft or significant loss. Significance qualifies loss.",
+      "note": "For a pharmacy registrant discovering theft or significant loss of controlled substances, give written notice to the local DEA Field Division Office within one business day. File a complete accurate Form 106 electronically through the DEA Diversion Control Division secure application within 45 days of discovery. The initial notice does not replace the form. Assess significance using business-relative quantity, particular substances, access or unusual activities, patterns and efforts to resolve losses, diversion potential and local trends. There is no universal tablet threshold in this list. Separately check Massachusetts duties."
+    }
+  },
+  "ma247-9-21-b-09": {
+    "id": "ma247-9-21-b-09",
+    "topic": "fed-loss",
+    "revision": "v13-1",
+    "stem": "The initial written DEA notice went out the business day after a pharmacy discovered a theft. Which event starts the 45-day period for electronic Form 106?",
+    "options": [
+      "The pharmacy’s transmission of its written notice",
+      "The investigator’s confirmation of the final quantity",
+      "The pharmacy’s discovery of the theft",
+      "The Field Division’s receipt of written notice"
+    ],
+    "answer": "C",
+    "why": [
+      "The notice has its own shorter deadline.",
+      "Finishing the count does not reset the clock.",
+      "Count from discovery for both duties. Complete and submit the form electronically.",
+      "Receipt by the agency is not the trigger."
+    ],
+    "lesson": {
+      "recall": "Does filing the notice restart the 45 days?",
+      "response": "No. Count both from discovery.",
+      "follow": "Does a small confirmed theft have to meet a significance test?",
+      "solution": "The provision covers theft or significant loss. Significance qualifies loss.",
+      "note": "For a pharmacy registrant discovering theft or significant loss of controlled substances, give written notice to the local DEA Field Division Office within one business day. File a complete accurate Form 106 electronically through the DEA Diversion Control Division secure application within 45 days of discovery. The initial notice does not replace the form. Assess significance using business-relative quantity, particular substances, access or unusual activities, patterns and efforts to resolve losses, diversion potential and local trends. There is no universal tablet threshold in this list. Separately check Massachusetts duties."
+    }
+  },
+  "ma247-9-21-b-11": {
+    "id": "ma247-9-21-b-11",
+    "topic": "fed-loss",
+    "revision": "v13-1",
+    "stem": "A pharmacy discovers a controlled-substance theft. The investigation will take a week. Which action preserves the initial federal deadline?",
+    "options": [
+      "Notify DEA in writing within one business day of closing the investigation.",
+      "Notify DEA in writing within one business day of discovering the theft.",
+      "Notify DEA by phone within one business day and write after the investigation.",
+      "Notify DEA in writing within one business day of confirming the exact quantity."
+    ],
+    "answer": "B",
+    "why": [
+      "Closing the investigation is too late here.",
+      "Send the local DEA Field Division written notice while the investigation continues.",
+      "A timely call cannot replace timely written notice.",
+      "Discovery starts the clock even with the final quantity pending."
+    ],
+    "lesson": {
+      "recall": "Does filing the notice restart the 45 days?",
+      "response": "No. Count both from discovery.",
+      "follow": "Does a small confirmed theft have to meet a significance test?",
+      "solution": "The provision covers theft or significant loss. Significance qualifies loss.",
+      "note": "For a pharmacy registrant discovering theft or significant loss of controlled substances, give written notice to the local DEA Field Division Office within one business day. File a complete accurate Form 106 electronically through the DEA Diversion Control Division secure application within 45 days of discovery. The initial notice does not replace the form. Assess significance using business-relative quantity, particular substances, access or unusual activities, patterns and efforts to resolve losses, diversion potential and local trends. There is no universal tablet threshold in this list. Separately check Massachusetts duties."
+    }
+  },
+  "V11-LOSS-2": {
+    "id": "V11-LOSS-2",
+    "topic": "fed-loss",
+    "revision": "v13-1",
+    "stem": "A pharmacy sent timely written notice of a significant loss. It finished investigating ten days after discovery. Which Form 106 plan satisfies the separate federal filing rule?",
+    "options": [
+      "File electronically through DEA’s secure application by day 45 from discovery.",
+      "Mail a signed form to the local DEA Field Division by day 45 from discovery.",
+      "File electronically through DEA’s secure application on day 45 after closing the investigation.",
+      "Mail a signed form to the local DEA Field Division on day 45 after closing the investigation."
+    ],
+    "answer": "A",
+    "why": [
+      "Use the DEA Diversion Control Division secure application for the complete, accurate form. Discovery controls.",
+      "The deadline is anchored correctly, but paper mail misses the electronic route.",
+      "That would be day 55 after discovery. Investigation time counts.",
+      "Both the paper route and the later filing date fail."
+    ],
+    "lesson": {
+      "recall": "Does filing the notice restart the 45 days?",
+      "response": "No. Count both from discovery.",
+      "follow": "Does a small confirmed theft have to meet a significance test?",
+      "solution": "The provision covers theft or significant loss. Significance qualifies loss.",
+      "note": "For a pharmacy registrant discovering theft or significant loss of controlled substances, give written notice to the local DEA Field Division Office within one business day. File a complete accurate Form 106 electronically through the DEA Diversion Control Division secure application within 45 days of discovery. The initial notice does not replace the form. Assess significance using business-relative quantity, particular substances, access or unusual activities, patterns and efforts to resolve losses, diversion potential and local trends. There is no universal tablet threshold in this list. Separately check Massachusetts duties."
+    }
   }
 };
 export const followups = {

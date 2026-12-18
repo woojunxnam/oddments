@@ -1,4 +1,5 @@
 import {start, clean, submit, finish, settle, remaining, merge, results} from '../retake/mock-engine.mjs';
+import {recall} from './mixed-recall.mjs';
 
 const $ = id => document.getElementById(id);
 const key = 'oddments.mpje.mixed120.20261215.v1';
@@ -140,12 +141,31 @@ function review() {
     row.dataset.priority = priority;
     const outcome = !a ? 'Unanswered' : !ok ? 'Missed' : priority === 2 ? 'Uncertain correct' : 'Correct';
     row.append(element('summary',(i+1)+'. '+outcome+' · '+q.topic),element('p',q.stem));
+    const prompt = recall.get(q.id);
+    const feedback = document.createElement('div');
+    if (prompt) {
+      row.append(element('strong','Recall before looking'), element('p',prompt));
+      const reveal = element('button','Check your answer and compare all options');
+      reveal.className = 'button secondary';
+      feedback.id = 'feedback-'+q.id;
+      reveal.setAttribute('aria-controls',feedback.id);
+      reveal.setAttribute('aria-expanded','false');
+      feedback.hidden = true;
+      reveal.onclick = () => {
+        feedback.hidden = !feedback.hidden;
+        reveal.setAttribute('aria-expanded',String(!feedback.hidden));
+        reveal.textContent = feedback.hidden ? 'Check your answer and compare all options' : 'Hide answers';
+      };
+      row.append(reveal);
+    }
+    row.append(feedback);
     for (const o of q.options) {
       const picked = a?.selected.includes(o.id) ? ' · selected' : '';
       const status = q.answer.includes(o.id) ? 'Correct' : 'Incorrect';
-      row.append(element('strong',o.label+'. '+o.text+' — '+status+picked),element('p',o.rationale));
+      feedback.append(element('strong',o.label+'. '+o.text+' — '+status+picked),element('p',o.rationale));
     }
-    row.append(element('p',rule.text),link(rule.guide,'Related Learn section'));
+    feedback.append(element('p',rule.text));
+    row.append(document.createElement('br'),link(rule.guide,'Related Learn section'));
     for (const [target, label] of followUp.get(q.id) || []) {
       const [unit, anchor] = target.split('#');
       row.append(document.createElement('br'), link('learn/'+unit+'.html#'+anchor, label));

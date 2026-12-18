@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
 from verify_v11_rounds import site_url
 from v12_core import topics, render, followups, edits, supplement
+from ma_casebook import CASES
 
 docs = Path('docs/retake-v12')
 
@@ -25,14 +26,20 @@ def check():
     assert supplement() == Path('site/assets/ma-supplement.mjs').read_text(encoding='utf8')
     evidence = json.loads((docs/'dispensing-review.json').read_text(encoding='utf8'))
     assert evidence['followupsVerdict']=='KEEP' and evidence['followupsSha256']==digest(followups)
-    reviewed_edits = {r['id']:r for file in ('revisions-review.json','improved-review.json')
+    reviewed_edits = {r['id']:r for file in ('revisions-review.json','improved-review.json','v13-review.json')
                       for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
-    assert len(edits) == len(reviewed_edits) == 18
+    assert len(edits) == len(reviewed_edits) == 30
+    assert set(reviewed_edits) == {q['id'] for q in edits}
+    cases = {r['title']:r for r in json.loads((docs/'casebook-review.json').read_text(encoding='utf8'))['reviews']}
+    assert len(cases) == sum(map(len, CASES.values())) == 5
     for q in edits:
         r = reviewed_edits[q['id']]
         assert r['verdict']=='KEEP' and q['answer']==r['answer'] and digest(q)==r['sha256']
     pages = {}
     for code in ('105','247'):
+        for case in CASES[code]:
+            evidence = cases[case[0]]
+            assert evidence['verdict'] == 'KEEP' and evidence['sha256'] == digest(case)
         assert render(code) == Path('site/ma-'+code+'.html').read_text(encoding='utf8')
         for link in BeautifulSoup(render(code),'html.parser').select('a[href^="learn/"]'):
             path,anchor = link['href'].split('#')
@@ -88,6 +95,10 @@ def exercise(base):
         p.goto(base+'#learn')
         for code in ('247','105'):
             p.locator(f'a[href="ma-{code}.html"]').first.click()
+            expect(p.locator('#casebook article')).to_have_count(len(CASES[code]))
+            for width in (1440, 768, 390):
+                p.set_viewport_size(dict(width=width, height=844))
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
             p.locator('section details summary').first.click()
             expect(p.locator('section details p').first).to_be_visible()
             assert p.evaluate("""() => {

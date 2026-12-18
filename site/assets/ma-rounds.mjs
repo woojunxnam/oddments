@@ -149,7 +149,10 @@ export function revise(article) {
   article.querySelector('h3').textContent = edit.stem;
   article.querySelector(':scope > ol').replaceWith(list(edit.options));
   details.querySelector(':scope > ol').replaceWith(list(edit.why));
-  details.querySelectorAll(':scope > p')[1].textContent = edit.lesson.note;
+  // Original cases have a key paragraph only. Speed Run also has a note.
+  const note = details.querySelectorAll(':scope > p')[1];
+  if (note) note.textContent = edit.lesson.note;
+  else details.querySelector(':scope > ol').before(element('p', edit.lesson.note));
   prompts(details,edit.lesson);
 }
 export function render(row) {
