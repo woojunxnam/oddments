@@ -14,7 +14,7 @@ def check(base, public):
     held = {r['requirementId']:r['ruleHash'] for r in csv.DictReader(
         Path('docs/retake-v11/legal-dispositions.csv').read_text(encoding='utf-8-sig').splitlines())
         if r['currentLegalStatus']=='HOLD'}
-    for report in ('v13-hold-review','v13-03-holds'):
+    for report in ('v13-hold-review','v13-03-holds','v13-04-holds'):
         for item in read(report)['items']:
             assert held[item['id']] == item['ruleHash'] and item['verdict']=='HOLD'
     with sync_playwright() as pw:
@@ -40,6 +40,11 @@ def check(base, public):
             p.goto(base+'#practice')
             p.locator(f'a[href="{path}"]:visible,a[href="{path}#challenge"]:visible').first.click()
             p.wait_for_url(base+path+'*')
+            if path != 'ma-orders.html':
+                p.locator('a[href="#compare"]').first.click()
+                expect(p.locator('#compare tbody tr')).to_have_count(6)
+                for row in read('comparison'):
+                    expect(p.locator('#compare')).to_contain_text(row['decision'])
             cards = p.locator('form.drill')
             expected = read('replacement-candidates')['items'] if path=='ma-orders.html' else reviewed_book(path[3:6])['cases']
             expect(cards).to_have_count(len(expected))

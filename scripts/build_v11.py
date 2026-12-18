@@ -125,6 +125,7 @@ for code in ('247', '105'):
     emit('site/ma-' + code + '.html', v12_core.render(code))
 toc += """<h3>Massachusetts regulations · Study Preview</h3>
 <p><a href="ma-247.html">247 CMR · Board practice and pharmacy operations</a><br>
+<a href="ma-247.html#compare">Massachusetts vs Federal · Six decisions</a><br>
 <a href="ma-105.html">105 CMR · 700, 720, 721 and 722</a><br>
 <a href="ma-core.html#authority">Other statutes and federal sources</a> · <a href="ma-core.html#week">Seven-day study routine</a></p>"""
 toc += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>' + legend

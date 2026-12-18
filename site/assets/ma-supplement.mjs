@@ -988,6 +988,214 @@ export const revisions = {
       "solution": "For dedicated training use written procedures. Designate Trainer and Trainee with dates and times on the schedule before training day, retain it for Board requests and use identifying badges. A dedicated trainer directly oversees the trainee throughout and is excluded only while confined to training. Count the supervised trainee as a technician even if certified or an intern. A pharmacy technician trainee (PTT) must hold a Board PTT license before training or working.",
       "note": "The ordinary direct preceptor limit is two interns. Board policy permits up to four for an exclusively immunization clinic assignment. Do not count a general vaccination-service shift as that clinic automatically. Verify Massachusetts intern licensure before placement. Policy II describes direct supervision by another pharmacist during preceptor absence. Whether a substitute needs separate preceptor approval remains under review. Do not infer permission for remote-only supervision. For patient or practitioner consultation and safety-sensitive work the preceptor must be actively present under the policy."
     }
+  },
+  "ma247-11-a-07": {
+    "id": "ma247-11-a-07",
+    "topic": "ops-44",
+    "revision": "v13-4",
+    "stem": "Two stores share a corporation, purchasing team and database. Both are principal places of business dispensing controlled substances. Which fact controls the number of state registrations under 11.05?",
+    "options": [
+      "One owner signs both stores' annual reports.",
+      "Each principal location conducts covered activity.",
+      "One location receives all supplier invoices.",
+      "One database tracks inventory by store number."
+    ],
+    "answer": "B",
+    "why": [
+      "The number of corporate owners does not decide the site count.",
+      "Each dispensing site needs its own registration here.",
+      "Central billing does not merge dispensing locations.",
+      "A shared database does not change the location test."
+    ],
+    "lesson": {
+      "recall": "Can a second principal dispensing site use the first site's registration because both share an owner?",
+      "response": "No. Count principal places of business for the covered activity.",
+      "follow": "Which details control the next step?",
+      "solution": "For outsourcing facilities, 11.06(2) prints the same two-year period but c.94C §7(a) specifies the end of the calendar year of issuance. Keep the operational deadline open pending authoritative clarification. Do not infer a current wholesale deadline from this text. Board and DCP transition issues remain unresolved. Track complete forms and the required fee separately from the pharmacy license. Confirm current filing mechanics with the Board.",
+      "note": "At each principal business location manufacturing, distributing or dispensing controlled substances check for its own registration. For Board-issued pharmacy registrations the two-year period begins January 1 of even years. The printed rule calls for renewal before December 31 of odd years."
+    }
+  },
+  "ma247-11-a-08": {
+    "id": "ma247-11-a-08",
+    "topic": "ops-44",
+    "revision": "v13-4",
+    "stem": "A pharmacist is building a renewal calendar for an ordinary pharmacy. Which date starts the regular two-year MCSR period under 11.06(1)?",
+    "options": [
+      "January 1 of the odd year of renewal",
+      "December 31 of the preceding odd year",
+      "January 1 of the even year",
+      "The anniversary of the initial inspection"
+    ],
+    "answer": "C",
+    "why": [
+      "The odd year ends the cycle.",
+      "This is the date before which renewal is due.",
+      "The registration period begins here regardless of the store's fiscal year.",
+      "Inspection does not set this statutory cycle."
+    ],
+    "lesson": {
+      "recall": "Can a second principal dispensing site use the first site's registration because both share an owner?",
+      "response": "No. Count principal places of business for the covered activity.",
+      "follow": "Which details control the next step?",
+      "solution": "For outsourcing facilities, 11.06(2) prints the same two-year period but c.94C §7(a) specifies the end of the calendar year of issuance. Keep the operational deadline open pending authoritative clarification. Do not infer a current wholesale deadline from this text. Board and DCP transition issues remain unresolved. Track complete forms and the required fee separately from the pharmacy license. Confirm current filing mechanics with the Board.",
+      "note": "At each principal business location manufacturing, distributing or dispensing controlled substances check for its own registration. For Board-issued pharmacy registrations the two-year period begins January 1 of even years. The printed rule calls for renewal before December 31 of odd years."
+    }
+  },
+  "ma247-11-a-09": {
+    "id": "ma247-11-a-09",
+    "topic": "ops-44",
+    "revision": "v13-4",
+    "stem": "An outsourcing facility finds conflicting registration periods. Which period appears in 247 CMR 11.06(2) itself, setting aside c.94C §7(a)?",
+    "options": [
+      "Annual from the date of registration",
+      "Two years from January of odd years",
+      "Annual from January of each year",
+      "Two years from January 1 of even years"
+    ],
+    "answer": "D",
+    "why": [
+      "The initial issue anniversary does not set this period.",
+      "The length fits but the starting year is reversed.",
+      "The regulation describes a two-year period. The statute separately uses calendar year end of issuance.",
+      "This is the regulatory wording only. Section 7(a) instead ends the registration at calendar year end of issuance. Do not use this item to schedule renewal."
+    ],
+    "lesson": {
+      "recall": "Can a second principal dispensing site use the first site's registration because both share an owner?",
+      "response": "No. Count principal places of business for the covered activity.",
+      "follow": "Which details control the next step?",
+      "solution": "For outsourcing facilities, 11.06(2) prints the same two-year period but c.94C §7(a) specifies the end of the calendar year of issuance. Keep the operational deadline open pending authoritative clarification. Do not infer a current wholesale deadline from this text. Board and DCP transition issues remain unresolved. Track complete forms and the required fee separately from the pharmacy license. Confirm current filing mechanics with the Board.",
+      "note": "At each principal business location manufacturing, distributing or dispensing controlled substances check for its own registration. For Board-issued pharmacy registrations the two-year period begins January 1 of even years. The printed rule calls for renewal before December 31 of odd years."
+    }
+  },
+  "ma247-10-b-12": {
+    "id": "ma247-10-b-12",
+    "topic": "ops-43",
+    "revision": "v13-4",
+    "stem": "A hazardous workflow must stop before a hearing. The Board wants a nondisciplinary restriction on operations while leaving unaffected medication available. Which instrument directly fits 10.08?",
+    "options": [
+      "Summary cease and desist notice",
+      "Summary quarantine of prepared products",
+      "Summary suspension of the pharmacist license",
+      "Consent agreement awaiting the owner's signature"
+    ],
+    "answer": "A",
+    "why": [
+      "It can restrict operations before a hearing.",
+      "This targets medication use rather than the dangerous workflow.",
+      "This would invoke the separate license procedure.",
+      "An unsigned proposal cannot impose this emergency restriction."
+    ],
+    "lesson": {
+      "recall": "Does completing internal retraining cancel a quarantine?",
+      "response": "No. Follow the operative notice until an authorized change or final disposition.",
+      "follow": "Which details control the next step?",
+      "solution": "Under 10.08 the Board or President may issue nondisciplinary cessation, operational restrictions or quarantine for an immediate or serious threat. This can restrict prepared products or medications in possession. A hearing on necessity is due within 15 business days of action. Requirements continue until rescinded or amended by the Board or President or the Board takes final action on the related complaint and issues its final decision.",
+      "note": "Under 10.07 the Board may suspend or refuse renewal pending a final hearing on documentary evidence of an immediate or serious threat. Provide a hearing on the necessity of the summary action within seven days of Board action. That limited hearing is distinct from deciding the merits."
+    }
+  },
+  "ma247-10-b-13": {
+    "id": "ma247-10-b-13",
+    "topic": "ops-43",
+    "revision": "v13-4",
+    "stem": "A facility has suspect stock prepared elsewhere. The Board wants a 10.08 notice specifically preventing use of that stock in the facility's possession. Which fits?",
+    "options": [
+      "Cease and desist on future preparation",
+      "Summary quarantine of the lot",
+      "Suspension of the preparer's registration",
+      "Quarantine limited to locally made stock"
+    ],
+    "answer": "B",
+    "why": [
+      "Stopping new preparation leaves this existing lot unaddressed.",
+      "Possession puts this lot within reach of quarantine if the threat standard is met.",
+      "The question targets the stock at the receiving facility.",
+      "That scope would omit the affected lot."
+    ],
+    "lesson": {
+      "recall": "Does completing internal retraining cancel a quarantine?",
+      "response": "No. Follow the operative notice until an authorized change or final disposition.",
+      "follow": "Which details control the next step?",
+      "solution": "Under 10.08 the Board or President may issue nondisciplinary cessation, operational restrictions or quarantine for an immediate or serious threat. This can restrict prepared products or medications in possession. A hearing on necessity is due within 15 business days of action. Requirements continue until rescinded or amended by the Board or President or the Board takes final action on the related complaint and issues its final decision.",
+      "note": "Under 10.07 the Board may suspend or refuse renewal pending a final hearing on documentary evidence of an immediate or serious threat. Provide a hearing on the necessity of the summary action within seven days of Board action. That limited hearing is distinct from deciding the merits."
+    }
+  },
+  "ma247-10-b-16": {
+    "id": "ma247-10-b-16",
+    "topic": "ops-43",
+    "revision": "v13-4",
+    "stem": "A full meeting is days away. An immediate threat warrants a summary quarantine. Who can issue the notice before a hearing under 10.08?",
+    "options": [
+      "The Board or its President",
+      "The Board only after a recorded vote",
+      "Any Board member acting alone",
+      "The facility manager as Board delegate"
+    ],
+    "answer": "A",
+    "why": [
+      "The President can act without waiting for a meeting.",
+      "This excludes an expressly authorized actor.",
+      "Membership alone does not confer the President's authority.",
+      "Internal isolation of stock is distinct from issuing the Board notice."
+    ],
+    "lesson": {
+      "recall": "Does completing internal retraining cancel a quarantine?",
+      "response": "No. Follow the operative notice until an authorized change or final disposition.",
+      "follow": "Which details control the next step?",
+      "solution": "Under 10.08 the Board or President may issue nondisciplinary cessation, operational restrictions or quarantine for an immediate or serious threat. This can restrict prepared products or medications in possession. A hearing on necessity is due within 15 business days of action. Requirements continue until rescinded or amended by the Board or President or the Board takes final action on the related complaint and issues its final decision.",
+      "note": "Under 10.07 the Board may suspend or refuse renewal pending a final hearing on documentary evidence of an immediate or serious threat. Provide a hearing on the necessity of the summary action within seven days of Board action. That limited hearing is distinct from deciding the merits."
+    }
+  },
+  "ma247-10-b-18": {
+    "id": "ma247-10-b-18",
+    "topic": "ops-43",
+    "revision": "v13-4",
+    "stem": "A 10.08 notice restricts two operations. The President rescinds only the first restriction. No other action has occurred. What is the effect?",
+    "options": [
+      "Both restrictions lapse with the first amendment.",
+      "The second restriction remains operative.",
+      "The second expires at the necessity hearing.",
+      "Neither changes until the full Board votes."
+    ],
+    "answer": "B",
+    "why": [
+      "Relief extends only as far as the change.",
+      "It continues until authorized rescission or amendment affects it or the Board takes final action and issues its final decision on the related complaint.",
+      "The hearing alone is not a termination event.",
+      "The President can change the notice."
+    ],
+    "lesson": {
+      "recall": "Does completing internal retraining cancel a quarantine?",
+      "response": "No. Follow the operative notice until an authorized change or final disposition.",
+      "follow": "Which details control the next step?",
+      "solution": "Under 10.08 the Board or President may issue nondisciplinary cessation, operational restrictions or quarantine for an immediate or serious threat. This can restrict prepared products or medications in possession. A hearing on necessity is due within 15 business days of action. Requirements continue until rescinded or amended by the Board or President or the Board takes final action on the related complaint and issues its final decision.",
+      "note": "Under 10.07 the Board may suspend or refuse renewal pending a final hearing on documentary evidence of an immediate or serious threat. Provide a hearing on the necessity of the summary action within seven days of Board action. That limited hearing is distinct from deciding the merits."
+    }
+  },
+  "ma247-10-b-19": {
+    "id": "ma247-10-b-19",
+    "topic": "ops-43",
+    "revision": "v13-4",
+    "stem": "The President issues a summary quarantine on Monday. Management receives the notice later. Which deadline governs the hearing on necessity under 10.08?",
+    "options": [
+      "Seven days after the President acts",
+      "Fifteen business days after receipt",
+      "Fifteen business days after action",
+      "Fifteen calendar days after issuance"
+    ],
+    "answer": "C",
+    "why": [
+      "Seven days belongs to the separate 10.07 summary procedure.",
+      "Receipt would move the starting event.",
+      "Count from the Board or President's action.",
+      "This substitutes calendar days for business days."
+    ],
+    "lesson": {
+      "recall": "Does completing internal retraining cancel a quarantine?",
+      "response": "No. Follow the operative notice until an authorized change or final disposition.",
+      "follow": "Which details control the next step?",
+      "solution": "Under 10.08 the Board or President may issue nondisciplinary cessation, operational restrictions or quarantine for an immediate or serious threat. This can restrict prepared products or medications in possession. A hearing on necessity is due within 15 business days of action. Requirements continue until rescinded or amended by the Board or President or the Board takes final action on the related complaint and issues its final decision.",
+      "note": "Under 10.07 the Board may suspend or refuse renewal pending a final hearing on documentary evidence of an immediate or serious threat. Provide a hearing on the necessity of the summary action within seven days of Board action. That limited hearing is distinct from deciding the merits."
+    }
   }
 };
 export const followups = {

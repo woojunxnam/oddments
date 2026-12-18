@@ -27,6 +27,10 @@ def supplement():
         lesson = staff[index]
         data[topic] = dict(note=lesson['rule'], recall=lesson['question'], response=lesson['answer'],
                            follow='How does the policy apply during this shift?', solution=lesson['caseText'])
+    for number in (43,44):
+        lesson = staff[number-1]
+        data[f'ops-{number}'] = dict(note=lesson['rule'], recall=lesson['question'], response=lesson['answer'],
+                                     follow='Which details control the next step?', solution=lesson['caseText'])
     revisions = {q['id']:dict(q, lesson={k:data[q['topic']][k] for k in
                  ('recall','response','follow','solution','note')}) for q in edits}
     return 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (

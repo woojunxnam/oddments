@@ -6,23 +6,43 @@ from pathlib import Path
 
 ROOT = Path("docs/retake-v12")
 PDF = {
+    '3': '3-pharmacist-licensure-requirements',
+    '6': '6-licensure-of-pharmacies',
+    '10': '10-disciplinary-proceedings',
+    '11': '11-registration-under-the-controlled-substances-act-mgl-c94c',
+    '21': '21-registration-of-outsourcing-facilities',
+
     '8': '8-pharmacy-interns-and-technicians',
     '700': '700-implementation-of-mgl-c94c-0', '720': '720-list-of-interchangeable-drug-products',
     '721': '721-standards-for-prescription-format-and-security-in-massachusetts',
     '722': '722-dispensing-procedures-for-clinic-and-hospital-pharmacies',
     '9': '9-professional-practice-standards', '15': '15-continuous-quality-improvement-program',
 }
-TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28)],
-           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,)]}
+TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28),(31,),(37,38),(40,41)],
+           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,),(36,37),(39,),(40,),(41,43)]}
 GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 · Interchangeability'),
                   (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics'),
                   (20,22,'700 · Registration, exemption and termination'),
-                  (23,28,'700 · Security, records and inventories')],
+                  (23,28,'700 · Security, records and inventories'),
+                  (29,34,'700 · Classification, prescribing and reporting'),
+                  (35,38,'700 · PMP access and safeguards'),(39,41,'700 · Enforcement')],
           '247': [(1,5,'Intake and dispensing'),(6,10,'Packaging and automation'),
                   (11,15,'Patient review and records'),(16,22,'Operations and oversight'),(23,24,'Quality events'),
-                  (25,32,'8 · Interns, technicians and supervision')]}
+                  (25,32,'8 · Interns, technicians and supervision'),
+                  (33,35,'3 · Pharmacist licensure'),(36,40,'6 · Facilities and ownership'),
+                  (41,44,'10 and 11 · Discipline and registrations'),(45,46,'6 and Board policy · Compounding')]}
 
+STATUTE = 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section'
+POLICY = ('Board Policy 2023-07','https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download')
 SUPPORT = {
+    ('247',44): ('c.94C §7',STATUTE+'7'),
+    ('247',45): POLICY, ('247',46): POLICY,
+    ('105',31): ('c.112 §24B½','https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section24B%201~2'),
+    ('105',33): ('c.94C §15',STATUTE+'15'),
+    ('105',36): ('c.94C §24A',STATUTE+'24A'),
+    ('105',39): ('c.94C §13',STATUTE+'13'),
+    ('105',40): ('c.94C §14',STATUTE+'14'),
+    ('105',41): ('c.94C §13',STATUTE+'13'),
     ('247',28): ('Board extension form','https://www.mass.gov/doc/pharmacy-technician-in-training-extension-request/download'),
     ('105',25): ('21 CFR 1304.04','https://www.ecfr.gov/current/title-21/section-1304.04'),
     ('105',26): ('21 CFR 1304.11','https://www.ecfr.gov/current/title-21/section-1304.11'),
@@ -67,12 +87,30 @@ def exercise(uid, row, options, key, links):
 def reviewed_book(code):
     # Append new material to keep previous URLs and saved revision keys stable.
     book = {'lessons': [], 'cases': []}
-    for name in ('textbook-' + code, 'extension-' + code):
+    for name in ('textbook-' + code, 'extension-' + code, 'operations-' + code):
         part, reviews = read(name), read(name+'-review')
         for field in book:
             verify(part[field], reviews[field], 'cite')
             book[field].extend(part[field])
     return book
+
+
+def comparison():
+    rows = read('comparison')
+    verify(rows, read('comparison-review')['reviews'], 'topic')
+    body = []
+    for r in rows:
+        href = f'ma-{r["code"]}.html#law-{r["lesson"]}'
+        fed = 'https://www.ecfr.gov/current/title-21/section-' + r['cfr']
+        body.append(f"""<tr><th scope="row">{esc(r['topic'])}</th>
+<td>{esc(r['ma'])} <a href="{href}">{r['code']} CMR lesson</a></td>
+<td>{esc(r['federal'])} <a href="{fed}">21 CFR {r['cfr']}</a></td>
+<td>{esc(r['decision'])}</td></tr>""")
+    return f"""<section id="compare"><h2>Massachusetts vs Federal</h2>
+<table class="jurisdictions"><caption>Identify the actor and trigger. Apply both sets of requirements where both govern. Federal comparison checked against the December 16, 2026 eCFR. Check current text and exam-date changes through the linked sections.</caption>
+<thead><tr><th scope="col">Trigger</th><th scope="col">Massachusetts</th><th scope="col">Federal</th>
+<th scope="col">Try this case</th></tr></thead><tbody>{''.join(body)}</tbody></table>
+<a href="#contents">Contents ↑</a></section>"""
 
 
 def textbook(code):
@@ -104,15 +142,15 @@ def textbook(code):
     for i,(row,targets) in enumerate(zip(book['cases'],TARGETS[code],strict=True),1):
         links = ' · '.join(f'<a href="#law-{n}">Read {esc(lessons[n-1]["cite"])}</a>' for n in targets)
         quizzes.append(exercise('sata-'+str(i),row,row['options'],row['key'],links))
-    scope = ('Selected sections of 8, 9 and 15. For other chapters use the source directory below.' if code=='247'
+    scope = ('Selected sections of 3, 6, 8, 9, 10, 11 and 15 and nonsterile compounding policy. For other chapters use the source directory below.' if code=='247'
              else 'Selected sections of 700, 720, 721 and 722. The final status of proposed 700 changes, PMP reporting time and oral follow-up clocks require further verification.')
     extra = ''
     if code == '105':
         extra = ' · '.join(f'<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section{n}">c.94C §{n}</a>' for n in (9,18,23))
     return f"""<p>{scope} Check exam-date amendments separately.</p>
 <nav id="contents"><strong>{len(lessons)} lessons · {len(quizzes)} eight-choice cases</strong>
-{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
-{extra}{''.join(blocks)}<section id="challenge"><h2>Make the decision</h2>
+<p><a href="#compare">Massachusetts vs Federal</a></p>{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
+{extra}{''.join(blocks)}{comparison()}<section id="challenge"><h2>Make the decision</h2>
 <p>Submit each case separately. Review a missed choice, then retry. Practice here does not affect your exam record.</p>
 <p class="missed" aria-live="polite"></p>{''.join(quizzes)}</section>"""
 
