@@ -118,6 +118,12 @@ legend = ('<p class="study-key"><strong>Study priority</strong> ' +
           ' '.join(f'<span>{priority_badge(stars)} {label}</span>' for stars, label in focus_labels.items()) +
           '</p>')
 emit('site/ma-core.html', v12_core.render())
+emit('site/assets/ma-supplement.mjs', v12_core.supplement())
+for code in ('247', '105'):
+    emit('site/ma-' + code + '.html', v12_core.render(code))
+toc += """<h3>Massachusetts regulations · Study Preview</h3>
+<p><a href="ma-247.html">247 CMR · Board practice and pharmacy operations</a><br>
+<a href="ma-105.html">105 CMR · 700, 720, 721 and 722</a></p>"""
 toc += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>' + legend
 options = ''
 for chapter in chapters:
@@ -136,10 +142,13 @@ practice += '''<a class="hub-card" href="paired-practice.html"><strong>Dispensin
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
 <button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
-<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
+<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option></select></label>
+<p>Try a focused set or mix the new material. After submitting, open both follow-ups to check your reasoning.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
 <option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
 <option value="ma">Round-only · MA requirements (unseen)</option>
+<option value="regulations">Round-only · New 247 and 105 CMR topics (includes repeats)</option>
+<option value="revised">Revised chapter cases · Dispensing and operations</option>
 <option value="due">Round-only · due</option><option value="repeat">Round-only · seen</option>
 <option value="five">5 options · Applied cases ({v11_applied.count(challenges, 5)})</option>
 <option value="challenge">8 options · Select all that apply ({v11_applied.count(challenges, 8)})</option>

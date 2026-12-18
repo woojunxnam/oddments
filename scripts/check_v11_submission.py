@@ -33,6 +33,11 @@ def expected_rows():
         for q in items:
             rows[uid][q['id']] = [''.join(x['id'] for x in q['options'] if x['correct']),
                                   q['anchor'], 'challenge' if len(q['options'])==8 else 'five', [x['rationale'] for x in q['options']]]
+    for edit in json.loads(Path('site/assets/ma-revisions.json').read_text(encoding='utf8')):
+        matches = [group[edit['id']] for group in rows.values() if edit['id'] in group]
+        assert len(matches) == 1 and matches[0][0] == edit['answer']
+        assert len(matches[0][3]) == len(edit['why']) == len(edit['options'])
+        matches[0][3] = edit['why']
     return rows
 
 

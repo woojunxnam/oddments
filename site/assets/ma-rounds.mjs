@@ -1,3 +1,4 @@
+import {followups, revisions} from './ma-supplement.mjs';
 // Isolated study history. No exam attempt, score, or chapter completion writes.
 const prefix = 'oddments.mpje.v12.';
 const today = () => {
@@ -13,8 +14,10 @@ export async function scoped(scope) {
   if (!bank) {
     const response = await fetch(new URL('ma-rounds.json', import.meta.url));
     if (!response.ok) throw Error('rounds');
-    bank = (await response.json()).flatMap(topic => topic.items.map(item =>
-      ({id:topic.unit, revision:topic.revision, topic, item})));
+    bank = (await response.json()).flatMap(t => {
+      const topic = {...t,...followups[t.id]};
+      return topic.items.map(item => ({id:t.unit, revision:t.revision, topic, item}));
+    });
   }
   return bank.filter(row => row.id.startsWith(scope));
 }
@@ -32,6 +35,7 @@ export function counts(rows) {
     repeat + ' repeat submissions';
 }
 export function select(rows, mode, size, shuffle) {
+  if (mode === 'regulations') return shuffle(rows.filter(r => !followups[r.topic.id])).slice(0,size);
   const due = [], unfinished = [], fresh = [], seen = [];
   // Spread paired variants across the round before repeating a topic.
   const used = new Set();
@@ -113,6 +117,26 @@ function list(values) {
   for (const value of values) ol.append(element('li',value));
   return ol;
 }
+function prompts(details, lesson) {
+  for (const [question, answer] of [[lesson.recall,lesson.response],[lesson.follow,lesson.solution]]) {
+    const panel = document.createElement('details');
+    panel.className = 'follow-up';
+    panel.append(element('summary',question),element('p',answer));
+    details.append(panel);
+  }
+}
+export function revise(article) {
+  const edit = revisions[article.id];
+  if (!edit || article.dataset.version === edit.revision) return;
+  const details = article.querySelector('details');
+  article.dataset.version = edit.revision;
+  article.dataset.revised = 'true';
+  article.querySelector('h3').textContent = edit.stem;
+  article.querySelector(':scope > ol').replaceWith(list(edit.options));
+  details.querySelector(':scope > ol').replaceWith(list(edit.why));
+  details.querySelectorAll(':scope > p')[1].textContent = edit.lesson.note;
+  prompts(details,edit.lesson);
+}
 export function render(row) {
   const {topic, item} = row;
   const h = history(row);
@@ -127,7 +151,9 @@ export function render(row) {
   link.target = '_blank';
   link.rel = 'noopener';
   details.append(element('summary','Reasoning'),element('p',''),list(item.why),
-    element('strong',topic.focus),element('p',topic.note),element('p',topic.recall),link);
+    element('strong',topic.focus),element('p',topic.note));
+  prompts(details,topic);
+  details.append(link);
   article.append(element('h3',item.stem),list(item.options),details);
   return article;
 }

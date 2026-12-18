@@ -138,7 +138,7 @@ function enhance(article, revision, row, update) {
     // Shuffle only newly written options. Older explanations can refer to fixed letters.
     confidence.disabled = false;
     confidence.value = 'unsure';
-    if (['challenge', 'five', 'round-only'].includes(article.dataset.bank)) shuffle(choices);
+    if (article.dataset.revised || ['challenge', 'five', 'round-only'].includes(article.dataset.bank)) shuffle(choices);
     const proposed = [];
     choices.forEach(({input,li,letter,outcome,why}, i) => {
       letter.textContent = String.fromCharCode(65+i);
@@ -177,6 +177,7 @@ function shuffle(list) {
 const reader = document.querySelector('main[data-unit-id]');
 if (reader) {
   for (const article of reader.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id], #five article[id]')) {
+    rounds.revise(article);
     enhance(article, article.dataset.version || reader.dataset.revision);
   }
 } else if (get('workshop')) {
@@ -190,8 +191,10 @@ if (reader) {
     if (!response.ok) throw Error(id);
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const revision = doc.querySelector('main[data-unit-id="' + id + '"]').dataset.revision;
-    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id], #five article[id]')].map(article =>
-      ({id, article, revision: article.dataset.version || revision, doc}));
+    const rows = [...doc.querySelectorAll('#quiz article[id], #cases article[id], #sata article[id], #five article[id]')].map(article => {
+      rounds.revise(article);
+      return {id, article, revision: article.dataset.version || revision, doc};
+    });
     if (!rows.length) throw Error(id);
     cache.set(id, rows);
     return rows;
@@ -295,7 +298,7 @@ if (reader) {
     update();
     try {
       const size = Number(get('round-size').value);
-      if (['fresh','daily','due','repeat','ma'].includes(filter.value)) {
+      if (['fresh','daily','due','repeat','ma','regulations'].includes(filter.value)) {
         earlier = null;
         round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
         index = 0;
@@ -307,6 +310,7 @@ if (reader) {
       earlier = filter.value === 'earlier' ? reviewIndex() : null;
       const pools = groups.map(rows => shuffle(rows.filter(({article, revision}) => {
         if (!filter.value) return true;
+        if (filter.value === 'revised') return !!article.dataset.revised;
         if (filter.value === 'new') return article.dataset.bank === 'original';
         if (filter.value === 'sata') return article.dataset.answer.length > 1;
         if (['challenge', 'five', 'speed'].includes(filter.value)) return article.dataset.bank === filter.value;

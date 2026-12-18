@@ -1,0 +1,312 @@
+export const revisions = {
+  "ma247-9-04-20": {
+    "id": "ma247-9-04-20",
+    "topic": "validation",
+    "revision": "v12-1",
+    "stem": "At an institutional sterile compounding pharmacy, how do 9.04(14) customer identification and 9.04(1) pharmacist validation apply under paragraph 15?",
+    "options": [
+      "Identification applies and validation is exempt",
+      "Identification is exempt and validation is exempt",
+      "Identification applies and validation applies",
+      "Identification is exempt and validation applies"
+    ],
+    "answer": "D",
+    "why": [
+      "This reverses both conditions.",
+      "Final validation remains.",
+      "Paragraph 14 is excluded.",
+      "The list excludes 14 and leaves paragraph 1 active."
+    ],
+    "lesson": {
+      "recall": "The printer fails. Can the site skip validation?",
+      "response": "No. The emergency exception concerns how to produce a legible label.",
+      "follow": "Does a specialty license alone excuse maintaining the computer system?",
+      "solution": "No. Paragraph 2 is outside the exclusion list.",
+      "note": "Under 9.04 an institutional sterile compounding pharmacy is exempt from paragraphs 4, 5, 6, 9, 10, 12, 13 and 14. That includes paragraph 14's customer identifier provision. A licensed pharmacist remains responsible for final dispensing validation. The computerized processing and profile system and clear computer label requirements remain. During an emergency period caused by a printing or equipment failure, a legibly handwritten or typed label is allowed."
+    }
+  },
+  "ma247-9-13-14-a-05": {
+    "id": "ma247-9-13-14-a-05",
+    "topic": "restock",
+    "revision": "v12-1",
+    "stem": "A prescription prepared January 5 was never dispensed. Its assigned expiry was February 1. It goes back to stock January 12 and the manufacturer expiry is June 1. Which expiration belongs on the return label?",
+    "options": [
+      "January 5",
+      "January 12",
+      "February 1",
+      "June 1"
+    ],
+    "answer": "C",
+    "why": [
+      "This is preparation.",
+      "This is the return date.",
+      "Use the expiry assigned at filling.",
+      "The longer manufacturer dating cannot reset this clock."
+    ],
+    "lesson": {
+      "recall": "Can the original manufacturer expiry replace the shorter assigned date?",
+      "response": "No. Carry forward the expiration assigned at filling.",
+      "follow": "Does a matching NDC clear a potentially recalled lot?",
+      "solution": "No. Confirm that the specific lot is outside the recall.",
+      "note": "A prepared but undispensed medication may return to stock under a pharmacy policy and procedure. Keep the original patient container or use an appropriate container. Never pour it into the manufacturer's stock bottle. Label with product name, strength or concentration, manufacturer or supplier name or NDC number, and expiration assigned at filling. If it could fall under a recall, dispense only after confirming the specific lot is excluded. This route does not authorize reuse after a patient takes possession."
+    }
+  },
+  "ma247-9-13-14-a-07": {
+    "id": "ma247-9-13-14-a-07",
+    "topic": "restock",
+    "revision": "v12-1",
+    "stem": "Returned stock might be covered by a lot recall. Which finding clears the specific 9.13(3) barrier to dispensing?",
+    "options": [
+      "Its lot is confirmed outside the recall",
+      "Its assigned expiry falls after the recall",
+      "Its product identifier matches a new shipment",
+      "Its fill date precedes the recall announcement"
+    ],
+    "answer": "A",
+    "why": [
+      "Confirm the specific lot is excluded.",
+      "Expiration is a separate check.",
+      "The same product can span several lots.",
+      "An earlier fill may still be affected."
+    ],
+    "lesson": {
+      "recall": "Can the original manufacturer expiry replace the shorter assigned date?",
+      "response": "No. Carry forward the expiration assigned at filling.",
+      "follow": "Does a matching NDC clear a potentially recalled lot?",
+      "solution": "No. Confirm that the specific lot is outside the recall.",
+      "note": "A prepared but undispensed medication may return to stock under a pharmacy policy and procedure. Keep the original patient container or use an appropriate container. Never pour it into the manufacturer's stock bottle. Label with product name, strength or concentration, manufacturer or supplier name or NDC number, and expiration assigned at filling. If it could fall under a recall, dispense only after confirming the specific lot is excluded. This route does not authorize reuse after a patient takes possession."
+    }
+  },
+  "ma247-9-07-08-a-08": {
+    "id": "ma247-9-07-08-a-08",
+    "topic": "pack-design",
+    "revision": "v12-1",
+    "stem": "The procedure for each compliance packaging type lists cleaning, dispensing, labeling, hand hygiene and quarantine. What listed subject is still missing under 9.08(1)(b)?",
+    "options": [
+      "Automatic enrollment",
+      "Emergency interchange",
+      "Reverse distribution",
+      "Patient transfer"
+    ],
+    "answer": "C",
+    "why": [
+      "This concerns refill programs.",
+      "This is a substitution procedure.",
+      "This is the sixth procedure topic.",
+      "Transfer is governed separately."
+    ],
+    "lesson": {
+      "recall": "Is a tamper indicator enough if the container recloses?",
+      "response": "No. The design must also prevent reclosing and protect the label.",
+      "follow": "Can staff combine two commercial liquids just to save space?",
+      "solution": "No. The specified exception requires compounding under a prescription.",
+      "note": "Use an orderly dedicated space that prevents cross-contamination. For each packaging type keep procedures covering cleaning, labeling, dispensing, proper hand hygiene, quarantine and reverse distribution. Check USP container requirements, USP-DI monograph and FDA labeling compatibility, drug compatibility with each other and the packaging, and capacity without damage. Design the pack so it cannot be reclosed, opening is evident and the label cannot be removed or altered. A single-dose oral liquid package cannot hold multiple commercially available medications unless compounded under a prescription."
+    }
+  },
+  "ma247-9-19-a-14": {
+    "id": "ma247-9-19-a-14",
+    "topic": "stock-bin",
+    "revision": "v12-1",
+    "stem": "Which date is expressly named on the 9.19(5) label for ordinary stock moved to another container but absent from the 9.13 return label list?",
+    "options": [
+      "Assigned expiration date",
+      "Purchase invoice date",
+      "Manufacturer release date",
+      "Original bottle transfer date"
+    ],
+    "answer": "D",
+    "why": [
+      "Assigned expiration appears in both lists.",
+      "An invoice tracks purchase.",
+      "Manufacturer release differs from the pharmacy move.",
+      "Record when the drug left original stock."
+    ],
+    "lesson": {
+      "recall": "Which date is easily missed during a bulk move?",
+      "response": "Record the date the medication left the original stock bottle in addition to the assigned expiration.",
+      "follow": "Can a supplier name replace NDC on the ordinary bulk label?",
+      "solution": "No. NDC is separate under 9.19(5).",
+      "note": "For ordinary storage outside manufacturer stock bottles label the other stock container with product, strength or concentration, NDC, manufacturer or supplier, lot, assigned expiration and date moved out of the original stock bottle. For a prepared but undispensed prescription, use the distinct return procedure in 9.13. That return label also requires product name and strength or concentration. It accepts a manufacturer name, supplier name or NDC for its source identifier and uses the expiration assigned at filling. Do not pour a return into the manufacturer bottle."
+    }
+  },
+  "ma247-9-22-05": {
+    "id": "ma247-9-22-05",
+    "topic": "cold",
+    "revision": "v12-1",
+    "stem": "Which proposed medication storage appliance is prohibited by its configuration under 9.22(2)?",
+    "options": [
+      "A standalone refrigerator without freezer",
+      "A standalone automatic-defrost freezer",
+      "A combination with separate exterior doors",
+      "A freezer compartment inside the refrigerator"
+    ],
+    "answer": "D",
+    "why": [
+      "A standalone refrigerator is allowed.",
+      "This meets the configuration check.",
+      "Separate sections avoid the nested compartment issue.",
+      "This describes the prohibited configuration."
+    ],
+    "lesson": {
+      "recall": "Is a sealed lunch in a separate bin allowed?",
+      "response": "No food or drink belongs in the medication refrigerator or freezer.",
+      "follow": "Can staff erase a high reading after correction?",
+      "solution": "No. Preserve the abnormal reading and response.",
+      "note": "Maintain procedures for adequate equipment and temperatures following Board guidance. Use a combination unit with separate compartments or a standalone refrigerator or freezer. A freezer compartment inside the refrigerator space is prohibited. Freezers require frost-free automatic defrost unless the Board approves otherwise. Keep food and beverages out of medication units. Plan for excursions, assess medication integrity, flag abnormal temperatures in logs and document actions. Retain these records at least one year under this section. Check for stricter program requirements."
+    }
+  },
+  "ma247-20-a-09": {
+    "id": "ma247-20-a-09",
+    "topic": "profile",
+    "revision": "v12-1",
+    "stem": "A pharmacist changes their mailing address today and plans to renew in eight weeks. Which deadline controls the DPH profile update under 20.03(1)?",
+    "options": [
+      "Ten calendar days after the change",
+      "Fourteen calendar days after the change",
+      "Fourteen business days after the change",
+      "Ten business days after the renewal"
+    ],
+    "answer": "B",
+    "why": [
+      "This shortens the published interval.",
+      "The actual change starts the calendar count.",
+      "Do not substitute business days.",
+      "Renewal is unrelated."
+    ],
+    "lesson": {
+      "recall": "Does a new phone number require a sworn name statement?",
+      "response": "No. Update the online profile.",
+      "follow": "Does signing a response restart the inspection report clock?",
+      "solution": "No. Count from receipt of the report.",
+      "note": "Update a licensee's Massachusetts DPH online profile within 14 calendar days of a mailing address, phone or email change. A name change calls for a sworn statement, copy of valid picture ID and any additional Board-required documentation within 14 calendar days. A licensed pharmacy reports adverse accreditation changes to the Board within 14 calendar days. Send the Board copies of relevant local, state or federal agency inspection or investigation reports and FDA warning letters within 14 calendar days of receipt."
+    }
+  },
+  "ma247-9-19-a-19": {
+    "id": "ma247-9-19-a-19",
+    "topic": "wall",
+    "revision": "v12-1",
+    "stem": "Which proposed MOR display satisfies the location and letter-height rules if each sign is legible and conspicuous?",
+    "options": [
+      "Three-quarter inch letters on the main entrance",
+      "One-inch letters next to the main entrance",
+      "Two-inch letters inside a separate office",
+      "Half-inch letters over the main entrance"
+    ],
+    "answer": "B",
+    "why": [
+      "Location fits but the letters are undersized.",
+      "Adjacent to the entrance with the minimum height fits.",
+      "Height alone cannot repair location.",
+      "The minimum is one inch."
+    ],
+    "lesson": {
+      "recall": "Can the power of attorney be filed?",
+      "response": "Yes. It is in the post-or-retrieve group.",
+      "follow": "Do all customer entrances need the MOR name under paragraph 11?",
+      "solution": "That name rule targets the main pharmacy entrance. Each customer entrance needs the pharmacy sign.",
+      "note": "A Massachusetts pharmacy displays its Massachusetts Drug Store pharmacy license, other applicable Board pharmacy licenses, state controlled substance registration and DEA registration conspicuously inside. Nonresident pharmacies keep those documents readily retrievable under this paragraph. Where applicable, post or keep accessible immunization certifications and current CPR cards for immunizing pharmacists and interns, current Form 222 powers of attorney, collaborative therapy agreements, written Board waiver findings and standing orders. Identify the pharmacy at each customer entrance with a sign easily seen from outside. Display the Manager of Record's name conspicuously in legible letters at least one inch high over, on or next to the main pharmacy entrance."
+    }
+  }
+};
+export const followups = {
+  "access": {
+    "response": "No. This provision specifies visual impairment or qualifying older age plus a request. Others can still be accommodated.",
+    "follow": "Would twelve characters per inch work?",
+    "solution": "No. More than ten makes the directions too dense under this rule."
+  },
+  "pack": {
+    "response": "Use the filling date. A later pickup does not change it.",
+    "follow": "What extra quantity field belongs on a capsule label?",
+    "solution": "Give the capsule count."
+  },
+  "practice-name": {
+    "response": "A patient request alone does not trigger the provider-request provision.",
+    "follow": "Whose address still identifies the dispenser?",
+    "solution": "Keep the dispensing pharmacy's name and address."
+  },
+  "absence": {
+    "response": "For an unplanned absence likely to reach 30 days, appoint within five days under the printed regulation.",
+    "follow": "Why check the source at exactly 30 days?",
+    "solution": "The regulation includes day 30. The policy uses greater than 30."
+  },
+  "change": {
+    "response": "No. The inventory and application are separate steps.",
+    "follow": "The MOR is unexpectedly unavailable. Who performs the inventory?",
+    "solution": "Another registered pharmacist performs it."
+  },
+  "manager": {
+    "response": "No. The simultaneous appointment limit stands even with sufficient hours.",
+    "follow": "May hours at the second store count toward the first store's average?",
+    "solution": "No. Count the hours at the managed pharmacy."
+  },
+  "report": {
+    "response": "Compare 9.23(2)(f) and 20.05(3) for the departing MOR. They print ten days and 14 calendar days respectively.",
+    "follow": "Does a pharmacy change application settle the individual's reporting duties?",
+    "solution": "It satisfies the specified facility duty. Track personal notices separately."
+  },
+  "paper": {
+    "response": "Yes. Either supplier or purchaser may enter that supplier's DEA number.",
+    "follow": "Can a second supplier share unused lines?",
+    "solution": "No. A paper form lists one supplier."
+  },
+  "lines": {
+    "response": "One line suffices if all five containers match in substance, form and package quantity and come from one supplier.",
+    "follow": "What number belongs at the bottom in this example?",
+    "solution": "One, if that is the only completed line."
+  },
+  "count": {
+    "response": "For an open Schedule III–V container, 1,000 permits estimation under this federal rule. At 1,001 an exact count is required.",
+    "follow": "Does the same cutoff apply to open Schedule II stock?",
+    "solution": "No. Count or measure Schedule II exactly even below that threshold."
+  },
+  "training": {
+    "response": "No. Train for receipt before independent handling.",
+    "follow": "Does an attendance sheet alone show competence?",
+    "solution": "No. Document initial competency assessment and reassessment at least every 12 months."
+  },
+  "risk": {
+    "response": "Manipulation changes. Reconsider exposure from splitting.",
+    "follow": "Which two reviews can be missed if staff only update their competence records?",
+    "solution": "The hazardous drug list and the assessment of risk each need review at least every 12 months."
+  },
+  "institution": {
+    "response": "A future take-home supply lacks the immediate administration element of this specific route.",
+    "follow": "Can the institution itself prescribe under subsection (c)?",
+    "solution": "No. That subsection permits qualifying administration or direct dispensing."
+  },
+  "doxy": {
+    "response": "Use the applicable STI treatment guidance. The goal is treating established infection.",
+    "follow": "Does naming the guidance establish patient eligibility?",
+    "solution": "No. Apply the specific statewide eligibility and testing guidance."
+  },
+  "sti-training": {
+    "response": "No. Credentials and relevant subject matter are separate checks.",
+    "follow": "When does treatment training need to be complete?",
+    "solution": "Before the pharmacist prescribes STI treatment."
+  },
+  "sti-record": {
+    "response": "Refer to a clinical provider or advise the patient to consult one.",
+    "follow": "Can the patient copy replace the pharmacy's activity record?",
+    "solution": "No. Maintain readily available prescribing and dispensing documentation too."
+  },
+  "rapid": {
+    "response": "No. Wait for the negative sterility result for the CSP requiring testing.",
+    "follow": "What does primary validation establish?",
+    "solution": "The technology performs at least as well as the USP <71> comparator."
+  },
+  "suitability": {
+    "response": "Repeat method suitability because the concentration changes the formulation.",
+    "follow": "Why challenge the actual formulation?",
+    "solution": "To detect interference that could mask or distort recovery of test organisms."
+  },
+  "reviewer": {
+    "response": "The MOR or Designated Pharmacist-in-Charge must review, sign and date the report.",
+    "follow": "Whose signature should the laboratory report already contain?",
+    "solution": "A microbiologist's signature."
+  },
+  "device": {
+    "response": "Validation addresses intended use. The pharmacy must separately check easy cleaning to limit cross-contamination.",
+    "follow": "Does automation transfer responsibility for final quality?",
+    "solution": "No. The 503A pharmacy retains responsibility."
+  }
+};

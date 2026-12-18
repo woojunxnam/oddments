@@ -8,16 +8,34 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
 from verify_v11_rounds import site_url
-from v12_core import topics, render
+from v12_core import topics, render, followups, edits, supplement
 
 docs = Path('docs/retake-v12')
 
 
 def check():
-    reviews = {r['id']: r for file in ['round-review.json','extension-review.json']
+    reviews = {r['id']: r for file in ['round-review.json','extension-review.json',
+                                      'operations-review.json','dispensing-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
+    def digest(obj):
+        return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(',',':')).encode()).hexdigest()
+    assert supplement() == Path('site/assets/ma-supplement.mjs').read_text(encoding='utf8')
+    evidence = json.loads((docs/'dispensing-review.json').read_text(encoding='utf8'))
+    assert evidence['followupsVerdict']=='KEEP' and evidence['followupsSha256']==digest(followups)
+    reviewed_edits = {r['id']:r for r in json.loads((docs/'revisions-review.json').read_text(encoding='utf8'))['reviews']}
+    for q in edits:
+        r = reviewed_edits[q['id']]
+        assert r['verdict']=='KEEP' and q['answer']==r['answer'] and digest(q)==r['sha256']
+    pages = {}
+    for code in ('105','247'):
+        assert render(code) == Path('site/ma-'+code+'.html').read_text(encoding='utf8')
+        for link in BeautifulSoup(render(code),'html.parser').select('a[href^="learn/"]'):
+            path,anchor = link['href'].split('#')
+            if path not in pages:
+                pages[path] = BeautifulSoup(Path('site',path).read_text(encoding='utf8'),'html.parser')
+            assert pages[path].find(id=anchor), link
     def normalize(s):
         return re.sub(r'[\W_]+', '', re.sub(r'^\d+\. ', '', s).lower())
     ids, stems = set(), set()
@@ -48,6 +66,8 @@ def check():
             assert r['id'] not in reviewed and held[r['id']] == r['ruleHash'] and r['verdict']=='HOLD'
             reviewed.add(r['id'])
     assert reviewed == set(held)
+    proxy = json.loads((docs/'proxy-review.json').read_text(encoding='utf8'))['items']
+    assert {r['id']:r['ruleHash'] for r in proxy if r['verdict']=='HOLD'} == held
     print('PASS unresolved source hashes', len(reviewed))
 
 
@@ -58,10 +78,21 @@ def exercise(base):
         p.set_default_timeout(12000)
         errors = []
         p.on('pageerror', lambda err: errors.append(str(err)))
-        for path in ['assets/ma-rounds.json','assets/workshop.mjs','assets/ma-rounds.mjs','ma-core.html']:
+        for path in ['assets/ma-rounds.json','assets/workshop.mjs','assets/ma-rounds.mjs',
+                     'assets/ma-supplement.mjs','ma-core.html','ma-105.html','ma-247.html']:
             response = p.request.get(base+path)
             assert response.ok and response.body().replace(b'\r\n',b'\n') == Path('site',path).read_bytes().replace(b'\r\n',b'\n'), path
         p.goto(base+'#learn')
+        for code in ('247','105'):
+            p.locator(f'a[href="ma-{code}.html"]').first.click()
+            p.locator('section details summary').first.click()
+            expect(p.locator('section details p').first).to_be_visible()
+            assert p.evaluate("""() => {
+              for (const d of document.querySelectorAll('details')) d.open = true;
+              return Array.from(document.querySelectorAll('.reference')).every(el=>el.querySelector('p')?.innerText.trim());
+            }""")
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            p.locator('a[href="./#learn"]').click()
         p.locator('[data-unit="C04.04"] a[href^="ma-core"]').click()
         expect(p.locator('section:target')).to_have_id('access')
         p.locator('main > a[href="./#practice"]').click()
@@ -69,17 +100,38 @@ def exercise(base):
         stats = p.locator('#round-counts')
         cases = {q['id']:q for t in topics for q in t['items']}
         expect(stats).to_contain_text(f'{len(cases)} unseen')
-        p.select_option('#round-size','40')
+        p.select_option('#round-size','100')
+        p.select_option('#round-filter','regulations')
+        p.click('#round-start')
+        expect(p.locator('#round-status')).to_contain_text('1 of 34')
+        p.evaluate("""() => {
+          for (const k of Object.keys(localStorage)) if(k.startsWith('oddments.mpje.v12.')) localStorage.removeItem(k);
+        }""")
+        p.select_option('#round-filter','revised')
+        p.click('#round-start')
+        for _ in edits:
+            expect(card).to_have_attribute('data-revised','true')
+            edit = next(q for q in edits if q['id']==card.get_attribute('id'))
+            expect(card.locator('legend')).to_have_text(edit['stem'])
+            card.locator('input[value="'+edit['answer']+'"]').check()
+            card.locator('.submit-answer').click()
+            expect(card.locator('.selection-result')).to_have_attribute('data-match','true')
+            expect(card.locator('.follow-up')).to_have_count(2)
+            p.click('#round-next')
         p.click('#round-fresh')
         found = set()
         def answer(guess):
             q = cases[card.get_attribute('id')]
-            expect(card.locator('details')).to_be_hidden()
+            expect(card.locator(':scope > details')).to_be_hidden()
             for key in q['answer']:
                 card.locator(f'input[value="{key}"]').check()
             card.locator(':scope > label select').select_option('guessed' if guess else 'confident')
             card.locator('.submit-answer').click()
             expect(card.locator('.selection-result')).to_have_attribute('data-match','true')
+            expect(card.locator('.follow-up')).to_have_count(2)
+            for panel in card.locator('.follow-up').all():
+                panel.locator('summary').click()
+                expect(panel.locator('p')).to_be_visible()
             order = card.locator('input').evaluate_all('xs => xs.map(x=>x.value)')
             assert card.locator('details ol li').all_text_contents() == [q['why'][ord(c)-65] for c in order]
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'mobile overflow'
@@ -131,7 +183,7 @@ def exercise(base):
         isolated = browser.new_page()
         isolated.goto(base+'#practice')
         expect(isolated.locator('#round-counts')).to_contain_text(f'{len(cases)} unseen')
-        isolated.select_option('#round-size','40')
+        isolated.select_option('#round-size','100')
         isolated.select_option('#round-filter','ma')
         isolated.click('#round-start')
         pool = {q['id'] for t in topics if t['citation'].startswith('MA ') for q in t['items']}

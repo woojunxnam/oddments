@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from collections import defaultdict
 from bs4 import BeautifulSoup
-from v12_core import topics
+from v12_core import topics, edits
 
 cue = re.compile(r'\b(?:only|always|never|automatically|solely|every|all|any)\b',re.I)
 report = Path('docs/retake-v12')
@@ -25,11 +25,17 @@ def screen(source, unit, identifier, answer, choices):
         absoluteWrong=wrong,absoluteRight=right))
 
 
+revised = {q['id']:q for q in edits}
 for path in sorted(Path('site/learn').glob('C??.??.html')):
     doc = BeautifulSoup(path.read_text(encoding='utf8'),'html.parser')
     for card in doc.select('article[data-answer]'):
         screen('chapter',path.stem,card['id'],card['data-answer'],
                [li.get_text() for li in card.select(':scope > ol > li')])
+        if card['id'] in revised:
+            q = revised.pop(card['id'])
+            assert q['answer'] == card['data-answer']
+            screen('revision',path.stem,q['id'],q['answer'],q['options'])
+assert not revised
 for topic in topics:
     for q in topic['items']:
         screen('round',topic['unit'],q['id'],q['answer'],q['options'])
