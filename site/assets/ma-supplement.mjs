@@ -206,6 +206,266 @@ export const revisions = {
       "solution": "That name rule targets the main pharmacy entrance. Each customer entrance needs the pharmacy sign.",
       "note": "A Massachusetts pharmacy displays its Massachusetts Drug Store pharmacy license, other applicable Board pharmacy licenses, state controlled substance registration and DEA registration conspicuously inside. Nonresident pharmacies keep those documents readily retrievable under this paragraph. Where applicable, post or keep accessible immunization certifications and current CPR cards for immunizing pharmacists and interns, current Form 222 powers of attorney, collaborative therapy agreements, written Board waiver findings and standing orders. Identify the pharmacy at each customer entrance with a sign easily seen from outside. Display the Manager of Record's name conspicuously in legible letters at least one inch high over, on or next to the main pharmacy entrance."
     }
+  },
+  "ma247-9-15-16-16": {
+    "id": "ma247-9-15-16-16",
+    "topic": "profile-data",
+    "revision": "v12-1",
+    "stem": "A patient presents a new prescription at 9 am. When must the system provide information needed to identify previously dispensed drugs?",
+    "options": [
+      "Before today's final delivery",
+      "By the next business day",
+      "At the next scheduled profile review",
+      "Immediately at prescription presentation"
+    ],
+    "answer": "D",
+    "why": [
+      "Delivery may be much later.",
+      "This defers the safety check.",
+      "A scheduled review is not immediate.",
+      "Make the previous therapy available at presentation."
+    ],
+    "lesson": {
+      "recall": "Can a designee collect the history?",
+      "response": "Yes. That information-gathering role does not transfer the pharmacist's DUR duty.",
+      "follow": "Is nightly retrieval sufficient for a new presentation?",
+      "solution": "No. The pharmacist needs immediate retrieval at presentation.",
+      "note": "In a community pharmacy maintain a confidential profile for each patient receiving a prescription. At presentation the system must immediately retrieve the information needed to identify previously dispensed drugs. The pharmacist or designee makes reasonable efforts to obtain, record and maintain identity, address, contact information, age or birth date, gender, history including known allergies and reactions, medications and relevant devices dispensed here, and relevant pharmacist comments. Section 9.16 exempts institutional sterile compounding pharmacies. Other duties may still apply."
+    }
+  },
+  "ma247-9-15-16-20": {
+    "id": "ma247-9-15-16-20",
+    "topic": "profile-data",
+    "revision": "v12-1",
+    "stem": "Which setting receives the specific 9.16 exemption, without deciding duties under other rules?",
+    "options": [
+      "A retail pharmacy using off-site records",
+      "An institutional sterile compounding pharmacy",
+      "A community pharmacy mailing prescriptions",
+      "A retail pharmacy with consultation booths"
+    ],
+    "answer": "B",
+    "why": [
+      "Storage location is not the exception.",
+      "The setting is expressly exempt under this section.",
+      "Mail service does not create this exemption.",
+      "A privacy facility does not change the category."
+    ],
+    "lesson": {
+      "recall": "Can a designee collect the history?",
+      "response": "Yes. That information-gathering role does not transfer the pharmacist's DUR duty.",
+      "follow": "Is nightly retrieval sufficient for a new presentation?",
+      "solution": "No. The pharmacist needs immediate retrieval at presentation.",
+      "note": "In a community pharmacy maintain a confidential profile for each patient receiving a prescription. At presentation the system must immediately retrieve the information needed to identify previously dispensed drugs. The pharmacist or designee makes reasonable efforts to obtain, record and maintain identity, address, contact information, age or birth date, gender, history including known allergies and reactions, medications and relevant devices dispensed here, and relevant pharmacist comments. Section 9.16 exempts institutional sterile compounding pharmacies. Other duties may still apply."
+    }
+  },
+  "ma247-9-17-01": {
+    "id": "ma247-9-17-01",
+    "topic": "dur-gate",
+    "revision": "v12-1",
+    "stem": "A new prescription will be delivered to an authorized agent tomorrow. When does the pharmacist perform the prospective DUR?",
+    "options": [
+      "At handoff after dispensing",
+      "Before dispensing or delivery",
+      "After the agent confirms receipt",
+      "Before the patient's first refill"
+    ],
+    "answer": "B",
+    "why": [
+      "This waits beyond dispensing.",
+      "The review precedes release.",
+      "Receipt is too late.",
+      "A refill occurs later."
+    ],
+    "lesson": {
+      "recall": "What if only the directions changed significantly?",
+      "response": "Include the change in the review even if strength stayed constant.",
+      "follow": "Is prescriber consultation automatic for every alert?",
+      "solution": "The rule requires appropriate measures. The response depends on the issue and must be documented.",
+      "note": "A prospective drug utilization review (DUR) is a safety check before dispensing or delivering each new prescription or medication order to a patient or agent. The pharmacist may use alerts, the patient record and new or renewed orders. Consider overuse, underuse, duplication, contraindications tied to disease or age, interactions with drugs, food or allergies, dose, duration, abuse or misuse and significant changes in drug, dose or directions. Use current standards. Respond appropriately to a problem and document measures taken. Consultation with the prescriber, patient or agent may help."
+    }
+  },
+  "ma247-9-18-17": {
+    "id": "ma247-9-18-17",
+    "topic": "consult-space",
+    "revision": "v12-1",
+    "stem": "For a conspicuous notice beside each dispensing area, which minimum dimensions fit 9.18(7)? Read height, width, then letter height in inches.",
+    "options": [
+      "11 by 14, letters 0.5",
+      "14 by 11, letters 0.5",
+      "11 by 14, letters 0.25",
+      "10 by 15, letters 0.5"
+    ],
+    "answer": "A",
+    "why": [
+      "All three minimums are met.",
+      "Width is insufficient.",
+      "Letter height falls short.",
+      "Extra width cannot offset insufficient height."
+    ],
+    "lesson": {
+      "recall": "Can a quiet room beyond the stockroom qualify?",
+      "response": "No. The access route also matters.",
+      "follow": "Will one entrance poster always serve two separate dispensing counters?",
+      "solution": "Check adjacency at each dispensing area. An entrance alone does not establish it.",
+      "note": "Designate and sign a Patient Consultation Area. Provide visual and auditory privacy. A patient must be able to enter from outside the dispensing area without crossing that area or a stockroom. Separately, post the prescribed counseling-rights notice conspicuously beside each dispensing area. Minimum height is 11 inches, width 14 inches and letter height one-half inch. Use the exact wording in subsection 7. Tailor counseling to proper use, potentially including preparation, interactions, monitoring, storage, disposal, refills and missed doses."
+    }
+  },
+  "ma247-15-a-12": {
+    "id": "ma247-15-a-12",
+    "topic": "qre-now",
+    "revision": "v12-1",
+    "stem": "A tech tells the on-duty pharmacist of a QRE. The off-site MOR and CQI coordinator have not been informed. Who has the initial documentation duty under 15.03?",
+    "options": [
+      "The tech who first noticed it",
+      "The off-site MOR by title",
+      "The coordinator scheduled for review",
+      "The pharmacist who received notice"
+    ],
+    "answer": "D",
+    "why": [
+      "Staff escalate to a pharmacist.",
+      "Manager title alone is not the trigger.",
+      "Later analysis is separate.",
+      "This pharmacist has been informed."
+    ],
+    "lesson": {
+      "recall": "Can patient notification wait for the written report?",
+      "response": "No. Notify immediately.",
+      "follow": "Does the next shift start the clock?",
+      "solution": "No. Use discovery by or communication to the pharmacist.",
+      "note": "For a quality related event (QRE), train all staff to immediately alert the on-duty pharmacist or pharmacist Manager of Record (MOR) on discovery. The pharmacist who discovers or learns of it immediately notifies the patient or representative and other healthcare team members, including the prescriber if professionally indicated. Give correction directions and harm-reduction instructions. That pharmacist initially documents within 24 hours after discovering or being told of the event. Include discovery or notice date, notifier name, recorder and analyst names and titles, event description sufficient for categorization and analysis, and contact documentation. Check separate reporting duties."
+    }
+  },
+  "ma247-15-a-14": {
+    "id": "ma247-15-a-14",
+    "topic": "qre-now",
+    "revision": "v12-1",
+    "stem": "A pharmacist resolves a QRE with the patient's representative and healthcare team. Prescriber contact was professionally indicated and completed. Which contact record covers all three parts of this response?",
+    "options": [
+      "Representative, prescriber and team",
+      "Representative, prescriber and insurer",
+      "Prescriber, supplier and team",
+      "Representative, insurer and team"
+    ],
+    "answer": "A",
+    "why": [
+      "Record all three contacts made in this response.",
+      "The insurer cannot replace the healthcare team.",
+      "The supplier cannot replace the patient representative.",
+      "This omits the prescriber contact that was indicated."
+    ],
+    "lesson": {
+      "recall": "Can patient notification wait for the written report?",
+      "response": "No. Notify immediately.",
+      "follow": "Does the next shift start the clock?",
+      "solution": "No. Use discovery by or communication to the pharmacist.",
+      "note": "For a quality related event (QRE), train all staff to immediately alert the on-duty pharmacist or pharmacist Manager of Record (MOR) on discovery. The pharmacist who discovers or learns of it immediately notifies the patient or representative and other healthcare team members, including the prescriber if professionally indicated. Give correction directions and harm-reduction instructions. That pharmacist initially documents within 24 hours after discovering or being told of the event. Include discovery or notice date, notifier name, recorder and analyst names and titles, event description sufficient for categorization and analysis, and contact documentation. Check separate reporting duties."
+    }
+  },
+  "ma247-15-a-16": {
+    "id": "ma247-15-a-16",
+    "topic": "qre-system",
+    "revision": "v12-1",
+    "stem": "Every QRE has its own investigation. The team never compares repeated errors across shifts. Which missing step directly addresses that gap?",
+    "options": [
+      "Lengthen retention of individual reports",
+      "Analyze the reports collectively",
+      "Schedule more individual interviews",
+      "Refile each report by patient"
+    ],
+    "answer": "B",
+    "why": [
+      "Time in storage does not identify patterns.",
+      "Compare events together as well as separately.",
+      "More isolated interviews miss shared trends.",
+      "Filing is not analysis."
+    ],
+    "lesson": {
+      "recall": "Does moving event files permit moving the only program description?",
+      "response": "No. Keep the description on site.",
+      "follow": "Does the original dispensing date control retention?",
+      "solution": "Use the QRE report date.",
+      "note": "Continuous quality improvement (CQI) uses events to redesign care. Designate compliance monitors. Train personnel in CQI at least annually. Analyze individual events and patterns together, considering workflow, technology, training and staffing. Recommend changes, define indicators over time and inform personnel about resulting changes. Keep a written program description on the premises readily accessible to all pharmacy personnel. Event records may be off-site. File them by date in orderly fashion and retain them at least two years from the QRE report date."
+    }
+  },
+  "ma247-15-a-17": {
+    "id": "ma247-15-a-17",
+    "topic": "qre-system",
+    "revision": "v12-1",
+    "stem": "The pharmacy changes its checking process after CQI review. Who must be informed of the resulting change under 15.03(3)(b)?",
+    "options": [
+      "The original reporters alone",
+      "The two shift leads alone",
+      "The pharmacy personnel",
+      "The reviewing pharmacist alone"
+    ],
+    "answer": "C",
+    "why": [
+      "Reporting is not the boundary.",
+      "The requirement extends beyond leads.",
+      "Inform pharmacy personnel of resulting changes.",
+      "Reviewers are not the entire audience."
+    ],
+    "lesson": {
+      "recall": "Does moving event files permit moving the only program description?",
+      "response": "No. Keep the description on site.",
+      "follow": "Does the original dispensing date control retention?",
+      "solution": "Use the QRE report date.",
+      "note": "Continuous quality improvement (CQI) uses events to redesign care. Designate compliance monitors. Train personnel in CQI at least annually. Analyze individual events and patterns together, considering workflow, technology, training and staffing. Recommend changes, define indicators over time and inform personnel about resulting changes. Keep a written program description on the premises readily accessible to all pharmacy personnel. Event records may be off-site. File them by date in orderly fashion and retain them at least two years from the QRE report date."
+    }
+  },
+  "ma247-9-20-24-25-05": {
+    "id": "ma247-9-20-24-25-05",
+    "topic": "inspection",
+    "revision": "v12-1",
+    "stem": "During an investigation a Board designee requests documents connected with that inquiry. What is the scope of production under 9.24?",
+    "options": [
+      "Records selected by the site manager",
+      "Documents from the most recent inspection",
+      "All documents requested for that investigation",
+      "Records covering only completed violations"
+    ],
+    "answer": "C",
+    "why": [
+      "The manager cannot select a subset.",
+      "The request may extend beyond the last visit.",
+      "The request controls within the inquiry.",
+      "A violation need not already be established."
+    ],
+    "lesson": {
+      "recall": "Does filing a plan allow delaying compliance?",
+      "response": "No. Correct as expeditiously as possible.",
+      "follow": "Does the ordinary 21-day window restart on rejection?",
+      "solution": "No. The revision period is seven days.",
+      "note": "The Board or its designee may inspect any Board-licensed pharmacy without advance notice at any time. Provide requested inspection or investigation documents. The nonresident pharmacy or applicant pays all inspection costs for a nonresident pharmacy. Submit a written correction plan to the Board for each cited violation within 21 days or as the Board directs, in the specified format. Identify each action, expected completion or implementation date and responsible people. The MOR and any applicable licensee supervising the MOR's pharmacy practice sign. Achieve compliance as quickly as possible. A returned unacceptable plan requires revision within seven days."
+    }
+  },
+  "ma247-9-21-a-03": {
+    "id": "ma247-9-21-a-03",
+    "topic": "camera",
+    "revision": "v12-1",
+    "stem": "Which security arrangement meets the central monitoring and timing requirements of 9.21(3) for a breach-detection system designed to prevent theft?",
+    "options": [
+      "Central monitoring, armed at closing",
+      "Central monitoring, armed only during pickup",
+      "Local recording, armed at closing without central monitoring",
+      "Local recording, armed only during pickup"
+    ],
+    "answer": "A",
+    "why": [
+      "Central monitoring and closed-hour protection both fit.",
+      "The closed period is missed.",
+      "Local recording alone lacks central monitoring.",
+      "Both conditions are missed."
+    ],
+    "lesson": {
+      "recall": "Must theft be proved before longer retention applies?",
+      "response": "No. Suspicion is enough.",
+      "follow": "Can the outer store's alarm alone replace the pharmacy alarm?",
+      "solution": "No. The closed pharmacy must be separately alarmed.",
+      "note": "A pharmacy needs a centrally monitored system designed to detect breaches and prevent theft. Activate it when closed. Maintain surveillance cameras to record theft and diversion. Retain video at least 14 days normally and at least two years for known or suspected theft or diversion. A pharmacy inside another retailer needs a floor-to-ceiling barrier, secure locking and separate alarm protection whenever the pharmacy is closed, even if the surrounding store is trading."
+    }
   }
 };
 export const followups = {

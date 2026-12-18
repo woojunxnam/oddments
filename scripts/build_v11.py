@@ -123,7 +123,8 @@ for code in ('247', '105'):
     emit('site/ma-' + code + '.html', v12_core.render(code))
 toc += """<h3>Massachusetts regulations · Study Preview</h3>
 <p><a href="ma-247.html">247 CMR · Board practice and pharmacy operations</a><br>
-<a href="ma-105.html">105 CMR · 700, 720, 721 and 722</a></p>"""
+<a href="ma-105.html">105 CMR · 700, 720, 721 and 722</a><br>
+<a href="ma-core.html#authority">Other statutes and federal sources</a> · <a href="ma-core.html#week">Seven-day study routine</a></p>"""
 toc += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>' + legend
 options = ''
 for chapter in chapters:
@@ -142,12 +143,14 @@ practice += '''<a class="hub-card" href="paired-practice.html"><strong>Dispensin
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
 <button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
-<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option></select></label>
+<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option><option value="154">Up to 154</option></select></label>
 <p>Try a focused set or mix the new material. After submitting, open both follow-ups to check your reasoning.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
 <option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
 <option value="ma">Round-only · MA requirements (unseen)</option>
-<option value="regulations">Round-only · New 247 and 105 CMR topics (includes repeats)</option>
+<option value="regulations">Round-only · 247 and 105 CMR topics (includes repeats)</option>
+<option value="transfer">Round-only · Unseen cases on past mistakes</option>
+<option value="focus">Round-only · Dispensing and operations (unseen)</option>
 <option value="revised">Revised chapter cases · Dispensing and operations</option>
 <option value="due">Round-only · due</option><option value="repeat">Round-only · seen</option>
 <option value="five">5 options · Applied cases ({v11_applied.count(challenges, 5)})</option>
@@ -158,7 +161,12 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
 <button id="round-start">Start round</button>
 <p><button id="round-fresh">New round-only cases</button> <button id="round-daily">Daily mix</button>
+<button id="round-transfer">Test a past mistake with a new case</button>
  <a href="ma-core.html">Core decisions</a></p>
+<details><summary>How to study with these questions</summary>
+<p>Start with five unfamiliar cases. Before looking at the choices, say who must act, what starts the clock and what changes the answer. Choose your confidence before submitting.</p>
+<p>After a miss or a guess, name the decisive fact. Try both follow-ups before revealing their answers. Tomorrow, use the past-mistake button before rereading the note. It selects a different, unseen case on the same topic when available, one per topic. Then use Daily mix to revisit the original.</p>
+<p>Keep a short list of errors you made confidently. Compare the relevant state and federal sections before memorizing a number. Spacing and self-testing have <a href="https://pubmed.ncbi.nlm.nih.gov/37615780/">research support in health professions education</a>. This schedule is a study aid, not a pass prediction.</p></details>
 <p>Round-only cases use separate questions for labels, management, orders, inventory, hazardous drugs, practitioner authority, STI services and compounding. Choose Mixed for all topics. Confidence and first attempts stay on this device. Review misses and guesses tomorrow. Confident correct answers progress through 1, 3, 7 and 14 days. Retrying early cannot advance a review.</p>
 <p id="round-counts" aria-live="polite"></p>
 <details><summary>My round-only review log</summary>

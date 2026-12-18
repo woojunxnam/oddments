@@ -12,6 +12,9 @@ anchors = dict(access='print', pack='container', **{'practice-name': 'practice-n
 anchors.update(dict(zip(
     'validation auto-refill transfer-service pack-design deviation restock mail wall cold stock-bin remote-work records profile partial-ma equivalence hospital waiver'.split(),
     'facility on-duty service design emergency undispensed mail display temperature stock shared-work filing-groups profile state equivalence discharge-supply waiver-routes'.split())))
+anchors.update(dict(zip(
+    'dur-gate profile-data offer-role consult-space qre-now qre-system inspection failover-vi format-choice order-fields exception-test emergency-call emergency-paper purpose stock-secure camera fed-loss liner pmp-scope pmp-audit'.split(),
+    'screen history offer privacy notify analysis inspection failed-transmission format elements exceptions threshold timing-review shared ordinary after-hours clocks liner-route pmp-reach pmp-security'.split())))
 followups = json.loads(Path('site/assets/ma-followups.json').read_text(encoding='utf8'))
 edits = json.loads(Path('site/assets/ma-revisions.json').read_text(encoding='utf8'))
 
@@ -57,5 +60,25 @@ h2{{line-height:1.25;margin:.5rem 0}}section:target{{border-top:4px solid #176ba
 <p>Cover the explanation. Say who acts, what triggers the rule and which detail would change your answer. Follow the lesson link for exceptions and the source links for the original text.</p>
 <nav>{links}</nav><p>Start with labels and pharmacy operations. MOR means Manager of Record.</p>
 <p><a href="ma-247.html">247 CMR</a> · <a href="ma-105.html">105 CMR</a></p>
+<details><summary id="week"><strong>Seven days of decision practice</strong></summary>
+<p>Each day, start with a new case about a past mistake, then do the reviews due today. Choose five unseen cases and explain why the nearest wrong choice fails. Mark guesses even when the answer matches. This is a suggested routine. Adjust the size to your time.</p>
+<ol>
+<li><a href="#order-fields">Read the order</a>. Which field is missing? Who can fix it? Compare the patient label separately.</li>
+<li><a href="#failover-vi">Choose the route</a>. Explain why an electronic failure, an ordinary fax and an emergency call differ.</li>
+<li><a href="#partial-ma">Split a fill</a>. Write the issue date and the trigger before calculating the balance deadline.</li>
+<li><a href="#offer-role">Walk through pickup</a>. Name who can invite, who can counsel and who must perform the clinical review.</li>
+<li><a href="#stock-secure">Close the store</a>. Separate state storage, video retention and federal loss notices.</li>
+<li><a href="#qre-now">Respond to an error</a>. Write three headings on paper. Act now. Document. Prevent recurrence.</li>
+<li>Mix all chapters. Revisit any confident misses in <a href="./#practice">My round-only review log</a>. For each, write a counterexample that changes the answer. Return to the full lesson for unresolved boundaries.</li>
+</ol></details>
+<details><summary id="authority"><strong>Which authority should I check next?</strong></summary>
+<p>Read one row for each role in a scenario. A prescriber's duty and the dispensing pharmacy's duty may have different triggers. Identify the exact question before comparing federal and state text.</p>
+<ul>
+<li><a href="learn/C01.01.html#rule-maker">Board authority</a> · M.G.L. c.13 §§22–25A. For professional and facility licensure, study c.112 §§24–42D. Also check §12D when deciding <a href="learn/C04.06.html#scope">interchange</a>.</li>
+<li><a href="learn/C03.03.html#shared">Controlled substances</a> · c.94C §§1–30. Connect prescriber authority and purpose to §§18–19, prescription requirements to §§20–23, and monitoring to §24A. Check the <a href="learn/C03.04.html#timing-review">unresolved oral follow-up comparison</a> before using a deadline.</li>
+<li><a href="https://www.mass.gov/lists/pharmacy-practice-resources">Board policies and DCP circulars</a> · Check the date, affected setting, exceptions and whether a newer document replaced an earlier one.</li>
+<li><a href="https://www.ecfr.gov/current/title-21/chapter-II">Federal controlled substance regulations</a> · Compare registration, security and records with ordering, prescribing and disposal. Also review FDA labeling, patient information, <a href="learn/C09.03.html">REMS and recalls</a>, packaging and applicable USP standards.</li>
+</ul>
+<p>Use the <a href="https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-mpje-review-information/download">Massachusetts Board reference list</a> and the <a href="https://nabp.pharmacy/programs/examinations/mpje/prepare-for-the-exam/">NABP guide for your testing date</a>. For a January 2027 MPJE, follow the pre-March 2027 competencies.</p></details>
 {''.join(cards.values())}</main></body></html>
 '''

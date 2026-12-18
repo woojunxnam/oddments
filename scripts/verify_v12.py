@@ -15,7 +15,8 @@ docs = Path('docs/retake-v12')
 
 def check():
     reviews = {r['id']: r for file in ['round-review.json','extension-review.json',
-                                      'operations-review.json','dispensing-review.json']
+                                      'operations-review.json','dispensing-review.json',
+                                      'orders-review.json','care-review.json','stock-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
@@ -24,7 +25,9 @@ def check():
     assert supplement() == Path('site/assets/ma-supplement.mjs').read_text(encoding='utf8')
     evidence = json.loads((docs/'dispensing-review.json').read_text(encoding='utf8'))
     assert evidence['followupsVerdict']=='KEEP' and evidence['followupsSha256']==digest(followups)
-    reviewed_edits = {r['id']:r for r in json.loads((docs/'revisions-review.json').read_text(encoding='utf8'))['reviews']}
+    reviewed_edits = {r['id']:r for file in ('revisions-review.json','improved-review.json')
+                      for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
+    assert len(edits) == len(reviewed_edits) == 18
     for q in edits:
         r = reviewed_edits[q['id']]
         assert r['verdict']=='KEEP' and q['answer']==r['answer'] and digest(q)==r['sha256']
@@ -100,10 +103,11 @@ def exercise(base):
         stats = p.locator('#round-counts')
         cases = {q['id']:q for t in topics for q in t['items']}
         expect(stats).to_contain_text(f'{len(cases)} unseen')
-        p.select_option('#round-size','100')
+        p.select_option('#round-size','154')
         p.select_option('#round-filter','regulations')
         p.click('#round-start')
-        expect(p.locator('#round-status')).to_contain_text('1 of 34')
+        regulatory = sum(len(t['items']) for t in topics if re.search(r'(247|105) CMR',t['citation']))
+        expect(p.locator('#round-status')).to_contain_text(f'1 of {regulatory}')
         p.evaluate("""() => {
           for (const k of Object.keys(localStorage)) if(k.startsWith('oddments.mpje.v12.')) localStorage.removeItem(k);
         }""")
@@ -183,7 +187,7 @@ def exercise(base):
         isolated = browser.new_page()
         isolated.goto(base+'#practice')
         expect(isolated.locator('#round-counts')).to_contain_text(f'{len(cases)} unseen')
-        isolated.select_option('#round-size','100')
+        isolated.select_option('#round-size','154')
         isolated.select_option('#round-filter','ma')
         isolated.click('#round-start')
         pool = {q['id'] for t in topics if t['citation'].startswith('MA ') for q in t['items']}
@@ -207,6 +211,27 @@ def exercise(base):
           }
           return true;
         }""")
+        transfer = browser.new_page()
+        transfer.goto(base+'#practice')
+        expect(transfer.locator('#round-counts')).to_contain_text('154 unseen')
+        transfer.select_option('#round-scope','C07.07')
+        transfer.select_option('#round-filter','focus')
+        transfer.click('#round-start')
+        current = transfer.locator('#round-item article')
+        prior = current.get_attribute('id')
+        current.locator('input').first.check()
+        current.locator(':scope > label select').select_option('guessed')
+        current.locator('.submit-answer').click()
+        transfer.click('#round-transfer')
+        expect(transfer.locator('#round-status')).to_contain_text('come back tomorrow')
+        transfer.evaluate("""id => {
+          const k='oddments.mpje.v12.'+id+'@1', h=JSON.parse(localStorage[k]);
+          h.first.day--; h.last.day--; h.due--; localStorage[k]=JSON.stringify(h);
+        }""",prior)
+        transfer.click('#round-transfer')
+        new_id = current.get_attribute('id')
+        assert prior != new_id and prior.rsplit('-',1)[0] == new_id.rsplit('-',1)[0]
+        print('PASS new case on previous mistake after day boundary')
         browser.close()
         print('PASS mobile Learn, first/retry, all keys, reason order, flags, exhausted pool, daily and scope',base)
 

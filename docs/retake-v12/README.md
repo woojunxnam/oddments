@@ -23,3 +23,17 @@ C05.04의 DoxyPEP과 STI 서비스, C08.03의 Policy 2025-01, C08.02의 자동 �
 이번에 C04 7개 및 C07 6개 단원에서 17개 판단과 34개 전용 문제를 보완했다. 총 22/60개에 Core 보충 설명이 있으며 나머지 38개와 정식 단원 승인은 남아 있다. 기존 40개를 포함한 전용 74문항은 주제마다 답이 있는 꼬리 질문 두 개를 공유한다. 49개 단일정답과 25개 복수선택이다. 첫 시도 여부는 현재 브라우저에 저장한다. 개정 8문항은 새 전용 문제 개수에서 제외한다. 원래 Speed Run과 비스크립트 본문을 보존하고 JS가 활성화된 Learn 및 Practice에서 원 ID에 새 버전을 적용한다. 원문에 대한 이전 플래그는 유지한다.
 
 dispensing-review.json, operations-review.json, revisions-review.json은 현재 해시의 미리보기 검토 기록이다. proxy-review.json은 HOLD 해제를 위한 승인서가 아니다. 실제 시험일 및 정식 출시 검토는 열려 있다. scripts/verify_v12.py가 해시와 학습 화면을 검증한다.
+
+## 154문항 학습 배치
+
+집중 보완한 12개 단원은 C02.04, C03.02–04, C05.01–02, C06.05–08, C07.01과 C07.07이다. 누적 34/60개 단원에 Core 보충 설명을 제공한다. 57개 주제의 후속 질문 114개는 같은 주제의 문제들이 공유한다. 247 및 105 페이지에서 각각 28개와 13개의 핵심 설명을 볼 수 있다. 연방 비교도 포함한 개수다.
+
+전용 문제 154개 중 단일정답은 100개, 복수선택은 54개다. 새 80문항 중 같은 주제의 네 문항은 각기 다른 판단을 묻지만 관련 개념을 공유한다. 독립적인 모의시험 표본으로 사용하지 않는다. 기존 독립 검토와 마찬가지로 최종 해시와 정답을 검사하고, 수정안 재검토는 최초 블라인드 풀이와 구별한다. care, orders, stock, improved 검토 기록의 문항 본문은 site/assets/ma-rounds.json 및 ma-revisions.json에서 ID와 해시로 찾는다.
+
+### 복습 설계와 자료 사용
+
+[보건의료 교육 연구 검토](https://pubmed.ncbi.nlm.nih.gov/37615780/)와 [분산 학습 및 인출 연구](https://www.nature.com/articles/s44159-022-00089-1)를 참고해, 해설을 다시 보기 전에 다음 날 새로운 사례를 시도하도록 했다. 브라우저에 저장된 첫 응답 또는 마지막 응답의 오류·불확실성이 대상이다. 당일 제출한 주제는 제외하고 한 주제에서 처음 보는 사례 하나만 고른다. 모든 변형을 열어 본 주제에는 새 문제를 가장한 반복을 제공하지 않는다. 정확한 간격이나 합격 효과는 검증하지 않았다.
+
+[Missouri 및 Texas 경험담](https://www.youtube.com/watch?v=Mw8npMSd6ps)과 [Oregon 준비 경험담](https://www.youtube.com/watch?v=yp4mqQ5vuYA)은 공개 설명 수준에서 일정과 준비 자료를 비교할 후보로만 검토했다. 영상 전체, 실제 시험 문항, 타 주 법령은 채점 근거로 사용하지 않았다. [Board 목록](https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-mpje-review-information/download)과 [NABP 응시일별 안내](https://nabp.pharmacy/programs/examinations/mpje/prepare-for-the-exam/)를 기준으로 한다.
+
+기존 HOLD 88개는 그대로 유지한다. 구두 처방 후속 제출은 기존 C03.04의 미확정 비교를 유지하고 연방 종이 경로만 별도 연습한다. PMP 보고 시점도 미해결이다.

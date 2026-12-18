@@ -35,7 +35,22 @@ export function counts(rows) {
     repeat + ' repeat submissions';
 }
 export function select(rows, mode, size, shuffle) {
-  if (mode === 'regulations') return shuffle(rows.filter(r => !followups[r.topic.id])).slice(0,size);
+  if (mode === 'regulations') return shuffle(rows.filter(r => /(?:247|105) CMR/.test(r.topic.citation))).slice(0,size);
+  if (mode === 'transfer') {
+    const needs = new Set(), recent = new Set(), day = today();
+    for (const row of rows) {
+      const {first,last} = history(row);
+      if (!last) continue;
+      if (last.day >= day) recent.add(row.topic.id);
+      if ([first,last].some(a => a && (!a.exact || a.confidence !== 'confident'))) needs.add(row.topic.id);
+    }
+    return shuffle(rows).filter(row => !recent.has(row.topic.id) &&
+      !history(row).opened && needs.delete(row.topic.id)).slice(0,size);
+  }
+  if (mode === 'focus') {
+    rows = rows.filter(row => /^C0[3467]|^C05\.0[12]|^C08\.0[234]|^C02\.04/.test(row.id));
+    mode = 'fresh';
+  }
   const due = [], unfinished = [], fresh = [], seen = [];
   // Spread paired variants across the round before repeating a topic.
   const used = new Set();

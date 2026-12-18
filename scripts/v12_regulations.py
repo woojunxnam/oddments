@@ -9,12 +9,16 @@ BOARD = 'https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-
 GROUPS = {
     '247': [
         ('Dispensing and transfer', 'validation transfer-service deviation pack-design restock mail'),
+        ('Before handoff · Review and counseling', 'profile-data dur-gate offer-role consult-space'),
+        ('Safety events and inspections', 'qre-now qre-system inspection'),
+        ('Security and federal reporting comparison', 'stock-secure camera fed-loss liner'),
         ('Supervision and operations', 'wall auto-refill remote-work cold stock-bin records profile'),
         ('Manager of Record', 'manager absence change report')],
     '105': [
-        ('700 · Controlled substances and waiver limits', 'waiver'),
+        ('700 · Controlled substances, PMP and waiver limits', 'pmp-scope pmp-audit waiver'),
         ('720 · Drug comparisons', 'equivalence'),
-        ('721 · Prescription format and patient requests', 'partial-ma'),
+        ('721 · Prescription format and patient requests', 'format-choice order-fields exception-test failover-vi partial-ma'),
+        ('Emergency orders · State and federal boundaries', 'emergency-call emergency-paper purpose'),
         ('722 · Hospital dispensing', 'hospital')]
 }
 ROUTES = {
@@ -22,10 +26,14 @@ ROUTES = {
     '105': 'Start with the patient and transaction. Chapter 700 implements the state controlled substances law. Chapter 720 helps compare products. Chapter 721 addresses prescription format and security, including partial fills. Chapter 722 addresses hospital and clinic dispensing. More than one chapter may apply.'
 }
 PRACTICE = {
-    '247': [('An uncollected prescription or a bulk stock move?', 'For an undispensed return use 9.13. For ordinary bulk storage use 9.19(5). Compare the two dates in the stock lesson.'),
+    '247': [('Can a trained technician offer counseling and explain a new medication?', 'Separate the two actions. A trained designee may make the offer. Counseling is for a pharmacist or pharmacy intern.'),
+            ('The pharmacist learns of a QRE on Friday afternoon. What waits until Monday?', 'Neither immediate patient protection nor initial documentation can wait that long. Record within 24 hours of pharmacist discovery or notice.'),
+            ('An uncollected prescription or a bulk stock move?', 'For an undispensed return use 9.13. For ordinary bulk storage use 9.19(5). Compare the two dates in the stock lesson.'),
             ('A temperature log or a retail prescription file?', 'Under these sections remember one year for temperature records and two years for retail prescription records. These are minimums.'),
             ('Did the event change the person or the pharmacy?', 'A phone update belongs in the personal profile. An inspection report belongs with the pharmacy. Both examples use 14 calendar days but the triggers differ.')],
-    '105': [('Did the patient ask for fewer tablets, or did stock run out?', 'Use the patient-request path in 721.055 only for the first situation. Open C04.02 for the separate shortage rules.'),
+    '105': [('Does an electronic failure itself establish a valid failover?', 'No. Check Schedule VI origin, conversion, required information, identity verification when needed, immediate recording and Additional Drug status.'),
+            ('Do an inpatient order and a prescription shipped from another state follow the same PMP route?', 'Hospital inpatient medication orders are excluded under the cited provision. Check the delivery destination and drug for a prescription.'),
+            ('Did the patient ask for fewer tablets, or did stock run out?', 'Use the patient-request path in 721.055 only for the first situation. Open C04.02 for the separate shortage rules.'),
             ('Two clocks, one starting point', 'For the covered out-of-state order, count five calendar days for initial presentation and 30 days for the balance from the issue date.'),
             ('Does one store being out of stock establish the hospital exception?', 'No. Distinguish a product unavailable in retail pharmacy from a local stockout. Also check whether the manufacturer makes smaller packages.')]
 }

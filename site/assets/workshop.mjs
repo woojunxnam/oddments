@@ -213,7 +213,7 @@ if (reader) {
   }
   scope.addEventListener('change', update);
   update();
-  for (const mode of ['fresh','daily']) get('round-' + mode).onclick = () => {
+  for (const mode of ['fresh','daily','transfer']) get('round-' + mode).onclick = () => {
     if (start.disabled) return;
     filter.value = mode;
     start.click();
@@ -298,12 +298,14 @@ if (reader) {
     update();
     try {
       const size = Number(get('round-size').value);
-      if (['fresh','daily','due','repeat','ma','regulations'].includes(filter.value)) {
+      if (['fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
         earlier = null;
         round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
         index = 0;
         if (round.length) show();
-        else status.textContent = 'No matching round-only cases. Try Mixed, Daily mix or Seen.';
+        else status.textContent = filter.value === 'transfer'
+          ? 'No unseen sibling case ready. Try Mixed or come back tomorrow after a miss or an uncertain answer. Topics practiced today wait until tomorrow.'
+          : 'No matching round-only cases. Try Mixed, Daily mix or Seen.';
         return;
       }
       const groups = await Promise.all(units.filter(id => id.startsWith(scope.value)).map(load));
