@@ -25,14 +25,16 @@ def render():
     links = ' · '.join(f'<a href="#{t["id"]}">{t["unit"]}</a>' for i,t in enumerate(topics)
                        if not i or topics[i-1]['unit'] != t['unit'])
     return f'''<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Core decisions · MA MPJE</title>
+<link rel="stylesheet" href="assets/learning-tools.css" data-oddments-tools>
+<script src="assets/learning-tools.js" defer data-oddments-tools></script>
 <style>body{{max-width:42rem;margin:auto;padding:1rem;font:1.1rem/1.6 system-ui;color:#172d45}}
 a{{color:#10538e}}section{{padding:1.3rem 0;border-top:1px solid #c7d6e5}}mark{{background:#ffefa5}}
-h2{{line-height:1.25;margin:.5rem 0}}section:target{{border-top:4px solid #176ba3}}</style>
+h2{{line-height:1.25;margin:.5rem 0}}section:target{{border-top:4px solid #176ba3}}</style></head><body>
 <main><a href="./#learn">← Learn</a> · <a href="./#practice">Practice</a>
 <h1>Core decisions</h1><p>MA MPJE · Unscored Study Preview · December 2026. Check the authority named in each prompt. Exam-date review remains open.</p>
 <p>Cover the explanation. Say who acts, what triggers the rule and which detail would change your answer. Follow the lesson link for exceptions and the source links for the original text.</p>
 <nav>{links}</nav><p>Start with labels and pharmacy operations. MOR means Manager of Record.</p>
-{''.join(cards)}</main></html>
+{''.join(cards)}</main></body></html>
 '''
