@@ -14,7 +14,9 @@ docs = Path('docs/retake-v12')
 
 
 def check():
-    reviews = {r['id']: r for r in json.loads((docs/'round-review.json').read_text(encoding='utf8'))['reviews']}
+    reviews = {r['id']: r for file in ['round-review.json','extension-review.json']
+               for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
+    assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
     def normalize(s):
         return re.sub(r'[\W_]+', '', re.sub(r'^\d+\. ', '', s).lower())
@@ -75,7 +77,7 @@ def exercise(base):
             expect(card.locator('details')).to_be_hidden()
             for key in q['answer']:
                 card.locator(f'input[value="{key}"]').check()
-            card.locator('select').select_option('guessed' if guess else 'confident')
+            card.locator(':scope > label select').select_option('guessed' if guess else 'confident')
             card.locator('.submit-answer').click()
             expect(card.locator('.selection-result')).to_have_attribute('data-match','true')
             order = card.locator('input').evaluate_all('xs => xs.map(x=>x.value)')
@@ -88,12 +90,19 @@ def exercise(base):
             found.add(card.get_attribute('id'))
             answer(i==0)
             if not i:
+                card.locator('details select').select_option('ACTOR')
                 card.get_by_text('Retry', exact=True).click()
                 answer(False)
             p.click('#round-next')
         assert found == set(cases)
         p.reload()
         expect(stats).to_contain_text('0 unseen · 0 due')
+        expect(p.locator('#round-log li')).to_have_count(len(cases))
+        p.locator('summary',has_text='My round-only review log').click()
+        log = p.locator('#round-log li',has_text='Who acts · Due')
+        expect(log).to_contain_text('First · matched · guessed')
+        expect(log).to_contain_text('Latest retry · matched · confident')
+        p.locator('summary',has_text='My round-only review log').click()
         p.click('#round-fresh')
         expect(p.locator('#round-status')).to_contain_text('No matching')
         p.select_option('#round-filter','unsure')

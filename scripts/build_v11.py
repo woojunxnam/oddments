@@ -150,8 +150,11 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <button id="round-start">Start round</button>
 <p><button id="round-fresh">New round-only cases</button> <button id="round-daily">Daily mix</button>
  <a href="ma-core.html">Core decisions</a></p>
-<p>Round-only cases use separate questions for labels, management, orders, inventory, hazardous drugs and practitioner authority. Choose Mixed for all topics. Confidence and first attempts stay on this device. Review misses and guesses tomorrow. Confident correct answers progress through 1, 3, 7 and 14 days. Retrying early cannot advance a review.</p>
+<p>Round-only cases use separate questions for labels, management, orders, inventory, hazardous drugs, practitioner authority, STI services and compounding. Choose Mixed for all topics. Confidence and first attempts stay on this device. Review misses and guesses tomorrow. Confident correct answers progress through 1, 3, 7 and 14 days. Retrying early cannot advance a review.</p>
 <p id="round-counts" aria-live="polite"></p>
+<details><summary>My round-only review log</summary>
+<p>First and latest submissions for the selected scope, ordered by due date. Time includes pauses while the question is open. Tag the reason after Submit. The tag stays until you change it.</p>
+<ol id="round-log"></ol></details>
 <p role="status" id="round-status"></p><div id="round-item"></div>
 <button id="round-next" hidden>Next case</button></section>'''
 practice += link('mixed', f'Mixed · Orders, dispensing records and labels ({len(routes)})') + legend

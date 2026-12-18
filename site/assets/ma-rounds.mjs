@@ -49,11 +49,11 @@ export function select(rows, mode, size, shuffle) {
   fresh.push(...deferred);
   return ({daily:[...due,...unfinished,...fresh], ma:fresh, fresh, due, repeat:seen})[mode].slice(0,size);
 }
-export function submit(row, exact, confidence, choices) {
+export function submit(row, exact, confidence, choices, seconds) {
   const h = history(row);
   const day = today();
   h.attempts = (h.attempts || 0) + 1;
-  h.last = {day, exact, confidence, choices};
+  h.last = {day, exact, confidence, choices, seconds};
   h.first ||= h.last;
   if (!exact || confidence !== 'confident') {
     h.step = -1;
@@ -64,6 +64,43 @@ export function submit(row, exact, confidence, choices) {
   }
   localStorage.setItem(storageKey(row), JSON.stringify(h));
   return 'Review in ' + (h.due - day) + ' day(s)';
+}
+const codes = {KNOW:'Rule',ACTOR:'Who acts',CRED:'Credentials',JURIS:'Jurisdiction',
+  NUM:'Number or deadline',EXC:'Exception',READ:'Misread',TIME:'Time',CONF:'Confidence'};
+export function reason(row, update) {
+  const label = element('label','What to fix ');
+  const select = document.createElement('select');
+  select.add(new Option('Choose a reason (optional)',''));
+  for (const [id,title] of Object.entries(codes)) select.add(new Option(title,id));
+  select.value = history(row).reason || '';
+  select.onchange = () => {
+    try {
+      const h = history(row);
+      h.reason = select.value;
+      localStorage.setItem(storageKey(row),JSON.stringify(h));
+      update();
+    } catch { label.append(' Could not save.'); }
+  };
+  label.append(select);
+  return label;
+}
+export function ledger(rows, host) {
+  const entries = rows.map(row => ({row,h:history(row)})).filter(({h}) => h.first)
+    .sort((a,b) => a.h.due - b.h.due);
+  host.replaceChildren();
+  if (!entries.length) host.append('Submit a round-only answer to begin.');
+  for (const {row,h} of entries) {
+    const item = document.createElement('li');
+    const link = element('a',row.id + ' · ' + row.topic.title + ' · Case ' + (row.topic.items.indexOf(row.item) + 1));
+    link.href = 'ma-core.html#' + row.topic.id;
+    const describe = a => (a.exact ? 'matched' : 'missed') + ' · ' + a.confidence +
+      (Number.isFinite(a.seconds) ? ' · ' + a.seconds + ' s' : '');
+    const date = new Date(h.due * 86400000).toISOString().slice(0,10);
+    item.append(link,element('p','First · ' + describe(h.first) +
+      (h.attempts > 1 ? ' / Latest retry · ' + describe(h.last) : '')),
+      element('p',(codes[h.reason] ? codes[h.reason] + ' · ' : '') + 'Due ' + date));
+    host.append(item);
+  }
 }
 function element(tag, text) {
   const el = document.createElement(tag);

@@ -81,6 +81,7 @@ function enhance(article, revision, row, update) {
   feedback.className = 'selection-result';
   feedback.tabIndex = -1;
   const confidence = document.createElement('select');
+  let started;
   if (row) {
     const label = document.createElement('label');
     label.textContent = 'How sure are you? ';
@@ -112,7 +113,9 @@ function enhance(article, revision, row, update) {
       confidence.disabled = true;
       try {
         const chosen = choices.filter(c => c.input.checked).map(c => c.input.value).sort().join('');
-        feedback.textContent += ' · ' + rounds.submit(row, exact, confidence.value, chosen);
+        const seconds = Math.round((performance.now() - started) / 1000);
+        feedback.textContent += ' · ' + seconds + ' s · ' +
+          rounds.submit(row, exact, confidence.value, chosen, seconds);
         update();
       } catch { feedback.textContent += ' · Could not save review.'; }
     }
@@ -131,6 +134,7 @@ function enhance(article, revision, row, update) {
   details.before(submit,feedback);
   list.onchange = () => { submit.disabled = !choices.some(c => c.input.checked); };
   function prepare() {
+    started = performance.now();
     // Shuffle only newly written options. Older explanations can refer to fixed letters.
     confidence.disabled = false;
     confidence.value = 'unsure';
@@ -198,7 +202,10 @@ if (reader) {
     const selection = scope.value;
     try {
       const rows = await rounds.scoped(selection);
-      if (selection === scope.value) counter.textContent = rounds.counts(rows);
+      if (selection === scope.value) {
+        counter.textContent = rounds.counts(rows);
+        rounds.ledger(rows,get('round-log'));
+      }
     } catch { counter.textContent = 'Round-only cases or device history unavailable.'; }
   }
   scope.addEventListener('change', update);
@@ -212,6 +219,7 @@ if (reader) {
     const row = round[index];
     if (row.topic) {
       const item = rounds.render(row);
+      item.querySelector('details').append(document.createElement('br'), rounds.reason(row,update), document.createElement('br'));
       item.querySelector('details').append(' ',button('Retry', () => reset(item)));
       enhance(item, row.revision, row, update);
       host.replaceChildren(item);
