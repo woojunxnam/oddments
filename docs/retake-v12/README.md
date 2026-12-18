@@ -45,3 +45,7 @@ C03 5개와 C06 7개를 같은 ID의 별도 학습 리비전으로 수정했다.
 scripts/screen_ma_released.py가 생성하는 released-screen.csv는 RELEASED 397개를 대상으로 한다. 별도 배포 보류 여부는 deliveryHold에 기록한다. SBA 247개 중 문자 수 기준 단독 최장 정답은 152개다. Mixed 120 두 취약 영역에서 해당하는 33개에 제출 후 회상 질문을 추가했다. 독립 대조 후 세 문구를 명확하게 다듬었다. 기존 보기와 해설, 점수, 응시 기록은 그대로다. 이 검사는 난이도나 합격 가능성을 측정하지 않는다.
 
 기존 부분 연결 검사의 해시 불일치 2건은 MA-Q-0147의 단회 포장과 MA-CASE-0205의 펌프 1회 공급 상한을 현재 단원과 대조하고 연결을 갱신했다. 판정 범위는 AUTHOR_PARTIAL_DECISION으로 유지했다. 로컬 build_v11, verify_v12, check_v11_submission, verify_mixed_120, check_mixed_coverage 통과. 다음은 정식 문항 개정 및 새 해시별 법률·현실성 재감사다.
+
+### 정식 개정 후보
+
+replacement-candidates.json은 현행 MA-Q-0059, 0061, 0063, 0064, 0067, 0125에 대한 채점 제외 시안이다. GitHub에 공개된 편집 자료이며 학습 앱의 문제은행에는 포함하지 않는다. scripts/check_ma_replacements.py로 기존 해시·ID·정답·노트 연결을 확인한다. 별도 검토자는 GovInfo 2025판으로 초안을 대조했다. 이후 0059 날짜 표현과 0063 오답을 조정하고 0125 무효화 근거를 추가했다. 최종 문구 재감사와 실제 시험일 확인은 남아 있다. 0059는 C06.04의 최초 재고조사 범위 설명을 보강해야 한다.

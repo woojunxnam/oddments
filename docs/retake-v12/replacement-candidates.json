@@ -1,0 +1,203 @@
+{
+  "status": "PROPOSED_ONLY",
+  "examDate": "HOLD",
+  "formalReaudit": "PENDING",
+  "scoring": "EXCLUDED",
+  "checked": "2026-12-18",
+  "items": [
+    {
+      "id": "MA-Q-0059",
+      "baseHash": "70532b0a541b4e6e770402a0be07e40aa22b5c2f8812ee150619b5f20ba6cdb3",
+      "rules": [
+        "FED-INVENTORY-INITIAL"
+      ],
+      "notes": [
+        "learn/C06.04.html#dates"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1304.11"
+      ],
+      "stem": "A retail pharmacy registered with DEA on Monday. Its controlled dispensing activity begins Thursday with Schedule II and IV stock. Which federal initial inventory plan is correct?",
+      "choices": [
+        "Monday, both schedules at registration",
+        "Thursday, Schedule II with IV at year-end",
+        "Friday, both schedules after opening day",
+        "Thursday, both schedules on that date",
+        "Friday, Schedule II with IV at year-end"
+      ],
+      "correct_choice_ids": [
+        "D"
+      ],
+      "why": [
+        "Registration precedes the start of activity here.",
+        "The initial count must include IV as well.",
+        "This misses the first day by one day.",
+        "Include all controlled stock on hand when covered activity begins.",
+        "The date is late and the scope incomplete."
+      ],
+      "noteGap": "C06.04#dates teaches the trigger. Explicitly connect all controlled stock on hand to the initial inventory before promotion."
+    },
+    {
+      "id": "MA-Q-0061",
+      "baseHash": "60aea55b0f2a4ee866ae1a50b0e460ca17fa31bd5b57fecee295bd16c3902b0f",
+      "rules": [
+        "FED-INVENTORY-COUNT"
+      ],
+      "notes": [
+        "learn/C06.04.html#measure"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1304.11"
+      ],
+      "stem": "A dispenser takes federal inventory of two opened Schedule IV commercial containers. X holds 1,000 tablets and Y holds 1,200. Which exact counts are mandatory?",
+      "choices": [
+        "Both, because their combined contents exceed 1,000",
+        "Both, because each holds at least 1,000",
+        "Neither, because both contain Schedule IV drugs",
+        "X alone, because it holds exactly 1,000",
+        "Y alone, because its count exceeds 1,000"
+      ],
+      "correct_choice_ids": [
+        "E"
+      ],
+      "why": [
+        "Apply the threshold per container.",
+        "The test excludes equality.",
+        "Schedule IV estimation has a tablet threshold.",
+        "Exactly 1,000 permits estimation.",
+        "Y crosses the threshold. Counting both exactly would also be permissible."
+      ]
+    },
+    {
+      "id": "MA-Q-0063",
+      "baseHash": "433202999a11a9b0785685c334bbf8200ac04cb59db01db35a1f7ca24b6fa223",
+      "rules": [
+        "FED-FORM222-ORDER"
+      ],
+      "notes": [
+        "learn/C06.02.html#order-scope",
+        "learn/C06.02.html#execute"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1305.03",
+        "https://www.ecfr.gov/current/title-21/section-1305.12",
+        "https://www.ecfr.gov/current/title-21/section-1305.13"
+      ],
+      "stem": "A retail pharmacy orders ordinary Schedule II stock from a wholesaler. No exception applies. Which alternatives meet federal ordering requirements?",
+      "choices": [
+        "A signed purchase order or an unsigned Form 222",
+        "A signed invoice or an authenticated shipment log",
+        "A valid Form 222 or a compliant digitally signed order",
+        "An invoice with both DEA numbers or a purchase receipt",
+        "A purchase order by fax or a copy of a prior Form 222"
+      ],
+      "correct_choice_ids": [
+        "C"
+      ],
+      "why": [
+        "A routine request lacks the prescribed form and an unsigned paper order lacks execution.",
+        "These document the transaction without placing the required order.",
+        "Use the prescribed paper form or its compliant electronic equivalent.",
+        "DEA numbers do not change the document type.",
+        "A faxed purchase order and a copy of an earlier transaction both fail to execute a new controlled order."
+      ]
+    },
+    {
+      "id": "MA-Q-0064",
+      "baseHash": "2a6a9cb3f28c4c623f18f2b512badb3d492bda0f3f9efae7ede84844aa53685b",
+      "rules": [
+        "FED-FORM222-60DAY"
+      ],
+      "notes": [
+        "learn/C06.02.html#movement"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1305.13"
+      ],
+      "stem": "A commercial supplier partly fills a paper DEA Form 222 twenty days after execution. It proposes shipping the balance on day 64 after execution. No exception applies. How should the supplier decide?",
+      "choices": [
+        "Ship because the first shipment restarted the clock.",
+        "Ship because the order was first filled within 60 days.",
+        "Ship because the shipment gap is 44 days.",
+        "Decline because the original 60 days ran from execution.",
+        "Decline because the first shipment closed the entire order."
+      ],
+      "correct_choice_ids": [
+        "D"
+      ],
+      "why": [
+        "Shipment does not reset the clock.",
+        "Timely first shipment cannot preserve a late balance.",
+        "Correct arithmetic uses the wrong starting event here.",
+        "Day 64 falls outside the ordinary window.",
+        "Additional shipments can complete an order within the original period."
+      ]
+    },
+    {
+      "id": "MA-Q-0067",
+      "baseHash": "e42850c154499c08026754833b0b9a492d62d4654752e815d2326e47ff384617",
+      "rules": [
+        "FED-FORM222-RECORDS"
+      ],
+      "notes": [
+        "learn/C06.02.html#special-order"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1305.17"
+      ],
+      "stem": "A retail purchaser files its executed DEA Form 222 copies among invoices. No electronic copies exist. Which paper filing plan satisfies separation and minimum federal inspection time?",
+      "choices": [
+        "Index the mixed invoice file for two years.",
+        "Keep a separate form file for two years.",
+        "Keep a separate form file for one year.",
+        "Index the mixed invoice file for three years.",
+        "Keep a separate form file for six months."
+      ],
+      "correct_choice_ids": [
+        "B"
+      ],
+      "why": [
+        "An index leaves the paper copies mixed.",
+        "Both separation and two years of availability matter.",
+        "The records are separate but one year short.",
+        "Extra time cannot fix the mixed filing.",
+        "Six months falls short of the inspection period."
+      ]
+    },
+    {
+      "id": "MA-Q-0125",
+      "baseHash": "47eee7ce429d64232d76e85be083d47b942a60d9c6e73bf887b6e4afd8aebb00",
+      "rules": [
+        "FED-FORM222-DEFECT",
+        "FED-FORM222-60DAY"
+      ],
+      "notes": [
+        "learn/C06.02.html#order-errors",
+        "learn/C06.02.html#movement"
+      ],
+      "sources": [
+        "https://www.ecfr.gov/current/title-21/section-1305.15",
+        "https://www.ecfr.gov/current/title-21/section-1305.13",
+        "https://www.ecfr.gov/current/title-21/section-1305.19"
+      ],
+      "stem": "A supplier receives a paper DEA Form 222 on day 20 after execution. The purchaser altered one quantity after signing. A second line is untouched. What should the supplier do?",
+      "choices": [
+        "Fill the unchanged line and request a new form for the rest.",
+        "Return the form for the purchaser to initial and resubmit.",
+        "Accept signed confirmation of the change by letter.",
+        "Return the original with the reason and require a new form.",
+        "Void the altered line and ship the unaffected quantity."
+      ],
+      "correct_choice_ids": [
+        "D"
+      ],
+      "why": [
+        "An alteration defeats acceptance of this order.",
+        "Initials would attempt a prohibited correction.",
+        "A letter would leave the altered order in place.",
+        "A timely but defective order requires replacement. Return the original with the reason.",
+        "Voiding a line on a valid order cannot cure an existing alteration."
+      ]
+    }
+  ]
+}
