@@ -1,0 +1,81 @@
+{
+  "reviewer": "/root/sterile_audit",
+  "accessed": "2026-12-18",
+  "scope": "Study Preview",
+  "formal_release": false,
+  "method": "별도 인스턴스에서 sterile-practice.json 비교표 5행과 4개 사례의 선택지 및 해설 32쌍을 대조하고 정답을 재산출했다.",
+  "sources": {
+    "USP <797> FAQ 11–15, 22, 24–25, 194 (2023-12-11)": "https://pages.usp.org/rs/711-SXF-172/images/USP_HQS_797_FAQs_December2023_V6__002.pdf?version=0",
+    "USP <800> FAQ 2, 5, 8–14 (2026-01)": "https://pages.usp.org/rs/711-SXF-172/images/USP_HQS_800_FAQs_January2026.pdf?version=0",
+    "USP <795> §1 preview": "https://doi.usp.org/USPNF/USPNF_M99595_06_01.html",
+    "MGL c.112 §39G(a)–(c)": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39G",
+    "MGL c.112 §39I(a)–(c)": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39I",
+    "Board Policy 2023-07 I, III (2025-02-06)": "https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download",
+    "USP <797> §1 preview": "https://doi.usp.org/USPNF/USPNF_M99925_09_01.html",
+    "247 CMR 6.01, 6.06, 6.08": "https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download",
+    "247 CMR 6.10": "https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download",
+    "Board Policy 2023-07 V–VI": "https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download"
+  },
+  "limits": [
+    "비교표는 일반 조제와 취급의 범위를 구별한다. 특정 제품의 유해성 또는 예외 여부는 최신 NIOSH 목록과 제조사 표시로 별도 확인한다. 사례 1의 30일 보고는 247 CMR 6.10의 별도 MOR 변경 신청을 대체하지 않는다.",
+    "사례 2는 즉시 사용 요건을 충족한 것으로 가정한다. USP 공개 서론과 FAQ 범위에 한하며 §1.3 전체, Table 14 수치, 구체적 시설 적합성 및 시험일 판본은 전문 확인 대상으로 V11 HOLD를 유지한다. 정식 문항 심사나 채점 승인은 제외한다."
+  ],
+  "rows": [
+    {
+      "task": "Ordinary nonsterile compound",
+      "verdict": "KEEP",
+      "reason": "<795> §1 및 Policy 2023-07 I, III, V–VI에 따라 비무균 조제에는 성분·처방·기록·품질관리와 BUD 판단이 따른다. 표시 지시를 벗어난 재구성과 표시대로 하는 단순 재구성을 구별한다.",
+      "sha256": "fbca65f291234bd5b1674eec1735eefff9be7ccddb74435d27e9651b6fd19a8d"
+    },
+    {
+      "task": "Hazardous nonsterile compound",
+      "verdict": "KEEP",
+      "reason": "<795> §1과 <800> FAQ 2, 11–14에 따라 비무균 품질 기준과 노출 통제를 함께 적용한다. 유해 API와 완성 제형의 대체 통제 허용 범위가 다르다.",
+      "sha256": "0b2ec400b0403d587460f3162cef445ebfb60308a9d6243f35ed205dd11cb1be"
+    },
+    {
+      "task": "Nonhazardous sterile compound",
+      "verdict": "KEEP",
+      "reason": "<797> §1과 FAQ 11–12, 22–25에 따른 무균 조제의 주요 검토 사항이다. 즉시 사용 경로도 조제이며 환자별 표시 준수 등 조제 밖의 행위와 구별한다.",
+      "sha256": "5f12bc2f23da0be679706ffedca4c65df7a5cad6030e19c9b76db6b124293c2f"
+    },
+    {
+      "task": "Hazardous sterile compound",
+      "verdict": "KEEP",
+      "reason": "<797> §1과 <800> FAQ 5에 따라 유해 무균 조제에는 두 기준이 함께 적용된다. C-SCA는 분류된 유해 CSP 중 Category 1에 한한다.",
+      "sha256": "1e2ab951804356e009795ab89ebbcf9d04df51fc6c88af2597f962243fb1c665"
+    },
+    {
+      "task": "Handling a finished hazardous drug",
+      "verdict": "KEEP",
+      "reason": "<800> FAQ 2, 11–14 및 Policy 2023-07 III에 따라 기존 완성품 취급에도 노출 통제가 적용될 수 있다. 온전한 단위 계수와 캡슐 개봉을 구분하며 개봉 후 추가 조제는 별도 검토한다.",
+      "sha256": "b83348212726fac27d9245dc3bead9bf86a274960643a0641efb2b21c161b14d"
+    }
+  ],
+  "cases": [
+    {
+      "cite": "§§39G, 39I",
+      "verdict": "KEEP",
+      "reason": "ACEFH. §39I(a)(3)–(4)에 따라 A의 장소 목록은 필요하고 B의 검사 축소는 불가하다. §39G(a)(5)는 C의 주 밖 교부를 포함하며 D의 합계로 주명을 대체할 수 없다. §39G(b)(iv)–(v)는 E의 변경 후 30일 이내 (i) 보고를 요구하며 G의 직원 범위 축소를 허용하지 않는다. 양 조문 (a)(2)는 F, 각각 (a)(6)·(7) 및 (b)(iii)는 H를 뒷받침한다.",
+      "sha256": "c7a81c9d92e79093f553127957b59a9f3880fea53035e01b6c1b5d7da43f907c"
+    },
+    {
+      "cite": "<797> FAQ 13–15, 22–25",
+      "verdict": "KEEP",
+      "reason": "BCDG. FAQ 13–15에 따라 A와 달리 내일 활성화할 연결은 조제이며 B의 ISO Class 5 및 C의 제조사 표시 상한을 적용한다. FAQ 25에 따라 D의 09:20 + 4시간은 13:20이다. E의 조제 완료 시각은 기산점이 아니며 H의 투여 완료까지 요구하지 않는다. FAQ 24는 F의 환자 간 재사용을 금지하며 FAQ 22는 G의 동일 제품 복수 용기를 구별한다.",
+      "sha256": "9483ec167285e3400c9d44206724cb4e39e9a36bce417563917ce1e49310b825"
+    },
+    {
+      "cite": "<795>, <797>, <800>",
+      "verdict": "KEEP",
+      "reason": "ABDFH. <795> 및 <797> §1과 <800> FAQ 2에 따라 A의 비무균 현탁액, B의 유해 비무균 캡슐, D의 유해 무균 주입제에 해당 기준을 적용한다. FAQ 11–14는 C의 유해 API 통제 면제 및 E의 전 제형 통합을 허용하지 않는다. F의 취급 방식 및 H의 제조사 제한을 확인한다. FAQ 5에 따라 G의 교육만으로 C-SCA에서 Category 2를 조제할 수 없다.",
+      "sha256": "c4bc5a658c5151778717e7f8d5dab891a9288bacbedfe2ffd7ab482010bc2022"
+    },
+    {
+      "cite": "<797> FAQ 11–12, <800> FAQ 5",
+      "verdict": "KEEP",
+      "reason": "ACDEG. <797> FAQ 11–12는 A의 추가 인력 적격성, C의 해당 시 엔도톡신 시험, D의 환경 감시 주기와 포자 살균, E의 안정성 및 G의 Table 14 상한을 요구한다. B의 성분 유효기간만으로는 완제 요건을 입증할 수 없다. <800> FAQ 2, 5에 따라 F의 음성 결과로 C-SCA 내 Category 3 조제를 허용할 수 없고 H의 노출 통제 생략도 불가하다.",
+      "sha256": "1dbc5ee7c4117769692b11cd2bfb438b8864c18252af87ec609b6921d2ba2958"
+    }
+  ]
+}

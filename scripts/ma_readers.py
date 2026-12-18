@@ -18,8 +18,11 @@ PDF = {
     '722': '722-dispensing-procedures-for-clinic-and-hospital-pharmacies',
     '9': '9-professional-practice-standards', '15': '15-continuous-quality-improvement-program',
 }
-TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28),(31,),(37,38),(40,41),(49,),(48,),(45,),(42,43,47),(9,10),(10,12),(17,18),(17,18)],
-           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,),(36,37),(39,),(40,),(41,43),(47,48,51),(49,50),(48,51),(46,52),(8,),(8,16),(6,),(10,)]}
+TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28),(31,),(37,38),(40,41),(49,),(48,),(45,),(42,43,47),(9,10),(10,12),(17,18),(17,18),
+                   (2,),(3,),(4,),(8,11),(13,),(14,),(15,16),(16,)],
+           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,),(36,37),(39,),(40,),(41,43),(47,48,51),(49,50),(48,51),(46,52),(8,),(8,16),(6,),(10,),
+                   (17,),(18,),(19,),(21,),(22,),(9,),(7,),(11,),(14,),(16,),
+                   (53,54,55),(57,58),(56,60),(59,60)]}
 GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 · Interchangeability'),
                   (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics'),
                   (20,22,'700 · Registration, exemption and termination'),
@@ -33,7 +36,9 @@ GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 �
                   (25,32,'8 · Interns, technicians and supervision'),
                   (33,35,'3 · Pharmacist licensure'),(36,40,'6 · Facilities and ownership'),
                   (41,44,'10 and 11 · Discipline and registrations'),(45,46,'6 and Board policy · Compounding'),
-                  (47,52,'Policy 2023-07 · Nonsterile preparation and release')]}
+                  (47,52,'Policy 2023-07 · Nonsterile preparation and release'),
+                  (53,55,'Sterile pharmacies · Massachusetts licensing and oversight'),
+                  (56,60,'USP · Sterile preparation and hazardous handling')]}
 
 STATUTE = 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section'
 POLICY = ('Board Policy 2023-07','https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download')
@@ -102,7 +107,49 @@ def reviewed_book(code):
     extra = read('dispense-extra')
     verify(extra, read('dispense-extra-review')['cases'], 'cite')
     book['cases'].extend(row for row in extra if row['cite'].startswith('9.') == (code == '247'))
+    workflow = read('workflow-'+code)
+    verify(workflow, read('workflow-'+code+'-review')['cases'], 'cite')
+    book['cases'].extend(workflow)
+    if code == '247':
+        for name,field in [('sterile','lessons'),('sterile-practice','cases')]:
+            rows = read(name)[field]
+            verify(rows, read(name+'-review')[field], 'cite')
+            book[field].extend(rows)
     return book
+
+
+PRACTICE_GROUPS = {
+    '247': [(1,'Board practice'),(12,'Nonsterile compounding'),(16,'Dispensing'),
+            (20,'Pharmacy operations'),(26,'Packaging and patient care'),(30,'Sterile and hazardous work')],
+    '105': [(1,'Public health'),(11,'Special registrations and exemptions'),
+            (15,'Hospital and retail dispensing'),(19,'Samples, pumps and prescription decisions')]
+}
+
+
+def usp_table():
+    rows = read('sterile-practice')['rows']
+    verify(rows, read('sterile-practice-review')['rows'], 'task')
+    cells = ''.join(f"""<tr><th scope="row">{esc(r['task'])}</th>
+<td><strong>{esc(r['chapters'])}</strong></td><td>{esc(r['focus'])}</td>
+<td>{esc(r['ask'])} <a href="#law-{int(r['lesson'])}">Review</a></td></tr>""" for r in rows)
+    return f"""<section id="usp"><h2>USP &lt;795&gt; · &lt;797&gt; · &lt;800&gt;</h2>
+<p>Decide what the product needs, then what protects the people handling it. HD means hazardous drug. CSP means compounded sterile preparation.</p>
+<table class="jurisdictions"><caption>Use the task to select the standards. Then check Massachusetts licensing separately.</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">USP</th><th scope="col">Focus</th><th scope="col">Ask first</th></tr></thead>
+<tbody>{cells}</tbody></table>
+<p>These examples use public USP materials. Confirm current chapter text before assigning a specific beyond-use date or approving a facility.</p>
+<a href="#law-53">Massachusetts sterile licenses</a> · <a href="#sata-30">Try four cases</a></section>"""
+
+
+def authority(code, number, cite):
+    if code == '247' and number >= 53:
+        sources = read('sterile')['sources']
+        labels = ('USP 797 FAQ','USP 800 FAQ','USP 795 preview','c.112 §39G','c.112 §39I','Board policy')
+        refs = (3,4) if number <= 55 else {56:(2,0,1,5),57:(0,),58:(0,),59:(0,),60:(1,)}[number]
+        links = ' · '.join(f'<a href="{esc(sources[i])}">{labels[i]}</a>' for i in refs)
+        return ('MGL c.112 ' if number <= 55 else 'USP ') + cite + ' · ' + links
+    source = f'https://www.mass.gov/doc/{code}-cmr-{PDF[cite.split(".")[0]]}/download'
+    return f'<a href="{source}">{code} CMR {cite}</a>'
 
 
 def comparison():
@@ -134,7 +181,7 @@ def textbook(code):
         for number in range(first,last+1):
             row = lessons[number-1]
             cite = esc(row['cite'])
-            source = f'https://www.mass.gov/doc/{code}-cmr-{PDF[cite.split(".")[0]]}/download'
+            citation = authority(code,number,cite)
             more = ''
             if (code,number) in SUPPORT:
                 label,url = SUPPORT[code,number]
@@ -149,26 +196,32 @@ def textbook(code):
                 more = ' · <a href="https://www.mass.gov/doc/2026-02-ratios-supervision-and-dedicated-training-personnel/download">Board policy</a>'
             related = ''.join(f'<a href="#sata-{j}">Apply it · Case {j}</a> · '
                               for j,pair in enumerate(TARGETS[code],1) if number in pair)
-            blocks.append(f"""<section id="law-{number}"><small><a href="{source}">{code} CMR {cite}</a>{more}</small>
+            if code == '247' and number == 53:
+                blocks.append(usp_table())
+            blocks.append(f"""<section id="law-{number}"><small>{citation}{more}</small>
 <h2>{esc(row['title'])}</h2><p>{esc(row['rule'])}</p>
 <p class="example">{esc(row['caseText'])}</p>
 <details><summary>{esc(row['question'])}</summary><p>{esc(row['answer'])}</p></details>
 {related}<a href="#contents">Contents ↑</a></section>""")
-    assert len(blocks) == len(lessons)
+    assert [n for first,last,_ in GROUPS[code] for n in range(first,last+1)] == list(range(1,len(lessons)+1))
+    starts = dict(PRACTICE_GROUPS[code])
+    jumps = ' · '.join(f'<a href="#sata-{i}">{title}</a>' for i,title in starts.items())
+    usp = '#usp' if code == '247' else 'ma-247.html#usp'
     for i,(row,targets) in enumerate(zip(book['cases'],TARGETS[code],strict=True),1):
         links = ' · '.join(f'<a href="#law-{n}">Read {esc(lessons[n-1]["cite"])}</a>' for n in targets)
-        quizzes.append(exercise('sata-'+str(i),row,row['options'],row['key'],links))
-    scope = ('Selected sections of 3, 6, 8, 9, 10, 11 and 15 and nonsterile compounding policy. For other chapters use the source directory below.' if code=='247'
+        heading = f'<h3>{starts[i]}</h3>' if i in starts else ''
+        quizzes.append(heading + exercise('sata-'+str(i),row,row['options'],row['key'],links))
+    scope = ('Selected sections of 3, 6, 8, 9, 10, 11 and 15 and compounding policy, plus c.112 sterile licensing and selected USP decisions. For other chapters use the source directory below.' if code=='247'
              else 'Selected sections of 700, 720, 721 and 722. The final status of proposed 700 changes, PMP reporting time and oral follow-up clocks require further verification.')
     extra = ''
     if code == '105':
         extra = ' · '.join(f'<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section{n}">c.94C §{n}</a>' for n in (9,18,23))
     return f"""<p>{scope} Check exam-date amendments separately.</p>
 <nav id="contents"><strong>{len(lessons)} lessons · {len(quizzes)} eight-choice cases</strong>
-<p><a href="#compare">Massachusetts vs Federal</a> · <a href="#sata-{len(quizzes)-3}">Dispensing challenge</a> · <a href="#directory">Read linked lessons here</a></p>{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
+<p><a href="#compare">Massachusetts vs Federal</a> · <a href="{usp}">USP comparison</a> · <a href="#directory">Read linked lessons here</a></p>{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
 {extra}{''.join(blocks)}{comparison()}<section id="challenge"><h2>Make the decision</h2>
 <p>Submit each case separately. Review a missed choice, then retry. Practice here does not affect your exam record.</p>
-<p>Jump to <a href="#sata-{len(quizzes)-7}">{'Compounding' if code=='247' else 'Special registrations and exemptions'}</a> or <a href="#sata-{len(quizzes)-3}">Dispensing</a>.</p>
+<p>{jumps}</p>
 <p class="missed" aria-live="polite"></p>{''.join(quizzes)}</section>"""
 
 

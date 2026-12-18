@@ -56,6 +56,14 @@ def check(base, public):
                 expect(p.locator('#compare tbody tr')).to_have_count(6)
                 for row in read('comparison'):
                     expect(p.locator('#compare')).to_contain_text(row['decision'])
+                p.locator('#contents a[href$="#usp"]').click()
+                p.wait_for_url(base+'ma-247.html#usp')
+                expect(p.locator('#usp tbody tr')).to_have_count(5)
+                for row in read('sterile-practice')['rows']:
+                    expect(p.locator('#usp')).to_contain_text(row['ask'])
+                p.locator('#usp a[href="#sata-30"]').click()
+                expect(p.locator('form:target')).to_have_id('sata-30')
+                p.goto(base+path)
             cards = p.locator('form.drill')
             expected = read('replacement-candidates')['items'] if path=='ma-orders.html' else reviewed_book(path[3:6])['cases']
             expect(cards).to_have_count(len(expected))
