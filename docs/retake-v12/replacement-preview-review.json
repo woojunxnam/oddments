@@ -1,0 +1,79 @@
+{
+  "supplement": "MA-Q-0059 앞에 제시할 작성자 제공 보충문은 업무 개시일의 모든 보유 통제물질과 무재고 기록을 명시해 #dates의 공백을 해소한다. 문안만 확인했으며 실제 삽입 여부는 별도 확인 대상이다.",
+  "reviewer": "GPT-independent-v13-holdreview-20261218",
+  "date": "2026-12-18",
+  "sources": [
+    "https://www.ecfr.gov/current/title-21/chapter-II/part-1304/section-1304.11",
+    "https://www.ecfr.gov/current/title-21/chapter-II/part-1305"
+  ],
+  "method": "replacement-candidates.json의 기존 순서와 보기 순서를 기준으로 문항별 단일 정답, 보기 5개와 각 해설, site/learn 연결 절을 연방 원문에 대조했다. 정답을 본 상태의 독립 검토다. SHA-256은 각 원본 문항의 키를 정렬한 공백 없는 UTF-8 JSON 기준이다.",
+  "limits": "비채점 해설 부록에 한한다. MA-Q-0059에는 별도 사전 설명이 필요하다. D가 3회이고 일부 오답이 쉬우므로 시험 형태의 변별력을 전제하지 않는다. 2027년 시험일, 전체 문제은행 중복, 화면 동작과 정식 재감사는 검토하지 않았다.",
+  "scoring": "EXCLUDED",
+  "mock": "EXCLUDED",
+  "examDate": "HOLD",
+  "formalReaudit": "PENDING",
+  "items": [
+    {
+      "id": "MA-Q-0059",
+      "verdict": "KEEP",
+      "reason": "§1304.11(a)–(b). 목요일 처음 조제 업무를 시작할 때 보유한 II와 IV를 모두 포함한다. 등록일과 다음날, IV 연말 이월은 각각 시점 또는 범위 오류다. #dates는 시작일과 무재고 기록만 명시하므로 모든 보유 통제물질을 포함한다는 별도 설명을 먼저 제시하는 조건이다. 두 오류를 함께 둔 E는 비교적 쉽다.",
+      "sha256": "6c3a666b9c3cee1d9d50fb62e90aad822e2e0287ccd64b921aa8cb1ae24fe1cb",
+      "notes": [
+        "learn/C06.04.html#dates"
+      ],
+      "key": "D"
+    },
+    {
+      "id": "MA-Q-0061",
+      "verdict": "KEEP",
+      "reason": "§1304.11(e)(6)(ii). 개봉한 IV 정제의 기준은 용기별 1,000정 초과다. X는 추산 가능하고 Y만 정확한 계수가 필수다. 합산, 경계값 포함, IV 전체 추산, X만 의무라는 오답을 #measure에서 구별한다.",
+      "sha256": "fcfb04309f5d046368382e8229075f7d16257b8145fd61c7f2f9d56828c65fef",
+      "notes": [
+        "learn/C06.04.html#measure"
+      ],
+      "key": "E"
+    },
+    {
+      "id": "MA-Q-0063",
+      "verdict": "KEEP",
+      "reason": "§§1305.03, .12(d), .13(a), .21(a)–(b). 예외 없는 II 재고 주문은 유효한 Form 222 또는 적법한 디지털 서명 전자 주문이 필요하다. 서명 없는 양식, 일반 주문서, 송장, 배송기록과 기존 양식 사본은 대체하지 못한다. #order-scope와 #execute로 풀 수 있다. 두 수단을 모두 지목한 정답은 초급 복습에 적합하다.",
+      "sha256": "ce194d9cde180199ed1dc29bc803bf190c76392f818ace712bf6332f90396714",
+      "notes": [
+        "learn/C06.02.html#order-scope",
+        "learn/C06.02.html#execute"
+      ],
+      "key": "C"
+    },
+    {
+      "id": "MA-Q-0064",
+      "verdict": "KEEP",
+      "reason": "§1305.13(b),(f). 통상 60일은 양식 작성·서명 기준이며 첫 부분 출하가 재기산이나 자동 종료를 일으키지 않는다. 44일 간격으로도 64일째는 늦다. #movement가 군 조달 예외와 기산점을 구분한다.",
+      "sha256": "770e995fd32fcc840f6035d6d35c4b555479ebd7326b2e19b6561a34a8627605",
+      "notes": [
+        "learn/C06.02.html#movement"
+      ],
+      "key": "D"
+    },
+    {
+      "id": "MA-Q-0067",
+      "verdict": "KEEP",
+      "reason": "§1305.17(c),(e). 종이 서류는 다른 기록과 분리해 2년간 검사에 제공한다. 혼합 색인이나 단기 분리 보관은 부족하며 전자 사본 예외는 배제했다. #special-order의 마지막 일반 규칙으로 해결한다. 제목 때문에 특수 동물용 약물의 추가 분리 의무와 혼동하지 않도록 한다.",
+      "sha256": "fb1c23281af915bf9d20240a8e34991e5ecfaa0f1d9907a1328a93306b633866",
+      "notes": [
+        "learn/C06.02.html#special-order"
+      ],
+      "key": "B"
+    },
+    {
+      "id": "MA-Q-0125",
+      "verdict": "KEEP",
+      "reason": "§§1305.13(b), .15(a)(2),(b)–(d), .19(b). 기간 내라도 서명 후 수량 변경으로 양식 전체가 부적합하다. 사유와 원본을 반환하고 주문 이행에는 새 양식이 필요하다. 이니셜·서신·부분 무효화로 고칠 수 없다. #order-errors와 #movement가 근거다. A와 E는 모두 일부 출하 오류를 반복한다.",
+      "sha256": "3f2b61509cda0482ca4f000a8585c1d141ccdf1086c83e1452dbfcc6fefead3c",
+      "notes": [
+        "learn/C06.02.html#order-errors",
+        "learn/C06.02.html#movement"
+      ],
+      "key": "D"
+    }
+  ]
+}

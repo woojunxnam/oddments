@@ -103,7 +103,9 @@ def exercise(base):
             expect(p.locator('section details p').first).to_be_visible()
             assert p.evaluate("""() => {
               for (const d of document.querySelectorAll('details')) d.open = true;
-              return Array.from(document.querySelectorAll('.reference')).every(el=>el.querySelector('p')?.innerText.trim());
+              const lessons = Array.from(document.querySelectorAll('section[id^="law-"]'));
+              return lessons.length > 0 && lessons.every(el=>el.querySelector('.example')?.innerText.trim()
+                && el.querySelector('details p')?.innerText.trim());
             }""")
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
             p.locator('a[href="./#learn"]').click()

@@ -1,0 +1,118 @@
+"""Render original regulation lessons and independently reviewed study-only exercises."""
+import hashlib
+import json
+from html import escape as esc
+from pathlib import Path
+
+ROOT = Path("docs/retake-v12")
+PDF = {
+    '700': '700-implementation-of-mgl-c94c-0', '720': '720-list-of-interchangeable-drug-products',
+    '721': '721-standards-for-prescription-format-and-security-in-massachusetts',
+    '722': '722-dispensing-procedures-for-clinic-and-hospital-pharmacies',
+    '9': '9-professional-practice-standards', '15': '15-continuous-quality-improvement-program',
+}
+TARGETS = {'105': [(2,3),(9,10),(13,),(17,18)], '247': [(7,8),(9,),(17,18),(23,24)]}
+GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 · Interchangeability'),
+                  (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics')],
+          '247': [(1,5,'Intake and dispensing'),(6,10,'Packaging and automation'),
+                  (11,15,'Patient review and records'),(16,22,'Operations and oversight'),(23,24,'Quality events')]}
+
+
+def read(name):
+    return json.loads((ROOT / (name+'.json')).read_text(encoding='utf8'))
+
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',',':')).encode()).hexdigest()
+
+
+def verify(rows, reviews, field):
+    if len(rows) != len(reviews):
+        raise ValueError('Missing preview review')
+    for row, evidence in zip(rows, reviews):
+        if (row[field], digest(row), 'KEEP') != (evidence[field], evidence['sha256'], evidence['verdict']):
+            raise ValueError('Reopen review for ' + row[field])
+
+
+def exercise(uid, row, options, key, links):
+    single = len(key) == 1
+    kind = 'radio' if single else 'checkbox'
+    labels = 'ABCDE' if single else 'ABCDEFGH'
+    assert set(key) < set(labels) and len(set(key)) == len(key)
+    assert len(set(x for x,_ in options)) == len(labels)
+    actions, analysis = [], []
+    for letter, (text, why) in zip(labels,options,strict=True):
+        actions.append(f'<label><input type="{kind}" name="answer" value="{letter}"> {letter}. {esc(text)}</label>')
+        status = 'Correct' if letter in key else 'Incorrect'
+        analysis.append(f'<li><strong>{status}.</strong> {esc(why)}</li>')
+    mode = 'Choose one' if single else 'Select all that apply'
+    return f"""<form class="drill" id="{uid}" data-version="{digest(row)[:16]}" data-key="{key}">
+<fieldset><legend>{esc(row['stem'])}</legend><small>{mode} · Unscored</small>{''.join(actions)}</fieldset>
+<button disabled type="submit" hidden>Submit</button> <button type="reset" hidden>Try again</button>
+<p role="status"></p><details><summary>Answer and explanations</summary>
+<p>Key · {', '.join(key)}</p><ol type="A">{''.join(analysis)}</ol>{links}</details></form>"""
+
+
+def textbook(code):
+    name = 'textbook-' + code
+    book, reviews = read(name), read(name+'-review')
+    for field in ('lessons','cases'):
+        verify(book[field], reviews[field], 'cite')
+    lessons = book['lessons']
+    menu, blocks, quizzes = [], [], []
+    for first,last,title in GROUPS[code]:
+        entries = ''.join(f'<li><a href="#law-{i}">{esc(lessons[i-1]["cite"])} · {esc(lessons[i-1]["title"])}</a></li>'
+                          for i in range(first,last+1))
+        menu.append(f'<details><summary>{title}</summary><ul>{entries}</ul></details>')
+        for number in range(first,last+1):
+            row = lessons[number-1]
+            cite = esc(row['cite'])
+            source = f'https://www.mass.gov/doc/{code}-cmr-{PDF[cite.split(".")[0]]}/download'
+            related = ''.join(f'<a href="#sata-{j}">Apply it · Case {j}</a> · '
+                              for j,pair in enumerate(TARGETS[code],1) if number in pair)
+            blocks.append(f"""<section id="law-{number}"><small><a href="{source}">{code} CMR {cite}</a></small>
+<h2>{esc(row['title'])}</h2><p>{esc(row['rule'])}</p>
+<p class="example">{esc(row['caseText'])}</p>
+<details><summary>{esc(row['question'])}</summary><p>{esc(row['answer'])}</p></details>
+{related}<a href="#contents">Contents ↑</a></section>""")
+    assert len(blocks) == len(lessons)
+    for i,(row,targets) in enumerate(zip(book['cases'],TARGETS[code],strict=True),1):
+        links = ' · '.join(f'<a href="#law-{n}">Read {esc(lessons[n-1]["cite"])}</a>' for n in targets)
+        quizzes.append(exercise('sata-'+str(i),row,row['options'],row['key'],links))
+    scope = ('Selected sections of 9 and 15. For other chapters use the source directory below.' if code=='247'
+             else 'Selected sections of 700, 720, 721 and 722. The final status of proposed 700 changes, PMP reporting time and oral follow-up clocks require further verification.')
+    extra = ''
+    if code == '105':
+        extra = ' · '.join(f'<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section{n}">c.94C §{n}</a>' for n in (9,18,23))
+    return f"""<p>{scope} Check exam-date amendments separately.</p>
+<nav id="contents"><strong>{len(lessons)} lessons · {len(quizzes)} eight-choice cases</strong>
+{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
+{extra}{''.join(blocks)}<section id="challenge"><h2>Make the decision</h2>
+<p>Submit each case separately. Review a missed choice, then retry. Practice here does not affect your exam record.</p>
+<p class="missed" aria-live="polite"></p>{''.join(quizzes)}</section>"""
+
+
+def orders():
+    packet = read('replacement-candidates')
+    assert packet['scoring'] == 'EXCLUDED'
+    verify(packet['items'], read('replacement-preview-review')['items'], 'id')
+    drills = []
+    for item in packet['items']:
+        links = [f'<a href="{esc(url)}">Review {esc(url.split("#")[1])}</a>' for url in item['notes']]
+        links.extend(f'<a href="{esc(url)}">21 CFR {url.split("-")[-1]}</a>' for url in item['sources'])
+        drills.append(exercise(item['id'], item, list(zip(item['choices'],item['why'],strict=True)),
+                               ''.join(item['correct_choice_ids']), ' · '.join(links)))
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventory and orders · Study Preview</title>
+<link rel="stylesheet" href="assets/ma-reader.css">
+<link rel="stylesheet" href="assets/learning-tools.css" data-oddments-tools>
+<script src="assets/learning-tools.js" defer data-oddments-tools></script>
+<script type="module" src="assets/ma-reader.mjs"></script></head>
+<body><main><a href="./#practice">← Practice</a> · <a href="ma-247.html">Massachusetts operations</a>
+<h1>Federal inventory and ordering</h1>
+<strong>Study Preview · Six revised practice cases</strong>
+<p>These reuse decisions from Mixed 120. Take that exam first if you want to avoid advance exposure. These answers do not affect your exam history.</p>
+<p class="example">On the date covered activity begins, inventory all controlled substances on hand. If none are on hand, record zero.
+<a href="https://www.ecfr.gov/current/title-21/section-1304.11">21 CFR 1304.11(b)</a></p>
+<p class="missed" aria-live="polite"></p>{''.join(drills)}</main></body></html>
+"""

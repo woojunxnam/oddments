@@ -1,5 +1,6 @@
 """Group the student text by issuing authority. Preserve canonical unit IDs."""
 import csv
+from ma_readers import textbook
 from ma_casebook import casebook
 import re
 from collections import defaultdict
@@ -60,9 +61,7 @@ def directory(code):
         link = f'<a href="{e(row["target"])}">Open {row["unit"]} in context</a>'
         if row['target'] in excluded or held.intersection(row['ruleRefs'].split('|')):
             return f'<li>{title} · Source review pending · {link}</li>'
-        paragraphs = re.findall('<p>(.*?)</p>',block[1],re.S)
-        body = ''.join('<p>'+plain(p)+'</p>' for p in paragraphs)
-        return f'<li><details class="reference"><summary>{row["unit"]} · {title}</summary>{body}<small>{e(row["citation"])}</small><br>{link}</details></li>'
+        return f'<li>{title} · {link}</li>'
     with open('docs/retake-v11/lesson-map.csv', encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
             patterns = r'247 CMR (\d+)\.' if code == '247' else r'105 CMR (7(?:0\d|1\d|2[0-2]))\.'
@@ -78,26 +77,26 @@ def directory(code):
 def chapter(code, cards):
     other = '105' if code == '247' else '247'
     title = '247 CMR · Board practice' if code == '247' else '105 CMR · Public health and dispensing'
-    links, sections = [], []
+    sections = []
     for i,(heading,ids) in enumerate(GROUPS[code],1):
-        links.append(f'<a href="#part{i}">{heading}</a>')
-        sections.append(f'<h2 id="part{i}">{i}. {heading}</h2>' + ''.join(cards[k] for k in ids.split()))
+        reminders = ''.join(f'<li id="{k}"><a href="ma-core.html#{k}">{re.search(r"<h2>(.*?)</h2>", cards[k])[1]}</a></li>' for k in ids.split())
+        sections.append(f'<h3 id="part{i}">{heading}</h3><ul>{reminders}</ul>')
     tests = ''.join(f'<details><summary>{question}</summary><p>{answer}</p></details>' for question,answer in PRACTICE[code])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · MA MPJE</title>
 <link rel="stylesheet" href="assets/learning-tools.css" data-oddments-tools>
 <script src="assets/learning-tools.js" defer data-oddments-tools></script>
-<style>body{{max-width:45rem;margin:auto;padding:1rem 1rem 6rem;font:1.08rem/1.62 system-ui;color:#172d45;overflow-wrap:anywhere}}
-nav,details{{padding:.8rem;background:#eff6fc;margin:.5rem 0}}summary{{cursor:pointer;font-weight:600}}
-section{{border-top:2px solid #bad1e6;margin:1.6rem 0;padding-top:1rem}}h1,h2{{line-height:1.2}}a{{color:#075789}}mark{{background:#fff0a9}}li{{margin-bottom:.8rem}}</style></head>
+<link rel="stylesheet" href="assets/ma-reader.css">
+<script type="module" src="assets/ma-reader.mjs"></script></head>
 <body><main><a href="./#learn">← Learn</a> · <a href="ma-{other}.html">{other} CMR</a> · <a href="./#practice">Practice</a>
 <h1>{title}</h1><strong>Study Preview · Selected decisions · December 2026</strong>
 <p>{ROUTES[code]}</p><p>Say the rule aloud, then open each follow-up to check the boundary. CMR means Code of Massachusetts Regulations. MOR means Manager of Record. NDC means National Drug Code.</p>
-<nav><a href="#casebook">Work through a prescription</a><br>{'<br>'.join(links)}<br><a href="#recap">Closed-book review</a><br><a href="#directory">More lessons by section</a></nav>
+{textbook(code)}
 {casebook(code)}
-{''.join(sections)}
 <h2 id="recap">Closed-book review</h2>{tests}
-<h2 id="directory">More lessons by section</h2>
-<p>Use the headings as prompts. Try to name the actor, action, timing and exception before opening the original lesson text. These existing previews may compare several authorities. Items marked pending are for context only. This is a selection, not a complete code. Check the <a href="{BOARD}">Board study list</a> for statutes, policies and federal sources as well. Exam-date verification remains open.</p>
-{directory(code)}</main></body></html>
+<h2 id="directory">Related lessons by section</h2>
+<p>These links open the original lessons. Pending questions remain outside the practice set. Check the <a href="{BOARD}">Board study list</a> for additional authorities.</p>
+{directory(code)}
+<h2>Related core decisions</h2>
+{''.join(sections)}</main></body></html>
 '''

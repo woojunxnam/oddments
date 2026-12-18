@@ -6,6 +6,7 @@ import v11_sata
 import v11_applied
 import v11_pairs
 import v12_core
+from ma_readers import orders
 import hashlib
 import json
 import re
@@ -118,6 +119,7 @@ legend = ('<p class="study-key"><strong>Study priority</strong> ' +
           ' '.join(f'<span>{priority_badge(stars)} {label}</span>' for stars, label in focus_labels.items()) +
           '</p>')
 emit('site/ma-core.html', v12_core.render())
+emit('site/ma-orders.html', orders())
 emit('site/assets/ma-supplement.mjs', v12_core.supplement())
 for code in ('247', '105'):
     emit('site/ma-' + code + '.html', v12_core.render(code))
@@ -163,6 +165,7 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <p><button id="round-fresh">New round-only cases</button> <button id="round-daily">Daily mix</button>
 <button id="round-transfer">Test a past mistake with a new case</button>
  <a href="ma-core.html">Core decisions</a></p>
+<p>Unscored study sets · <a href="ma-247.html#challenge">247 CMR SATA</a> · <a href="ma-105.html#challenge">105 CMR SATA</a> · <a href="ma-orders.html">Revised inventory and ordering cases</a></p>
 <details><summary>How to study with these questions</summary>
 <p>Start with five unfamiliar cases. Before looking at the choices, say who must act, what starts the clock and what changes the answer. Choose your confidence before submitting.</p>
 <p>After a miss or a guess, name the decisive fact. Try both follow-ups before revealing their answers. Tomorrow, use the past-mistake button before rereading the note. It selects a different, unseen case on the same topic when available, one per topic. Then use Daily mix to revisit the original.</p>

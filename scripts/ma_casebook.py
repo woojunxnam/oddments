@@ -44,7 +44,7 @@ def casebook(code):
         blocks.append(f"""<article><h3>{escape(title)}</h3><p>{escape(prompt)}</p>
 <details><summary>Explain the decision</summary><p>{escape(reasoning)}</p>
 <p><strong>Change the facts.</strong> {escape(variant)}</p>
-<a href="{practice}">{label}</a> · <a href="#{anchor}">Review the rule</a> · <a href="{source}">{code} CMR {cite}</a></details></article>""")
+<a href="{practice}">{label}</a> · <a href="ma-core.html#{anchor}">Review the rule</a> · <a href="{source}">{code} CMR {cite}</a></details></article>""")
     return f"""<section id="casebook"><h2>Work through a prescription</h2>
 <p>Say who must act, which document is involved and what fact changes the decision.</p>
 {''.join(blocks)}<a href="ma-{other}.html#casebook">Compare the {other} CMR cases</a></section>"""
