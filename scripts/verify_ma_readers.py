@@ -32,6 +32,17 @@ def check(base, public):
         for path,html in pages.items():
             assert Path('site',path).read_text(encoding='utf8') == html
             doc = BeautifulSoup(html,'html.parser')
+            identifiers = [el['id'] for el in doc.select('[id]')]
+            assert len(identifiers) == len(set(identifiers)), path
+            if path != 'ma-orders.html':
+                counts = (233,28,4) if path == 'ma-247.html' else (73,13,1)
+                for css,n in zip(('.inline-lesson','.inline-core','.pending-source'),counts):
+                    assert len(doc.select(css)) == n
+                    for note in doc.select(css):
+                        assert note.summary and note.find_next_sibling('a') and not note.has_attr('open')
+                        assert note.p and note.p.get_text(strip=True)
+                        if css == '.pending-source':
+                            assert 'Source review pending' in note.summary.text and not note.select('mark,form')
             for a in doc.select('a[href]'):
                 target,sep,anchor = a['href'].partition('#')
                 if sep and not target.startswith(('https:', './')):
@@ -77,7 +88,19 @@ def check(base, public):
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert p.evaluate("localStorage.getItem('oddments.mpje.mixed120.20261215.v1')") == 'unchanged'
             plain = browser.new_page(java_script_enabled=False)
+            plain.set_viewport_size(dict(width=390,height=844))
             plain.goto(base+path)
+            if path != 'ma-orders.html':
+                before = plain.url
+                plain.locator('details:has(> ul .inline-lesson) > summary').first.click()
+                for selector in ('.inline-lesson','.inline-core'):
+                    note = plain.locator(selector).first
+                    toggle = note.locator(':scope > summary')
+                    toggle.press('Enter')
+                    expect(note.locator('p').first).to_be_visible()
+                    assert plain.url == before
+                    toggle.press('Space')
+                    expect(note.locator('p').first).to_be_hidden()
             plain.locator('.drill summary').first.click()
             expect(plain.locator('.drill li').first).to_be_visible()
             plain.close()

@@ -4,8 +4,9 @@ from ma_readers import textbook
 from ma_casebook import casebook
 import re
 from collections import defaultdict
-from html import escape as e, unescape
+from html import escape as e
 from pathlib import Path
+from bs4 import BeautifulSoup
 
 BOARD = 'https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-mpje-review-information/download'
 GROUPS = {
@@ -41,6 +42,11 @@ PRACTICE = {
 }
 
 
+def inline_core(card):
+    # Keep the follow-up disclosures, without importing the core page's IDs or footer.
+    return card.split('</h2>',1)[1].rsplit('<p><a href=',1)[0]
+
+
 def directory(code):
     refs = defaultdict(list)
     pages = {}
@@ -49,19 +55,21 @@ def directory(code):
     with open('docs/retake-v11/rule-matrix.csv', encoding='utf-8-sig') as f:
         excluded = {a for r in csv.DictReader(f) if r['requirementId'] in held
                     for a in r['noteTargets'].split('|')}
-    def plain(html):
-        return e(unescape(re.sub('<[^>]*>', '', html)).strip())
-
     def entry(row):
         path, fragment = row['target'].split('#')
         if path not in pages:
             pages[path] = Path('site', path).read_text(encoding='utf8')
         block = re.search(r'<section id="' + re.escape(fragment) + r'"[^>]*>(.*?)</section>',pages[path],re.S)
-        title = plain(re.search('<h2>(.*?)</h2>',block[1],re.S)[1])
+        body = BeautifulSoup(block[1], 'html.parser')
+        title = e(body.h2.extract().get_text(' ', strip=True))
         link = f'<a href="{e(row["target"])}">Open {row["unit"]} in context</a>'
         if row['target'] in excluded or held.intersection(row['ruleRefs'].split('|')):
-            return f'<li>{title} · Source review pending · {link}</li>'
-        return f'<li>{title} · {link}</li>'
+            return f'<li><details class="pending-source"><summary>{title} · Source review pending</summary><p>{e(row["citation"])}</p><p>This source has an unresolved applicability question. Keep it out of scored decisions.</p></details>{link}</li>'
+        for widget in body.select('[data-section-practice]'):
+            widget.decompose()
+        for a in body.select('a[href^="#"]'):
+            a['href'] = path + a['href']
+        return f'<li><details class="inline-lesson"><summary>{title}</summary>{body}</details>{link}</li>'
     with open('docs/retake-v11/lesson-map.csv', encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
             patterns = r'247 CMR (\d+)\.' if code == '247' else r'105 CMR (7(?:0\d|1\d|2[0-2]))\.'
@@ -79,7 +87,7 @@ def chapter(code, cards):
     title = '247 CMR · Board practice' if code == '247' else '105 CMR · Public health and dispensing'
     sections = []
     for i,(heading,ids) in enumerate(GROUPS[code],1):
-        reminders = ''.join(f'<li id="{k}"><a href="ma-core.html#{k}">{re.search(r"<h2>(.*?)</h2>", cards[k])[1]}</a></li>' for k in ids.split())
+        reminders = ''.join(f'<li id="{k}"><details class="inline-core"><summary>{re.search(r"<h2>(.*?)</h2>", cards[k])[1]}</summary>{inline_core(cards[k])}</details><a href="ma-core.html#{k}">Open core decision</a></li>' for k in ids.split())
         sections.append(f'<h3 id="part{i}">{heading}</h3><ul>{reminders}</ul>')
     tests = ''.join(f'<details><summary>{question}</summary><p>{answer}</p></details>' for question,answer in PRACTICE[code])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -95,7 +103,7 @@ def chapter(code, cards):
 {casebook(code)}
 <h2 id="recap">Closed-book review</h2>{tests}
 <h2 id="directory">Related lessons by section</h2>
-<p>These links open the original lessons. Pending questions remain outside the practice set. Check the <a href="{BOARD}">Board study list</a> for additional authorities.</p>
+<p>Expand a section, then a title to read here. Use the link below each title for the original unit. Pending entries show the citation only. Check the <a href="{BOARD}">Board study list</a> for additional authorities.</p>
 {directory(code)}
 <h2>Related core decisions</h2>
 {''.join(sections)}</main></body></html>

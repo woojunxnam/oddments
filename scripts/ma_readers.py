@@ -18,23 +18,30 @@ PDF = {
     '722': '722-dispensing-procedures-for-clinic-and-hospital-pharmacies',
     '9': '9-professional-practice-standards', '15': '15-continuous-quality-improvement-program',
 }
-TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28),(31,),(37,38),(40,41)],
-           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,),(36,37),(39,),(40,),(41,43)]}
+TARGETS = {'105': [(2,3),(9,10),(13,),(17,18),(20,21),(23,24),(26,27,28),(31,),(37,38),(40,41),(49,),(48,),(45,),(42,43,47),(9,10),(10,12),(17,18),(17,18)],
+           '247': [(7,8),(9,),(17,18),(23,24),(27,28),(29,30),(31,),(36,37),(39,),(40,),(41,43),(47,48,51),(49,50),(48,51),(46,52),(8,),(8,16),(6,),(10,)]}
 GROUPS = {'105': [(1,6,'700 · Registrants, samples and monitoring'),(7,7,'720 · Interchangeability'),
                   (8,16,'721 · Prescription decisions'),(17,19,'722 · Hospitals and clinics'),
                   (20,22,'700 · Registration, exemption and termination'),
                   (23,28,'700 · Security, records and inventories'),
                   (29,34,'700 · Classification, prescribing and reporting'),
-                  (35,38,'700 · PMP access and safeguards'),(39,41,'700 · Enforcement')],
+                  (35,38,'700 · PMP access and safeguards'),(39,41,'700 · Enforcement'),
+                  (42,45,'700 · Limited registrations and facility authority'),
+                  (46,49,'700 · Exemptions and pharmacist services')],
           '247': [(1,5,'Intake and dispensing'),(6,10,'Packaging and automation'),
                   (11,15,'Patient review and records'),(16,22,'Operations and oversight'),(23,24,'Quality events'),
                   (25,32,'8 · Interns, technicians and supervision'),
                   (33,35,'3 · Pharmacist licensure'),(36,40,'6 · Facilities and ownership'),
-                  (41,44,'10 and 11 · Discipline and registrations'),(45,46,'6 and Board policy · Compounding')]}
+                  (41,44,'10 and 11 · Discipline and registrations'),(45,46,'6 and Board policy · Compounding'),
+                  (47,52,'Policy 2023-07 · Nonsterile preparation and release')]}
 
 STATUTE = 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section'
 POLICY = ('Board Policy 2023-07','https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download')
 SUPPORT = {
+    **{('247',n): POLICY for n in range(47,53)},
+    ('105',46): ('c.94C §7',STATUTE+'7'),
+    ('105',47): ('c.112 §265','https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section265'),
+    ('105',49): ('c.94C §19F',STATUTE+'19F'),
     ('247',44): ('c.94C §7',STATUTE+'7'),
     ('247',45): POLICY, ('247',46): POLICY,
     ('105',31): ('c.112 §24B½','https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section24B%201~2'),
@@ -87,11 +94,14 @@ def exercise(uid, row, options, key, links):
 def reviewed_book(code):
     # Append new material to keep previous URLs and saved revision keys stable.
     book = {'lessons': [], 'cases': []}
-    for name in ('textbook-' + code, 'extension-' + code, 'operations-' + code):
+    for name in ('textbook-' + code, 'extension-' + code, 'operations-' + code, 'detail-' + code):
         part, reviews = read(name), read(name+'-review')
         for field in book:
             verify(part[field], reviews[field], 'cite')
             book[field].extend(part[field])
+    extra = read('dispense-extra')
+    verify(extra, read('dispense-extra-review')['cases'], 'cite')
+    book['cases'].extend(row for row in extra if row['cite'].startswith('9.') == (code == '247'))
     return book
 
 
@@ -129,6 +139,12 @@ def textbook(code):
             if (code,number) in SUPPORT:
                 label,url = SUPPORT[code,number]
                 more = f' · <a href="{url}">{label}</a>'
+            if (code,number) == ('247',48):
+                more += ' · <a href="https://www.mass.gov/doc/2024-04-defective-drug-preparations/download">Defect policy</a>'
+            if (code,number) == ('247',52):
+                more += ' · <a href="https://www.mass.gov/doc/2020-02-compounding-copies-of-commercially-available-drugs/download">Copy policy</a>'
+            if (code,number) == ('105',49):
+                more += ' · <a href="https://www.mass.gov/doc/pharmacist-prescribing-of-certain-medications/download">Department guidance</a>'
             if 'Policy 2026-02' in cite:
                 more = ' · <a href="https://www.mass.gov/doc/2026-02-ratios-supervision-and-dedicated-training-personnel/download">Board policy</a>'
             related = ''.join(f'<a href="#sata-{j}">Apply it · Case {j}</a> · '
@@ -149,9 +165,10 @@ def textbook(code):
         extra = ' · '.join(f'<a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94c/Section{n}">c.94C §{n}</a>' for n in (9,18,23))
     return f"""<p>{scope} Check exam-date amendments separately.</p>
 <nav id="contents"><strong>{len(lessons)} lessons · {len(quizzes)} eight-choice cases</strong>
-<p><a href="#compare">Massachusetts vs Federal</a></p>{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
+<p><a href="#compare">Massachusetts vs Federal</a> · <a href="#sata-{len(quizzes)-3}">Dispensing challenge</a> · <a href="#directory">Read linked lessons here</a></p>{''.join(menu)}<a href="#challenge">Practice without the notes</a> · <a href="#casebook">Paired cases</a> · <a href="#directory">Source directory</a></nav>
 {extra}{''.join(blocks)}{comparison()}<section id="challenge"><h2>Make the decision</h2>
 <p>Submit each case separately. Review a missed choice, then retry. Practice here does not affect your exam record.</p>
+<p>Jump to <a href="#sata-{len(quizzes)-7}">{'Compounding' if code=='247' else 'Special registrations and exemptions'}</a> or <a href="#sata-{len(quizzes)-3}">Dispensing</a>.</p>
 <p class="missed" aria-live="polite"></p>{''.join(quizzes)}</section>"""
 
 
