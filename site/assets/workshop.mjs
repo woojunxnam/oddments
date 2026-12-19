@@ -298,7 +298,7 @@ if (reader) {
     update();
     try {
       const size = Number(get('round-size').value);
-      if (['latest','personal','fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
+      if (['latest','eight','personal','fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
         earlier = null;
         round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
         index = 0;

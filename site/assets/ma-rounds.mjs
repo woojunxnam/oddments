@@ -48,6 +48,10 @@ export function select(rows, mode, size, shuffle) {
     return shuffle(rows).filter(row => !recent.has(row.topic.id) &&
       !history(row).opened && needs.delete(row.topic.id)).slice(0,size);
   }
+  if (mode === 'eight') {
+    rows = rows.filter(({item}) => item.options.length === 8 && item.answer.length > 1);
+    mode = 'fresh';
+  }
   if (mode === 'latest') {
     rows = rows.filter(row => latestTopics.includes(row.topic.id));
     mode = 'fresh';

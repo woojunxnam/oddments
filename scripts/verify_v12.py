@@ -21,7 +21,8 @@ def check():
                                       'fresh01b-review.json','fresh01c-review.json',
                                       'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json',
                                       'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json',
-                                      'fresh04a-review.json','fresh04b-review.json','fresh04c-review.json']
+                                      'fresh04a-review.json','fresh04b-review.json','fresh04c-review.json',
+                                      'fresh05a-review.json','fresh05b-review.json','fresh05c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -85,8 +86,13 @@ def check():
         assert review['items'] == [dict(id=q['id'],answer=q['answer'],verdict='KEEP') for q in t['items']]
         for q in t['items']:
             assert q['id'] not in ids and normalize(q['stem']) not in stems
-            assert len(set(q['options'])) == len(q['why']) == 5
-            assert set(q['answer']) < set('ABCDE') and q['answer']
+            size = len(q['options'])
+            assert size in (5,8) and size == len(set(q['options'])) == len(q['why'])
+            assert all(s.strip() for s in q['options'] + q['why'])
+            assert set(q['answer']) < set('ABCDEFGH'[:size]) and q['answer']
+            assert ''.join(sorted(set(q['answer']))) == q['answer']
+            if size == 8:
+                assert len(q['answer']) > 1
             if q['id'].startswith('MA14-'):
                 lesson = q['lesson']
                 section = core.find(id=q['id'])
@@ -99,7 +105,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==120 and len(prompts)==240
+    assert len(notes)==150 and len(prompts)==300
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -278,6 +284,33 @@ def exercise(base):
         unloaded.goto(base+'#practice')
         expect(unloaded.locator('#round-personal')).to_be_disabled()
         unloaded.close()
+        eight = browser.new_page(viewport={'width':390,'height':844})
+        eight.goto(base+'#practice')
+        eight.select_option('#round-size','20')
+        eight.select_option('#round-filter','eight')
+        eight.click('#round-start')
+        expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
+        assert len(expected) == 15
+        current = eight.locator('#round-item article')
+        for i in range(len(expected)):
+            expect(current.locator('input[type=checkbox]')).to_have_count(8)
+            item_id = current.get_attribute('id')
+            expected.remove(item_id)
+            if not i:
+                key = cases[item_id]['answer']
+                for c in key[:-1]:
+                    current.locator(f'input[value="{c}"]').check()
+                current.locator('.submit-answer').click()
+                expect(current.locator('.selection-result')).to_have_attribute('data-match','false')
+                current.get_by_text('Retry', exact=True).click()
+                for c in key:
+                    current.locator(f'input[value="{c}"]').check()
+                current.locator('.submit-answer').click()
+                expect(current.locator('.selection-result')).to_have_attribute('data-match','true')
+            eight.click('#round-next')
+        eight.click('#round-start')
+        expect(eight.locator('#round-status')).to_contain_text('No matching')
+        eight.close()
         latest = browser.new_page()
         latest.goto(base+'#practice')
         latest.select_option('#round-size','40')

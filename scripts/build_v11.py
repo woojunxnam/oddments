@@ -151,7 +151,8 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option><option value="{round_total}">Up to {round_total}</option></select></label>
 <p>{round_total} round-only questions include {individual_total} with individual notes and two case-specific follow-ups. Unseen means you have not opened the question on this device. The same rule may appear in a different case.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
-<option value="latest">Latest batch · unseen</option><option value="personal">Round-only · unseen with individual notes</option><option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
+<option value="latest">Latest batch · unseen</option>
+<option value="eight">Round-only · 8-option SATA (unseen)</option><option value="personal">Round-only · unseen with individual notes</option><option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
 <option value="ma">Round-only · MA requirements (unseen)</option>
 <option value="regulations">Round-only · 247 and 105 CMR topics (includes repeats)</option>
 <option value="transfer">Round-only · Unseen cases on past mistakes</option>
