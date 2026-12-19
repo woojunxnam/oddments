@@ -244,6 +244,11 @@ def exercise(base):
           }
           return true;
         }""")
+        unloaded = browser.new_page()
+        unloaded.route('**/workshop.mjs*', lambda route: route.abort())
+        unloaded.goto(base+'#practice')
+        expect(unloaded.locator('#round-personal')).to_be_disabled()
+        unloaded.close()
         personal = browser.new_page()
         personal.goto(base+'#practice')
         personal.select_option('#round-size',str(len(cases)))

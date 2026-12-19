@@ -147,7 +147,7 @@ round_total = sum(len(t['items']) for t in v12_core.topics)
 individual_total = sum('lesson' in q for t in v12_core.topics for q in t['items'])
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
-<button id="round-challenge" type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
+<button id="round-challenge" disabled type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option><option value="{round_total}">Up to {round_total}</option></select></label>
 <p>{round_total} round-only questions include {individual_total} with individual notes and two case-specific follow-ups. Unseen means you have not opened the question on this device. The same rule may appear in a different case.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
@@ -164,9 +164,9 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="speed">Speed Run · From the notes</option>
 <option value="missed">Missed</option><option value="unsure">Uncertain</option>
 <option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
-<button id="round-start">Start round</button>
-<p><button id="round-personal">Unseen with individual notes</button> <button id="round-fresh">New round-only cases</button> <button id="round-daily">Daily mix</button>
-<button id="round-transfer">Test a past mistake with a new case</button>
+<button id="round-start" disabled>Start round</button>
+<p><button id="round-personal" disabled>Unseen with individual notes</button> <button id="round-fresh" disabled>New round-only cases</button> <button id="round-daily" disabled>Daily mix</button>
+<button id="round-transfer" disabled>Test a past mistake with a new case</button>
  <a href="ma-core.html">Core decisions</a></p>
 <p>Unscored study sets · <a href="ma-247.html#challenge">247 CMR SATA</a> · <a href="ma-105.html#challenge">105 CMR SATA</a> · <a href="ma-orders.html">Revised inventory and ordering cases</a></p>
 <details><summary>How to study with these questions</summary>

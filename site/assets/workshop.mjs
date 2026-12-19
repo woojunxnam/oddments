@@ -345,6 +345,10 @@ if (reader) {
       status.textContent = 'Could not load cases or review flags. Open the unit directly below.';
     } finally { challenge.disabled = start.disabled = scope.disabled = filter.disabled = false; }
   };
+  // Dynamic import may finish after the practice page first becomes interactive.
+  for (const id of ['start','challenge','personal','fresh','daily','transfer']) {
+    get('round-' + id).disabled = false;
+  }
   for (const link of document.querySelectorAll('[data-review]')) {
     link.onclick = () => {
       if (start.disabled) return;
