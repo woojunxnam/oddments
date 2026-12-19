@@ -26,7 +26,8 @@ def check():
                                       'fresh06a-review.json','fresh06b-review.json','fresh06c-review.json',
                                       'fresh07a-review.json','fresh07b-review.json','fresh07c-review.json',
                                       'fresh08a-review.json','fresh08b-review.json','fresh08c-review.json',
-                                      'fresh09a-review.json','fresh09b-review.json','fresh09c-review.json']
+                                      'fresh09a-review.json','fresh09b-review.json','fresh09c-review.json',
+                                      'fresh10a-review.json','fresh10b-review.json','fresh10c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -109,7 +110,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==270 and len(prompts)==540
+    assert len(notes)==300 and len(prompts)==600
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -147,6 +148,14 @@ def exercise(base):
             expect(quote).to_be_visible()
             expect(quote).to_contain_text(phrase)
             assert quote.get_attribute('cite') == dual_card.locator('a', has_text=f'Source {i+1}').get_attribute('href')
+        # One state provision and two federal rules govern the same date decision.
+        triple = reader.locator('#MA14-series-window-1 .source-text')
+        expect(triple).to_have_count(3)
+        for i, phrase in enumerate(('30 days after', '90-day supply', 'before that date')):
+            triple.nth(i).locator('summary').press('Enter')
+            quote = triple.nth(i).locator('blockquote')
+            expect(quote).to_be_visible()
+            expect(quote).to_contain_text(phrase)
         all_sources = reader.locator('.source-text summary')
         all_sources.evaluate_all('els=>els.forEach(el=>el.parentElement.open=true)')
         for width in (390, 768, 1440):
@@ -188,6 +197,9 @@ def exercise(base):
         }""")
         p.select_option('#round-filter','revised')
         p.click('#round-start')
+        # Mixed chapter review loads all unit pages before the first case is ready.
+        expect(p.locator('#round-start')).to_be_enabled(timeout=30000)
+        expect(p.locator('#round-status')).to_contain_text(f'1 of {len(edits)}')
         for _ in edits:
             expect(card).to_have_attribute('data-revised','true')
             edit = next(q for q in edits if q['id']==card.get_attribute('id'))
@@ -289,7 +301,7 @@ def exercise(base):
         expect(isolated.locator('#round-status')).to_contain_text('No matching')
         dual = {q['id'] for t in topics if t['citation'].startswith('MA ') and '21 CFR' in t['citation']
                 for q in t['items']}
-        assert len(dual) == 26
+        assert len(dual) == 36
         isolated.select_option('#round-filter','both')
         isolated.click('#round-start')
         for _ in range(len(dual)):
@@ -326,7 +338,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 83
+        assert len(expected) == 98
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)

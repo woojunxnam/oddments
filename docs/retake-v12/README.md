@@ -143,3 +143,11 @@ Practice의 Include에서 Round-only · MA + Federal sources (includes repeats)�
 C04.04의 외래 라벨 결함 10문항은 [MA c.94C §21](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section21)과 [21 CFR 1306.14](https://www.ecfr.gov/current/title-21/section-1306.14) 또는 [1306.24](https://www.ecfr.gov/current/title-21/section-1306.24)를 나란히 연결했다. 두 관할 필터는 16개에서 26개로 늘었다. 같은 단원의 시설 투약 예외 및 중앙 조제 라벨 10문항은 연방 조항만 다룬다. C04.01의 전산 리필 10문항은 [1306.22(f)](https://www.ecfr.gov/current/title-21/section-1306.22)에 따른 Schedule III·IV 종이 처방을 대상으로 한다. 일일 보고서 제공과 감사 출력물 전송 능력, 장애 복구 후 입력 시점을 구분한다. 연방 원문은 2026-12-17 eCFR Part 1306 XML을 12월 19일 확인했다.
 
 기존 394개를 보존하고 단일정답 15개와 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 원문 발췌 23개를 추가했다. 단일정답 15개 중 정답이 단독 최장인 경우는 2개다. 전용 문제는 424개, 확장 목표는 270/510개다. 세 검토자의 KEEP은 학습용 30문항에 한정한다. 법률 HOLD 88개와 정식 채점 은행은 그대로 유지하며 실제 시험일의 효력은 재확인해야 한다.
+
+## Fresh rounds 10 · 2026-12-19
+
+C04.01 복수 처방의 조제 시작일과 MA 유효기간, C04.02 부분 조제의 요청자·수량·시점, C03.04 및 C04.02 긴급 구두 처방과 후속 서류를 각 10문항으로 구성했다. [MA §23](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section23)과 [연방 복수 처방 요건](https://www.ecfr.gov/current/title-21/section-1306.12)을 분리해 날짜 비교 자체를 MA 발급 허가로 오해하지 않도록 했다. [§1306.13](https://www.ecfr.gov/current/title-21/section-1306.13)의 재고 부족과 환자 요청에 따른 긴급 구두 처방은 72시간의 기산점을 구분해 묻는다.
+
+서면 후속 처방 사례에는 §23(h) 예외를 전제로 명시했다. [§20(c)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section20), [105 CMR 721.060 및 .070](https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download), [21 CFR 1306.11(d)](https://www.ecfr.gov/current/title-21/section-1306.11)의 적용 범위를 함께 확인했다. 연방 원문은 12월 17일 eCFR Part 1306 XML, MA 규정은 2024-09-27 판본을 12월 19일 확인했다.
+
+기존 424문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 원문 발췌 28개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 1개다. 두 관할 필터는 36개, 전용 문제는 454개, 확장 목표는 300/510개다. 독립 검토는 비채점 학습용 문항에 한정한다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 변경하지 않았다.
