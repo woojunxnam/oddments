@@ -8,7 +8,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
 from verify_v11_rounds import site_url
-from v12_core import topics, render, followups, edits, supplement
+from v12_core import topics, render, followups, edits, supplement, excerpts
 from ma_casebook import CASES
 
 docs = Path('docs/retake-v12')
@@ -20,8 +20,21 @@ def check():
                                       'orders-review.json','care-review.json','stock-review.json','fresh01a-review.json',
                                       'fresh01b-review.json','fresh01c-review.json',
                                       'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json',
-                                      'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json']
+                                      'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json',
+                                      'fresh04a-review.json','fresh04b-review.json','fresh04c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
+    proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
+    assert set(proof['spans']) == set(excerpts) == set(reviews)
+    for t in topics:
+        for url,quote,span in zip(t['urls'],excerpts[t['id']],proof['spans'][t['id']],strict=True):
+            source,start,size,sha = span
+            origin = proof['sources'][source]['url']
+            assert start >= 0 and len(quote)==size and hashlib.sha256(quote.encode()).hexdigest()==sha
+            if 'ecfr.gov' in url:
+                section = url.split('section-')[1]
+                assert 'part='+section.split('.')[0] in origin or 'sec'+section.replace('.','-')+'.xml' in origin
+            else:
+                assert url.split('#')[0]==origin
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
     def digest(obj):
@@ -62,6 +75,10 @@ def check():
     notes, prompts = set(), set()
     core = BeautifulSoup(render(),'html.parser')
     for t in topics:
+        for q in t['items']:
+            panels = core.find(id=q['id'] if 'lesson' in q else t['id']).select('.source-text blockquote')
+            assert [(b['cite'], b.get_text()) for b in panels] == [
+                (url, '… '+quote+' …') for url,quote in zip(t['urls'],excerpts[t['id']],strict=True)]
         review = reviews[t['id']]
         data = json.dumps(t, sort_keys=True, ensure_ascii=False, separators=(',',':')).encode()
         assert review['sha256'] == hashlib.sha256(data).hexdigest() and review['verdict'] == 'KEEP'
@@ -82,7 +99,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==90 and len(prompts)==180
+    assert len(notes)==120 and len(prompts)==240
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -152,6 +169,7 @@ def exercise(base):
             expect(card.locator('.follow-up')).to_have_count(2)
             p.click('#round-next')
         p.click('#round-fresh')
+        by_item = {q['id']:t for t in topics for q in t['items']}
         found = set()
         def answer(guess):
             q = cases[card.get_attribute('id')]
@@ -171,6 +189,15 @@ def exercise(base):
             for panel in card.locator('.follow-up').all():
                 panel.locator('summary').click()
                 expect(panel.locator('p')).to_be_visible()
+            t = by_item[q['id']]
+            for i,url in enumerate(t['urls']):
+                panel = card.locator('.source-text').nth(i)
+                quote = panel.locator('blockquote')
+                expect(quote).to_be_hidden()
+                panel.locator('summary').press('Enter')
+                expect(quote).to_be_visible()
+                assert quote.text_content() == '… '+excerpts[t['id']][i]+' …'
+                assert quote.get_attribute('cite') == url
             order = card.locator('input').evaluate_all('xs => xs.map(x=>x.value)')
             assert card.locator('details ol li').all_text_contents() == [q['why'][ord(c)-65] for c in order]
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'mobile overflow'
@@ -258,7 +285,7 @@ def exercise(base):
         unseen = {q['id'] for t in topics[-15:] for q in t['items']}
         assert len(unseen) == 30
         for _ in range(len(unseen)):
-            expect(latest.locator('#round-status')).to_contain_text('Federal')
+            expect(latest.locator('#round-status')).to_contain_text('Massachusetts')
             unseen.remove(latest.locator('#round-item article').get_attribute('id'))
             latest.click('#round-next')
         latest.reload()

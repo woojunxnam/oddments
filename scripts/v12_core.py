@@ -6,6 +6,18 @@ from v12_regulations import chapter
 from ma_readers import reviewed_book
 
 topics = json.loads(Path('site/assets/ma-rounds.json').read_text(encoding='utf8'))
+excerpts = json.loads(Path('docs/retake-v12/round-excerpts.json').read_text(encoding='utf8'))
+
+
+def source_panels(topic):
+    links = []
+    for n, (url, quote) in enumerate(zip(topic['urls'], excerpts[topic['id']], strict=True), 1):
+        links.append(f'<details class="source-text"><summary>Read source {n} excerpt</summary>'
+                     f'<p>Selected wording only. Read the linked source for full conditions and exceptions.</p>'
+                     f'<blockquote cite="{e(url)}">… {e(quote)} …</blockquote></details>')
+    return ''.join(links)
+
+
 anchors = dict(access='print', pack='container', **{'practice-name': 'practice-name'},
                absence='absence-compare', change='transition', manager='manager',
                report='transition', paper='execute', lines='execute', count='measure',
@@ -40,7 +52,7 @@ def supplement():
                                      follow='Which details control the next step?', solution=lesson['caseText'])
     revisions = {q['id']:dict(q, lesson={k:data[q['topic']][k] for k in
                  ('recall','response','follow','solution','note')}) for q in edits}
-    return 'export const latestTopics = ' + json.dumps(latest_topics()) + ';\n' + 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (
+    return 'export const excerpts = ' + json.dumps(excerpts, ensure_ascii=False, indent=2) + ';\n' + 'export const latestTopics = ' + json.dumps(latest_topics()) + ';\n' + 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (
         'export const followups = ' + json.dumps(followups, ensure_ascii=False, indent=2) + ';\n')
 
 
@@ -49,10 +61,10 @@ def render(code=None):
     ordered = []
     for topic in sorted(topics,key=lambda t:t['unit']):
         if 'lesson' not in topic['items'][0]:
-            ordered.append(topic)
+            ordered.append(dict(topic, panels=source_panels(topic)))
             continue
         for i,item in enumerate(topic['items'],1):
-            ordered.append(dict(topic, **item['lesson'], id=item['id'], title=f"{topic['title']} · Case {i}"))
+            ordered.append(dict(topic, panels=source_panels(topic), **item['lesson'], id=item['id'], title=f"{topic['title']} · Case {i}"))
     for t in ordered:
         uid, slug = t['unit'], t['id']
         t = dict(t, **followups.get(slug, {}))
@@ -65,7 +77,7 @@ def render(code=None):
 <h2>{e(t["title"])}</h2><p><mark>{e(t["focus"])}</mark></p>
 <p>{e(t["note"])}</p><details><summary>{e(t["recall"])}</summary><p>{e(t["response"])}</p></details>
 <details><summary>{e(t["follow"])}</summary><p>{e(t["solution"])}</p></details>
-<p><a href="{target}">Read {owner}</a> · {refs} · <a href="./#practice">Practice</a></p></section>'''
+<p><a href="{target}">Read {owner}</a> · {refs} · <a href="./#practice">Practice</a></p>{t['panels']}</section>'''
     if code:
         return chapter(code, cards)
     links = ' · '.join(f'<a href="#{t["id"]}">{t["unit"]}</a>' for i,t in enumerate(ordered)

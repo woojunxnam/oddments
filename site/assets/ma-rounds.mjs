@@ -1,4 +1,4 @@
-import {latestTopics, followups, revisions} from './ma-supplement.mjs';
+import {excerpts, latestTopics, followups, revisions} from './ma-supplement.mjs';
 // Isolated study history. No exam attempt, score, or chapter completion writes.
 const prefix = 'oddments.mpje.v12.';
 const today = () => {
@@ -181,7 +181,20 @@ export function render(row) {
   details.append(element('summary','Reasoning'),element('p',''),list(item.why),
     element('strong',lesson.focus),element('p',lesson.note));
   prompts(details,lesson);
-  details.append(link);
+  details.append(link, element('p',topic.citation));
+  topic.urls.forEach((url, i) => {
+    const source = element('a','Source ' + (i+1) + ' · ' + new URL(url).hostname);
+    source.href = url;
+    source.target = '_blank';
+    source.rel = 'noopener';
+    const panel = document.createElement('details');
+    panel.className = 'source-text';
+    const quote = element('blockquote','… ' + excerpts[topic.id][i] + ' …');
+    quote.cite = url;
+    panel.append(element('summary','Read source ' + (i+1) + ' excerpt'),
+      element('p','Selected wording only. Read the linked source for full conditions and exceptions.'),quote);
+    details.append(source,panel);
+  });
   article.append(element('h3',item.stem),list(item.options),details);
   return article;
 }
