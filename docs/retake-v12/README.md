@@ -151,3 +151,11 @@ C04.01 복수 처방의 조제 시작일과 MA 유효기간, C04.02 부분 조�
 서면 후속 처방 사례에는 §23(h) 예외를 전제로 명시했다. [§20(c)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section20), [105 CMR 721.060 및 .070](https://www.mass.gov/doc/105-cmr-721-standards-for-prescription-format-and-security-in-massachusetts/download), [21 CFR 1306.11(d)](https://www.ecfr.gov/current/title-21/section-1306.11)의 적용 범위를 함께 확인했다. 연방 원문은 12월 17일 eCFR Part 1306 XML, MA 규정은 2024-09-27 판본을 12월 19일 확인했다.
 
 기존 424문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 원문 발췌 28개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 1개다. 두 관할 필터는 36개, 전용 문제는 454개, 확장 목표는 300/510개다. 독립 검토는 비채점 학습용 문항에 한정한다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 변경하지 않았다.
+
+## Fresh rounds 11 · 2026-12-19
+
+C06.04 재고조사·거래 기록 16문항, C06.07 폐기·투여 후 잔량 기록 4문항, C06.06 분실·도난 신고 10문항을 추가했다. [21 CFR 1304.11](https://www.ecfr.gov/current/title-21/section-1304.11)의 실사 시점 및 포장 단위와 [1304.21](https://www.ecfr.gov/current/title-21/section-1304.21) 및 [1304.22](https://www.ecfr.gov/current/title-21/section-1304.22)의 거래·폐기 기록을 구분한다. [247 CMR 9.21](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download)의 MA 소재 약국 Schedule II 계속재고 요건은 별도로 다룬다.
+
+[Board Policy 2026-01](https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download), [105 CMR 700.008](https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download), [21 CFR 1301.76(b)](https://www.ecfr.gov/current/title-21/section-1301.76)의 보고 대상과 기산점을 비교한다. 연방 통제 대상 여부를 명시하고, 주말 사례에서는 도난 발생·발견·확인 시각을 일치시켰다. 별도 경찰 신고는 이 사례의 판정 범위에서 제외했다. 12월 19일 MA 공식 자료와 12월 17일 기준 eCFR XML을 대조했다.
+
+기존 454문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 29개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 2개다. 두 관할 필터는 52개이며 C06.06에서 16개를 복습할 수 있다. 전용 문제는 484개, 확장 목표는 330/510개다. 독립 검토는 비채점 학습용 문항에 한정한다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 그대로다.
