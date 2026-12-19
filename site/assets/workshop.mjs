@@ -231,7 +231,7 @@ if (reader) {
       showChapter(row);
     }
     status.textContent = row.id + ' · ' + (index+1) + ' of ' + round.length +
-      (row.topic ? ' · Round-only · ' + (row.topic.citation.startsWith('MA ') ? 'Massachusetts' : 'Federal') : '') + ' · Study Preview';
+      (row.topic ? ' · Round-only · ' + rounds.jurisdiction(row.topic) : '') + ' · Study Preview';
     if (earlier) {
       const old = [...earlier.get(row.article.id)].filter(([rev]) => rev !== row.revision);
       status.textContent += ' · Earlier flags: ' + [...new Set(old.map(([, value]) => value))].join(', ') +
@@ -298,7 +298,7 @@ if (reader) {
     update();
     try {
       const size = Number(get('round-size').value);
-      if (['latest','eight','personal','fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
+      if (['latest','eight','personal','fresh','daily','due','repeat','ma','both','regulations','transfer','focus'].includes(filter.value)) {
         earlier = null;
         round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
         index = 0;

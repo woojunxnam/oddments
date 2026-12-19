@@ -154,6 +154,7 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="latest">Latest batch · unseen</option>
 <option value="eight">Round-only · 8-option SATA (unseen)</option><option value="personal">Round-only · unseen with individual notes</option><option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
 <option value="ma">Round-only · MA requirements (unseen)</option>
+<option value="both">Round-only · MA + Federal sources (includes repeats)</option>
 <option value="regulations">Round-only · 247 and 105 CMR topics (includes repeats)</option>
 <option value="transfer">Round-only · Unseen cases on past mistakes</option>
 <option value="focus">Round-only · Dispensing and operations (unseen)</option>

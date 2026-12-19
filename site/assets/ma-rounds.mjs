@@ -35,7 +35,13 @@ export function counts(rows) {
     (rows.length - fresh - first) + ' unfinished · ' + first + ' first submissions · ' +
     repeat + ' repeat submissions · ' + personal + ' unseen with individual notes';
 }
+export function jurisdiction(topic) {
+  if (!topic.citation.startsWith('MA ')) return 'Federal';
+  return topic.urls.some(url => new URL(url).hostname === 'www.ecfr.gov')
+    ? 'Massachusetts + Federal' : 'Massachusetts';
+}
 export function select(rows, mode, size, shuffle) {
+  if (mode === 'both') return shuffle(rows.filter(r => jurisdiction(r.topic) === 'Massachusetts + Federal')).slice(0,size);
   if (mode === 'regulations') return shuffle(rows.filter(r => /(?:247|105) CMR/.test(r.topic.citation))).slice(0,size);
   if (mode === 'transfer') {
     const needs = new Set(), recent = new Set(), day = today();

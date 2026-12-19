@@ -125,3 +125,9 @@ round-excerpts.json의 배열은 각 주제 urls 순서다. excerpt-provenance.j
 C06의 연방 규정 전용 30문항을 추가했다. 종이 주문서 발송·수령·반려·분실과 CSOS 주문 검증 10개, 재고 및 유통업체의 운송 중 분실·도난 보고 10개, 폐기·역유통·입회 요건 10개다. 기존 304개를 보존해 총 334개이고, 확장 목표 510개 중 180개를 추가했다. 신규 단일정답 12개와 8지선다 SATA 18개에 개별 노트 30개, 후속 문답 60개를 연결했다. 이번 묶음은 연방 기준을 묻는다. MA의 별도 의무나 확정되지 않은 시험일 법률까지 판정하지 않는다.
 
 12월 17일자 eCFR XML에서 21 CFR [Part 1305](https://www.ecfr.gov/current/title-21/part-1305), [§1304.11](https://www.ecfr.gov/current/title-21/section-1304.11), [§1301.74](https://www.ecfr.gov/current/title-21/section-1301.74), [Part 1317](https://www.ecfr.gov/current/title-21/part-1317)의 해당 문구를 추출해 15개 주제의 접이식 원문과 연결했다. 연방 등록자의 역할과 서식, 출고일과 수령일, 분실 발견과 회수, 폐기 목적 수령과 회수 목적 반납을 구분한다. 신규 문항의 독립 검토는 학습용 미리보기에 한정된다. 정식 문제와 법률 HOLD는 변경하지 않았다.
+
+## Fresh rounds 07 · 2026-12-19
+
+[PMP 정보 요청](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A), [분실·절도와 기관별 신고](https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download), 약국 보안·운영 중단·폐업과 [재고 이전](https://www.mass.gov/doc/247-cmr-6-licensure-of-pharmacies/download)을 각 10문항으로 구성했다. 단일정답 12개, 8지선다 SATA 18개, 개별 노트 30개, 후속 문답 60개를 추가했다. 기존 334개를 유지해 총 364문항이다. 신규 전용 문항 확장 목표 중 210/510개를 추가했다.
+
+Practice의 Include에서 Round-only · MA + Federal sources (includes repeats)를 선택하면 두 관할의 원문을 함께 연결한 기존 10개와 신규 6개를 복습할 수 있다. 해당 범위의 문항에는 제출 전 Massachusetts + Federal을 표시한다. 통계의 MA 280개에는 이 16개가 포함되며 별도 연방 전용 84개와 합쳐 집계한다. 이번 주제 15개에 발췌 23개를 연결했다. DCP, Board, DEA, 경찰의 신고 요건을 구별하고 각 발췌가 다른 기관의 의무를 대체하지 않도록 설명했다. 세 검토자의 독립 검토는 신규 학습용 문항에 한정된다. 정식 출시와 시험일 효력은 별도이며 HOLD는 변경하지 않았다.

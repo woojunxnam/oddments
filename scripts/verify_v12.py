@@ -23,7 +23,8 @@ def check():
                                       'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json',
                                       'fresh04a-review.json','fresh04b-review.json','fresh04c-review.json',
                                       'fresh05a-review.json','fresh05b-review.json','fresh05c-review.json',
-                                      'fresh06a-review.json','fresh06b-review.json','fresh06c-review.json']
+                                      'fresh06a-review.json','fresh06b-review.json','fresh06c-review.json',
+                                      'fresh07a-review.json','fresh07b-review.json','fresh07c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -106,7 +107,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==180 and len(prompts)==360
+    assert len(notes)==210 and len(prompts)==420
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -265,6 +266,19 @@ def exercise(base):
             isolated.click('#round-next')
         isolated.click('#round-start')
         expect(isolated.locator('#round-status')).to_contain_text('No matching')
+        dual = {q['id'] for t in topics if t['citation'].startswith('MA ') and '21 CFR' in t['citation']
+                for q in t['items']}
+        assert len(dual) == 16
+        isolated.select_option('#round-filter','both')
+        isolated.click('#round-start')
+        for _ in range(len(dual)):
+            expect(isolated.locator('#round-status')).to_contain_text('Massachusetts + Federal')
+            dual.remove(isolated.locator('#round-item article').get_attribute('id'))
+            isolated.click('#round-next')
+        isolated.select_option('#round-scope','C06.06')
+        isolated.click('#round-start')
+        expect(isolated.locator('#round-status')).to_contain_text('1 of 6')
+        isolated.select_option('#round-scope','')
         isolated.click('#round-daily')
         expect(isolated.locator('#round-item article')).to_be_visible()
         assert isolated.evaluate("""async () => {
@@ -291,7 +305,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 33
+        assert len(expected) == 51
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)
