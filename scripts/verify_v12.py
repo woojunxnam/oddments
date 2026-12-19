@@ -19,7 +19,8 @@ def check():
                                       'operations-review.json','dispensing-review.json',
                                       'orders-review.json','care-review.json','stock-review.json','fresh01a-review.json',
                                       'fresh01b-review.json','fresh01c-review.json',
-                                      'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json']
+                                      'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json',
+                                      'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
@@ -81,7 +82,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==60 and len(prompts)==120
+    assert len(notes)==90 and len(prompts)==180
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -257,6 +258,7 @@ def exercise(base):
         unseen = {q['id'] for t in topics[-15:] for q in t['items']}
         assert len(unseen) == 30
         for _ in range(len(unseen)):
+            expect(latest.locator('#round-status')).to_contain_text('Federal')
             unseen.remove(latest.locator('#round-item article').get_attribute('id'))
             latest.click('#round-next')
         latest.reload()

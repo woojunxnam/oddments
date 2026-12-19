@@ -231,7 +231,7 @@ if (reader) {
       showChapter(row);
     }
     status.textContent = row.id + ' · ' + (index+1) + ' of ' + round.length +
-      (row.topic ? ' · Round-only' : '') + ' · Study Preview';
+      (row.topic ? ' · Round-only · ' + (row.topic.citation.startsWith('MA ') ? 'Massachusetts' : 'Federal') : '') + ' · Study Preview';
     if (earlier) {
       const old = [...earlier.get(row.article.id)].filter(([rev]) => rev !== row.revision);
       status.textContent += ' · Earlier flags: ' + [...new Set(old.map(([, value]) => value))].join(', ') +
