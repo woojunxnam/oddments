@@ -17,7 +17,8 @@ docs = Path('docs/retake-v12')
 def check():
     reviews = {r['id']: r for file in ['round-review.json','extension-review.json',
                                       'operations-review.json','dispensing-review.json',
-                                      'orders-review.json','care-review.json','stock-review.json']
+                                      'orders-review.json','care-review.json','stock-review.json','fresh01a-review.json',
+                                      'fresh01b-review.json','fresh01c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
@@ -56,6 +57,8 @@ def check():
             if a.h3:
                 stems.add(normalize(a.h3.get_text(' ', strip=True)))
     original = len(ids)
+    notes, prompts = set(), set()
+    core = BeautifulSoup(render(),'html.parser')
     for t in topics:
         review = reviews[t['id']]
         data = json.dumps(t, sort_keys=True, ensure_ascii=False, separators=(',',':')).encode()
@@ -65,8 +68,19 @@ def check():
             assert q['id'] not in ids and normalize(q['stem']) not in stems
             assert len(set(q['options'])) == len(q['why']) == 5
             assert set(q['answer']) < set('ABCDE') and q['answer']
+            if q['id'].startswith('MA14-'):
+                lesson = q['lesson']
+                section = core.find(id=q['id'])
+                assert section and all(lesson[k] and lesson[k] in section.get_text() for k in
+                    ('focus','note','recall','response','follow','solution'))
+                assert normalize(lesson['note']) not in notes
+                notes.add(normalize(lesson['note']))
+                for k in ('recall','follow'):
+                    assert normalize(lesson[k]) not in prompts
+                    prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
+    assert len(notes)==30 and len(prompts)==60
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -116,7 +130,7 @@ def exercise(base):
         stats = p.locator('#round-counts')
         cases = {q['id']:q for t in topics for q in t['items']}
         expect(stats).to_contain_text(f'{len(cases)} unseen')
-        p.select_option('#round-size','154')
+        p.select_option('#round-size',str(len(cases)))
         p.select_option('#round-filter','regulations')
         p.click('#round-start')
         regulatory = sum(len(t['items']) for t in topics if re.search(r'(247|105) CMR',t['citation']))
@@ -146,6 +160,12 @@ def exercise(base):
             card.locator('.submit-answer').click()
             expect(card.locator('.selection-result')).to_have_attribute('data-match','true')
             expect(card.locator('.follow-up')).to_have_count(2)
+            if 'lesson' in q:
+                lesson = q['lesson']
+                expect(card.locator('details').first).to_contain_text(lesson['note'])
+                expect(card.locator('.follow-up summary')).to_have_text([lesson['recall'],lesson['follow']])
+                expect(card.locator('.follow-up p')).to_have_text([lesson['response'],lesson['solution']])
+                expect(card.locator('a[href^="ma-core.html#"]')).to_have_attribute('href','ma-core.html#'+q['id'])
             for panel in card.locator('.follow-up').all():
                 panel.locator('summary').click()
                 expect(panel.locator('p')).to_be_visible()
@@ -200,7 +220,7 @@ def exercise(base):
         isolated = browser.new_page()
         isolated.goto(base+'#practice')
         expect(isolated.locator('#round-counts')).to_contain_text(f'{len(cases)} unseen')
-        isolated.select_option('#round-size','154')
+        isolated.select_option('#round-size',str(len(cases)))
         isolated.select_option('#round-filter','ma')
         isolated.click('#round-start')
         pool = {q['id'] for t in topics if t['citation'].startswith('MA ') for q in t['items']}
@@ -224,9 +244,22 @@ def exercise(base):
           }
           return true;
         }""")
+        personal = browser.new_page()
+        personal.goto(base+'#practice')
+        personal.select_option('#round-size',str(len(cases)))
+        personal.click('#round-personal')
+        remaining = {q['id'] for q in cases.values() if 'lesson' in q}
+        for _ in range(len(remaining)):
+            remaining.remove(personal.locator('#round-item article').get_attribute('id'))
+            personal.click('#round-next')
+        personal.reload()
+        personal.click('#round-personal')
+        expect(personal.locator('#round-status')).to_contain_text('No unseen cases')
+        expect(personal.locator('#round-counts')).to_contain_text(f"{sum('lesson' not in q for q in cases.values())} unseen")
+        personal.close()
         transfer = browser.new_page()
         transfer.goto(base+'#practice')
-        expect(transfer.locator('#round-counts')).to_contain_text('154 unseen')
+        expect(transfer.locator('#round-counts')).to_contain_text(f'{len(cases)} unseen')
         transfer.select_option('#round-scope','C07.07')
         transfer.select_option('#round-filter','focus')
         transfer.click('#round-start')

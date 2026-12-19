@@ -39,7 +39,13 @@ def supplement():
 
 def render(code=None):
     cards = {}
-    ordered = sorted(topics,key=lambda t:t['unit'])
+    ordered = []
+    for topic in sorted(topics,key=lambda t:t['unit']):
+        if 'lesson' not in topic['items'][0]:
+            ordered.append(topic)
+            continue
+        for i,item in enumerate(topic['items'],1):
+            ordered.append(dict(topic, **item['lesson'], id=item['id'], title=f"{topic['title']} · Case {i}"))
     for t in ordered:
         uid, slug = t['unit'], t['id']
         t = dict(t, **followups.get(slug, {}))

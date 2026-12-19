@@ -30,9 +30,10 @@ export function counts(rows) {
     if (h.first) first++;
     repeat += Math.max(0, (h.attempts || 0) - 1);
   }
+  const personal = rows.filter(row => row.item.lesson && !history(row).opened).length;
   return 'Round-only · ' + fresh + ' unseen · ' + due + ' due · ' +
     (rows.length - fresh - first) + ' unfinished · ' + first + ' first submissions · ' +
-    repeat + ' repeat submissions';
+    repeat + ' repeat submissions · ' + personal + ' unseen with individual notes';
 }
 export function select(rows, mode, size, shuffle) {
   if (mode === 'regulations') return shuffle(rows.filter(r => /(?:247|105) CMR/.test(r.topic.citation))).slice(0,size);
@@ -46,6 +47,10 @@ export function select(rows, mode, size, shuffle) {
     }
     return shuffle(rows).filter(row => !recent.has(row.topic.id) &&
       !history(row).opened && needs.delete(row.topic.id)).slice(0,size);
+  }
+  if (mode === 'personal') {
+    rows = rows.filter(row => row.item.lesson);
+    mode = 'fresh';
   }
   if (mode === 'focus') {
     rows = rows.filter(row => /^C0[3467]|^C05\.0[12]|^C08\.0[234]|^C02\.04/.test(row.id));
@@ -111,7 +116,7 @@ export function ledger(rows, host) {
   for (const {row,h} of entries) {
     const item = document.createElement('li');
     const link = element('a',row.id + ' · ' + row.topic.title + ' · Case ' + (row.topic.items.indexOf(row.item) + 1));
-    link.href = 'ma-core.html#' + row.topic.id;
+    link.href = 'ma-core.html#' + (row.item.lesson ? row.item.id : row.topic.id);
     const describe = a => (a.exact ? 'matched' : 'missed') + ' · ' + a.confidence +
       (Number.isFinite(a.seconds) ? ' · ' + a.seconds + ' s' : '');
     const date = new Date(h.due * 86400000).toISOString().slice(0,10);
@@ -165,12 +170,13 @@ export function render(row) {
   article.id = item.id;
   const details = document.createElement('details');
   const link = element('a','Review the decision and sources · ' + topic.unit);
-  link.href = 'ma-core.html#' + topic.id;
+  const lesson = item.lesson || topic;
+  link.href = 'ma-core.html#' + (item.lesson ? item.id : topic.id);
   link.target = '_blank';
   link.rel = 'noopener';
   details.append(element('summary','Reasoning'),element('p',''),list(item.why),
-    element('strong',topic.focus),element('p',topic.note));
-  prompts(details,topic);
+    element('strong',lesson.focus),element('p',lesson.note));
+  prompts(details,lesson);
   details.append(link);
   article.append(element('h3',item.stem),list(item.options),details);
   return article;
