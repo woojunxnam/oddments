@@ -137,3 +137,9 @@ Practice의 Include에서 Round-only · MA + Federal sources (includes repeats)�
 병원·요양시설과 응급약물 키트, 자동조제장치(ADD)의 재고 보충·감사, 약국·요양시설·도매상의 반품과 재사용을 10문항씩 추가했다. 단일정답 13개와 8지선다 SATA 17개에 개별 노트 30개, 후속 문답 60개, 원문 발췌 18개를 연결했다. 기존 364문항을 유지하여 전용 은행은 394개다. 확장 목표 510개 중 240개를 추가했다.
 
 [105 CMR 150.008](https://www.mass.gov/doc/105-cmr-150-standards-for-long-term-care-facilities/download)의 개봉 후 키트 재사용 조건은 원문을 표시하고 재사용 계획이 없는 경우의 별도 기한은 묻지 않았다. [105 CMR 722.090](https://www.mass.gov/doc/105-cmr-722-dispensing-procedures-for-clinic-and-hospital-pharmacies/download)의 제조사 최소포장과 소매 구입 불가 예외를 구분했다. [Policy 2019-02 개정 PDF](https://www.mass.gov/doc/2019-02-automated-dispensing-device-use-pdf/download)와 [Policy 2023-08](https://www.mass.gov/doc/2023-08-pharmacy-technician-stocking-of-automated-dispensing-devices-pdf/download)의 적용 시설과 담당자 요건을 비교했다. [247 CMR 9](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download)의 환자 반품은 연방 통제 대상이 아닌 Schedule VI로 한정했으며 [도매 반품](https://www.mass.gov/doc/247-cmr-7-wholesale-druggists/download)의 별도 조사 요건과 구별했다. 독립 검토는 신규 학습 문항에 한정하며 정식 출시와 시험일 검증은 별도다.
+
+## Fresh rounds 09 · 2026-12-19
+
+C04.04의 외래 라벨 결함 10문항은 [MA c.94C §21](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section21)과 [21 CFR 1306.14](https://www.ecfr.gov/current/title-21/section-1306.14) 또는 [1306.24](https://www.ecfr.gov/current/title-21/section-1306.24)를 나란히 연결했다. 두 관할 필터는 16개에서 26개로 늘었다. 같은 단원의 시설 투약 예외 및 중앙 조제 라벨 10문항은 연방 조항만 다룬다. C04.01의 전산 리필 10문항은 [1306.22(f)](https://www.ecfr.gov/current/title-21/section-1306.22)에 따른 Schedule III·IV 종이 처방을 대상으로 한다. 일일 보고서 제공과 감사 출력물 전송 능력, 장애 복구 후 입력 시점을 구분한다. 연방 원문은 2026-12-17 eCFR Part 1306 XML을 12월 19일 확인했다.
+
+기존 394개를 보존하고 단일정답 15개와 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 원문 발췌 23개를 추가했다. 단일정답 15개 중 정답이 단독 최장인 경우는 2개다. 전용 문제는 424개, 확장 목표는 270/510개다. 세 검토자의 KEEP은 학습용 30문항에 한정한다. 법률 HOLD 88개와 정식 채점 은행은 그대로 유지하며 실제 시험일의 효력은 재확인해야 한다.

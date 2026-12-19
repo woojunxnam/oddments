@@ -25,7 +25,8 @@ def check():
                                       'fresh05a-review.json','fresh05b-review.json','fresh05c-review.json',
                                       'fresh06a-review.json','fresh06b-review.json','fresh06c-review.json',
                                       'fresh07a-review.json','fresh07b-review.json','fresh07c-review.json',
-                                      'fresh08a-review.json','fresh08b-review.json','fresh08c-review.json']
+                                      'fresh08a-review.json','fresh08b-review.json','fresh08c-review.json',
+                                      'fresh09a-review.json','fresh09b-review.json','fresh09c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -108,7 +109,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==240 and len(prompts)==480
+    assert len(notes)==270 and len(prompts)==540
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -134,6 +135,25 @@ def exercise(base):
                      'assets/ma-supplement.mjs','ma-core.html','ma-105.html','ma-247.html']:
             response = p.request.get(base+path)
             assert response.ok and response.body().replace(b'\r\n',b'\n') == Path('site',path).read_bytes().replace(b'\r\n',b'\n'), path
+        reader = browser.new_page(java_script_enabled=False)
+        reader.goto(base+'ma-core.html#MA14-label-print-1')
+        dual_card = reader.locator('#MA14-label-print-1')
+        panels = dual_card.locator('.source-text')
+        expect(panels).to_have_count(2)
+        for i, phrase in enumerate(('ten characters per inch', 'Schedule II')):
+            quote = panels.nth(i).locator('blockquote')
+            expect(quote).to_be_hidden()
+            panels.nth(i).locator('summary').press('Space')
+            expect(quote).to_be_visible()
+            expect(quote).to_contain_text(phrase)
+            assert quote.get_attribute('cite') == dual_card.locator('a', has_text=f'Source {i+1}').get_attribute('href')
+        all_sources = reader.locator('.source-text summary')
+        all_sources.evaluate_all('els=>els.forEach(el=>el.parentElement.open=true)')
+        for width in (390, 768, 1440):
+            reader.set_viewport_size(dict(width=width, height=844))
+            assert reader.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        print('PASS dual source keyboard, no JS, expanded source panels', all_sources.count())
+        reader.close()
         p.goto(base+'#learn')
         for code in ('247','105'):
             p.locator(f'a[href="ma-{code}.html"]').first.click()
@@ -269,7 +289,7 @@ def exercise(base):
         expect(isolated.locator('#round-status')).to_contain_text('No matching')
         dual = {q['id'] for t in topics if t['citation'].startswith('MA ') and '21 CFR' in t['citation']
                 for q in t['items']}
-        assert len(dual) == 16
+        assert len(dual) == 26
         isolated.select_option('#round-filter','both')
         isolated.click('#round-start')
         for _ in range(len(dual)):
@@ -306,7 +326,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 68
+        assert len(expected) == 83
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)
