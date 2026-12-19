@@ -22,7 +22,8 @@ def check():
                                       'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json',
                                       'fresh03a-review.json','fresh03b-review.json','fresh03c-review.json',
                                       'fresh04a-review.json','fresh04b-review.json','fresh04c-review.json',
-                                      'fresh05a-review.json','fresh05b-review.json','fresh05c-review.json']
+                                      'fresh05a-review.json','fresh05b-review.json','fresh05c-review.json',
+                                      'fresh06a-review.json','fresh06b-review.json','fresh06c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -105,7 +106,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==150 and len(prompts)==300
+    assert len(notes)==180 and len(prompts)==360
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -286,11 +287,11 @@ def exercise(base):
         unloaded.close()
         eight = browser.new_page(viewport={'width':390,'height':844})
         eight.goto(base+'#practice')
-        eight.select_option('#round-size','20')
+        eight.select_option('#round-size',str(len(cases)))
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 15
+        assert len(expected) == 33
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)
@@ -318,8 +319,10 @@ def exercise(base):
         unseen = {q['id'] for t in topics[-15:] for q in t['items']}
         assert len(unseen) == 30
         for _ in range(len(unseen)):
-            expect(latest.locator('#round-status')).to_contain_text('Massachusetts')
-            unseen.remove(latest.locator('#round-item article').get_attribute('id'))
+            item_id = latest.locator('#round-item article').get_attribute('id')
+            jurisdiction = 'Federal' if by_item[item_id]['citation'].startswith('Federal ·') else 'Massachusetts'
+            expect(latest.locator('#round-status')).to_contain_text(jurisdiction)
+            unseen.remove(item_id)
             latest.click('#round-next')
         latest.reload()
         latest.click('#round-latest')
