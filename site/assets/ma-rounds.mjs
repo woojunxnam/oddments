@@ -1,4 +1,4 @@
-import {followups, revisions} from './ma-supplement.mjs';
+import {latestTopics, followups, revisions} from './ma-supplement.mjs';
 // Isolated study history. No exam attempt, score, or chapter completion writes.
 const prefix = 'oddments.mpje.v12.';
 const today = () => {
@@ -47,6 +47,10 @@ export function select(rows, mode, size, shuffle) {
     }
     return shuffle(rows).filter(row => !recent.has(row.topic.id) &&
       !history(row).opened && needs.delete(row.topic.id)).slice(0,size);
+  }
+  if (mode === 'latest') {
+    rows = rows.filter(row => latestTopics.includes(row.topic.id));
+    mode = 'fresh';
   }
   if (mode === 'personal') {
     rows = rows.filter(row => row.item.lesson);

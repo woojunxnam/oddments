@@ -151,7 +151,7 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option><option value="{round_total}">Up to {round_total}</option></select></label>
 <p>{round_total} round-only questions include {individual_total} with individual notes and two case-specific follow-ups. Unseen means you have not opened the question on this device. The same rule may appear in a different case.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
-<option value="personal">Round-only · unseen with individual notes</option><option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
+<option value="latest">Latest batch · unseen</option><option value="personal">Round-only · unseen with individual notes</option><option value="fresh">Round-only · unseen</option><option value="daily">Daily · due + unfinished + unseen</option>
 <option value="ma">Round-only · MA requirements (unseen)</option>
 <option value="regulations">Round-only · 247 and 105 CMR topics (includes repeats)</option>
 <option value="transfer">Round-only · Unseen cases on past mistakes</option>
@@ -165,7 +165,7 @@ practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds<
 <option value="missed">Missed</option><option value="unsure">Uncertain</option>
 <option value="flagged">Missed or uncertain</option><option value="earlier">Flagged in earlier unit revisions</option></select></label>
 <button id="round-start" disabled>Start round</button>
-<p><button id="round-personal" disabled>Unseen with individual notes</button> <button id="round-fresh" disabled>New round-only cases</button> <button id="round-daily" disabled>Daily mix</button>
+<p><button id="round-latest" disabled>Latest batch · unseen</button> <button id="round-personal" disabled>Unseen with individual notes</button> <button id="round-fresh" disabled>New round-only cases</button> <button id="round-daily" disabled>Daily mix</button>
 <button id="round-transfer" disabled>Test a past mistake with a new case</button>
  <a href="ma-core.html">Core decisions</a></p>
 <p>Unscored study sets · <a href="ma-247.html#challenge">247 CMR SATA</a> · <a href="ma-105.html#challenge">105 CMR SATA</a> · <a href="ma-orders.html">Revised inventory and ordering cases</a></p>

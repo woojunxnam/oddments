@@ -213,7 +213,7 @@ if (reader) {
   }
   scope.addEventListener('change', update);
   update();
-  for (const mode of ['fresh','daily','transfer','personal']) get('round-' + mode).onclick = () => {
+  for (const mode of ['fresh','daily','transfer','personal','latest']) get('round-' + mode).onclick = () => {
     if (start.disabled) return;
     filter.value = mode;
     start.click();
@@ -298,13 +298,14 @@ if (reader) {
     update();
     try {
       const size = Number(get('round-size').value);
-      if (['personal','fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
+      if (['latest','personal','fresh','daily','due','repeat','ma','regulations','transfer','focus'].includes(filter.value)) {
         earlier = null;
         round = rounds.select(await rounds.scoped(scope.value), filter.value, size, shuffle);
         index = 0;
         if (round.length) show();
         else status.textContent = filter.value === 'transfer'
           ? 'No unseen sibling case ready. Try Mixed or come back tomorrow after a miss or an uncertain answer. Topics practiced today wait until tomorrow.'
+          : filter.value === 'latest' ? 'No unseen cases from the latest batch in this selection. Try Mixed or Seen.'
           : filter.value === 'personal' ? 'No unseen cases with individual notes in this selection. Try Mixed, Daily mix or Seen.'
           : 'No matching round-only cases. Try Mixed, Daily mix or Seen.';
         return;
@@ -346,7 +347,7 @@ if (reader) {
     } finally { challenge.disabled = start.disabled = scope.disabled = filter.disabled = false; }
   };
   // Dynamic import may finish after the practice page first becomes interactive.
-  for (const id of ['start','challenge','personal','fresh','daily','transfer']) {
+  for (const id of ['start','challenge','latest','personal','fresh','daily','transfer']) {
     get('round-' + id).disabled = false;
   }
   for (const link of document.querySelectorAll('[data-review]')) {

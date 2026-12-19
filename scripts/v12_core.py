@@ -20,6 +20,13 @@ followups = json.loads(Path('site/assets/ma-followups.json').read_text(encoding=
 edits = json.loads(Path('site/assets/ma-revisions.json').read_text(encoding='utf8'))
 
 
+def latest_topics():
+    files = sorted(Path('docs/retake-v12').glob('fresh[0-9][0-9]?-review.json'))
+    batch = files[-1].name[:7]
+    return [r['id'] for f in files if f.name.startswith(batch)
+            for r in json.loads(f.read_text(encoding='utf8'))['reviews'] if r['verdict']=='KEEP']
+
+
 def supplement():
     data = {t['id']:dict(t, **followups.get(t['id'], {})) for t in topics}
     staff = reviewed_book('247')['lessons']
@@ -33,7 +40,7 @@ def supplement():
                                      follow='Which details control the next step?', solution=lesson['caseText'])
     revisions = {q['id']:dict(q, lesson={k:data[q['topic']][k] for k in
                  ('recall','response','follow','solution','note')}) for q in edits}
-    return 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (
+    return 'export const latestTopics = ' + json.dumps(latest_topics()) + ';\n' + 'export const revisions = ' + json.dumps(revisions, ensure_ascii=False, indent=2) + ';\n' + (
         'export const followups = ' + json.dumps(followups, ensure_ascii=False, indent=2) + ';\n')
 
 

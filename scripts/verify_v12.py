@@ -18,7 +18,8 @@ def check():
     reviews = {r['id']: r for file in ['round-review.json','extension-review.json',
                                       'operations-review.json','dispensing-review.json',
                                       'orders-review.json','care-review.json','stock-review.json','fresh01a-review.json',
-                                      'fresh01b-review.json','fresh01c-review.json']
+                                      'fresh01b-review.json','fresh01c-review.json',
+                                      'fresh02a-review.json','fresh02b-review.json','fresh02c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     assert set(reviews) == {t['id'] for t in topics}
     assert render() == Path('site/ma-core.html').read_text(encoding='utf8')
@@ -80,7 +81,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==30 and len(prompts)==60
+    assert len(notes)==60 and len(prompts)==120
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -249,6 +250,19 @@ def exercise(base):
         unloaded.goto(base+'#practice')
         expect(unloaded.locator('#round-personal')).to_be_disabled()
         unloaded.close()
+        latest = browser.new_page()
+        latest.goto(base+'#practice')
+        latest.select_option('#round-size','40')
+        latest.click('#round-latest')
+        unseen = {q['id'] for t in topics[-15:] for q in t['items']}
+        assert len(unseen) == 30
+        for _ in range(len(unseen)):
+            unseen.remove(latest.locator('#round-item article').get_attribute('id'))
+            latest.click('#round-next')
+        latest.reload()
+        latest.click('#round-latest')
+        expect(latest.locator('#round-status')).to_contain_text('No unseen cases from the latest batch')
+        latest.close()
         personal = browser.new_page()
         personal.goto(base+'#practice')
         personal.select_option('#round-size',str(len(cases)))

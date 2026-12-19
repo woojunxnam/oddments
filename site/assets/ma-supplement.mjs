@@ -1,3 +1,4 @@
+export const latestTopics = ["bedside", "plant", "refill-log", "v-clock", "switch-label", "hospital-status", "employee-path", "release-supply", "clinic-route", "hospital-switch", "te-proof", "list-path", "list-bar", "list-evidence", "list-update"];
 export const revisions = {
   "ma247-9-04-20": {
     "id": "ma247-9-04-20",
