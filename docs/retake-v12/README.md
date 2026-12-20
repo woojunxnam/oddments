@@ -175,3 +175,9 @@ C08.07 결함 대응 6문항은 [§39D(e)](https://malegislature.gov/Laws/Genera
 C01.04 인턴 감독 2개, C01.05 인증과 면허 만료 2개, C01.02 [면허 은퇴](https://www.mass.gov/doc/247-cmr-3-pharmacist-licensure-requirements/download) 2개, C01.07 [징계 절차](https://www.mass.gov/doc/247-cmr-10-disciplinary-proceedings/download) 6개를 추가했다. 임시 정지와 약국 운영 제한에 대한 심리의 기산점과 시간 단위를 구분했다.
 
 기존 514문항을 유지했다. 신규 단일정답 15개는 정답 위치 A–E 각 3개이며 정답이 단독 최장인 사례는 없다. 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 25개를 추가했다. 면허 만료 사례는 [기한 내 요건을 충족한 신청의 효력](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIII/Chapter30A/Section13)과 구별했다. 전용 문제는 544개, 확장 목표는 390/510개다. 독립 검토 범위는 비채점 Study Preview이며 정식 출시와 시험일 효력은 별도다. 법률 HOLD 88개는 변경하지 않았다.
+
+## Fresh 14 · C02 · 2026-12-20
+
+기존 전용 544문항을 유지하고 60문항을 추가했다. MA 분류와 예외 20문항은 [G.L. c.94C §§2–5](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section2), 105 CMR 700.002 및 c.112 §41A를 다룬다. 연방 [약물·제형 분류](https://www.ecfr.gov/current/title-21/part-1308) 20문항과 [제한 판매](https://www.ecfr.gov/current/title-21/part-1314) 20문항은 서로 다른 농도 기준, 판매 주체, 기록과 보고 기산점을 연습한다.
+
+단일정답 30개 중 정답이 단독 최장인 사례는 4개다. 8지선다 SATA 30개, 개별 노트 60개, 후속 문답 120개와 원문 발췌 42개를 추가했다. Latest batch에서 60개 또는 20개씩 이어 풀 수 있다. 전용 문제는 총 604개이고 추가 목표는 450/510개다. 독립 검토는 비채점 Study Preview 범위이며 시험일 효력, 정식 승인 및 법률 HOLD 88건은 별도다.

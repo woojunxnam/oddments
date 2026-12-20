@@ -148,7 +148,7 @@ individual_total = sum('lesson' in q for t in v12_core.topics for q in t['items'
 practice += f'''<section id="workshop" class="reader"><h3>Unscored study rounds</h3>
 <p>Submit each response to compare it with the proposed key. Misses are flagged for review. You can mark uncertainty or clear a flag. Review flags stay on this device. No scores or exam history change.</p>
 <button id="round-challenge" disabled type="button">Start 8-option practice</button> <label>Selection <select id="round-scope"><option value="">Mixed · all available units</option>{options}</select></label>
-<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option value="100">Up to 100</option><option value="{round_total}">Up to {round_total}</option></select></label>
+<label>Questions <select id="round-size"><option>5</option><option>10</option><option>20</option><option>40</option><option>60</option><option value="100">Up to 100</option><option value="{round_total}">Up to {round_total}</option></select></label>
 <p>{round_total} round-only questions include {individual_total} with individual notes and two case-specific follow-ups. Unseen means you have not opened the question on this device. The same rule may appear in a different case.</p>
 <label>Include <select id="round-filter"><option value="">All chapter examples</option><option value="new">Original four-option cases</option>
 <option value="latest">Latest batch · unseen</option>

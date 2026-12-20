@@ -30,7 +30,8 @@ def check():
                                       'fresh10a-review.json','fresh10b-review.json','fresh10c-review.json',
                                       'fresh11a-review.json','fresh11b-review.json','fresh11c-review.json',
                                       'fresh12a-review.json','fresh12b-review.json','fresh12c-review.json',
-                                      'fresh13a-review.json','fresh13b-review.json','fresh13c-review.json']
+                                      'fresh13a-review.json','fresh13b-review.json','fresh13c-review.json',
+                                      'fresh14a-review.json','fresh14b-review.json','fresh14c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -113,7 +114,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==390 and len(prompts)==780
+    assert len(notes)==450 and len(prompts)==900
     personnel_sata = [q for t in topics if t['unit'].startswith('C01.')
                       for q in t['items'] if len(q['options']) == 8]
     assert len(personnel_sata) == 15
@@ -353,7 +354,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 143
+        assert len(expected) == 173
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)
@@ -376,10 +377,10 @@ def exercise(base):
         eight.close()
         latest = browser.new_page()
         latest.goto(base+'#practice')
-        latest.select_option('#round-size','40')
+        latest.select_option('#round-size','60')
         latest.click('#round-latest')
-        unseen = {q['id'] for t in topics[-15:] for q in t['items']}
-        assert len(unseen) == 30
+        unseen = {q['id'] for t in topics[-30:] for q in t['items']}
+        assert len(unseen) == 60
         for _ in range(len(unseen)):
             item_id = latest.locator('#round-item article').get_attribute('id')
             jurisdiction = 'Federal' if by_item[item_id]['citation'].startswith('Federal ·') else 'Massachusetts'
@@ -390,6 +391,19 @@ def exercise(base):
         latest.click('#round-latest')
         expect(latest.locator('#round-status')).to_contain_text('No unseen cases from the latest batch')
         latest.close()
+        split = browser.new_page(viewport={'width':390,'height':844})
+        split.goto(base+'#practice')
+        remaining = {q['id'] for t in topics[-30:] for q in t['items']}
+        for _ in range(3):
+            split.select_option('#round-size','20')
+            split.click('#round-latest')
+            for _ in range(20):
+                remaining.remove(split.locator('#round-item article').get_attribute('id'))
+                split.click('#round-next')
+            split.reload()
+        assert not remaining
+        split.close()
+        print('PASS latest 60 in one round and three mobile rounds of 20')
         staff = browser.new_page()
         staff.goto(base+'#practice')
         staff.select_option('#round-size','40')
