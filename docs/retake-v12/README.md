@@ -181,3 +181,14 @@ C01.04 인턴 감독 2개, C01.05 인증과 면허 만료 2개, C01.02 [면허 �
 기존 전용 544문항을 유지하고 60문항을 추가했다. MA 분류와 예외 20문항은 [G.L. c.94C §§2–5](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section2), 105 CMR 700.002 및 c.112 §41A를 다룬다. 연방 [약물·제형 분류](https://www.ecfr.gov/current/title-21/part-1308) 20문항과 [제한 판매](https://www.ecfr.gov/current/title-21/part-1314) 20문항은 서로 다른 농도 기준, 판매 주체, 기록과 보고 기산점을 연습한다.
 
 단일정답 30개 중 정답이 단독 최장인 사례는 4개다. 8지선다 SATA 30개, 개별 노트 60개, 후속 문답 120개와 원문 발췌 42개를 추가했다. Latest batch에서 60개 또는 20개씩 이어 풀 수 있다. 전용 문제는 총 604개이고 추가 목표는 450/510개다. 독립 검토는 비채점 Study Preview 범위이며 시험일 효력, 정식 승인 및 법률 HOLD 88건은 별도다.
+
+## Fresh 15 · 2026-12-20 · 510/510
+
+기존 604문항을 유지하고 독립 검토를 거친 전용 60문항을 추가했다. 기준 154개에 510개를 더해 664개다. 단일정답 30개의 정답 위치는 A–E 각 6개다. 단독 최장 정답은 5개였다. 8지선다 SATA 30개, 개별 노트 60개, 후속 문답 120개, 원문 발췌 33개를 추가했다.
+
+- Dispensing 30개는 [21 CFR Part 1306](https://www.ecfr.gov/current/title-21/part-1306)에서 처방 작성·서명과 조제 자격 8개, 온라인 조제 2개, central fill 양측의 기록·기한 10개, §1306.26 조건부 무처방 경로 10개를 다룬다. 이 경로의 가상 수량 계산은 MA에서 특정 제품을 판매해도 된다는 뜻이 아니다.
+- Pharmacy Operations 30개는 [Part 1305](https://www.ecfr.gov/current/title-21/part-1305) 주문 위임·철회·배서·보관·취소 10개, [Part 1317](https://www.ecfr.gov/current/title-21/part-1317) 우편 회수 10개, 수거함과 장기요양시설 10개다.
+
+2026-12-17 eCFR 공개본을 기준으로 12월 20일에 확인한 연방 규정 연습이다. 비채점 Study Preview 범위이며 시험일 법률 검증, 정식 문제은행 승인과 법률 HOLD 88건은 별도다. 기존 1,374개 챕터 문항은 변경하지 않았다.
+
+직전 배포의 Form C 후속 CI에서 #mock-open-c 대기 시간이 초과됐다. 공개 URL에서 verify_ch30_form_c_browser.py를 재실행해 390/1280 화면, 120문항, 타이머·채점·이력 분리를 확인했다.

@@ -31,7 +31,8 @@ def check():
                                       'fresh11a-review.json','fresh11b-review.json','fresh11c-review.json',
                                       'fresh12a-review.json','fresh12b-review.json','fresh12c-review.json',
                                       'fresh13a-review.json','fresh13b-review.json','fresh13c-review.json',
-                                      'fresh14a-review.json','fresh14b-review.json','fresh14c-review.json']
+                                      'fresh14a-review.json','fresh14b-review.json','fresh14c-review.json',
+                                      'fresh15a-review.json','fresh15b-review.json','fresh15c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -114,7 +115,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==450 and len(prompts)==900
+    assert len(notes)==510 and len(prompts)==1020
     personnel_sata = [q for t in topics if t['unit'].startswith('C01.')
                       for q in t['items'] if len(q['options']) == 8]
     assert len(personnel_sata) == 15
@@ -354,7 +355,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 173
+        assert len(expected) == 203
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)
@@ -381,6 +382,8 @@ def exercise(base):
         latest.click('#round-latest')
         unseen = {q['id'] for t in topics[-30:] for q in t['items']}
         assert len(unseen) == 60
+        assert sum(by_item[q]['unit'].startswith(('C03.', 'C04.')) for q in unseen) == 30
+        assert sum(by_item[q]['unit'].startswith(('C06.', 'C07.')) for q in unseen) == 30
         for _ in range(len(unseen)):
             item_id = latest.locator('#round-item article').get_attribute('id')
             jurisdiction = 'Federal' if by_item[item_id]['citation'].startswith('Federal ·') else 'Massachusetts'
