@@ -28,7 +28,8 @@ def check():
                                       'fresh08a-review.json','fresh08b-review.json','fresh08c-review.json',
                                       'fresh09a-review.json','fresh09b-review.json','fresh09c-review.json',
                                       'fresh10a-review.json','fresh10b-review.json','fresh10c-review.json',
-                                      'fresh11a-review.json','fresh11b-review.json','fresh11c-review.json']
+                                      'fresh11a-review.json','fresh11b-review.json','fresh11c-review.json',
+                                      'fresh12a-review.json','fresh12b-review.json','fresh12c-review.json']
                for r in json.loads((docs/file).read_text(encoding='utf8'))['reviews']}
     proof = json.loads((docs/'excerpt-provenance.json').read_text(encoding='utf8'))
     assert set(proof['spans']) == set(excerpts) == set(reviews)
@@ -111,7 +112,7 @@ def check():
                     prompts.add(normalize(lesson[k]))
             ids.add(q['id'])
             stems.add(normalize(q['stem']))
-    assert len(notes)==330 and len(prompts)==660
+    assert len(notes)==360 and len(prompts)==720
     print('PASS preview hashes, keys, distinct IDs and normalized stems', original, len(ids)-original)
     with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
         held = {r['requirementId']: r['ruleHash'] for r in csv.DictReader(f) if r['currentLegalStatus']=='HOLD'}
@@ -346,7 +347,7 @@ def exercise(base):
         eight.select_option('#round-filter','eight')
         eight.click('#round-start')
         expected = {q['id'] for q in cases.values() if len(q['options']) == 8}
-        assert len(expected) == 113
+        assert len(expected) == 128
         current = eight.locator('#round-item article')
         for i in range(len(expected)):
             expect(current.locator('input[type=checkbox]')).to_have_count(8)

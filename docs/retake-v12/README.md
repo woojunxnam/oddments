@@ -159,3 +159,11 @@ C06.04 재고조사·거래 기록 16문항, C06.07 폐기·투여 후 잔량 �
 [Board Policy 2026-01](https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download), [105 CMR 700.008](https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download), [21 CFR 1301.76(b)](https://www.ecfr.gov/current/title-21/section-1301.76)의 보고 대상과 기산점을 비교한다. 연방 통제 대상 여부를 명시하고, 주말 사례에서는 도난 발생·발견·확인 시각을 일치시켰다. 별도 경찰 신고는 이 사례의 판정 범위에서 제외했다. 12월 19일 MA 공식 자료와 12월 17일 기준 eCFR XML을 대조했다.
 
 기존 454문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 29개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 2개다. 두 관할 필터는 52개이며 C06.06에서 16개를 복습할 수 있다. 전용 문제는 484개, 확장 목표는 330/510개다. 독립 검토는 비채점 학습용 문항에 한정한다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 그대로다.
+
+## Fresh rounds 12 · 2026-12-20
+
+C08.02 자동화 장비 4문항과 C08.04 위험약물 관리 6문항은 [MA Board 자동 비멸균 조제 메모](https://www.mass.gov/doc/automated-non-sterile-compounding-devices-pdf/download)와 [지역약국 USP <800> 안내](https://www.mass.gov/doc/usp-800-in-community-pharmacies/download)를 근거로 작성했다. C08.03의 4문항은 [Policy 2026-03](https://www.mass.gov/doc/2026-03-action-level-environmental-monitoring-results/download)에 따른 행정 의무를 다룬다. USP 유료 전문과 별도 수치 요건은 검증 범위에서 제외했다.
+
+C08.07 결함 대응 6문항은 [§39D(e)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D)의 즉시 회수와 회수일 기준 로그 제공, [247 CMR 20.06](https://www.mass.gov/doc/247-cmr-20-reporting/download)의 결함 확인일 기준 보고, [Policy 2024-04](https://www.mass.gov/doc/2024-04-defective-drug-preparations-pdf/download)의 보고 범위를 구분한다. C07.04 보관·운송 10문항은 [Policy 2020-05](https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download)와 [247 CMR 9.22](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download)에 따른 장비별 기록과 온도 이탈 대응을 다룬다.
+
+기존 484문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 28개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 없다. 전용 문제는 514개, 확장 목표는 360/510개다. 세 검토자의 KEEP은 비채점 학습용 문항에 한정된다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 유지했다.
