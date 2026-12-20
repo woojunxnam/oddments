@@ -167,3 +167,11 @@ C08.02 자동화 장비 4문항과 C08.04 위험약물 관리 6문항은 [MA Boa
 C08.07 결함 대응 6문항은 [§39D(e)](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section39D)의 즉시 회수와 회수일 기준 로그 제공, [247 CMR 20.06](https://www.mass.gov/doc/247-cmr-20-reporting/download)의 결함 확인일 기준 보고, [Policy 2024-04](https://www.mass.gov/doc/2024-04-defective-drug-preparations-pdf/download)의 보고 범위를 구분한다. C07.04 보관·운송 10문항은 [Policy 2020-05](https://www.mass.gov/doc/2020-05-refrigerated-and-frozen-medication-storage-pdf/download)와 [247 CMR 9.22](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download)에 따른 장비별 기록과 온도 이탈 대응을 다룬다.
 
 기존 484문항을 보존하고 단일정답 15개, 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 28개를 추가했다. 단일정답 중 정답이 단독 최장인 신규 문항은 없다. 전용 문제는 514개, 확장 목표는 360/510개다. 세 검토자의 KEEP은 비채점 학습용 문항에 한정된다. 시험일 효력과 정식 출시는 별도이며 법률 HOLD 88개는 유지했다.
+
+## Fresh rounds 13 · 2026-12-20
+
+처음으로 C01에 전용 문항 30개를 연결했다. C01.06 18개는 [247 CMR 8](https://www.mass.gov/doc/247-cmr-8-pharmacy-interns-and-technicians/download), [Board Policy 2020-15](https://www.mass.gov/doc/2020-15-scope-of-practice-pdf/download), [Policy 2026-02](https://www.mass.gov/doc/2026-02-ratios-supervision-and-dedicated-training-personnel/download), [247 CMR 9.21](https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download)에 따라 전화 처방 접수, 이전, Schedule II 재고, 일반 조제 감독과 교육 전담자의 역할을 구분한다. 구두 처방 자체의 허용 여부는 전제로 분리했다. 백신 특례와 일반 조제의 비율을 섞지 않았다.
+
+C01.04 인턴 감독 2개, C01.05 인증과 면허 만료 2개, C01.02 [면허 은퇴](https://www.mass.gov/doc/247-cmr-3-pharmacist-licensure-requirements/download) 2개, C01.07 [징계 절차](https://www.mass.gov/doc/247-cmr-10-disciplinary-proceedings/download) 6개를 추가했다. 임시 정지와 약국 운영 제한에 대한 심리의 기산점과 시간 단위를 구분했다.
+
+기존 514문항을 유지했다. 신규 단일정답 15개는 정답 위치 A–E 각 3개이며 정답이 단독 최장인 사례는 없다. 8지선다 SATA 15개, 개별 노트 30개, 후속 문답 60개, 주제별 발췌 25개를 추가했다. 면허 만료 사례는 [기한 내 요건을 충족한 신청의 효력](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIII/Chapter30A/Section13)과 구별했다. 전용 문제는 544개, 확장 목표는 390/510개다. 독립 검토 범위는 비채점 Study Preview이며 정식 출시와 시험일 효력은 별도다. 법률 HOLD 88개는 변경하지 않았다.
