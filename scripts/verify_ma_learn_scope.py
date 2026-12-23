@@ -15,7 +15,7 @@ def verify(public):
             root = page.locator('.scope-review')
             root.wait_for(state='visible',timeout=12000)
             assert root.locator('.scope-decision').count() == 68
-            assert root.locator('[id^="case-"]').count() == 10
+            assert root.locator('[id^="case-"]').count() == 15
             controls = root.locator(':scope > details > summary')
             assert controls.count() == 3
             for i in range(3):

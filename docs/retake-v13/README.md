@@ -45,3 +45,14 @@ python scripts/verify_ma_learn_scope.py --public
 ```
 
 기존 승인 상태는 V11 원장에 남아 있다. 기존 결정과 별도로 새 문안의 독립 검토와 편집 판정, 시험일의 효력 확인이 필요하다. 기존 평가 및 모의시험 제외 상태를 유지했다.
+
+## 정책 목록 재대조
+
+2026-12-23 [Board 정책 목록](https://www.mass.gov/lists/pharmacy-practice-resources)과 [DCP 목록](https://www.mass.gov/lists/laws-regulations-policies-and-guidelines)을 함께 대조했다. 기존 Board 색인에 별도 번호가 없던 5건 중 2026-03은 이미 C08.03과 C08.07에 인용되어 있다. 2023-07은 C04.04에서 향료 관련 일부만 인용됐다. 기존 규정표의 URL과 인용문에서 직접 찾지 못한 4건은 다음과 같이 보충했다.
+
+- 사례 11은 [2020-02](https://www.mass.gov/doc/2020-02-compounding-copies-of-commercially-available-drugs-pdf/download)의 시판약 복제 판단이다.
+- 사례 12와 13은 [2023-07](https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download) §§I–VII의 재구성, 향료, 기록, 시설과 특수 면허를 대조한다.
+- 사례 14는 [2024-02](https://www.mass.gov/doc/2024-02-implantable-infusion-pumps-pdf/download)의 이식형 펌프 주입 기간 전체를 다룬다.
+- 사례 15는 [2025-01](https://www.mass.gov/doc/2025-01-rapid-microbial-methods-rapid-sterility-testing-pdf/download) §§I–III의 시험법 검증과 제형별 적합성을 구분한다. 초안 인용과 Board 입장을 분리했다.
+
+[MA 요양시설 면제 신청 안내](https://www.mass.gov/how-to/request-a-drug-administration-waiver)를 2350에 추가했다. 개별 승인 및 해당 약물 지침은 여전히 별도 확인이 필요하다.

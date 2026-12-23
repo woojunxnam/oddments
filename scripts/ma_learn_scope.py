@@ -22,7 +22,11 @@ AFTER = """1A 1B1 1B2 1B3 1B4 1C 1D 1E 1F
 CH94 = 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section'
 WHOLESALE = ['https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section36B',
              'https://www.mass.gov/lists/verifications-renovations-and-other-information']
+NONSTERILE = 'https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download'
 OTHER = {
+    **{k: [NONSTERILE] for k in ('0867','0878','1890','1892','1933','1934','1939')},
+    '2350': ['https://www.mass.gov/medication-administration-in-massachusetts-rest-homes-mam-rh',
+             'https://www.mass.gov/how-to/request-a-drug-administration-waiver'],
     '0853': ['1445', '1480'], '1445': ['0853', '1029', '1480'],
     '1521': ['1445', '0853'], '1523': ['1445'], '0779': ['1029'],
     '1213': [CH94+'19F'], '1342': [CH94+'24A', '1029'],
@@ -124,7 +128,7 @@ def render():
     for ref,n in case_numbers.items():
         cases = cases.replace(f'id="{ref[1:]}">\n<summary>', f'id="{ref[1:]}">\n<summary>{n}. ')
     blocks = [f"""<div class="scope-review">
-<details><summary>{len(case_numbers)} extra cases · Prescribing, OTC labels, hazardous drugs and more</summary>
+<details><summary>{len(case_numbers)} extra cases · Prescribing, OTC labels and compounding</summary>
 <p>Study Preview · December 23, 2026. These examples explain specific decisions. Verify changes for your exam date.</p>
 {cases}</details>
 <details><summary>What does my exam cover? · Find the exact lessons</summary>
