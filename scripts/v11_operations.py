@@ -1,5 +1,6 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
+from learn_reading import next_unit, reading_revision, opening, reading
 from v11_sata import jump, render
 from v11_applied import speed_revisions
 import hashlib
@@ -8,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 
-def build_operations(chapters, cards, load, emit, examples, challenges):
+def build_operations(chapters, cards, load, emit, examples, challenges, drills):
     units = load('docs/retake-v11/units/C07.json')
     for path in sorted(Path('docs/retake-v11/units').glob('C??.??.json')):
         if path.stem != 'C04.04':
@@ -112,7 +113,7 @@ def build_operations(chapters, cards, load, emit, examples, challenges):
         for part in unit['sections']:
             anchor, title = part['anchor'], escape(part['title'])
             lesson += f'''<section id="{anchor}" tabindex="-1"><h2>{title}</h2>
-<p>{escape(part['intro'])}</p><p>{escape(part['detail'])}</p>{examples.get((uid,anchor),'')}
+{reading(uid, part, drills)}{examples.get((uid,anchor),'')}
 <p class="cite">{escape(part['citation'])}</p></section>\n'''
             table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{escape(part["memory"])}</td></tr>\n'
             for key in part['cards']:
@@ -208,18 +209,19 @@ def build_operations(chapters, cards, load, emit, examples, challenges):
                                        }.get(uid, ['cmr9', 'cmr20']))
         if unit.get('sources'):
             sources = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in unit['sources'].items())
-        revision = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
+        revision = reading_revision(uid, unit)
         emit(f'site/learn/{uid}.html', f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{uid} · {escape(titles[uid])}</title><link rel="stylesheet" href="../retake/styles.css">
 <link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
-<nav><a href="../#learn">← Learn</a> · {links} · <a href="../#practice">Practice</a></nav>
+<nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a></nav>
 <p class="eyebrow">{uid} · PARTIAL STUDY PREVIEW · AUTHOR REVIEW · 2026-12-14</p>
-<h1>{escape(titles[uid])}</h1><p>{escape(unit['intro'])}</p>
+<h1>{escape(titles[uid])}</h1>{opening(uid, unit, drills)}
+<details><summary>Background and related reading</summary><p>{escape(unit['intro'])}</p>{links}</details>
 <p class="notice">{escape(unit['limits'])} Independent and exam-date review pending.</p>
 <nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Practice</a> · <a href="#sources">Sources</a></nav>
-<div id="order">{lesson}</div>
+<div id="order">{lesson}</div>{next_unit(uid)}
 <label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
 <section id="memorize"><h2>Memorize the decision</h2><table><thead><tr><th>Trigger</th><th>Response</th></tr></thead><tbody>{table}</tbody></table></section>
 <section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All cards</button>

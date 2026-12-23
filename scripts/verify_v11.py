@@ -189,7 +189,7 @@ def test(base):
         p.click('#review .course a:first-of-type')
         expect(p.locator('#feedback')).to_contain_text('First attempt: incorrect')
         p.goto(base + '#practice')
-        p.locator('#practice .course summary').nth(3).click()
+        p.locator('#practice .course summary').filter(has_text='C04').click()
         p.click('a[href*="scope=C04.04"]')
         expect(p.locator('#question-dots button')).to_have_count(6)
         for value in 'ACDE':

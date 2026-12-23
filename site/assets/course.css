@@ -96,3 +96,50 @@ html:has(.reader article[data-answer]:target){scroll-behavior:auto}
 .reader #round-status{scroll-margin-top:1rem}
 @media(max-width:760px){.reader :is(#round-status,.answer-card,#sata){scroll-margin-top:3rem}}
 .reader .answer-card :is(button,input):focus-visible{outline-color:#347ab6}
+
+/* MA Learn reading pages */
+.reader[data-unit-id] { counter-reset: topic; line-height: 1.72; }
+.reader[data-unit-id] h1 { font: 750 clamp(1.7rem,4vw,2.35rem)/1.18 system-ui,sans-serif; margin: .6rem 0 1rem; }
+.reader[data-unit-id] .first-read h2 { font-size: 1.28rem; margin-top: .6rem; }
+.reader[data-unit-id] section[tabindex="-1"] > h2::before { counter-increment: topic; content: counter(topic) ". "; }
+.reader[data-unit-id] section[tabindex="-1"] > h2 { font-size: 1.35rem; margin-top: .7rem; }
+.reader[data-unit-id] .takeaway, .reader[data-unit-id] .pitfall, .reader[data-unit-id] .illustration {
+  padding: .8rem 1rem; margin: .85rem 0; border-radius: 0 .55rem .55rem 0;
+  border-left: .25rem solid #3881ba; background: color-mix(in srgb,#4095df 10%,transparent);
+}
+.reader[data-unit-id] .pitfall { border-color: #cb8227; background: color-mix(in srgb,#e89b30 12%,transparent); }
+.reader[data-unit-id] .pitfall strong { display: block; }
+.reader[data-unit-id] .illustration { border-color: #279578; background: color-mix(in srgb,#279578 8%,transparent); }
+.reader[data-unit-id] :is(.notice,.cite,.eyebrow) { font-size: .9rem; line-height: 1.55; }
+.reader[data-unit-id] .first-read li, .course .guide-gaps li { margin-bottom: .5rem; }
+.reader[data-unit-id] .first-read ol { padding-left: 1.65rem; }
+.reader[data-unit-id] .first-read summary, .reader[data-unit-id] > details summary, .course [data-unit] summary { padding: .65rem 0; line-height: 1.45; }
+.course .unit-question { margin: .25rem 0; }
+.course [data-unit] details { font-size: .93rem; border: 0; }
+.reader[data-unit-id] section[tabindex="-1"] > .back { display: none; }
+.reader[data-unit-id] section[tabindex="-1"]:is(:target,:focus-within) > .back { display: inline-block; }
+
+/* Easy English answers and complete rule text */
+.reader[data-unit-id] .plain-answer { padding: .85rem 1rem; border-left: .25rem solid #3584c6; background: color-mix(in srgb,#4095df 8%,transparent); }
+.reader[data-unit-id] .plain-answer p { margin: .38rem 0 0; }
+.reader[data-unit-id] .rule-text { margin: .5rem 0 .9rem; border-top: 0; border-bottom: 1px solid var(--om-border); }
+.reader[data-unit-id] .rule-text summary { padding: .65rem 0; font-size: .97rem; }
+.reader[data-unit-id] .review-scope { font-size: .93rem; }
+.reader[data-unit-id] .unit-path { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.2rem auto; padding: 1rem 0; border-block: 1px solid var(--om-border); }
+.course .bridge > details { margin-inline: .35rem; padding-inline: clamp(.3rem,2vw,1rem); }
+.course .bridge :is(p,li,dd) { line-height: 1.65; max-width: 72ch; }
+.course .bridge dt { font-weight: bold; }
+.course .bridge dd { margin: .25rem 0 1rem; }
+.course .bridge table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; overflow-wrap: anywhere; }
+.course .bridge :is(td,th) { border: 1px solid currentColor; text-align: start; padding: .45rem; white-space: normal; }
+.course .bridge th:first-child { width: 15%; }
+.course .bridge th:nth-child(2) { width: 34%; }
+.course .bridge caption { text-align: start; margin-bottom: .5rem; font-weight: 600; }
+.course .exam-reading li { margin-bottom: .8rem; }
+@media (max-width: 520px) {
+  .course .bridge table { font-size: .82rem; min-width: 0; }
+  .course .bridge :is(td,th) { padding: .25rem .15rem; }
+  .course .bridge th:first-child { width: 16%; }
+  .course .bridge th:nth-child(2) { width: 35%; }
+}
+@media print { .reader .rule-text::details-content { display:block; content-visibility:visible; } }

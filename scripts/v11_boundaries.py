@@ -1,6 +1,7 @@
 """Keep source comparisons separate from exam items and scored recall."""
 import csv
 import hashlib
+from learn_reading import reading_revision
 import json
 from html import escape as esc
 
@@ -33,7 +34,7 @@ def build_boundaries(root, load, emit, units):
                 table += f'<tr><th scope="row">{esc(label)}</th>'
                 table += ''.join(f'<td>{esc(value)}</td>' for value in values) + '</tr>'
             table += '</tbody></table>'
-        revision = hashlib.sha256(json.dumps(units[uid], sort_keys=True).encode()).hexdigest()[:16]
+        revision = reading_revision(uid, units[uid])
         toc.append(f'<li><a href="#case-{i}">{uid} · {title}</a></li>')
         content.append(f"""<section id="case-{i}">
 <a href="learn/{uid}.html#{anchor}">Read {uid} · {esc(section['title'])}</a>

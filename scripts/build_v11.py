@@ -1,5 +1,6 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
+from learn_reading import next_unit, reading_revision, GUIDES, opening, reading, gaps
 from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
 import v11_sata
@@ -7,7 +8,6 @@ import v11_applied
 import v11_pairs
 import v12_core
 from ma_readers import orders
-import hashlib
 import json
 import re
 from html import escape as e
@@ -35,7 +35,7 @@ chapters = curriculum['chapters']
 topics = load('docs/retake-v11/asset-crosswalk.json')['topics']
 unit = load('docs/retake-v11/units/C04.04.json')
 examples = worked_examples(load)
-rev = hashlib.sha256(json.dumps(unit, sort_keys=True).encode()).hexdigest()[:16]
+rev = reading_revision('C04.04', unit)
 sections = unit['sections']
 bank = load('site/retake/content.json')
 sources = {x['id']: x['url'] for x in bank['sources']}
@@ -46,6 +46,8 @@ questions = {x['id']: x for x in bank['questions']}
 cards = {x['id']: x for x in load('site/retake/study-data.json')['cards']}
 routes = {}
 deck = []
+drills = build_drills(load, emit)
+assert drills.keys() == GUIDES.keys()
 body = table = ''
 for item in sections:
     anchor, owner = item['anchor'], item['owner']
@@ -63,7 +65,7 @@ for item in sections:
     if anchor in ('central-fill', 'institution'):
         extra = f' · <a href="{sources["FED-1306-24"]}">§1306.24</a> · <a href="{sources["FED-1306-14"]}">§1306.14</a>'
     body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
-<p>{e(item['intro'])}</p><p>{e(item['detail'])}</p>{examples.get(('C04.04',anchor),'')}
+{reading('C04.04', item, drills)}{examples.get(('C04.04',anchor),'')}
 <a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>{extra}
 <a class="back" href="#quiz">Return to quiz</a></section>\n"""
     table += f'<tr><th scope="row"><a href="#{anchor}">{e(item["title"])}</a></th><td>{e(item["memory"])}</td></tr>\n'
@@ -80,8 +82,7 @@ for case in unit['cases']:
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
 challenges = v11_applied.combined()
-operations = build_operations(chapters, cards, load, emit, examples, challenges)
-drills = build_drills(load, emit)
+operations = build_operations(chapters, cards, load, emit, examples, challenges, drills)
 
 
 def link(scope, label):
@@ -89,7 +90,8 @@ def link(scope, label):
 
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
-<h2>Study by decision</h2><p>Each unit has a partial English lesson. Read its scope, cover the answers in the memory table, then try recall and a practice round. No unit has final independent approval.</p>
+<h2>Side Notes in easy English</h2><p><a href="learn/C01.01.html">Start at C01.01 · Who sits on the Board?</a> or choose a topic below. Read the short answer, then open the rule and exceptions before you try a case.</p>
+<p class="study-key">740 sections · Study Preview. HOLD means a legal question remains open. No unit has final independent approval.</p>""" + gaps(topics) + """
 <p><a href="study-boundaries.html">Reading rules in context</a> · Compare sources and work through exceptions.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
@@ -121,8 +123,6 @@ legend = ('<p class="study-key"><strong>Study priority</strong> ' +
 emit('site/ma-core.html', v12_core.render())
 emit('site/ma-orders.html', orders())
 emit('site/assets/ma-supplement.mjs', v12_core.supplement())
-for code in ('247', '105'):
-    emit('site/ma-' + code + '.html', v12_core.render(code))
 toc += """<h3>Massachusetts regulations · Study Preview</h3>
 <p><a href="ma-247.html">247 CMR · Board practice and pharmacy operations</a><br>
 <a href="ma-247.html#compare">Massachusetts vs Federal · Six decisions</a><br>
@@ -220,9 +220,11 @@ for chapter in chapters:
         resources = ' · '.join(f'<a href="{e(path)}">{e(title)}</a>' for path, title in originals)
         if resources:
             resources = '<small>Original references · ' + resources + '</small>'
-        core = next((t['id'] for t in v12_core.topics if t['unit'] == uid), None)
+        core = next((t['items'][0]['id'] if 'lesson' in t['items'][0] else t['id']
+                     for t in v12_core.topics if t['unit'] == uid), None)
+        core_link = ''
         if core:
-            resources = f'<small><a href="ma-core.html#{core}">Core decisions · Recall and traps</a></small>' + resources
+            core_link = f'<small><a href="ma-core.html#{core}">Core decisions · Recall and traps</a></small>'
         extension = {
             'C01.06': ('247', 30, 'Staffing ratios and dedicated training'),
             'C06.04': ('105', 26, 'State and federal inventory dates'),
@@ -231,7 +233,7 @@ for chapter in chapters:
         if extension:
             code, section, topic = extension
             resources += f'<small><a href="ma-{code}.html#law-{section}">{code} CMR · {topic}</a></small>'
-        toc += f'<div data-unit="{uid}">{entry}<small>{e(u["scope"])}</small>{resources}</div>'
+        toc += f'<div data-unit="{uid}">{entry}<p class="unit-question">{e(GUIDES[uid][0])}</p>{core_link}<details><summary>Scope and references</summary><small>{e(u["scope"])}</small>{resources}</details></div>'
     checks = [i for uid, topics in drills.items() if uid.startswith(cid)
               for topic in topics.values() for i in topic['items']]
     n_cases = sum(i['kind'] == 'Case' for i in checks)
@@ -272,10 +274,11 @@ emit('site/' + url, f"""<!doctype html>
 <nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
 <p class="eyebrow">C04.04 · STUDY PREVIEW · AUTHOR REVIEW · {unit['checked']}</p>
 <h1>What belongs on the patient’s label?</h1>
-<p>Start with the ordinary Massachusetts container. Add requirements only after identifying the product, the pharmacy and the person receiving it.</p>
+{opening('C04.04', unit, drills)}
 <p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. State institutional exceptions, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>
 <nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Quiz &amp; review</a> · <a href="#sources">Sources</a></nav>
 {body}
+{next_unit('C04.04')}
 <label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
 <section id="memorize"><h2>Memorize by trigger</h2><table><thead><tr><th>Decision</th><th>What changes?</th></tr></thead><tbody>{table}</tbody></table></section>
 <section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All eight cards</button>
@@ -297,3 +300,7 @@ emit('site/' + url, f"""<!doctype html>
 <script type="application/json" id="unit-map">{json.dumps(dict(routes=routes, deck=deck))}</script>
 </main></body></html>
 """)
+
+# Regulation pages embed excerpts of all generated units, including C04.04.
+for code in ('247', '105'):
+    emit('site/ma-' + code + '.html', v12_core.render(code))

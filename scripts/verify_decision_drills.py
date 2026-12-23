@@ -75,13 +75,17 @@ def verify(base):
         for j,(uid,topics) in enumerate(data.items()):
             p.set_viewport_size({'width':[390,768,1440][j%3],'height':850})
             p.goto(base+'learn/'+uid+'.html')
-            marks = p.locator('section > p mark.decision-point')
+            p.get_by_role('button', name='Open all full rules', exact=True).click()
+            marks = p.locator('section > .rule-text > p mark.decision-point')
             expect(marks).to_have_count(len(topics))
             actual = marks.evaluate_all('''nodes=>nodes.map(m=>[
-                m.closest("section").id, m.textContent, m.parentElement.textContent
+                m.closest("section").id, m.textContent, m.parentElement.textContent,
+                Array.from(m.closest(".rule-text").querySelectorAll(":scope > p"),p=>p.textContent).join(" ")
             ])''')
-            for anchor, selected, paragraph in actual:
-                assert selected == topics[anchor]['focus'] and paragraph == topics[anchor]['context'], (uid,anchor)
+            for anchor, selected, paragraph, full in actual:
+                # Short paragraphs split the original context, but must preserve every word in order.
+                context = topics[anchor]['context']
+                assert selected == topics[anchor]['focus'] and paragraph in context and context in full, (uid,anchor)
             assert not p.locator('aside.decision-point').count()
             variant, = [i for t in topics.values() for i in t['items'] if i['kind']=='What changes?']
             box = p.locator('aside.apply-rule').filter(has_text=variant['q'])

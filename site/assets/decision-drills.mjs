@@ -270,7 +270,17 @@ async function install() {
       toggle.setAttribute('aria-pressed',String(!hidden));
     });
     toggle.setAttribute('aria-pressed','true');
-    launch.append(jump, toggle);
+    const rules = [...reader.querySelectorAll('details.rule-text')];
+    const expand = action('Open all full rules', () => {
+      const open = !rules.every(rule => rule.open);
+      for (const rule of rules) rule.open = open;
+      syncLabel();
+    });
+    function syncLabel() {
+      expand.textContent = rules.every(rule => rule.open) ? 'Close all full rules' : 'Open all full rules';
+    }
+    rules.forEach(rule => rule.addEventListener('toggle', syncLabel));
+    launch.append(expand, jump, toggle);
     reader.querySelector('nav a[href="#memorize"]').closest('nav').after(launch);
     for (const [anchor, topic] of Object.entries(packet[id])) {
       const target = document.getElementById(anchor);
@@ -283,7 +293,7 @@ async function install() {
           inline.hidden = false;
         }
       }
-      if (!target || !emphasize(target,topic.focus)) continue;
+      if (!target || !emphasize(target.querySelector('.rule-text') || target,topic.focus)) continue;
       const check = inlineCheck(topic);
       if (check) target.append(check);
       for (const item of topic.items.filter(i => i.compare)) {

@@ -192,3 +192,17 @@ C01.04 인턴 감독 2개, C01.05 인증과 면허 만료 2개, C01.02 [면허 �
 2026-12-17 eCFR 공개본을 기준으로 12월 20일에 확인한 연방 규정 연습이다. 비채점 Study Preview 범위이며 시험일 법률 검증, 정식 문제은행 승인과 법률 HOLD 88건은 별도다. 기존 1,374개 챕터 문항은 변경하지 않았다.
 
 직전 배포의 Form C 후속 CI에서 #mock-open-c 대기 시간이 초과됐다. 공개 URL에서 verify_ch30_form_c_browser.py를 재실행해 390/1280 화면, 120문항, 타이머·채점·이력 분리를 확인했다.
+
+## 2026-12-23 · MA Learn 영어 읽기 개편
+
+- 작업 기준은 work/ma-v12의 661ae889이며 당시 origin/main은 1269eba4였다. 로컬 Study Preview이며 공개 배포와 신규 독립 법률 검토는 진행하지 않았다.
+- [도입부](../retake-v11/reading-guides.psv)와 [비교표](../retake-v11/reading-terms.psv)를 60개 단원에 작성했다. 단원별 사례는 기존 What changes?와 같은 자료다. 새 문제로 집계하지 않는다. [기존 연결표](../retake-v11/lesson-map.csv)의 740개 소단락 원문과 인용을 보존하고 긴 문단을 나눴다. 기존 강조 허용 범위인 685개에만 요약을 붙였다. 나머지 55개에는 별도 강조를 추가하지 않았다. 본문 전 문장의 쉬운 영어 재작성은 남아 있다.
+- 기존 영어 가이드 27개와 원래 33개 주제의 차이를 표시했다. 전용 영어 글이 없는 6개 중 5개에는 관련 영어 소단락을 연결했다. [시험 대비 읽기 목록](../retake-v11/reading-map.csv)은 [NABP 역량 기준](https://nabp.pharmacy/programs/examinations/mpje/competency-statements/)의 22개 항목별 출발점이다. 시험일이 2027-03-01 이후라면 [새 개요](https://nabp.pharmacy/programs/examinations/mpje/prepare-for-the-exam/)를 사용한다. 각 하위 요건과 [MA Board 자료](https://www.mass.gov/doc/multistate-pharmacy-jurisprudence-examination-mpje-review-information/download)의 전체 충족 여부는 미확정이다.
+- 재생성은 py scripts/build_v11.py --write 로 실행한다. py scripts/build_v11.py, py scripts/verify_learn_reading.py, py scripts/verify_v11.py, py scripts/verify_v12.py 통과. 마지막 목차 추가 후 빌드와 읽기 검증을 다시 실행하고 Chromium에서 390/768/1440 너비와 C04.05 이동을 확인했다. MA 규정 페이지 두 개에는 연결된 본문 발췌가 반영됐다. 기존 법적 승인 상태와 채점 자료는 그대로 유지했다.
+
+## 2026-12-23 · 소단락별 영어 문답과 보충 수업
+
+- 이전 1차 개편에 이어 [C01·C02](../retake-v11/plain-01.psv), [C03–C05](../retake-v11/plain-03.psv), [C06·C09](../retake-v11/plain-06.psv), [C07·C08](../retake-v11/plain-07.psv)에서 모든 소단락에 직접 작성한 질문과 설명을 첫 본문으로 제공한다. 전체 740개 모두 기존 법적 설명, 인용과 anchor를 보존했다. 문장별 직역이 아닌 두 단계 읽기로 설계했다. 기존 685개 강조 범위 밖 55개는 세부 설명을 기본으로 펼친다. 읽기 완료 키에는 개정 내용을 반영하고 기존 문제 및 복습 키는 보존한다.
+- [6개 보충 수업](../retake-v11/bridge-lessons.html)은 Learn 목차에서 읽을 수 있다. 2026-12-23에 해당 링크의 법령, 규정과 정책의 관련 부분을 대조했다. 기본 법원과 권한은 c.94C §6, 징계와 자체 점검은 247 CMR 10.06–10.08, 9.19(21), 포장과 반품은 16 CFR 1700.14(a)(10), 247 CMR 9.01, 9.13을 사용했다. 제한 판매 예시는 21 USC 830(d), 844(a) 및 21 CFR 1314.20으로 확인했다. CQI는 247 CMR 15.02–15.04를, 환경 모니터링은 Policy 2026-03의 1–2쪽을 사용했고 2쪽 원본 표에서 단위와 초과 부호를 확인했다. 소단락 전체를 시험일 기준으로 재검증한 것은 아니다.
+- [추가 독해 검토](../retake-v11/reviews/reading-manifest.json)는 두 자료의 이전 해시와 새 해시를 구분한다. 이전 검토 파일은 동결했다. 별도 대화의 검토자에게 노트 본문, 출처 및 정답과 해설을 제외한 질문과 보기만 제공했다. C05.03 14건과 C06.03 50건의 답안은 각각 기존 키와 일치했다. 도매 50건에는 이전 비공개 비교 문항도 포함되며 이들의 공개 상태는 변경하지 않았다. 접종 권한 및 도매 인허가와 보고 해석을 포함해 기존 88개 HOLD를 해제하지 않았다. 독립 전문가 승인, 정식 출시, 전체 출제 범위 보장을 뜻하지 않는다.
+- 로컬 검사에서 build_v11.py, verify_learn_reading.py, check_v11_reader_scope.py, check_study_hub.py, verify_v11.py, verify_v12.py, verify_decision_drills.py, verify_ma_readers.py와 관련 V11 근거 검사를 통과했다. Windows 체크아웃의 CRLF와 Unix fcntl 의존성 때문에 공개용 빌드는 Ubuntu Pages 작업에서 확인한다. 공개 상태는 해당 리비전의 실제 배포 결과를 기준으로 한다.

@@ -17,6 +17,10 @@ proof = progress['readerCorrections']
 update = progress['submissionReview']['readerEvidence']
 fresh = json.loads((root/update['source']).read_text(encoding='utf8'))
 assert digest(fresh) == update['sha256'] and fresh['auditor_instance']
+reading = json.loads((root/'reviews/reading-manifest.json').read_text(encoding='utf8'))
+assert reading['status'] == 'STUDY_PREVIEW' and reading['examDate'] == 'HOLD'
+assert reading['scoring'] == reading['mock'] == 'EXCLUDED'
+reviewers = set()
 cases = {}
 for source in ('blind-scope-current.csv', 'original-current-scope.csv'):
     with (root/'reviews'/source).open(encoding='utf-8-sig') as f:
@@ -103,7 +107,24 @@ for uid, terms in {
                 assert vote['verdict'] == 'KEEP' and vote['solvable'] == 'YES'
         assert not changed
         current = final['units'][uid]
-    assert hashlib.sha256(page.encode()).hexdigest() == current['siteSha256']
+    # The old blind votes remain frozen. Require a complete second pass tied to
+    # the exact rewritten page, including the unpublished comparison cases.
+    link = reading['units'][uid]
+    assert link['previousSiteSha256'] == current['siteSha256']
+    reread = json.loads((root/f'reviews/reading-blind-{uid}.json').read_text(encoding='utf8'))
+    assert digest(reread) == link['sha256'] and reread['unit'] == uid
+    assert reread['auditor_instance'] and reread['auditor_instance'] not in reviewers
+    assert reread['auditor_instance'] not in (packet['auditor_instance'], fresh['auditor_instance'],
+                                               reader['auditor_instance'] if uid == 'C05.03' else final['auditor_instance'])
+    reviewers.add(reread['auditor_instance'])
+    assert reread['legal'] and reread['sources'] and all(official(s) for s in reread['sources'])
+    assert hashlib.sha256(page.encode()).hexdigest() == reread['siteSha256'] == link['siteSha256']
+    reread_votes = {v['id']: v for v in reread['items']}
+    assert len(reread_votes) == len(reread['items']) == len(current['items'])
+    for old in current['items']:
+        new = reread_votes[old['id']]
+        assert new['choice'] == old['choice'] and new['reason'], new['id']
+        assert new['verdict'] == 'KEEP' and new['solvable'] == 'YES', new['id']
     assert current['legal'] and current['legal'] != 'PENDING'
     assert current['sources'] and all(official(url) for url in current['sources'])
     votes = {x['id']:x for x in current['items']}
@@ -111,10 +132,12 @@ for uid, terms in {
     assert len(old_votes) == len(earlier['items']) == entry['matches']
     assert len(votes) == len(current['items'])
     if '--public' in sys.argv:
-        url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + current['siteSha256']
+        url = f'https://woojunxnam.github.io/oddments/learn/{uid}.html?v=' + reread['siteSha256']
         with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=30) as response:
             assert response.status == 200 and response.read().decode().replace('\r\n', '\n') == page
     soup = BeautifulSoup(page, 'html.parser')
+    for card in soup.select('article[data-answer]'):
+        assert reread_votes[card['id']]['choice'] == card['data-answer']
     for card in soup.select('#sata article, #five article'):
         vote = votes.pop(card['id'])
         assert vote['choice'] == card['data-answer'] and vote['reason']
