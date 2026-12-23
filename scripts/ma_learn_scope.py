@@ -24,17 +24,22 @@ WHOLESALE = ['https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter1
              'https://www.mass.gov/lists/verifications-renovations-and-other-information']
 NONSTERILE = 'https://www.mass.gov/doc/2023-07-non-sterile-compounding-pdf/download'
 OTHER = {
+    '0807': ['https://www.mass.gov/doc/2026-02-ratios-supervision-and-dedicated-training-personnel/download','0853'],
+    '1101': ['0853'], '1480': ['0853',CH94+'20','https://www.ecfr.gov/current/title-21/section-1306.21'],
+    '0673': [*WHOLESALE, CH94+'7'], '2165': ['1437'],
     **{k: [NONSTERILE] for k in ('0867','0878','1890','1892','1933','1934','1939')},
     '2350': ['https://www.mass.gov/medication-administration-in-massachusetts-rest-homes-mam-rh',
              'https://www.mass.gov/how-to/request-a-drug-administration-waiver'],
     '0853': ['1445', '1480'], '1445': ['0853', '1029', '1480'],
     '1521': ['1445', '0853'], '1523': ['1445'], '0779': ['1029'],
-    '1213': [CH94+'19F'], '1342': [CH94+'24A', '1029'],
+    '1213': [CH94+'19F', 'https://www.mass.gov/doc/pharmacist-prescribing-of-certain-medications/download'],
+    '1342': [CH94+'24A', '1029'],
     '0923': ['1335'], '1975': [CH94+'13'], '1029': ['1183'], '1183': ['1029'],
     '0930': ['1335', 'https://www.mass.gov/doc/2026-03-action-level-environmental-monitoring-results/download'],
     '1335': ['0923'], '1006': ['https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download'],
     '1944': ['https://www.ecfr.gov/current/title-21/section-1306.05', 'https://www.ecfr.gov/current/title-21/part-1311'],
-    '0646': WHOLESALE, '0648': WHOLESALE, '0673': WHOLESALE, '0657': ['1029'],
+    '0646': [*WHOLESALE,'1029'], '0648': WHOLESALE,
+    '0657': ['1029', CH94+'15', 'https://www.mass.gov/doc/2026-01-loss-or-theft-of-controlled-substances-pdf/download'],
     '1437': ['https://www.govinfo.gov/content/pkg/FR-2026-12-02/pdf/2026-24421.pdf'],
 }
 
@@ -150,8 +155,14 @@ def render():
     for r in board:
         family = families[r['id']]
         blocks.append(f'<p><strong>{escape(family["title"])}</strong><br>{links(r)}<br>{escape(r["limit"])}</p>')
-    blocks.append('</details></details><details><summary>88 open legal questions · What can I rely on?</summary>'
-                  '<p>HOLD means the full answer still needs legal review. These comparisons describe what a source says and where to stop. Related questions are grouped together. The short numbers identify the review records.</p>')
+    outcomes = indexed(ROOT / 'review-outcomes.csv', 'id')
+    assert outcomes.keys() == held.keys()
+    checked = {key for key, row in outcomes.items() if row['scopedText'] == 'INDEPENDENT_KEEP'
+               and row['reviewedHash'] == digest(issues[key])}
+    blocks.append('</details></details><details><summary>88 legal questions · What can I rely on?</summary>'
+                  f'<p>Independent reviewers checked {len(checked)} limited explanations against the cited sources. '
+                  'Read the first paragraph for what the source supports. <strong>HOLD</strong> marks what still needs confirmation before applying it to a case. '
+                  'Related questions appear together. The numbers at the end identify the review records.</p>')
     chapters = ['Licenses and staff', 'Drug classes and restricted sales', 'Prescriptions', 'Dispensing',
                 'Patient care', 'Registration, distribution and records', 'Facilities', 'Compounding', 'Product safety']
     for i, name in enumerate(chapters, 1):
@@ -168,9 +179,10 @@ def render():
                 url = original['MA10-R-00'+value]['sourceURL'] if value.isdigit() else value
                 links_out[url] = None
             sources = ' · '.join(f'<a href="{escape(url)}">Source {j}</a>' for j, url in enumerate(links_out, 1))
+            label = 'Source comparison' if checked.issuperset(group) else 'Under review'
             blocks.append(f'<details class="scope-decision"><summary>{escape(row["question"])}</summary>'
-                          f'<p>{escape(row["finding"])}</p><p><strong>Still open</strong> · {escape(row["limit"])}</p>'
-                          f'<p><a href="{issues[first]["ref"]}">Related lesson {held[first]["ownerUnit"]}</a> · {sources} · HOLD {row["ids"]}</p></details>')
+                          f'<p><strong>{label}</strong> · {escape(row["finding"])}</p><p><strong>HOLD</strong> · {escape(row["limit"])}</p>'
+                          f'<p><a href="{issues[first]["ref"]}">Related lesson {held[first]["ownerUnit"]}</a> · {sources} · {row["ids"]}</p></details>')
         blocks.append('</details>')
     return '\n'.join(blocks) + '</details></div>'
 

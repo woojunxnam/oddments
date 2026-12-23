@@ -1,6 +1,6 @@
 # MA Learn 범위 감사 · 2026-12-23
 
-기준 커밋은 4f72c2a6d934e2b95cd9766e4864e92d03e9e9fc이다. 이 결과는 작성자 검토용 Study Preview다. 단독 교재 승인, 시험일 법률 확인, 독립 심사, 합격 예측은 포함하지 않는다. 공개 시험 개요로 실제 모든 출제 상황을 열거할 수 없다.
+기준 커밋은 4f72c2a6d934e2b95cd9766e4864e92d03e9e9fc이다. 이 결과는 Study Preview다. 독립 검토 대상은 아래의 제한된 비교 문안 88건이다. 전 교재 승인, 시험일 법률 확인, 합격 예측은 포함하지 않는다. 공개 시험 개요로 실제 모든 출제 상황을 열거할 수 없다.
 
 ## 시험 기준
 
@@ -44,7 +44,7 @@ python scripts/verify_ma_learn_scope.py
 python scripts/verify_ma_learn_scope.py --public
 ```
 
-기존 승인 상태는 V11 원장에 남아 있다. 기존 결정과 별도로 새 문안의 독립 검토와 편집 판정, 시험일의 효력 확인이 필요하다. 기존 평가 및 모의시험 제외 상태를 유지했다.
+기존 승인 상태는 V11 원장에 남아 있다. 새 문안에 관한 독립 검토와 편집 판정은 아래 파일에 보존했다. 시험일 효력과 원래 적용 쟁점은 추가 확인이 필요하다. 기존 평가 및 모의시험 제외 상태를 유지했다.
 
 ## 정책 목록 재대조
 
@@ -56,3 +56,29 @@ python scripts/verify_ma_learn_scope.py --public
 - 사례 15는 [2025-01](https://www.mass.gov/doc/2025-01-rapid-microbial-methods-rapid-sterility-testing-pdf/download) §§I–III의 시험법 검증과 제형별 적합성을 구분한다. 초안 인용과 Board 입장을 분리했다.
 
 [MA 요양시설 면제 신청 안내](https://www.mass.gov/how-to/request-a-drug-administration-waiver)를 2350에 추가했다. 개별 승인 및 해당 약물 지침은 여전히 별도 확인이 필요하다.
+
+## 공개 색인과 원문 위치 확인
+
+[authority-index.csv](authority-index.csv)는 기존 매핑과 공개 목록을 별도로 대조한 표다. 2026-12-23에 확보한 [eCFR 21 CFR Chapter II](https://www.ecfr.gov/current/title-21/chapter-II)의 2026-12-21 표시본에서 묶인 번호를 개별 번호로 풀었다. 기존 498개 가운데 본문 위치 466개, 예약 번호 21개, 향후 개정 링크만 있는 임시 항목 11개였다. §1311.08은 인용 표준의 전체 원문을 검증해야 하는 별도 문제다. 본문 위치 확인이 각 조항의 법률 심사나 학습 완료를 보장하지 않는다.
+
+- [247 CMR](https://www.mass.gov/law-library/247-cmr) 15개 PDF에서 장 번호를 포함하여 표기 형식으로 138개 번호를 추출했다. [105 CMR](https://www.mass.gov/law-library/105-cmr) 700, 720, 721, 722 원문에서 기존 55개 번호를 찾았다. 번호만 검출되는 경우와 범위 인용의 누락 가능성이 있다.
+- [c.13](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter13), [c.112](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112), [c.94C](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C)의 지정 구간 목차에서 107개를 대조했다. 폐지 표기 5개 외에는 모두 법률 URL 후보가 있었다. 본문 개정 이력 전체를 검증한 것은 아니다.
+- Board 및 DCP 목록에서 번호가 보이는 정책과 회람 49개를 비교했다. 무번호 문서와 계절별 명령은 이 집계에서 제외했다. DCP 22-07-113은 2022년 자료제출 안내서 5.0 관련 공지다. 현재 [DPH 제출 안내](https://www.mass.gov/info-details/pharmacy-reporting-and-data-submission)의 버전을 먼저 확인한다. 19-12-108은 [전자처방 안내](https://www.mass.gov/lists/eprescribing)에서 최신 예외를 재확인한다.
+- candidateRules는 기존 색인이나 인용 후보, relatedTargets는 그 규정에서 연결된 수업이다. citationCandidates는 조문 번호가 인용란에 보이는 후보로만 사용한다. 다른 조항과 함께 표기한 번호나 줄여 쓴 번호가 있을 수 있다. evidenceHash는 연방 텍스트 블록, 주정부 PDF의 정규화된 텍스트 전체 또는 색인 항목 텍스트의 SHA-256이다.
+
+저장된 결과는 python scripts/ma_authority_index.py 로 검증한다. 최신 원문과 재대조할 때는 PyMuPDF와 beautifulsoup4를 설치한 환경에서 python scripts/ma_authority_index.py --folder PATH --download 를 실행한다. PATH는 저장소 밖의 빈 작업 폴더를 지정한다. 공식 문서나 파서가 바뀌면 차이를 확인한 뒤 스냅샷을 별도로 기록한다.
+
+## 독립 심사 결과
+
+2026-12-23에 독립 세션 3개가 커밋 35e02deaaf01c845a446000ef996c90b6e522c8e의 질문, 출처 한정 설명, 잔여 쟁점과 관련 수업 위치를 묶은 해시를 검토했다. 작성자는 해당 원문과 반대 근거, 새 사례, 수정 요청을 대조하고 수정 뒤 같은 검토자에게 다시 보냈다. 이는 별도의 AI 검토이며 면허기관의 공식 해석이 아니다.
+
+| Review | Items | Initial KEEP | Initial REVISE | Rechecked | Limited KEEP |
+|---|---:|---:|---:|---:|---:|
+| [C01–C04](staff-review.json) | 21 | 18 | 3 | 3 | 21 |
+| [C05–C06](operations-review.json) | 29 | 21 | 8 | 11 | 29 |
+| [C07–C09](specialty-review.json) | 38 | 29 | 9 | 9 | 38 |
+| Total | 88 | 68 | 20 | 23 | 88 |
+
+[최종 결과](review-outcomes.csv)와 [편집 판정](editor.json)에 기록했다. 같은 문구를 공유한 기존 KEEP 3건도 변경 후 다시 검토했다. 원래 보류 쟁점에 대한 전면 해소는 0건이다. 시험일과 정식 출제 승인은 모두 제외했다. hold-audit.csv는 작성 단계의 자료와 제한을 보존하고 독립 심사 상태는 review-outcomes.csv에 분리했다. 15개 보충 사례도 별도로 확인해 표현을 고쳤지만 기존 740개 수업 전체나 이들 사례에 새 법률 승인 상태를 부여하지 않았다.
+
+기준 커밋이 포함된 저장소에서 python scripts/ma_scope_reviews.py 로 재현한다. 검토 결과를 재생성할 때만 --write 를 사용한다. 해시 오류, 누락, 모의시험 편입, 낡은 검토, 중복, 반대 판정의 임의 승격이 거부되는지 확인한다.
