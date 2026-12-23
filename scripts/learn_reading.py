@@ -170,6 +170,7 @@ For later exams use the <a href="https://nabp.pharmacy/programs/examinations/mpj
 
 
 def gaps(topics):
+    from ma_learn_scope import render as scope_notes
     related = {
         'discipline-inspection': ('numbers-records/#unit16', 'Inspection and discipline deadlines'),
         'packaging-returns': ('storage-shipping/#unit2', 'Returns and stock'),
@@ -188,7 +189,7 @@ def gaps(topics):
             extra = f'<br>Also in English · <a href="mpje-side-notes/{target}">{label}</a>'
         rows.append(f'<li><strong>{escape(topic["title"])}</strong><br>Learn · {units}{extra}</li>')
     bridge = (ROOT / 'bridge-lessons.html').read_text(encoding='utf8')
-    return bridge + f'''<details class="guide-gaps"><summary>How do the older English Side Notes fit in?</summary>
+    return scope_notes() + bridge + f'''<details class="guide-gaps"><summary>How do the older English Side Notes fit in?</summary>
 <p>The <a href="mpje-side-notes/">original library</a> has English guides for {len(topics)-len(rows)} of {len(topics)} topics.
 The topics below lack dedicated English chapters. Some appear in parts of other guides. Use the links to fill gaps in your reading.</p>
 <ul>{"".join(rows)}</ul><p>This is a library comparison. It does not establish full exam coverage.
