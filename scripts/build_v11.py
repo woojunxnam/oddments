@@ -91,7 +91,7 @@ def link(scope, label):
 
 toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
 <h2>Side Notes in easy English</h2><p><a href="learn/C01.01.html">Start at C01.01 · Who sits on the Board?</a> or choose a topic below. Read the short answer, then open the rule and exceptions before you try a case.</p>
-<p class="study-key">740 sections · Study Preview. HOLD means a legal question remains open. No unit has final independent approval.</p>""" + gaps(topics) + """
+<p class="reading-status">740 sections · Study Preview. HOLD means a legal question remains open. No unit has final independent approval.</p>""" + gaps(topics) + """
 <p><a href="study-boundaries.html">Reading rules in context</a> · Compare sources and work through exceptions.</p>
 <div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
