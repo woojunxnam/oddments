@@ -46,8 +46,9 @@ jobs:
           with sync_playwright() as p:
               b=p.chromium.launch();page=b.new_page(viewport={'width':1440,'height':1000})
               page.goto(f'http://127.0.0.1:{server.server_port}/')
-              assert page.locator('a[href="practice-expansion/"]').count()==2
-              page.locator('a[href="practice-expansion/"]').first.click()
+              assert page.locator('a[href="practice-expansion/"]').count()==1
+              page.locator('[data-tab="archive"]').click()
+              page.locator('a[href="practice-expansion/"]').click()
               assert 'DRAFT' in page.locator('#draft-title').inner_text()
               # The archived status page includes the site's navigation dock.
               # Permit exactly that asset while still rejecting question/runtime payloads.
