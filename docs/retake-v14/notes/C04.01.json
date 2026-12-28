@@ -1,0 +1,195 @@
+{
+ "unit": "C04.01",
+ "start": "A patient asks for a refill. Before you count tablets, ask three things. Did the prescriber authorize refills? Is at least one authorized refill left? Is the prescription still in date? If one answer is no, the refill stops, even if the other two look fine.",
+ "terms": [
+  [
+   "Refill",
+   "Another dispensing that the prescriber already authorized."
+  ],
+  [
+   "Earliest fill date",
+   "The first day the pharmacy may fill the prescription."
+  ],
+  [
+   "PMP",
+   "Prescription monitoring program: the state database of certain dispensed drugs."
+  ],
+  [
+   "Days’ supply",
+   "How many days the dispensed quantity will last."
+  ],
+  [
+   "NDC",
+   "National Drug Code, the number that identifies a drug product."
+  ]
+ ],
+ "compare": {
+  "title": "How long, and how many refills? (Massachusetts pharmacy)",
+  "head": [
+   "Schedule",
+   "Time limit from issue",
+   "Refills"
+  ],
+  "rows": [
+   [
+    "II",
+    "30 days",
+    "None"
+   ],
+   [
+    "III, IV and V",
+    "6 months",
+    "Number authorized, never more than 5"
+   ],
+   [
+    "VI",
+    "1 year (ordinary prescription)",
+    "Number authorized"
+   ]
+  ]
+ },
+ "sections": {
+  "dispense": {
+   "q": "Is a refill really a new dispensing?",
+   "a": "Yes. Dispensing means delivering a drug to the patient under a lawful order, including the pharmacist’s judgment, packaging and labeling. A refill is a new dispensing that uses authority the prescriber already gave.",
+   "key": [
+    "Every refill needs **remaining authorization**",
+    "Calling it a “correction” does **not** create a refill"
+   ]
+  },
+  "authority": {
+   "q": "The law allows five refills. The prescription says one. How many can you give?",
+   "a": "One. The prescriber’s number controls, and the legal maximum never adds refills. Schedule II prescriptions have no refills at all. In Massachusetts, a written or electronic Schedule II prescription becomes invalid 30 days after it is issued.",
+   "key": [
+    "Refills allowed: the **number the prescriber wrote**, never more",
+    "Schedule II: **no refills**, invalid **30 days after issue** in Massachusetts",
+    "Written Schedule II: **separate file**. Written or electronic: the **dispensing pharmacist signs**"
+   ],
+   "trap": "A larger permitted days’ supply does not keep an old prescription valid."
+  },
+  "earliest": {
+   "q": "The Schedule II prescription says “do not fill before March 20.” When can you fill it?",
+   "a": "On March 20 or later, as long as the prescription is still valid. The earliest fill date is a starting line. It does not change the issue date, so the 30 days in Massachusetts still count from the day the prescription was issued.",
+   "key": [
+    "Earliest fill date: **not one day sooner**",
+    "The 30-day Massachusetts validity still starts at **issue**"
+   ],
+   "example": "Issued March 1, not before March 20. March 19 is too early. On March 20, check that everything else is still valid."
+  },
+  "replacement": {
+   "q": "A paper prescription says the electronic one failed. How do you prevent a double fill?",
+   "a": "First, confirm that the paper or oral replacement is a lawful format. If the electronic prescription was sent to your pharmacy, check your own records. If both arrived, mark one void. If it was sent to another pharmacy, call and ask whether they received it and whether they filled it.",
+   "key": [
+    "Sent to **your** pharmacy: check your records, **void one** of the two",
+    "Other pharmacy **received, not filled**: they **void the electronic** one",
+    "Other pharmacy **filled it**: you **void the paper** and do not dispense"
+   ],
+   "trap": "No answer from the other pharmacy does not prove that the prescription was never filled."
+  },
+  "limits": {
+   "q": "What stops a Schedule III, IV or V refill?",
+   "a": "Either of two limits: six months from the issue date, or five refills. The first fill does not count as a refill. Federal law sets both limits for Schedules III and IV. Massachusetts applies the same limits to Schedule V.",
+   "key": [
+    "Time: **6 months** from **issue**",
+    "Count: at most **5 refills**, plus the first fill",
+    "Massachusetts adds **Schedule V** to both limits"
+   ],
+   "trap": "The six months do not start at the first fill. Picking up late or transferring the prescription does not change the issue date."
+  },
+  "additional": {
+   "q": "Can the prescriber add refills to a Schedule III or IV prescription by phone?",
+   "a": "Yes, under federal law, if the total authorized never goes above five and the original six months have not ended. The original prescriber gives the authorization. Each added refill cannot be larger than the original fill. Beyond these limits, a new prescription is needed.",
+   "key": [
+    "Count all **authorized** refills toward **5**, even unused ones",
+    "Each added refill: **no more than the original quantity**",
+    "Record **date, refill quantity, number added** and the pharmacist’s initials or identity"
+   ],
+   "trap": "Four were authorized and none has been used. Only one more can be added, not five."
+  },
+  "six": {
+   "q": "How long can you refill an ordinary Schedule VI prescription?",
+   "a": "For one year from the issue date, while authorized refills remain. After one year, you cannot refill it. If the refills run out sooner, the ordinary refill route ends sooner.",
+   "key": [
+    "Schedule VI: **1 year from issue**",
+    "No refills left: contact the prescriber **before the patient runs out**"
+   ],
+   "trap": "A short continuity supply has separate conditions. The Massachusetts regulation and the Board policy describe different quantities, so do not memorize one number. Never record it as a refill that did not exist."
+  },
+  "interval": {
+   "q": "The prescription is 30 tablets with 11 refills. Can you give 90 days at once?",
+   "a": "Yes, for a Schedule VI drug that is not reported to the PMP. Board policy lets the pharmacist use professional judgment without calling the prescriber. The total authorized amount stays the same. If the drug must be reported to the PMP, consult the prescriber first. Record the change on the written prescription or in the computer.",
+   "key": [
+    "Without a call: **Schedule VI, not reported to the PMP**",
+    "**Total quantity** never increases",
+    "Record the **date, change, pharmacist**, and the authorizing prescriber if there is one",
+    "Behavioral health or narrow therapeutic index drugs: **consultation recommended**"
+   ],
+   "example": "Twelve 30-day supplies are 360 days. Four 90-day supplies are also 360 days: the first fill and three refills."
+  },
+  "specialsupply": {
+   "q": "What is the maximum fill for an implantable infusion pump?",
+   "a": "Massachusetts allows up to 90 days in one filling when the pump contains a Schedule II or III drug. This limits one fill only. It does not create a refill. For naloxone, Board policy says there is no regulatory limit on the quantity for one person.",
+   "key": [
+    "Implantable pump, Schedule II or III: up to **90 days per filling**",
+    "Naloxone: **no regulatory quantity limit**. The insurer may still limit payment"
+   ],
+   "trap": "Do not use the pump number for tablets."
+  },
+  "record": {
+   "q": "What do you record for each refill?",
+   "a": "For Massachusetts Schedules III to VI, record the dispensing date, the actual amount and the pharmacist’s initials. For federal Schedules III and IV, you must also be able to find the drug name, dosage form and total number of refills by prescription number.",
+   "key": [
+    "Every refill: **date, actual amount, pharmacist’s initials**",
+    "Federal III and IV: also **drug, dosage form, total refills**, by prescription number"
+   ],
+   "trap": "If you write only the date and initials on the back, the federal rule assumes that you dispensed the full quantity."
+  },
+  "identifier": {
+   "q": "Whose ID do you check at pickup, and what if there is no ID?",
+   "a": "Check the valid government ID of the person who is picking up, whether that is the patient or an agent. This covers Schedules II to V and other drugs the state designates. Without ID, dispense only if you have reason to believe that refusing would cause serious hardship, and document why.",
+   "key": [
+    "ID of the person **receiving** the drug",
+    "No ID: **serious hardship** + a **documented reason**",
+    "Get the **printed name, address and signature**"
+   ],
+   "trap": "Forgetting a wallet is not a hardship by itself. A delivery is not automatically exempt either."
+  },
+  "remoteid": {
+   "q": "Is there a prescription that needs an identity check before you even fill it?",
+   "a": "Yes. When a prescription for opioid use disorder was issued under one special federal telemedicine pathway, the pharmacist verifies the patient’s identity before filling. A state or federal photo ID or another form of ID can be used.",
+   "key": [
+    "Special federal OUD telemedicine prescription: verify the **patient** **before filling**",
+    "Massachusetts pickup check: the person **collecting**, at **pickup**"
+   ],
+   "trap": "Not every remote prescription uses this pathway."
+  },
+  "facility": {
+   "q": "Is an institutional sterile compounding pharmacy free from all of these dispensing rules?",
+   "a": "No. Massachusetts excludes it from certain listed paragraphs, including the refill record and positive identification rules. The rule that a licensed pharmacist performs the final check is not on that list, so it still applies.",
+   "key": [
+    "Exclusion covers only the **listed paragraphs**",
+    "**Final pharmacist validation** still applies",
+    "State exclusion does **not** remove a federal duty"
+   ]
+  },
+  "system-failure": {
+   "q": "The label printer breaks. Can you write labels by hand?",
+   "a": "Yes, during an emergency period caused by printing or equipment failure. The writing or typing must be easy to read. A busy shift does not count as equipment failure.",
+   "key": [
+    "Equipment failure: **readable handwritten or typed** label is allowed",
+    "Drug sold only by generic name: record the **NDC** in the computer",
+    "No NDC: **manufacturer**, then **distributor, packer or repacker**"
+   ],
+   "trap": "The pharmacist still performs the final check."
+  },
+  "phone-limit": {
+   "q": "A doctor phones in an emergency Schedule II order for a month. Can you dispense it all?",
+   "a": "Only the amount needed during the emergency. If the patient will have normal access again in two days and the emergency ends then, a full month is too much. Both the state and federal emergency conditions must be met first.",
+   "key": [
+    "Emergency Schedule II: amount for the **emergency period only**",
+    "Record the order **immediately**, with everything **except the signature**",
+    "Unknown caller: make a **good-faith check** of the prescriber"
+   ]
+  }
+ }
+}

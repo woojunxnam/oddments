@@ -1,0 +1,142 @@
+// Pure study logic. No DOM and no storage here, so scripts/test_study_core.mjs can run it in Node.
+// Reviews use the same saved history as the earlier rounds: {opened, attempts, first, last, step, due}.
+export const TARGET = 0.7;       // Study threshold chosen for this site. It is not a passing score.
+export const ENOUGH = 8;         // First answers needed before a chapter gets a label.
+
+export function shuffle(list, random = Math.random) {
+  const out = list.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const rule = row => row.unit + '#' + (row.anchor || row.id);
+const solid = answer => !!answer && answer.exact && answer.confidence === 'confident';
+export const inScope = (row, scope) => !scope || row.unit.startsWith(scope);
+export const isDue = (h, day) => !!h.first && h.due <= day;
+export const needsWork = h => !!h.last && !solid(h.last);
+
+// Spread rules across units. Two cases on one rule never share a round, so the second stays fresh.
+function spread(rows, size, used, random) {
+  const pools = new Map();
+  for (const row of shuffle(rows, random)) {
+    if (!pools.has(row.unit)) pools.set(row.unit, []);
+    pools.get(row.unit).push(row);
+  }
+  for (const pool of pools.values()) pool.sort((a, b) => (b.group === 'new') - (a.group === 'new'));
+  const out = [];
+  while (out.length < size && pools.size) {
+    for (const [unit, pool] of pools) {
+      const at = pool.findIndex(row => !used.has(rule(row)));
+      if (at < 0) { pools.delete(unit); continue; }
+      const [row] = pool.splice(at, 1);
+      used.add(rule(row));
+      out.push(row);
+      if (out.length === size) break;
+    }
+  }
+  return out;
+}
+
+export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, random = Math.random}) {
+  const inside = rows.filter(row => inScope(row, scope));
+  const h = new Map(inside.map(row => [row, history(row)]));
+  // Misses and guesses go first, so a solid answer on the same rule cannot push them out of the round.
+  const due = shuffle(inside.filter(row => isDue(h.get(row), day)), random)
+    .sort((a, b) => needsWork(h.get(b)) - needsWork(h.get(a)));
+  const fresh = inside.filter(row => row.use && !h.get(row).opened);
+  const used = new Set();
+  const take = (list, n) => {
+    const out = [];
+    for (const row of list) {
+      if (out.length >= n) break;
+      if (used.has(rule(row))) continue;
+      used.add(rule(row));
+      out.push(row);
+    }
+    return out;
+  };
+  if (mode === 'review') {
+    const first = take(due, size);
+    // Then a new case for each rule that was missed or guessed on an earlier day.
+    const weak = new Set(inside.filter(row => needsWork(h.get(row)) && h.get(row).last.day < day).map(rule));
+    return [...first, ...spread(fresh.filter(row => row.anchor && weak.has(rule(row))), size - first.length, used, random)];
+  }
+  if (mode === 'weak') {
+    const units = weakUnits(inside, history).slice(0, 3).map(u => u.unit);
+    return spread(fresh.filter(row => units.includes(row.unit)), size, used, random);
+  }
+  const reviews = take(due, Math.ceil(size * 0.4));
+  const unfinished = take(shuffle(inside.filter(row => row.use && h.get(row).opened && !h.get(row).first), random),
+    size - reviews.length);
+  const added = spread(fresh, size - reviews.length - unfinished.length, used, random);
+  const rest = take(due, size - reviews.length - unfinished.length - added.length);
+  return shuffle([...reviews, ...unfinished, ...added, ...rest], random);
+}
+
+export function sibling(rows, history, row, exclude = new Set()) {
+  if (!row.anchor) return null;
+  const same = rows.filter(r => r !== row && r.unit === row.unit && r.anchor === row.anchor &&
+    r.use && !exclude.has(r.id) && !history(r).opened);
+  return same.find(r => r.group === 'new') || same[0] || null;
+}
+
+export function tally(rows, history, day) {
+  const t = {total: 0, seen: 0, right: 0, sure: 0, wrongSure: 0, due: 0, open: 0};
+  for (const row of rows) {
+    const h = history(row);
+    if (row.use) t.total++;
+    if (row.use && !h.opened) t.open++;
+    if (!h.first) continue;
+    t.seen++;
+    if (h.first.exact) t.right++;
+    if (solid(h.first)) t.sure++;
+    if (!h.first.exact && h.first.confidence === 'confident') t.wrongSure++;
+    if (isDue(h, day)) t.due++;
+  }
+  return t;
+}
+
+export function status(t) {
+  if (t.seen < ENOUGH) return 'Not enough answers yet';
+  return t.sure / t.seen >= TARGET ? 'On target so far' : 'Needs more work';
+}
+
+export function weakUnits(rows, history) {
+  const units = new Map();
+  for (const row of rows) {
+    const h = history(row);
+    if (!h.first) continue;
+    const u = units.get(row.unit) || {unit: row.unit, seen: 0, gaps: 0};
+    u.seen++;
+    if (needsWork(h)) u.gaps++;
+    units.set(row.unit, u);
+  }
+  return [...units.values()].filter(u => u.gaps).sort((a, b) => b.gaps / b.seen - a.gaps / a.seen || b.gaps - a.gaps);
+}
+
+// Combine a backup with this device. Nothing is deleted, and longer histories win.
+export function mergeBackup(current, incoming) {
+  const out = {};
+  for (const [key, value] of Object.entries(incoming)) {
+    if (!(key in current)) { out[key] = value; continue; }
+    if (!key.startsWith('oddments.mpje.v12.') || current[key] === value) continue;
+    try {
+      if ((JSON.parse(value).attempts || 0) > (JSON.parse(current[key]).attempts || 0)) out[key] = value;
+    } catch { /* Keep what is already here. */ }
+  }
+  return out;
+}
+
+export function readBackup(text) {
+  const data = JSON.parse(text);
+  if (data?.kind !== 'ma-mpje-study-backup' || data.schema !== 1 || !data.items || typeof data.items !== 'object') {
+    throw Error('This is not a study backup from this site.');
+  }
+  for (const [key, value] of Object.entries(data.items)) {
+    if (!/^(oddments\.mpje\.|oddments\.ma\.study\.)/.test(key) || typeof value !== 'string') throw Error('The backup has an unexpected record.');
+  }
+  return data.items;
+}

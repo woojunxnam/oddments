@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 from verify_v11_rounds import site_url
 
 
@@ -16,8 +17,8 @@ def verify(base):
         for asset in ['decision-drills.json', 'decision-drills.mjs', 'workshop.mjs','course.css']:
             res = p.request.get(base+'assets/'+asset)
             assert res.ok and res.text().replace('\r\n','\n') == (Path('site/assets')/asset).read_text(encoding='utf8')
-        p.goto(base+'#learn')
-        expect(p.locator('[data-chapter] .drill-tools')).to_have_count(9)
+        p.goto(base+'#practice')
+        expect(p.locator('#practice [data-drill^="C0"] .drill-tools')).to_have_count(9)
         priority = {'C04':'★★', 'C06':'★★', 'C07':'★★', 'C08':'★'}
         for tab in ('learn', 'practice'):
             expect(p.locator(f'#{tab} .study-key')).to_have_count(1)
@@ -30,7 +31,7 @@ def verify(base):
         print('PASS Learn, Practice and chapter selector priorities')
         for i in range(1,10):
             chapter = f'C{i:02}'
-            deck = p.locator(f'[data-chapter] [data-drill="{chapter}"]')
+            deck = p.locator(f'#practice [data-drill="{chapter}"]')
             deck.evaluate('d => d.closest("details").open=true')
             deck.get_by_role('button',name='Short cases').click()
             size = sum(item['kind']=='Case' for uid, topics in data.items() if uid.startswith(chapter)

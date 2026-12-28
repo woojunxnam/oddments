@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 from verify_study_hub_browser import verify
 
 
@@ -91,7 +92,8 @@ def test(base):
         p.on('pageerror', lambda exc: errors.append(str(exc)))
         p.goto(base)
         status = p.locator('a[href="practice-expansion/"]')
-        expect(status).to_have_count(2)
+        expect(status).to_have_count(1)
+        p.locator('[data-tab="archive"]').click()
         status.first.click()
         expect(p.locator('#draft-title')).to_contain_text('DRAFT')
         expect(p.locator('script')).to_have_count(1)
@@ -167,7 +169,7 @@ def test(base):
         p.click('#due')
         expect(p.locator('#card')).not_to_contain_text('End of this selection')
         expect(p.locator('#card')).not_to_be_empty()
-        p.click('a[href="#quiz"]')
+        p.click('#more-tools nav a[href="#quiz"]')
         p.check('[name=answer][value=A]')
         p.check('[name=confidence][value=sure]')
         p.click('#check-answer')

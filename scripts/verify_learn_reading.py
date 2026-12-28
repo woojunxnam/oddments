@@ -3,7 +3,7 @@ import csv
 import json
 from pathlib import Path
 from bs4 import BeautifulSoup
-from learn_reading import GUIDES, TERMS, PLAIN, pending, reading_revision
+from learn_reading import GUIDES, NOTES, TERMS, PLAIN, pending, reading_revision
 
 root = Path('docs/retake-v11')
 units = root / 'units'
@@ -18,27 +18,41 @@ questions = set()
 for uid, unit in sorted(source.items()):
     soup = BeautifulSoup(Path(f'site/learn/{uid}.html').read_text(encoding='utf8'), 'html.parser')
     first = soup.select_one('.first-read')
+    note = NOTES[uid]
+    assert first.select_one('.start').text and soup.select_one(f'.unit-actions a[href="../?unit={uid}#practice"]')
     assert soup.main['data-revision'] == reading_revision(uid,unit)
     assert soup.select_one('.unit-path')
-    assert first.h2.text == GUIDES[uid][0] and GUIDES[uid][2] in first.select_one('.pitfall').text
-    assert len(first.select('table tr')) == len(TERMS[uid])
+    assert len(first.select('.words dt')) >= len(TERMS[uid]) >= 2
+    table = first.select_one('table.compare')
+    assert bool(table) == bool(note.get('compare'))
+    if table:
+        assert len(table.select('tbody tr')) == len(note['compare']['rows'])
     assert [a['href'] for a in first.select('#contents a')] == ['#'+x['anchor'] for x in unit['sections']]
     for item in unit['sections']:
         key = item['anchor']
         seen.add(f'learn/{uid}.html#{key}')
         section = soup.find('section', id=key)
-        assert section.h2.text == item['title']
+        assert section.select_one('.rule-text h3').text == item['title']
         q, a = PLAIN[uid][key]
         assert q not in questions and a not in (item['intro'], item['detail'], item['memory'])
         questions.add(q)
-        assert section.select_one('.plain-answer strong').text == q
-        assert section.select_one('.plain-answer p').text == a
+        assert section.h2.text == q
+        assert section.select_one('.answer .plain').text == a.replace('**', '')
+        keys = [li.text for li in section.select('.answer .key li')]
+        assert keys == [k.replace('**', '') for k in note['sections'][key]['key']]
+        # Reading order: question, answer, what to memorize, then the rule and its source.
+        html = str(section)
+        assert html.index('<h2') < html.index('class="plain"') < html.index('class="key"') < html.index('class="rule-text"')
         full = section.select_one('details.rule-text')
         held = f'learn/{uid}.html#{key}' in pending
-        assert full.has_attr('open') == (held or key not in drills[uid])
+        # The warning is always visible, outside the closed rule text.
+        assert bool(section.select_one(':scope > .hold')) == held
+        assert bool(section.select_one(':scope > .open-point')) == (not held and key not in drills[uid])
         if held:
-            assert 'HOLD' in section.select_one('.pitfall').text
-        text = ' '.join(p.text for p in full.find_all('p', recursive=False))
+            assert 'HOLD' in section.select_one('.hold').text
+            assert 'Do not memorize' in section.select_one('.hold').text
+        text = ' '.join(p.text for p in full.find_all('p', recursive=False)
+                        if 'cite' not in p.get('class', []) and not p.select_one('.cite'))
         assert ' '.join(text.split()) == ' '.join((item['intro']+' '+item['detail']).split()), (uid,key)
         assert section.select_one('.cite').text == item['citation']
         brief = section.select_one('.takeaway')

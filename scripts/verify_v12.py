@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
+import open_extras  # noqa: F401
 from verify_v11_rounds import site_url
 from v12_core import topics, render, followups, edits, supplement, excerpts
 from ma_casebook import CASES
@@ -190,6 +191,7 @@ def exercise(base):
             }""")
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
             p.locator('a[href="./#learn"]').click()
+        p.locator('[data-unit="C04.04"] details > summary').first.click()
         p.locator('[data-unit="C04.04"] a[href^="ma-core"]').click()
         expect(p.locator('section:target')).to_have_id('access')
         p.locator('main > a[href="./#practice"]').click()

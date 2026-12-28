@@ -1,0 +1,129 @@
+{
+ "unit": "C04.03",
+ "start": "A patient calls and says, “Please move my prescription to your store.” First ask if the prescription has ever been filled. A prescription that was never filled and a prescription with refills left follow different transfer rules. Then check the schedule.",
+ "terms": [
+  [
+   "Transfer",
+   "Moving the right to dispense a prescription from one pharmacy to another."
+  ],
+  [
+   "EPCS",
+   "Electronic prescribing of controlled substances. The prescription starts as electronic data."
+  ],
+  [
+   "Initial fill",
+   "The first time a prescription is dispensed."
+  ],
+  [
+   "Real-time online database",
+   "One shared system that shows both pharmacies the same refill record at the same moment."
+  ]
+ ],
+ "compare": {
+  "title": "First fill or refill?",
+  "head": [
+   "",
+   "Never filled (Schedule II to V)",
+   "Refill (Schedule III to V)"
+  ],
+  "rows": [
+   [
+    "What can move",
+    "Only a true electronic prescription",
+    "Remaining refills, from any original format"
+   ],
+   [
+    "How many times",
+    "Once",
+    "Once, or up to the allowed refills with a shared real-time database"
+   ],
+   [
+    "Who talks",
+    "Two licensed pharmacists",
+    "Two licensed pharmacists"
+   ],
+   [
+    "Keep records",
+    "2 years from the transfer",
+    "2 years from the last refill"
+   ]
+  ]
+ },
+ "sections": {
+  "service": {
+   "q": "A patient asks for a transfer. Can you delay it or charge a fee?",
+   "a": "No. In Massachusetts, when a transfer is legal, the pharmacy must act fast enough that treatment is not delayed. It may not charge a transfer fee. The patient or the patient’s agent can ask, and a pharmacy can help as the agent.",
+   "key": [
+    "Legal transfer: **no treatment delay, no fee**",
+    "First electronic transfer under federal law: the **patient** must request it"
+   ],
+   "trap": "Good service does not make an illegal transfer legal. Check eligibility first."
+  },
+  "format": {
+   "q": "Can you transfer a Schedule II to V prescription that was never filled?",
+   "a": "Under Board policy, this route is only for a prescription that began as a true electronic prescription. The patient asks, both pharmacies are retail, and two licensed pharmacists talk directly. It can happen once. Authorized Schedule III to V refills move with it.",
+   "key": [
+    "Unfilled Schedule II–V: **EPCS only, one time**",
+    "Paper, fax or oral original, unfilled: **not this route**"
+   ],
+   "trap": "Scanning a paper prescription does not turn it into an electronic prescription. A Schedule II transfer never creates a refill."
+  },
+  "integrity": {
+   "q": "What can go wrong while an electronic controlled prescription is being transferred?",
+   "a": "It must stay electronic, and none of the required prescription content may change or disappear. If anything is lost, cut off or changed, the transferred prescription is invalid. The transfer notes are separate, and both pharmacies must add them.",
+   "key": [
+    "Required content changed or missing: the transferred prescription is **invalid**",
+    "Conversion to **fax**: prohibited",
+    "Each side records the **other pharmacy’s name, address, DEA number**, both pharmacists and the date"
+   ],
+   "trap": "A changed quantity makes it invalid, even when every field is still filled in."
+  },
+  "refill": {
+   "q": "How many times can you transfer Schedule III to V refills?",
+   "a": "Usually once, even if several refills are left. Two licensed pharmacists must talk directly. If both pharmacies share a real-time online database, they may transfer up to the number of refills that the law and the prescriber allow.",
+   "key": [
+    "Schedule III–V refills: **one transfer**",
+    "Shared **real-time online database**: up to the **refills allowed**"
+   ],
+   "trap": "The same store name does not prove a shared real-time database. The database also does not extend the expiration date or bring back used refills."
+  },
+  "paper": {
+   "q": "What does each pharmacist write when transferring refills from a paper prescription?",
+   "a": "The sending pharmacist writes “VOID” on the front. On the back goes the receiving pharmacy’s name, address and DEA number, the receiving pharmacist’s name, the date and the sender’s name. The receiving pharmacist writes “transfer” on the front of the new record and copies the full refill history.",
+   "key": [
+    "Sender writes **VOID**. Receiver writes **transfer**",
+    "Receiver records **issue date, first fill date, refills authorized, refills left, past refill dates and places**",
+    "Identify the **sending pharmacy** and the **original pharmacy**, with prescription numbers"
+   ]
+  },
+  "electronic": {
+   "q": "How long do you keep transfer records?",
+   "a": "It depends on what moved. For the first electronic transfer of an unfilled controlled prescription, both pharmacies keep the records for two years from the transfer. For a refill transfer, keep the original and transferred prescriptions for two years from the last refill.",
+   "key": [
+    "First electronic transfer: **2 years from the transfer**",
+    "Refill transfer: **2 years from the last refill**",
+    "Send the refill history: **first fill date, refills left, past dates and places**"
+   ],
+   "trap": "The number is the same, but the starting date is different. Other laws may require keeping records longer."
+  },
+  "six": {
+   "q": "Do the same transfer rules apply to Schedule VI in Massachusetts?",
+   "a": "Not fully. Under Board policy, an unfilled Schedule VI prescription can be transferred whether it began as electronic, paper, fax or oral. For refills, follow the Schedule III to V procedure. The number of transfers can go up to the number of refills left.",
+   "key": [
+    "Unfilled Schedule VI: **any original format**",
+    "Schedule VI refills: transfer up to the **refills remaining**",
+    "Refills cannot move more than **1 year after issue**"
+   ],
+   "trap": "A transfer moves a refill. It never creates one."
+  },
+  "certified": {
+   "q": "Can a certified pharmacy technician handle a transfer?",
+   "a": "Yes, but only for Schedule VI, and only with approval from the pharmacist on duty. For a Schedule III to V refill, two licensed pharmacists must talk directly.",
+   "key": [
+    "Certified technician: **Schedule VI only**, with **pharmacist approval**",
+    "Schedule III–V: **pharmacist to pharmacist**"
+   ],
+   "trap": "The pharmacist’s approval cannot extend the technician’s permission to Schedule IV."
+  }
+ }
+}

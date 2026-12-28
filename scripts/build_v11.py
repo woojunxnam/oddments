@@ -1,6 +1,8 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
-from learn_reading import next_unit, reading_revision, GUIDES, opening, reading, gaps
+import csv
+from learn_reading import next_unit, reading_revision, GUIDES, opening, closing, section, gaps
+from v14_study import FLAG_REVISIONS, build_deck
 from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
 import v11_sata
@@ -64,10 +66,9 @@ for item in sections:
         extra += f' · <a href="{e(sources[key])}">{e(label)}</a>'
     if anchor in ('central-fill', 'institution'):
         extra = f' · <a href="{sources["FED-1306-24"]}">§1306.24</a> · <a href="{sources["FED-1306-14"]}">§1306.14</a>'
-    body += f"""<section id="{anchor}" tabindex="-1"><h2>{e(item['title'])}</h2>
-{reading('C04.04', item, drills)}{examples.get(('C04.04',anchor),'')}
-<a class="cite" href="{e(sources[item['source']])}">{e(item['citation'])}</a>{extra}
-<a class="back" href="#quiz">Return to quiz</a></section>\n"""
+    cite = (f'<p><a class="cite" href="{e(sources[item["source"]])}">{e(item["citation"])}</a>{extra}</p>')
+    body += section('C04.04', item, drills, cite, examples.get(('C04.04', anchor), '')).replace(
+        '</section>', '<a class="back" href="#quiz">Return to quiz</a></section>')
     table += f'<tr><th scope="row"><a href="#{anchor}">{e(item["title"])}</a></th><td>{e(item["memory"])}</td></tr>\n'
 assert len(routes) == len(deck) == 8
 cases = ''
@@ -77,7 +78,7 @@ for case in unit['cases']:
     assert [c[0] for c in case['choices']] == list('ABCD') and case['answer'] in 'ABCD'
     options = ''.join(f'<li>{e(text)}</li>' for _, text, _ in case['choices'])
     why = ''.join(f'<li>{e(reason)}</li>' for _, _, reason in case['choices'])
-    cases += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-bank="original"><h3>{e(case['stem'])}</h3><ol type="A">{options}</ol>
+    cases += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-version="{FLAG_REVISIONS['C04.04']}" data-bank="original"><h3>{e(case['stem'])}</h3><ol type="A">{options}</ol>
 <details><summary>Review answer</summary><p>Proposed answer · {case['answer']}</p>
 <ol type="A">{why}</ol><a href="#{case['anchor']}">{e(note['citation'])}</a></details></article>'''
 url = 'learn/C04.04.html'
@@ -89,14 +90,31 @@ def link(scope, label):
     return f'<a href="{url}?scope={scope}#quiz">{e(label)}</a>'
 
 
-toc = """<div class="course"><p class="eyebrow">MASSACHUSETTS MPJE · STUDY PREVIEW · 9 CHAPTERS / 60 UNITS</p>
-<h2>Side Notes in easy English</h2><p><a href="learn/C01.01.html">Start at C01.01 · Who sits on the Board?</a> or choose a topic below. Read the short answer, then open the rule and exceptions before you try a case.</p>
-<p class="reading-status">740 sections · Study Preview. Use this as your main study guide. Check the open questions against official sources before your exam. HOLD means a legal question remains open. No unit has final independent approval.</p>""" + gaps(topics) + """
-<p><a href="study-boundaries.html">Reading rules in context</a> · Compare sources and work through exceptions.</p>
-<div class="launch"><a id="resume" href="learn/C04.04.html">Start C04.04 · Patient labels</a><a href="#practice">Practice by unit</a><a href="#review">Review mistakes</a></div>
+build_deck(emit, chapters, drills, challenges)
+with open('docs/retake-v11/legal-dispositions.csv', encoding='utf-8-sig') as f:
+    held = sum(r['currentLegalStatus'] in ('REVISE', 'HOLD') for r in csv.DictReader(f))
+toc = """<div class="course"><p>Each unit starts with short answers and the points to memorize. Open the full rule when you need the exact wording and the source.</p>
+<p class="reading-status">Every unit is a Study Preview. No independent reviewer has approved the notes.</p>
+<div class="launch"><a id="resume" data-resume href="learn/C04.04.html">Start C04.04 · Patient labels</a></div>
 <label for="unit-search">Search units</label> <input type="search" id="unit-search" placeholder="Try labeling, PMP or C04">
 <p role="status" id="unit-count">60 units</p>"""
-practice = '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Every unit includes original unscored cases. Mix chapters or focus on one unit. The separate label quiz uses existing questions and saves its own results.</p>'
+reference = (f'<p class="reading-status">740 sections · Study Preview. {held} legal questions are on HOLD because the sources do not settle them. '
+             'No unit has final independent approval. Check open points against official sources before your exam.</p>'
+             '<details class="more-tools" id="reference"><summary>Regulations, exam outline and open legal questions</summary>'
+             + gaps(topics) +
+             '<p><a href="study-boundaries.html">Reading rules in context</a> · Compare sources and work through exceptions.</p>')
+practice = """<div class="study" id="study"><p id="storage-off" hidden>This browser is blocking storage. Your answers will be lost when you close the page.</p>
+<div id="launcher"><div class="pick"><label for="scope">Topic</label><select id="scope" disabled><option value="">All chapters</option></select>
+<label for="size">Questions</label><select id="size" disabled><option>5</option><option selected>10</option><option>20</option></select></div>
+<p id="scope-count" role="status"></p>
+<div class="actions"><button type="button" class="go" id="start" disabled>Start</button><button type="button" id="resume-round" hidden></button>
+<button type="button" id="review-start" disabled>Review missed and unsure</button><button type="button" id="weak-start" disabled>Practice my weakest units</button></div>
+<p id="launch-status" role="status"></p>
+<details><summary>How practice works</summary><p>First, answer from the facts in the question. Then say how sure you are. A miss or an unsure answer comes back the next day. After a correct, sure answer, the question comes back after 1, 3, 7 and then 14 days.</p>
+<p>A round mixes questions that are due with new ones. It never shows two questions on the same rule unless you ask for one. New questions are Study Previews. No independent reviewer has approved them.</p></details></div>
+<div id="stage"></div></div>
+<details class="more-tools" id="more-practice"><summary>More practice sets</summary>"""
+practice += '<div class="course"><h2>Practice by decision</h2><p>Study Preview · Every unit includes original unscored cases. Mix chapters or focus on one unit. The separate label quiz uses existing questions and saves its own results.</p>'
 practice += """<div class="drill" data-drill="topics" hidden>
 <h3>Practice across chapters</h3>
 <p>For MA vs Federal, name the federal rule, check the Massachusetts requirement, then decide what the pharmacy can do. Choose All chapters to mix dispensing and operations.</p>
@@ -123,12 +141,13 @@ legend = ('<p class="study-key"><strong>Study priority</strong> ' +
 emit('site/ma-core.html', v12_core.render())
 emit('site/ma-orders.html', orders())
 emit('site/assets/ma-supplement.mjs', v12_core.supplement())
-toc += """<h3>Massachusetts regulations · Study Preview</h3>
+reference += """<h3>Massachusetts regulations · Study Preview</h3>
 <p><a href="ma-247.html">247 CMR · Board practice and pharmacy operations</a><br>
 <a href="ma-247.html#compare">Massachusetts vs Federal · Six decisions</a><br>
 <a href="ma-105.html">105 CMR · 700, 720, 721 and 722</a><br>
 <a href="ma-core.html#authority">Other statutes and federal sources</a> · <a href="ma-core.html#week">Seven-day study routine</a></p>"""
-toc += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>' + legend
+reference += '<p><a href="ma-core.html">★ Core decisions · Labels, operations and common traps</a></p>'
+toc += legend
 options = ''
 for chapter in chapters:
     available = [u for u in chapter['units'] if u['id'] in operations or u['id'] == 'C04.04']
@@ -202,9 +221,9 @@ for chapter in chapters:
             practice += '<p>' + (link(uid, f'{uid} · {u["title"]} ({count})') if count else label + ' —') + '</p>'
         if uid in operations:
             practice += f'<a href="learn/{uid}.html#quiz">{uid} · {operations[uid]} worked examples</a>'
-            entry = f'<a href="learn/{uid}.html">{label} · Partial preview</a>'
+            entry = f'<a href="learn/{uid}.html">{label}</a>'
         elif uid == 'C04.04':
-            entry = f'<a href="{url}">{label} · Preview</a>'
+            entry = f'<a href="{url}">{label}</a>'
         elif cid in ('C01', 'C02', 'C03'):
             section = {'C02.01':'#c02-foundations', 'C02.03':'#c02-chemicals',
                        'C03.03':'#c03-legitimacy'}.get(uid, '')
@@ -233,7 +252,7 @@ for chapter in chapters:
         if extension:
             code, section, topic = extension
             resources += f'<small><a href="ma-{code}.html#law-{section}">{code} CMR · {topic}</a></small>'
-        toc += f'<div data-unit="{uid}">{entry}<p class="unit-question">{e(GUIDES[uid][0])}</p>{core_link}<details><summary>Scope and references</summary><small>{e(u["scope"])}</small>{resources}</details></div>'
+        toc += f'<div data-unit="{uid}">{entry}<p class="unit-question">{e(GUIDES[uid][0])}</p><details><summary>Scope and references</summary><small>{e(u["scope"])}</small>{core_link}{resources}</details></div>'
     checks = [i for uid, topics in drills.items() if uid.startswith(cid)
               for topic in topics.values() for i in topic['items']]
     n_cases = sum(i['kind'] == 'Case' for i in checks)
@@ -244,22 +263,25 @@ for chapter in chapters:
                f'<p>{n_cases} short cases · {n_variants} decision checks · {n_decisions} practice decisions · {n_recall} recall prompts · Unscored Study Preview</p>'
                f'<a href="learn/{chapter["units"][0]["id"]}.html#quiz">Open first unit quiz</a></div>')
     practice += control
-    toc += control
     practice += '</details>'
     toc += '</details>'
-toc += """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
+toc += reference + """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
 <a href="retake/diagnostic.html">Baseline 60</a><a href="retake/mock.html">Retake A</a>
 <a href="retake/mock-b.html">Retake B</a><a href="retake/mock-c.html">Retake C</a></div>
 <h3>Review &amp; memorization</h3><div class="launch"><a href="learn/C04.04.html#recall">Label recall</a>
 <a href="retake/recall.html">All recall</a><a href="retake/master-tables.html">Master tables</a>
 <a href="retake/drug-schedule-lab.html">Drug lab</a><a href="retake/speed-run/">Speed Run</a></div>
-<h2>Original notes by topic</h2></div>"""
-review = '<div class="course"><h2>Return to a missed decision</h2><a href="learn/C04.04.html?mode=review#quiz">Incorrect or uncertain · Labeling preview</a> · <a href="learn/C04.04.html#recall">Due recall</a><p><a href="#practice" data-review="missed">Missed study cases</a> · <a href="#practice" data-review="unsure">Uncertain study cases</a></p></div>'
+</details></div>"""
+review = """<div class="study"><div class="actions"><a class="go" href="#practice" data-go="review" data-due>Review</a> <a href="#practice" data-go="weak">Practice my weakest units</a></div>
+<h2>Keep a copy of your progress</h2><p>Your progress is stored only in this browser. Save a file before you clear browser data or change devices. Loading a file adds to your record and deletes nothing.</p>
+<div class="actions"><button type="button" id="save-backup">Save progress to a file</button><label class="file">Load a saved file <input type="file" id="load-backup" accept="application/json,.json"></label></div>
+<p id="backup-status" role="status"></p></div>
+<details class="more-tools"><summary>Review tools for labels and older unit quizzes</summary><div class="course"><a href="learn/C04.04.html?mode=review#quiz">Incorrect or uncertain · Labeling preview</a> · <a href="learn/C04.04.html#recall">Due recall</a><p><a href="#practice" data-review="missed">Missed study cases</a> · <a href="#practice" data-review="unsure">Uncertain study cases</a></p></div></details>"""
 hub = Path('site/index.html').read_text(encoding='utf8')
 if 'assets/course.css' not in hub:
     hub = hub.replace('</head>', '<link rel="stylesheet" href="assets/course.css"><script defer src="assets/course.js"></script></head>')
-hub = re.sub(r'(<h1 id="learn-heading">).*?</div>', r'\1Massachusetts MPJE course</h1></div>', hub, count=1)
-for name, html in [('learn', toc), ('practice', practice + '</div>'), ('review', review)]:
+hub = re.sub(r'(<h1 id="learn-heading">).*?</div>', r'\1Study notes</h1></div>', hub, count=1)
+for name, html in [('learn', toc), ('practice', practice + '</div></details>'), ('review', review)]:
     marker = f'<!-- course-{name} -->'
     hub = re.sub(marker + '.*?<!-- end-course -->', '', hub, flags=re.S)
     pos = hub.index('</div>', hub.index(f'id="{name}-heading"')) + 6
@@ -268,18 +290,17 @@ emit('site/index.html', hub)
 emit('site/' + url, f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient labels · C04.04 · Massachusetts MPJE</title>
-<link rel="stylesheet" href="../retake/styles.css"><link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../retake/styles.css"><link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/study.css">
 <script defer src="../retake/app.js"></script><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader" data-unit-id="C04.04" data-revision="{rev}">
-<nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a> · <a href="../#review">Review</a></nav>
-<p class="eyebrow">C04.04 · STUDY PREVIEW · AUTHOR REVIEW · {unit['checked']}</p>
+<nav class="unit-top"><a href="../#learn">← All units</a><span>C04.04</span><a href="../?unit=C04.04#practice">Practice</a></nav>
 <h1>What belongs on the patient’s label?</h1>
-{opening('C04.04', unit, drills)}
-<p class="notice">Partial lesson. Independent review and January 2027 exam-date checks are pending. State institutional exceptions, special products, USP details and complete dating requirements remain open. Do not use this as a final dispensing checklist.</p>
-<nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Quiz &amp; review</a> · <a href="#sources">Sources</a></nav>
+{opening('C04.04', dict(unit, limits='State institutional exceptions, special products, USP details and full dating rules are still open. Do not use this page as a final dispensing checklist.'))}
 {body}
+{closing('C04.04', len(unit['cases']))}
 {next_unit('C04.04')}
-<label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
+<details class="more-tools" id="more-tools"><summary>More drills and recall cards for this unit</summary>
+<nav><a href="#memorize">Memory table</a> · <a href="#recall">Recall cards</a> · <a href="#quiz">Quiz</a> · <a href="#sources">Sources</a></nav>
 <section id="memorize"><h2>Memorize by trigger</h2><table><thead><tr><th>Decision</th><th>What changes?</th></tr></thead><tbody>{table}</tbody></table></section>
 <section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All eight cards</button>
 <p id="card" aria-live="polite">Loading recall…</p><button id="reveal" disabled>Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
@@ -291,7 +312,7 @@ emit('site/' + url, f"""<!doctype html>
 <noscript>Interactive review requires JavaScript. The lesson, table and worked cases remain available.</noscript></section>
 <section id="cases"><h2>Try new situations</h2>
 <p>Unscored author drafts awaiting independent review. Submit each response to see the explanation.</p>{v11_sata.jump('C04.04', challenges)}{cases}</section>
-{v11_sata.render('C04.04', unit, challenges)}
+{v11_sata.render('C04.04', unit, challenges)}</details>
 <section id="sources"><h2>Check the scope</h2>
 <p>Federal comparisons use the December 10, 2026 eCFR edition. Use the linked provisions under each decision. For protected care, compare the <a href="{sources['MA-94C-21']}">updated state text</a> with the <a href="https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter16">enacted amendment, §§7 and 27</a>. The older consolidated text omits the change. The <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter19A/Section14">age definition</a> now says “older adult.”</p>
 <p><a href="../notes/#chapter/label-interchange">Korean original</a> · <a href="../mpje-side-notes/label-interchange/">English original</a> · <a href="../retake/labeling.html">Retake guide</a></p>

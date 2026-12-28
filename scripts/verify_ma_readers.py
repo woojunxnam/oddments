@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 from ma_readers import read, orders, reviewed_book
 from v12_core import render
 from verify_v11_rounds import site_url

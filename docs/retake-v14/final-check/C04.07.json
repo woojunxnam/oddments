@@ -1,0 +1,43 @@
+{
+ "unit": "C04.07",
+ "sectionsChecked": 5,
+ "notes": {
+  "patient-return": [
+   {
+    "problem": "Changes the law: lost condition. The source requires acceptance when 'the medication it dispensed is suspected to be defective or contaminated'. The answer ties only the error case to your pharmacy, so it seems that you must also accept a suspect medicine that another pharmacy dispensed.",
+    "field": "a",
+    "fix": "You must take it back in two cases. Either your pharmacy dispensed it in error, or your pharmacy dispensed it and it may be defective or contaminated. A suspicion is enough. Keep it away from usable stock and dispose of it properly. You do not have to take back a correct, nondefective medicine because the patient changed their mind."
+   },
+   {
+    "problem": "Same lost condition in the first key line. Read alone, it does not say that your pharmacy must have dispensed the suspect medicine.",
+    "field": "key",
+    "fix": [
+     "**Your pharmacy dispensed it**, and there was an error or a **suspected** defect or contamination: **must accept**",
+     "Then **quarantine** and **dispose**",
+     "Already dispensed: generally **never dispensed again**"
+    ]
+   }
+  ],
+  "_unit": {
+   "problem": "Same lost condition in the table. The row 'Suspected defect or contamination: Must accept' does not say that your pharmacy dispensed the medicine, while the row above it does.",
+   "field": "compare",
+   "fix": {
+    "title": "The bottle came back. Now what?",
+    "head": ["Situation", "Accept it?", "Use it again?"],
+    "rows": [
+     ["Prepared, never picked up", "It never left", "Yes, with the right label and procedure"],
+     ["Dispensed by your pharmacy in error", "Must accept", "No. Quarantine and dispose"],
+     ["Dispensed by your pharmacy, suspected defect or contamination", "Must accept", "No. Quarantine and dispose"],
+     ["Correct, not defective, patient changed their mind", "Not required", "Generally no"]
+    ]
+   }
+  }
+ },
+ "rewriteAnswers": {
+  "MA12-restock-1": "C",
+  "V11-SATA-SUSPECT-RETURN": "A",
+  "V11-APPLY-C0407-RETURN-SOURCE": "D",
+  "V14-C0407-05": "A"
+ },
+ "rewrites": {}
+}

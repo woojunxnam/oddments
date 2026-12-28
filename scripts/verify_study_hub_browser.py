@@ -1,6 +1,7 @@
 """Smoke-test the public or locally served study hub without touching real study data."""
 import argparse
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 from urllib.parse import urljoin, urlparse, parse_qs
 
 def verify(base):

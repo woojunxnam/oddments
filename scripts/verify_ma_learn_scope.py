@@ -1,5 +1,6 @@
 """Check the actual MA Learn controls, including narrow screens and keyboard use."""
 from playwright.sync_api import sync_playwright
+import open_extras  # noqa: F401
 from verify_v11_rounds import site_url
 import argparse
 

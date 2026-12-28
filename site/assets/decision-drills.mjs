@@ -230,6 +230,16 @@ function mount(host, all) {
   window.addEventListener('storage', update);
   host.append(tools, stage, status);
 }
+// Extra checks stay closed so that the answer and the points to memorize come first.
+function extras(section) {
+  let box = section.querySelector(':scope > .section-more');
+  if (!box) {
+    box = el('details', '', 'section-more');
+    box.append(el('summary', 'Check yourself on this rule'));
+    section.append(box);
+  }
+  return box;
+}
 async function addComparisons() {
   const response = await fetch(new URL('../study-boundaries.html',import.meta.url), {cache:'no-cache'});
   if (!response.ok) return;
@@ -237,7 +247,7 @@ async function addComparisons() {
   for (const note of book.querySelectorAll('aside.boundary-note')) {
     if (note.dataset.reader !== reader.dataset.unitId || note.dataset.version !== reader.dataset.revision) continue;
     const section = document.getElementById(note.dataset.target);
-    if (section && reader.contains(section)) section.append(note);
+    if (section && reader.contains(section)) extras(section).append(note);
   }
 }
 if (reader) addComparisons().catch(() => {
@@ -295,7 +305,7 @@ async function install() {
       }
       if (!target || !emphasize(target.querySelector('.rule-text') || target,topic.focus)) continue;
       const check = inlineCheck(topic);
-      if (check) target.append(check);
+      if (check) extras(target).append(check);
       for (const item of topic.items.filter(i => i.compare)) {
         const law = item.kind === 'MA vs Federal';
         const exercise = el('aside','','apply-rule '+(law ? 'law-inline' : 'number-inline'));
@@ -303,17 +313,20 @@ async function install() {
         reveal.append(el('summary',law ? 'Compare both rules and decide' : 'Show the calculation and compare'),
           el('p',item.a),comparisonGuide(item,id));
         exercise.append(el('strong',item.kind+' · Unscored'),el('p',item.q),reveal);
-        target.append(exercise);
+        extras(target).append(exercise);
       }
       const trap = topic.items.find(item => item.kind === 'Find the trap');
       if (trap) {
         const exercise = el('aside','','apply-rule trap-inline');
         exercise.append(el('strong','Find the trap · Unscored'),el('p',trap.q),trapChoices(trap));
-        target.append(exercise);
+        extras(target).append(exercise);
       }
     }
     (reader.querySelector('#cases') || reader.querySelector('#quiz')).after(panel);
-    if (location.hash === '#decision-practice') panel.scrollIntoView({behavior:'instant'});
+    if (location.hash === '#decision-practice') {
+      panel.closest('details').open = true;
+      panel.scrollIntoView({behavior:'instant'});
+    }
   }
   document.querySelectorAll('[data-drill]').forEach(host => mount(host, all));
 }

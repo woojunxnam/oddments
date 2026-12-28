@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from playwright.sync_api import expect, sync_playwright
+import open_extras  # noqa: F401
 
 from verify_v11_rounds import site_url
 from v11_adjudication import digest
@@ -37,6 +38,8 @@ def verify(base):
             selector = '#' + anchor + ' .worked-decision'
             for tab in (page, static):
                 block = tab.locator(selector)
+                # Worked examples now sit under the full rule.
+                tab.locator('#' + anchor + ' > .rule-text > summary').press('Enter')
                 expect(block.locator('h3')).to_have_text(row['heading'])
                 expect(block.locator('tr')).to_have_count(len(row['rows']))
                 assert block.get_attribute('data-example') == hashlib.sha256(

@@ -17,6 +17,56 @@ function readStatus() {
   catch { warn(); }
 }
 readStatus();
+try {
+  // The text may have been rewritten since the learner finished it. Keep the old record and say so.
+  const earlier = Object.keys(localStorage).some(k => k.startsWith('oddments.mpje.learn.read.' + unit + '@') && k !== readKey);
+  if (earlier && !$('read-unit').checked) $('unit-status').textContent = 'You finished an earlier version of this unit. The wording has changed since then.';
+} catch { /* Reading still works. */ }
+
+// A link can point inside a closed section, such as the older quiz.
+function openTarget() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  let closed = false;
+  for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) {
+    if (!d.open) { d.open = true; closed = true; }
+  }
+  if (closed) target.scrollIntoView();
+}
+openTarget();
+window.addEventListener('hashchange', openTarget);
+
+// Self-test: hide each answer, try to say it, then show it.
+const cover = $('cover'), page = document.querySelector('main');
+const recallKey = id => 'oddments.mpje.v14.recall.' + unit + '#' + id;
+for (const answer of page.querySelectorAll('section > .answer')) {
+  const section = answer.parentElement;
+  const show = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Show answer', className: 'show-answer'});
+  show.onclick = () => { section.classList.add('shown'); rate.querySelector('button')?.focus(); };
+  const rate = Object.assign(document.createElement('div'), {className: 'recall-rate'});
+  if (!section.querySelector('.hold')) {
+    const said = document.createElement('p');
+    said.setAttribute('role', 'status');
+    for (const [label, ok] of [['I knew it', true], ['Not yet', false]]) {
+      const button = Object.assign(document.createElement('button'), {type: 'button', textContent: label});
+      button.onclick = () => {
+        said.textContent = ok ? 'Good. Try it again on another day.' : 'Saved to your list on the home page.';
+        try { localStorage.setItem(recallKey(section.id), JSON.stringify({day: dayNY(), ok})); } catch { warn(); }
+      };
+      rate.append(button);
+    }
+    rate.append(said);
+  }
+  answer.before(show);
+  answer.after(rate);
+}
+cover.hidden = false;
+cover.onclick = () => {
+  const on = page.classList.toggle('covered');
+  page.querySelectorAll('.shown').forEach(s => s.classList.remove('shown'));
+  cover.setAttribute('aria-pressed', String(on));
+  cover.textContent = on ? 'Show all answers' : 'Hide answers and test myself';
+};
 document.querySelectorAll('#quiz article details a, #cases article details a, #sata article details a, #five article details a').forEach(link => {
   link.addEventListener('click', () => {
     const article = link.closest('article');

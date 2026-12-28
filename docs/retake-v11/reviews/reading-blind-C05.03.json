@@ -1,10 +1,10 @@
 {
-  "auditor_instance": "blind_vaccine_20261223",
-  "checked": "2026-12-23",
-  "method": "제공된 노트와 문항만 읽고 선택지를 독립적으로 판정한 뒤 문항별 결정 근거를 공식 자료와 대조했다. 정답표, 해설, 다른 검토 및 원본 HTML은 열지 않았다. 복수 선택은 해당 문자를 순서대로 기록했다.",
+  "auditor_instance": "blind_reader_c0503_20261228",
+  "checked": "2026-12-28",
+  "method": "Second reading, after one sentence on the page (the full-chart warning in the school section) was corrected following my first reading. Read again all of C05.03-notes.txt and C05.03-questions.txt, then checked each of my 14 answers against the final notes only; C05.03-sources.txt was read in the first reading. Did not open the repository, answer keys, earlier reviews, the linked sources, the web or other agents.",
   "unit": "C05.03",
-  "siteSha256": "5fbc1ac2086172cd0a8f9fc7bbac2d7c646828492968e9085b2da75925dd11cb",
-  "legal": "HOLD 유지. 14문항의 독해 가능성과 선택지에 필요한 근거만 확인했다. Policy 2023-02의 자격과 감독 문구, 105 CMR 700.004(B)(6)의 조건부 허용과 247 CMR 8.02(6)(d) 및 8.04(4)(e)의 금지 문구가 병존한다. 테크니션의 개별 접종 권한이나 별도 연방 경로는 확정하지 않았다. eCFR 지정일 링크는 열리지 않아 학교 공개 조항은 GovInfo 2025년판 45 CFR 164.512(b)(1)(vi) 및 HHS 안내로 확인했다. KEEP은 문항에 한정하며 공개 승인이나 단원 전체의 법률 검증을 뜻하지 않는다.",
+  "siteSha256": "187e2ba5a6cb41a5eb1e6b87aff283109005270801e719f6377bde2cf36b70db",
+  "legal": "HOLD stays. Unresolved on the page: (1) whether pharmacy technicians may vaccinate, because Policy 2023-02 describes it, 247 CMR 8.02(6)(d) and 8.04(4)(e) prohibit it, and 105 CMR 700.004(B)(6) describes a conditional route; (2) the pediatric counseling exception, where the policy leaves out influenza and COVID-19 visits but the regulation leaves out only influenza; (3) the sections marked Partly checked (standing order contents, prior-dose lookup, VIS, pediatric cost and care, MIIS reporting, MIIS objection), where the page does not say which detail still needs review. The page also says no independent reviewer has approved the unit. I did not check the law online. This is a reading check, not a legal approval.",
   "sources": [
     "https://www.mass.gov/doc/2023-02-vaccine-administration-pdf/download",
     "https://www.cdc.gov/vaccines/hcp/vis/about/required-use-instructions.pdf",
@@ -13,109 +13,108 @@
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section24G",
     "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-covid-19-vaccine-2026-27/download",
     "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-influenza-vaccine-2026-27/download",
+    "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-45.xml?section=164.512",
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section265",
     "https://www.mass.gov/files/documents/2017/09/28/cma-circular-17-8-102.pdf",
     "https://www.mass.gov/doc/247-cmr-8-pharmacy-interns-and-technicians/download",
-    "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
-    "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-sec164-512.pdf",
-    "https://www.hhs.gov/hipaa/for-professionals/faq/is-a-health-care-provider-permitted-to-disclose-proof-of-a-childs-immunizations/index.html"
+    "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download"
   ],
   "items": [
     {
       "id": "V11-VACCINE-1",
       "choice": "B",
-      "reason": "경력 기준은 면허 취득 후 500시간이다. 수습 90시간을 제외하면 480시간이므로 20시간이 더 필요하다. 이 계산으로 실제 접종 권한은 확정되지 않는다.",
+      "reason": "The experience route needs 500 hours worked after licensure and trainee hours do not count, so 480 leaves 20 more licensed hours. Certification is an alternative route, not required in all cases.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VACCINE-2",
       "choice": "D",
-      "reason": "백신만 명시한 지시서는 이상반응에 쓸 응급약 투여까지 허용하지 않는다. 해당 응급약을 명시한 유효한 standing order가 그 근거가 될 수 있다.",
+      "reason": "An order limited to the vaccine does not authorize emergency drugs; separate authority for emergency medication is needed. The other options are not orders.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-3",
       "choice": "C",
-      "reason": "공유 거부 후에도 접종 보고는 계속한다. 약국은 양식을 받은 때부터 24시간 내에 보건부에 보내고 MIIS 공유 상태도 갱신한다.",
+      "reason": "An objection limits sharing, not reporting: still report the dose, send the form to the Department within 24 hours of receipt and update sharing status in the web interface.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-4",
       "choice": "A",
-      "reason": "VIS 제공 기록에 필요한 날짜는 배포한 판의 발행일과 실제 교부일이다. 접종일은 별도의 접종 기록에 남긴다.",
+      "reason": "The two VIS dates to record are the edition date and the date the statement was given.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-5",
       "choice": "D",
-      "reason": "17세는 보험과 무관하게 19세 미만 무료 공급 대상이다. 무료 물량을 쓰지 않는 약국은 예상 비용과 일차진료기관에서 무료 백신을 받을 수 있음을 설명한다. 독감 상담 예외는 비용 안내에 적용되지 않는다.",
+      "reason": "A pharmacy not using the free supply tells the parent about potential costs and the free primary care option. Free supply is regardless of insurance for people under 19, and the influenza exception concerns counseling about ongoing care, not this cost notice.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-SCHOOL-AGREEMENT",
       "choice": "D",
-      "reason": "입학 전 증명이 법적으로 필요하고 학생이 독립한 미성년자라면 학생 본인의 동의를 받아 기록한다. 이 조항에 따라 학교에 보낼 수 있는 범위는 접종 증명뿐이다.",
+      "reason": "An emancipated minor agrees personally, the agreement is documented, and only proof of immunization may be sent where law requires it for admission.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-OFFICE-PRESENCE",
       "choice": "C",
-      "reason": "일차진료 제공자가 같은 시설 안에서 시술 내내 즉시 도울 수 있어야 한다. 옆방에서 즉시 대응할 수 있으면 위치 요건을 충족한다.",
+      "reason": "The provider must be in the facility and immediately available throughout; the same room is not needed.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-8-c-12",
       "choice": "ACD",
-      "reason": "Policy 2023-02 서문은 면허가 있는 약사, 약국 인턴, 약국 테크니션을 포함하고 수습 테크니션을 제외한다. 이 정의만으로 접종 권한을 판단할 수 없다.",
+      "reason": "The notes say that for the definition in Policy 2023-02 count licensed pharmacists, interns and technicians, excluding trainees, and the unit banner says technician questions test that policy. This is the policy answer only; actual technician authority is unresolved on the page, and the stem would be clearer if it named Policy 2023-02.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-8-c-13",
       "choice": "C",
-      "reason": "Policy 2023-02는 당직 약사의 승인과 접종 자격을 갖춘 약사의 직접 감독을 모두 요구한다. 한 사람이 두 역할을 맡을 수 있다. 테크니션의 실제 권한은 HOLD다.",
+      "reason": "Policy 2023-02 requires approval from a licensed pharmacist on duty and direct supervision by a licensed pharmacist qualified to immunize.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-CREDENTIALS",
       "choice": "ACEG",
-      "reason": "유효한 CPR 자격, 사례와 평가가 포함된 자율학습 최소 12시간, 최종 시험을 포함한 실시간 교육 8시간, 연령에 맞춘 근육 및 피하 주사 실기 평가가 필요하다.",
+      "reason": "The pharmacist file needs current CPR, at least 12 self-study hours with cases and assessment, eight live hours with a final exam, and an age-appropriate hands-on IM and subcutaneous check. B reverses the split, D drops the exam, F drops the hands-on check, and H is not current CPR.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-STANDING",
       "choice": "ABCEG",
-      "reason": "Policy 2023-02 IX는 연령별 용량과 경로, 포함 및 제외 기준, 동의와 정보지, 응급약의 용량과 경로, 접종 후 관찰과 지침을 요구한다. 연락처, 근무표, MIIS 보고가 각각 서명, 투여자 명시, 이상반응 보고를 대신할 수 없다.",
+      "reason": "The section IX list includes age-specific dosing and route, eligibility and exclusion, consent and VIS, emergency drug, dose and route, and observation and post-dose instructions. D, F and H each replace a listed item (authorized signature, who may administer, adverse reaction reporting or treatment).",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-SCREEN",
       "choice": "D",
-      "reason": "독감과 COVID-19 이외의 백신은 접종 전 MIIS 이력을 조회하여 다른 기관에서 이미 접종했는지 확인한다. 해당 약국의 조제 기록만으로는 부족하다.",
+      "reason": "Policy 2023-02 calls for MIIS review before vaccines other than influenza and COVID-19 to check for an earlier dose elsewhere.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-REPORT",
       "choice": "C",
-      "reason": "105 CMR 222.100(A)에 따라 일반적인 신규 접종은 투여 후 72시간 이내에 보고한다. 출생 시 접종한 신생아의 이름이 아직 기록에 없었다면 해당 기록에 이름이 올라간 뒤 24시간 이내에 보고한다.",
+      "reason": "Ordinary doses are reported within 72 hours of administration; the unnamed newborn birth dose within 24 hours after naming in the health record.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-ORDER-FOLLOWUP",
       "choice": "ABD",
-      "reason": "두 지시서 모두 접종 기록과 응급상황 대비를 요구한다. 2026-05는 VAERS 보고를 지시하고 2026-06은 독감 접종 후 모든 이상사례를 명시한다. MIIS 접종 보고로 대신할 수 없다.",
+      "reason": "The notes say to document vaccination and stay prepared for emergencies under the orders, and order 2026-05 directs adverse event reporting to VAERS. Order 2026-06 says all adverse events, so C is wrong; the notes list MIIS and VAERS reporting separately, so E is wrong.",
       "verdict": "KEEP",
       "solvable": "YES"
     }

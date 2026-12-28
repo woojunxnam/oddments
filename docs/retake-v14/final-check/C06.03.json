@@ -1,0 +1,54 @@
+{
+ "unit": "C06.03",
+ "sectionsChecked": 21,
+ "notes": {
+  "_unit": {
+   "problem": "SEVERITY: misleading. The term 'Wholesale distributor' is defined as 'Anyone who sends prescription drugs to someone other than a patient'. SOURCE [classify] uses that only as the starting point and then excludes, for example, a sale between retail pharmacies 'to alleviate a temporary shortage' and some intracompany sales. Read alone, the definition contradicts the unit's first note.",
+   "field": "terms",
+   "fix": [
+    [
+     "Distribution",
+     "Delivering a drug in a way that is not dispensing or administering it."
+    ],
+    [
+     "Wholesale distributor",
+     "A business that sends prescription drugs to someone other than a patient, unless an exclusion applies. A retail pharmacy can be one."
+    ],
+    [
+     "Third-party logistics provider (3PL)",
+     "A company that stores or ships drugs for others but does not own them or decide on sales."
+    ],
+    [
+     "Virtual distributor",
+     "A company that directs drug sales but never holds the drugs in Massachusetts."
+    ],
+    [
+     "Quota",
+     "A yearly federal limit on how much of a drug can be made, bought for manufacturing, or imported."
+    ]
+   ]
+  },
+  "wh-loss": {
+   "problem": "SEVERITY: misleading. The note says 'a covered loss or theft' but never says which losses are covered. The key lines name only confirmed theft and small accidental loss, so the reader never learns that 'significant II–V losses and significant VI losses reportable to the Prescription Monitoring Program' must be reported. Also, 'An older rule' is not in SOURCE, which says only that Section 7.04(2)(g) 'separately specifies' the Form 106 copy.",
+   "field": "a",
+   "fix": "Under Policy 2026-01, a resident Board-licensed wholesaler sends the Board’s loss report (RLCS) within seven calendar days. The policy covers confirmed theft or diversion, a significant loss of Schedule II to V drugs, and a significant loss of PMP-reportable Schedule VI drugs. The wholesaler adds DEA Form 106 if that form applies. A Board rule separately asks for a copy of Form 106 within seven days of theft or significant loss. How the two texts fit together on attachments is not settled."
+  },
+  "chemical-identity": {
+   "problem": "SEVERITY: English. 'A person who buys alone' reads as a person who comes without a companion. SOURCE means an individual sale: 'Individual or cash sales require at least a signature, driver’s license and another ID.'",
+   "field": "a",
+   "fix": "Check two things: that the business exists, and that this person may order for it. An individual who is not buying for a business, or anyone who pays cash, must give at least a signature, a driver’s license and one more ID. For a new business customer that does not pay cash, keep the signature, password or other identifier of each approved buyer on file. Ship only on an approved buyer’s order."
+  }
+ },
+ "rewriteAnswers": {
+  "MA14-transfer-sign-1": "B",
+  "MA14-transfer-sign-2": "BD",
+  "V11-APPLY-C0603-WH-SCREEN": "C",
+  "V11-APPLY-C0603-STOCK-RECIPIENT": "D",
+  "V11-APPLY-C0603-SPECIAL-RECIPIENTS": "A",
+  "V11-APPLY-C0603-DELIVERY-CHECK": "D",
+  "V11-APPLY-C0603-VESSEL-STOCK": "B",
+  "V11-APPLY-C0603-IMPORT-SHIPMENT": "C",
+  "V11-APPLY-C0603-CHEMICAL-IDENTITY": "A"
+ },
+ "rewrites": {}
+}

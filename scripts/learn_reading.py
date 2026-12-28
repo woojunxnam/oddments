@@ -6,18 +6,13 @@ from html import escape
 from pathlib import Path
 import re
 
+from v14_study import notes, rich
+
 ROOT = Path('docs/retake-v11')
+NOTES = notes()
 PLAIN = {}
-for path in sorted(ROOT.glob('plain-*.psv')):
-    for line in path.read_text(encoding='utf8').splitlines():
-        if re.fullmatch(r'C\d\d\.\d\d', line):
-            uid = line
-            assert uid not in PLAIN
-            PLAIN[uid] = {}
-            continue
-        anchor, prompt, explanation = line.split('|')
-        assert anchor not in PLAIN[uid] and prompt.endswith('?') and explanation
-        PLAIN[uid][anchor] = (prompt, explanation)
+for uid, note in NOTES.items():
+    PLAIN[uid] = {anchor: (part['q'], part['a']) for anchor, part in note['sections'].items()}
 
 with (ROOT / 'legal-dispositions.csv').open(encoding='utf-8-sig') as f:
     holds = {r['requirementId'] for r in csv.DictReader(f) if r['currentLegalStatus'] in ('REVISE','HOLD')}
@@ -33,17 +28,13 @@ for line in Path('docs/retake-v11/reading-guides.psv').read_text(encoding='utf8'
     assert uid not in GUIDES and question.endswith('?') and story and trap
     GUIDES[uid] = question, story, trap
 
-TERMS = {}
-for line in Path('docs/retake-v11/reading-terms.psv').read_text(encoding='utf8').splitlines():
-    uid, *pairs = line.split('|')
-    assert uid not in TERMS and len(pairs) in (4, 6) and all(pairs)
-    TERMS[uid] = list(zip(pairs[::2], pairs[1::2]))
+TERMS = {uid: note['terms'] for uid, note in NOTES.items()}
 assert TERMS.keys() == GUIDES.keys() == PLAIN.keys()
 
 
 def reading_revision(uid, unit):
     assert list(PLAIN[uid]) == [s['anchor'] for s in unit['sections']], uid
-    content = [unit, GUIDES[uid], TERMS[uid], PLAIN[uid]]
+    content = [unit, NOTES[uid]]
     return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -88,29 +79,40 @@ SHORT_FORMS = {
 }
 
 
-def opening(uid, unit, drills):
-    question, story, trap = map(escape, GUIDES[uid])
+def comparison(table):
+    if not table:
+        return ''
+    head = ''.join(f'<th scope="col">{rich(x)}</th>' for x in table['head'])
+    rows = ''.join('<tr>' + ''.join(
+        f'<th scope="row">{rich(x)}</th>' if not i else f'<td data-label="{escape(table["head"][i])}">{rich(x)}</td>'
+        for i, x in enumerate(row)) + '</tr>' for row in table['rows'])
+    return (f'<table class="compare"><caption>{rich(table["title"])}</caption>'
+            f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+
+
+def opening(uid, unit):
+    note = NOTES[uid]
     sections = unit['sections']
-    terms = ''.join(f'<tr><th scope="row">{escape(term)}</th><td>{escape(meaning)}</td></tr>'
-                    for term, meaning in TERMS[uid])
-    words = set(re.findall(r'\b[A-Z]{2,}\b', ' '.join(
-        s[field] for s in sections for field in ('intro', 'detail', 'memory'))))
-    keys = sorted(words.intersection(SHORT_FORMS) - {term for term, _ in TERMS[uid]})
-    glossary = ''
-    if keys:
-        entries = ''.join(f'<li><strong>{k}</strong> · {SHORT_FORMS[k]}</li>' for k in keys)
-        glossary = f'<details><summary>Abbreviations in this lesson</summary><ul>{entries}</ul></details>'
+    terms = ''.join(f'<dt>{rich(term)}</dt><dd>{rich(meaning)}</dd>' for term, meaning in note['terms'])
+    words = set(re.findall(r'\b[A-Z]{2,}\b', json.dumps(note, ensure_ascii=False)))
+    known = {term for term, _ in note['terms']}
+    for key in sorted(words.intersection(SHORT_FORMS) - known):
+        terms += f'<dt>{key}</dt><dd>{SHORT_FORMS[key]}</dd>'
     links = ''.join(f'<li><a href="#{a}">{escape(q)}</a></li>' for a, (q, _) in PLAIN[uid].items())
-    anchor, case = next((a, i) for a, t in drills[uid].items()
-                        for i in t['items'] if i['kind'] == 'What changes?')
-    return f'''<div class="first-read">
-<h2>{question}</h2><p>{story}</p>
-<table aria-label="Key distinctions"><tbody>{terms}</tbody></table>
-<p class="pitfall"><strong>MPJE exam trap</strong> {trap}</p>
-<details><summary>Real-world example · {escape(case["q"])}</summary>
-<p>{escape(case["a"])}</p><a href="#{anchor}">Read the rule and its exceptions</a></details>
-{glossary}<details id="contents"><summary>In this unit · {len(sections)} topics</summary>
-<ol>{links}</ol></details></div>'''
+    return f'''<div class="first-read"><p class="start">{rich(note["start"])}</p>
+<div class="unit-actions"><a class="go" href="../?unit={uid}#practice">Practice this unit</a>
+<button type="button" id="cover" aria-pressed="false" hidden>Hide answers and test myself</button></div>
+{comparison(note.get("compare"))}
+<details class="words"><summary>Words to know</summary><dl>{terms}</dl></details>
+<details id="contents"><summary>All {len(sections)} questions in this unit</summary><ol>{links}</ol></details></div>
+<p class="notice"><strong>Study Preview.</strong> The author checked this unit against the sources. No independent reviewer has approved it. {escape(unit["limits"]) if unit.get("limits") else ""}</p>'''
+
+
+def closing(uid, count):
+    """End of the reading: one clear next step."""
+    return f'''<div class="unit-end"><label><input type="checkbox" id="read-unit"> I finished reading this unit</label>
+<p id="unit-status" role="status"></p>
+<a class="go" href="../?unit={uid}#practice">Practice this unit</a></div>'''
 
 
 def paragraphs(text, focus):
@@ -134,25 +136,37 @@ def paragraphs(text, focus):
         yield f'<p{style}>{escape(value)}</p>'
 
 
-def reading(uid, section, drills):
-    anchor = section['anchor']
+def section(uid, part, drills, source, example=''):
+    """One topic: question, answer, what to memorize, then the complete rule once."""
+    anchor = part['anchor']
     topic = drills[uid].get(anchor)
     focus = topic['focus'] if topic else ''
-    question, answer = PLAIN[uid][anchor]
+    note = NOTES[uid]['sections'][anchor]
     held = f'learn/{uid}.html#{anchor}' in pending
     caution = ''
     if held:
-        caution = '<p class="pitfall"><strong>HOLD · Application unresolved</strong> Compare the sources below before drawing a conclusion. Do not memorize this as a settled rule.</p>'
+        caution = '<p class="hold"><strong>HOLD: this legal question is still open.</strong> The sources do not fully agree. Do not memorize an answer yet.</p>'
     elif not topic:
-        caution = '<p class="review-scope">Read the full conditions below. This comparison is outside the highlighted review set.</p>'
-    html = f'''{caution}<div class="plain-answer"><strong>{escape(question)}</strong>
-<p>{escape(answer)}</p></div>
-<details class="rule-text"{" open" if held or not topic else ""}><summary>Full rule, limits and exceptions</summary>'''
+        caution = '<p class="open-point"><strong>Partly checked.</strong> At least one detail here still needs legal review. Learn the idea and confirm details in the source.</p>'
+    keys = ''.join(f'<li>{rich(k)}</li>' for k in note['key'])
+    label = 'What we know so far' if held else 'Memorize'
+    extra = ''
+    if note.get('example'):
+        extra += f'<p class="illustration"><strong>Example</strong> {rich(note["example"])}</p>'
+    if note.get('trap'):
+        extra += f'<p class="trap"><strong>Watch out</strong> {rich(note["trap"])}</p>'
+    full = ''
     if topic and not held:
-        html += f'<div class="takeaway"><strong>{escape(section["memory"])}</strong></div>'
+        full += f'<div class="takeaway"><strong>{escape(part["memory"])}</strong></div>'
     for field in ('intro', 'detail'):
-        html += ''.join(paragraphs(section[field], focus))
-    return html + '</details>'
+        full += ''.join(paragraphs(part[field], focus))
+    if not (topic and not held):
+        full += f'<div class="rest">{escape(part["memory"])}</div>'
+    return f'''<section id="{anchor}" tabindex="-1"><h2>{escape(note["q"])}</h2>
+{caution}<div class="answer"><p class="plain">{rich(note["a"])}</p>
+<div class="key"><strong>{label}</strong><ul>{keys}</ul></div>{extra}</div>
+<details class="rule-text"><summary>Full rule and source</summary><h3>{escape(part["title"])}</h3>
+{full}{example}{source}</details></section>\n'''
 
 
 def exam_reading():

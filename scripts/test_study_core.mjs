@@ -1,0 +1,56 @@
+// Run: node scripts/test_study_core.mjs
+import assert from 'node:assert/strict';
+import {pick, sibling, tally, status, weakUnits, mergeBackup, readBackup} from '../site/assets/study-core.mjs';
+
+const rows = [];
+for (const unit of ['C01.01', 'C01.02', 'C04.02']) {
+  for (const anchor of ['a', 'b', 'c', 'd']) {
+    for (const n of [1, 2]) rows.push({id: unit + anchor + n, revision: 'r', unit, anchor, group: n === 1 ? 'new' : 'round', use: 1});
+  }
+}
+const db = {};
+const history = row => db[row.id] || {};
+const answer = (id, exact, confidence, day, due) => { const last = {day, exact, confidence}; db[id] = {opened: true, first: last, last, due}; };
+const rules = list => list.map(r => r.unit + r.anchor);
+
+let round = pick(rows, history, {size: 10, day: 100});
+assert.equal(round.length, 10);
+assert.equal(new Set(rules(round)).size, 10, 'one question per rule');
+assert.ok(pick(rows, history, {size: 5, day: 100, scope: 'C04.02'}).every(r => r.unit === 'C04.02'));
+
+// A miss and a correct guess both come back. A sure answer does not come back early.
+answer('C01.01a1', false, 'confident', 99, 100);
+answer('C01.01b1', true, 'unsure', 99, 100);
+answer('C01.02a1', true, 'confident', 99, 102);
+round = pick(rows, history, {size: 10, day: 100, mode: 'review'});
+assert.deepEqual(new Set(round.map(r => r.id)), new Set(['C01.01a1', 'C01.01b1']));
+assert.equal(pick(rows, history, {size: 10, day: 99, mode: 'review'}).length, 0, 'nothing is due on the same day');
+round = pick(rows, history, {size: 4, day: 100});
+assert.equal(round.filter(r => history(r).first).length, 2, 'due items get at most 40 percent plus one');
+
+answer('C01.01a2', true, 'confident', 99, 100);
+for (let i = 0; i < 20; i++) assert.ok(pick(rows, history, {size: 2, day: 100, mode: 'review'}).some(r => r.id === 'C01.01a1'), 'a miss comes before its solved sibling');
+delete db['C01.01a2'];
+
+// A retired question leaves new rounds, but its saved history stays due.
+rows.find(r => r.id === 'C04.02a1').use = 0;
+for (let i = 0; i < 30; i++) assert.ok(!pick(rows, history, {size: 20, day: 100}).some(r => r.id === 'C04.02a1'));
+rows.find(r => r.id === 'C01.01a1').use = 0;
+assert.ok(pick(rows, history, {size: 20, day: 100, mode: 'review'}).some(r => r.id === 'C01.01a1'));
+
+assert.equal(sibling(rows, history, rows.find(r => r.id === 'C01.01a1')).id, 'C01.01a2');
+assert.equal(sibling(rows, history, rows.find(r => r.id === 'C01.01a1'), new Set(['C01.01a2'])), null);
+
+const t = tally(rows, history, 100);
+assert.deepEqual([t.seen, t.right, t.sure, t.wrongSure, t.due], [3, 2, 1, 1, 2]);
+assert.equal(status(t), 'Not enough answers yet');
+assert.equal(status({seen: 10, sure: 7}), 'On target so far');
+assert.equal(status({seen: 10, sure: 6}), 'Needs more work');
+assert.equal(weakUnits(rows, history)[0].unit, 'C01.01');
+
+const k = 'oddments.mpje.v12.x@r';
+assert.deepEqual(mergeBackup({[k]: '{"attempts":3}', other: '1'}, {[k]: '{"attempts":2}', other: '2', added: '3'}), {added: '3'});
+assert.deepEqual(mergeBackup({[k]: '{"attempts":1}'}, {[k]: '{"attempts":2}'}), {[k]: '{"attempts":2}'});
+assert.throws(() => readBackup('{"kind":"other"}'));
+assert.throws(() => readBackup(JSON.stringify({kind: 'ma-mpje-study-backup', schema: 1, items: {'oddments.umpje.review.x': '1'}})));
+console.log('PASS study selection, review, progress and backup');

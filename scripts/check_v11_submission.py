@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+import open_extras  # noqa: F401
 
 import v11_applied
 from verify_v11_rounds import site_url

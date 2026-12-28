@@ -1,0 +1,97 @@
+{
+ "unit": "C06.08",
+ "sectionsChecked": 14,
+ "notes": {
+  "_unit": {
+   "problem": "Misleading: the last row names the 'State Medicaid office', but SOURCE names the 'Executive Office of Health and Human Services'. 'A request under its own clause' also does not tell the reader what is needed. SOURCE (clause 5) asks for a specific drug investigation about a Medicaid recipient and lists no warrant.",
+   "field": "compare",
+   "fix": {
+    "title": "Who may get a patient’s PMP information?",
+    "head": [
+     "Who asks",
+     "Reason",
+     "What they need"
+    ],
+    "rows": [
+     [
+      "Prescriber or dispenser",
+      "Care of their own patient",
+      "Their own authorized access"
+     ],
+     [
+      "Patient",
+      "Own record",
+      "A Chapter 66A request"
+     ],
+     [
+      "Police or prosecutor",
+      "Specific, genuine drug investigation",
+      "Probable cause warrant"
+     ],
+     [
+      "District attorney",
+      "Cause of one person’s suspected overdose death",
+      "No warrant, and only that person’s record"
+     ],
+     [
+      "Executive Office of Health and Human Services",
+      "Specific, genuine drug investigation about a MassHealth (Medicaid) member",
+      "A request for that investigation. Its clause lists no warrant"
+     ]
+    ]
+   }
+  },
+  "pmp-exceptions": {
+   "problem": "Misleading when read alone: 'Technology the prescriber can fix: correct it within 6 months' sounds like a free six-month exception. In SOURCE this is a ground for relief that 'DPH may grant ... on application'.",
+   "field": "key",
+   "fix": [
+    "**Hospice**, a **waiver**, or a **system failure**",
+    "Emergency: only if checking would **likely harm the patient**",
+    "Technology the prescriber can fix: **apply to DPH** for a waiver, and correct the problem within **6 months**"
+   ]
+  },
+  "pmp-integrate": {
+   "problem": "Lost actor: the last key line names only the Part 2 program. SOURCE says 'the program or another lawful holder needs patient consent meeting 42 CFR 2.31', which can include a holder outside the program. SOURCE also does not use the word 'written'.",
+   "field": "key",
+   "fix": [
+    "Allowed under the agreement: a **summary in the visit note**",
+    "Not allowed: a **separate copy**",
+    "Protected Part 2 records: the program **or another lawful holder** needs **patient consent under the federal rule** before reporting to the PMP"
+   ]
+  },
+  "pmp-investigation": {
+   "problem": "English: 'Medicaid fraud unit investigating a provider: neither paper' cannot be understood alone, because the key lines never name the second paper.",
+   "field": "key",
+   "fix": [
+    "Police and prosecutors: **specific investigation + warrant**",
+    "Suspected overdose death: a district attorney needs **no warrant**, but gets only **that person’s** record",
+    "Medicaid fraud unit investigating a provider: **no warrant and no civil investigative demand**"
+   ]
+  }
+ },
+ "rewriteAnswers": {
+  "MA12-pmp-scope-1": "B",
+  "MA12-pmp-scope-3": "D",
+  "MA12-pmp-audit-1": "A",
+  "MA14-pmp-purpose-1": "C",
+  "MA14-pmp-purpose-2": "B",
+  "MA14-pmp-warrant-2": "D",
+  "MA14-pmp-agency-1": "C",
+  "MA14-pmp-agency-2": "A",
+  "V11-APPLY-C0608-PMP-CLOCK": "D",
+  "V11-APPLY-C0608-PMP-CUSTOMER": "AB",
+  "V11-APPLY-C0608-PMP-EXCEPTIONS": "BD",
+  "V11-APPLY-C0608-PMP-SECURITY": "C",
+  "V11-APPLY-C0608-PMP-INTEGRATE": "AD",
+  "V11-APPLY-C0608-PMP-PUBLIC": "B",
+  "V11-APPLY-C0608-PMP-PERCENTILE": "CE",
+  "V14-C0608-01": "ABD",
+  "V14-C0608-04": "C"
+ },
+ "rewrites": {
+  "MA14-pmp-warrant-2": {
+   "problem": "The result (D) is supported. SOURCE clause (5) gives a separate route for 'such a specific investigation', and says 'Do not apply clause (4) across the board.' The statute copy already in the repository shows a warrant in clause (4) and none in clause (5). But the actor is changed: SOURCE names the Executive Office of Health and Human Services, not 'the state Medicaid office'. Clause (5) is silent about a warrant, while clauses (7) and (8) expressly remove it, so keep the careful wording 'does not list a warrant'.",
+   "fix": "Stem: replace 'the state Medicaid office' with 'the state Executive Office of Health and Human Services (EOHHS)'. Option C: 'It stops the EOHHS request but not the detective’s'. Option D: 'It stops the detective’s request but not the EOHHS request'. Fact: 'One request is from the police and the other is from EOHHS about a MassHealth member.' Reason A: 'The statute has a separate route for EOHHS requests about Medicaid recipients, and that route does not list a warrant.' Reason D: 'The police route requires a probable cause warrant. The EOHHS route requires a genuine, specific investigation and does not list a warrant.'"
+  }
+ }
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 
 base = os.environ.get('PAGE_URL', 'https://woojunxnam.github.io/oddments/').rstrip('/') + '/'
 site = Path('site')
@@ -18,7 +19,8 @@ if subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/paire
 workshop = subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/assets/workshop.mjs'])
 if workshop:
     paths.append('assets/workshop.mjs')
-for path in ('assets/decision-drills.json', 'assets/decision-drills.mjs', 'study-boundaries.html'):
+for path in ('assets/decision-drills.json', 'assets/decision-drills.mjs', 'study-boundaries.html', 'assets/study.css',
+             'assets/study.mjs', 'assets/study-core.mjs', 'assets/study-deck.json', 'assets/study-index.json'):
     if subprocess.check_output(['git', 'ls-tree', '--name-only', commit, 'site/'+path]):
         paths.append(path)
 readers = [p.removeprefix('site/') for p in subprocess.check_output(

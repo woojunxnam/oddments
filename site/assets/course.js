@@ -24,13 +24,19 @@
       if (!/^C\d{2}\.\d{2}$/.test(unit) ||
           !document.querySelector(`[data-unit="${unit}"] a[href="learn/${unit}.html"]`)) return;
       if (['order','memorize','recall','quiz'].includes(anchor)) {
-        const link = document.querySelector('#resume');
-        link.href = 'learn/' + unit + '.html#' + anchor;
-        link.textContent = 'Continue ' + unit + ' · ' + (anchor === 'order' ? 'Read' : anchor);
+        for (const link of document.querySelectorAll('[data-resume]')) {
+          link.href = 'learn/' + unit + '.html#' + anchor;
+          link.textContent = 'Continue ' + unit + ' · ' + (anchor === 'order' ? 'Read' : anchor);
+        }
       }
     } catch { /* Direct navigation remains usable. */ }
   }
   window.addEventListener('pageshow', resume);
   window.addEventListener('storage', resume);
 })();
-if (document.getElementById('workshop')) import('./workshop.mjs');
+// The older practice sets are large, so they load when someone opens them.
+const older = [document.getElementById('more-practice'), ...document.querySelectorAll('#review .more-tools')];
+for (const box of older) {
+  if (box?.open) import('./workshop.mjs');
+  else box?.addEventListener('toggle', () => import('./workshop.mjs'), {once: true});
+}

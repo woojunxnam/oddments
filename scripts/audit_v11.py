@@ -562,7 +562,7 @@ for uid in units:
 
     def attach(kind, key, anchor, revision, mode):
         section = parts[anchor]
-        assert doc.find(id=anchor) and section['title'] == doc.find(id=anchor).h2.get_text()
+        assert doc.find(id=anchor) and section['title'] == doc.find(id=anchor).select_one('.rule-text h3').get_text()
         placement[kind, key].append((uid, f'learn/{uid}.html#{anchor}', revision, mode))
 
     for key, (anchor, owner, rev) in metadata.get('routes', {}).items():

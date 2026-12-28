@@ -1,0 +1,103 @@
+{
+ "unit": "C04.07",
+ "start": "A bottle comes back to the counter. Before you decide where it goes, ask one question: did it ever leave the pharmacy with the patient? A bottle that stayed in the pickup bin can often go back to stock. A bottle that went home almost never can.",
+ "terms": [
+  [
+   "Return to stock",
+   "Putting a prepared but never dispensed prescription back in pharmacy inventory."
+  ],
+  [
+   "Quarantine",
+   "Keeping a product apart so that nobody can use it by mistake."
+  ],
+  [
+   "Lot",
+   "One production batch, identified by a number."
+  ],
+  [
+   "Multi-drug pack",
+   "A pack in which each cell holds all the tablets for one time of day."
+  ]
+ ],
+ "compare": {
+  "title": "The bottle came back. Now what?",
+  "head": [
+   "Situation",
+   "Accept it?",
+   "Use it again?"
+  ],
+  "rows": [
+   [
+    "Prepared, never picked up",
+    "It never left",
+    "Yes, with the right label and procedure"
+   ],
+   [
+    "Dispensed by your pharmacy in error",
+    "Must accept",
+    "No. Quarantine and dispose"
+   ],
+   [
+    "Dispensed by your pharmacy, suspected defect or contamination",
+    "Must accept",
+    "No. Quarantine and dispose"
+   ],
+   [
+    "Correct, not defective, patient changed their mind",
+    "Not required",
+    "Generally no"
+   ]
+  ]
+ },
+ "sections": {
+  "undispensed": {
+   "q": "A patient never picked up a prescription. Can you put it back in stock?",
+   "a": "Yes, if the pharmacy has a policy and procedure for it. Keep the tablets in the patient’s container or another suitable one. Label it with the drug name, the strength, one source identifier and the expiration date you assigned when you filled it.",
+   "key": [
+    "Label: **drug name, strength, source, expiration date from the fill**",
+    "Source: **one** of manufacturer, supplier or NDC",
+    "**Never** pour it back into the manufacturer’s stock bottle"
+   ],
+   "trap": "Returning it to stock does not give the drug a new expiration date."
+  },
+  "recall-check": {
+   "q": "A recall names one lot. Your return-to-stock bottle has no lot number. Can you use it?",
+   "a": "No, not if it could be part of the recall. Do not dispense it until the pharmacy confirms that its lot is outside the recall. If you cannot find out the lot, you cannot clear the bottle.",
+   "key": [
+    "Possible match: **hold it until the lot is confirmed**",
+    "Lot unknown: the bottle is **not cleared**"
+   ],
+   "trap": "A good seal and a future expiration date do not tell you the lot."
+  },
+  "patient-return": {
+   "q": "When must you take a medicine back from a patient?",
+   "a": "You must take it back in two cases. Either your pharmacy dispensed it in error, or your pharmacy dispensed it and it may be defective or contaminated. A suspicion is enough. Keep it away from usable stock and dispose of it properly. You do not have to take back a correct, nondefective medicine because the patient changed their mind.",
+   "key": [
+    "**Your pharmacy dispensed it**, and there was an error or a **suspected** defect or contamination: **must accept**",
+    "Then **quarantine** and **dispose**",
+    "Already dispensed: generally **never dispensed again**"
+   ],
+   "trap": "Accepting a return does not mean you may use it again. Those are two decisions."
+  },
+  "repackage": {
+   "q": "The doctor changed one drug in a multi-drug pack that is already at the patient’s home. Can you fix the pack?",
+   "a": "Yes, if your pharmacy dispensed it and it goes back to the same patient. You may remove stopped drugs, add new ones, relabel the pack and redispense it. Document the change and the pharmacist who made it. Some details here still need full verification.",
+   "key": [
+    "**Same pharmacy, same patient**",
+    "Removed drugs: **not to stock, not to another patient**",
+    "Date: **60 days or the earliest manufacturer expiration**, whichever is first",
+    "Keep out of the pack: **Schedule II, Schedule III, as-needed drugs**"
+   ],
+   "trap": "The 60-day supply limit and the beyond-use date are two separate tests."
+  },
+  "return-source": {
+   "q": "Does a wholesaler’s return rule help you with a patient’s return?",
+   "a": "No. For your own dispensing error, accept the drug, keep it apart and dispose of it. The wholesale text is about shipments between businesses. It describes separating opened, damaged, outdated or doubtful stock, and then returning it to the supplier or destroying it lawfully.",
+   "key": [
+    "Patient return after your error: **accept, separate, dispose**",
+    "Wholesale return: a **different rule** for business shipments"
+   ],
+   "trap": "A box that looks perfect does not prove that it was stored at the right temperature. How the wholesale text fits with federal supply rules is still under review."
+  }
+ }
+}

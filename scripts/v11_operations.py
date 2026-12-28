@@ -1,6 +1,7 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
-from learn_reading import next_unit, reading_revision, opening, reading
+from learn_reading import next_unit, reading_revision, opening, closing, section
+from v14_study import FLAG_REVISIONS
 from v11_sata import jump, render
 from v11_applied import speed_revisions
 import hashlib
@@ -112,9 +113,8 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
         count = 0
         for part in unit['sections']:
             anchor, title = part['anchor'], escape(part['title'])
-            lesson += f'''<section id="{anchor}" tabindex="-1"><h2>{title}</h2>
-{reading(uid, part, drills)}{examples.get((uid,anchor),'')}
-<p class="cite">{escape(part['citation'])}</p></section>\n'''
+            cite = f'<p class="cite">{escape(part["citation"])}</p>'
+            lesson += section(uid, part, drills, cite, examples.get((uid, anchor), ''))
             table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{escape(part["memory"])}</td></tr>\n'
             for key in part['cards']:
                 cid, revision = key.split('@')
@@ -150,7 +150,7 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
                     proposed = ''.join(q['answer'])
                     assert proposed == ''.join(row['expected']), key
                     assert (q.get('type','SBA') == 'SATA') == (len(proposed) > 1)
-                    version = ''
+                    version = f' data-version="{FLAG_REVISIONS[uid]}"'
                     if key in repairs:
                         repair = repairs[key]
                         assert repair['previousHash'] == row['sha256']
@@ -181,7 +181,7 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
             count += 1
             choices = ''.join(f'<li>{escape(text)}</li>' for _, text, _ in case['choices'])
             reasons = ''.join(f'<li>{escape(reason)}</li>' for _, _, reason in case['choices'])
-            checks += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-bank="original"><h3>{count}. New case · {escape(case['stem'])}</h3>
+            checks += f'''<article id="{case['id']}" data-answer="{case['answer']}" data-version="{FLAG_REVISIONS[uid]}" data-bank="original"><h3>{count}. New case · {escape(case['stem'])}</h3>
 <ol type="A">{choices}</ol><details><summary>Review answer</summary>
 <p>Proposed key · {case['answer']}</p><ol type="A">{reasons}</ol>
 <a href="#{part['anchor']}">Review {escape(part['citation'])}</a> · <a href="#{case['id']}">Try again</a>
@@ -213,23 +213,21 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
         emit(f'site/learn/{uid}.html', f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{uid} · {escape(titles[uid])}</title><link rel="stylesheet" href="../retake/styles.css">
-<link rel="stylesheet" href="../assets/course.css"><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/study.css"><script type="module" src="../assets/unit.mjs"></script><link rel="stylesheet" href="../assets/learning-tools.css" data-oddments-tools><script src="../assets/learning-tools.js" defer data-oddments-tools></script></head>
 <body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
-<nav><a href="../#learn">← Learn</a> · <a href="../#practice">Practice</a></nav>
-<p class="eyebrow">{uid} · PARTIAL STUDY PREVIEW · AUTHOR REVIEW · 2026-12-14</p>
-<h1>{escape(titles[uid])}</h1>{opening(uid, unit, drills)}
-<details><summary>Background and related reading</summary><p>{escape(unit['intro'])}</p>{links}</details>
-<p class="notice">{escape(unit['limits'])} Independent and exam-date review pending.</p>
-<nav><a href="#order">Read</a> · <a href="#memorize">Memorize</a> · <a href="#recall">Recall</a> · <a href="#quiz">Practice</a> · <a href="#sources">Sources</a></nav>
-<div id="order">{lesson}</div>{next_unit(uid)}
-<label><input type="checkbox" id="read-unit"> I read this revision</label><p id="unit-status" role="status"></p>
+<nav class="unit-top"><a href="../#learn">← All units</a><span>{uid}</span><a href="../?unit={uid}#practice">Practice</a></nav>
+<h1>{escape(titles[uid])}</h1>{opening(uid, unit)}
+<div id="order">{lesson}</div>{closing(uid, count)}{next_unit(uid)}
+<details class="more-tools" id="more-tools"><summary>More drills and recall cards for this unit</summary>
+<p>{escape(unit['intro'])}</p><p>{links}</p>
+<nav><a href="#memorize">Memory table</a> · <a href="#recall">Recall cards</a> · <a href="#quiz">Worked questions</a></nav>
 <section id="memorize"><h2>Memorize the decision</h2><table><thead><tr><th>Trigger</th><th>Response</th></tr></thead><tbody>{table}</tbody></table></section>
 <section id="recall"><h2>Recall without looking</h2><button id="due" disabled>Due only</button> <button id="all" disabled>All cards</button>
 <p id="card" aria-live="polite">Loading recall…</p><button id="reveal" disabled>Reveal answer</button><div id="answer" hidden><p></p><a>Read the rule</a>
 <div><button data-rating="again">Again</button> <button data-rating="hard">Hard</button> <button data-rating="good">Good</button></div></div></section>
 <section id="quiz"><h2>Practice · {count} worked questions</h2>
 <p>{origin} Submit one question at a time. Review missed choices alongside the rule. These unscored examples do not change your timed results.</p>{jump(uid, challenges)}{checks}</section>
-{render(uid, unit, challenges)}
+{render(uid, unit, challenges)}</details>
 <section id="sources"><h2>Official texts</h2>{sources}<p><a href="../retake/recall.html">Original recall and backup</a> · <a href="../#learn">All chapters</a></p></section>
 <script type="application/json" id="unit-map">{json.dumps(dict(deck=deck, additions=additions) if additions else dict(deck=deck)).replace('<', '&lt;')}</script>
 </main></body></html>

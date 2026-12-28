@@ -256,7 +256,7 @@ if (reader) {
     const summary = document.createElement('summary');
     summary.textContent = 'Review · ' + source.querySelector('h2').textContent;
     note.append(summary);
-    source.querySelectorAll('p').forEach(p => note.append(p.cloneNode(true)));
+    source.querySelectorAll('p:not(.cite, :has(.cite), [role=status])').forEach(p => note.append(p.cloneNode(true)));
     note.append(link);
     const related = cache.get(id).filter(row => row.article.id !== article.id &&
       row.article.querySelector('details a').hash === anchor);

@@ -1,0 +1,116 @@
+{
+ "unit": "C02.04",
+ "start": "A box sits behind the counter. Does that mean it needs a prescription? No. The place in the store tells you nothing about that. Many mistakes in this unit come from reading the wrong clue. Learn which number, word or paper answers which question.",
+ "terms": [
+  [
+   "NDC",
+   "National Drug Code. It names the labeler, the product and the package size."
+  ],
+  [
+   "OTC",
+   "Over the counter: available without a practitioner’s order."
+  ],
+  [
+   "Prescription drug",
+   "A drug that federal or state law limits to a prescription."
+  ],
+  [
+   "Customer Identifier",
+   "The ID number taken from a valid government ID of the person who receives the prescription."
+  ],
+  [
+   "Failover",
+   "An electronic prescription that arrives as a computer fax because of an unexpected system problem."
+  ]
+ ],
+ "compare": {
+  "title": "Which number answers which question?",
+  "head": [
+   "Number",
+   "It tells you"
+  ],
+  "rows": [
+   [
+    "NDC",
+    "Labeler, product and package size"
+   ],
+   [
+    "Customer Identifier",
+    "Which person received the prescription"
+   ],
+   [
+    "Seven-digit NCPDP number",
+    "Which pharmacy"
+   ]
+  ]
+ },
+ "sections": {
+  "identity": {
+   "q": "Two bottles have almost the same NDC. Only the last part is different. Is it a different drug?",
+   "a": "No, look at the package size. An NDC has three parts. The first names the labeler, the second names the product, and the last names the package size. If the first two parts match, the product is the same and the package is different.",
+   "key": [
+    "NDC order: **labeler, product, package**",
+    "Only the **last part** differs: another **package size**"
+   ],
+   "trap": "The NDC does not show the drug’s schedule or who may prescribe it."
+  },
+  "status": {
+   "q": "How do you know if a product needs a prescription?",
+   "a": "Ask what the law says about that product. A prescription drug carries the required federal prescription warning, or a federal or state rule limits it to a prescription. A drug that people can get without a practitioner’s order is OTC. Devices can also be prescription only. In Massachusetts, after you know it needs a prescription, check Schedules I to V before you use Schedule VI.",
+   "key": [
+    "The **legal rule** decides, not the **shelf**",
+    "No old warning phrase on the box? It can **still need a prescription**",
+    "Order: **prescription status** first, then the **schedule**"
+   ],
+   "trap": "Pharmacies keep some OTC products behind the counter. That does not make them prescription drugs."
+  },
+  "identifier-check": {
+   "q": "What does each ID number or certificate prove?",
+   "a": "Each one answers a different question. The Customer Identifier comes from the ID of the person who receives the prescription. The NDC identifies the product and package. The seven-digit NCPDP number identifies the pharmacy. A Board controlled substance registration lets the holder receive controlled substances and dispense them on valid prescriptions.",
+   "key": [
+    "**Customer Identifier**: the person",
+    "**NDC**: the product and package",
+    "**NCPDP number**: the pharmacy"
+   ],
+   "trap": "A Certificate of Fitness is about alcohol, for example alcohol used to make medicines. It does not replace a prescription."
+  },
+  "business-definition": {
+   "q": "Is a hospital pharmacy the same as the pharmacy inside a grocery store?",
+   "a": "No. An institutional pharmacy is part of a health care organization that cares for patients, and a pharmacist directs it. A pharmacy department is the Board-registered drug area inside a retail store. A restricted pharmacy has a Board license for only limited drug business.",
+   "key": [
+    "**Institutional pharmacy**: part of a **health care organization**",
+    "**Pharmacy department**: the drug area of a **retail store**",
+    "**Restricted pharmacy**: a license for **limited** business"
+   ],
+   "trap": "The general definition says orders can be oral or written. A specific format rule can still require more. Also, some patent medicines are outside certain pharmacy laws, but other laws may apply."
+  },
+  "distribution-test": {
+   "q": "Can a retail pharmacy ever be a wholesale distributor?",
+   "a": "Yes, under the Board’s definitions. Wholesale distribution generally means supplying prescription drugs to someone who is not the consumer or patient. Some transfers are excluded. Examples are sales inside one company, some charity transfers, dispensing on a prescription, and emergency medical reasons such as a temporary shortage at a retail pharmacy.",
+   "key": [
+    "Look at **who receives the drug**, not the store’s name",
+    "**Temporary shortage** transfer between pharmacies: on the **excluded** list"
+   ],
+   "trap": "This definition does not answer federal registration or record questions. Sending stock is also different from transferring a patient’s refill. Some points here still need full verification."
+  },
+  "product-exemption": {
+   "q": "A company asked DEA to exempt its product. Can you treat it as exempt now?",
+   "a": "No. An application gives no relief. Wait for DEA’s approval, and then match the exact product, its final form, and the rules that DEA removed. While the company makes the product, registration and security rules still apply to the controlled ingredients until the exempt form exists.",
+   "key": [
+    "**Filed** does not mean **approved**",
+    "Match the **exact product, form and rules**"
+   ],
+   "trap": "A company cannot use the exemption for the raw controlled ingredient before the final form exists."
+  },
+  "failed-transmission": {
+   "q": "A Schedule VI electronic prescription arrives as a computer fax because the system failed. Can you use it?",
+   "a": "You may treat it as an oral prescription if the conditions are met. The problem must be an unexpected failure during sending. The drug cannot be a DPH-named Additional Drug. The prescription must have all required information except the prescriber’s signature. Enter it into a compliant system or write it down right away. If you do not know the prescriber, make a good-faith effort to confirm it.",
+   "key": [
+    "**Schedule VI**, unexpected failure, **not** an Additional Drug: treat as **oral**",
+    "**Immediately** enter it or write it down",
+    "No written or electronic **follow-up** needed"
+   ],
+   "trap": "This does not work for Schedule II. A fax of a deleted Schedule II electronic prescription does not bring the prescription back."
+  }
+ }
+}

@@ -1,0 +1,254 @@
+"""Load the easy-English notes and paired study cases. Run directly to check them."""
+import csv
+import hashlib
+import json
+import re
+import sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path('docs/retake-v14')
+CASE_STATUS = 'AUDIT_PENDING'
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf8'))
+
+
+# Review flags saved before V14 used the page revision. The questions did not
+# change when the notes were rewritten, so they keep that key.
+FLAG_REVISIONS = load(ROOT / 'flag-revisions.json')
+
+
+def units():
+    found = load('docs/retake-v11/units/C07.json')
+    found.update({p.stem: load(p) for p in Path('docs/retake-v11/units').glob('C??.??.json')})
+    return dict(sorted(found.items()))
+
+
+def notes():
+    return {p.stem: load(p) for p in sorted((ROOT / 'notes').glob('C*.json'))}
+
+
+def rich(text):
+    """Escape everything, then allow **bold** only."""
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', escape(text, quote=False))
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def blocked(uid, drills):
+    """Sections with a HOLD or an incomplete rule trace. They never get a new case."""
+    return {s['anchor'] for s in units()[uid]['sections']} - set(drills[uid])
+
+
+def check_note(uid, note, unit):
+    problems = []
+
+    def bad(where, why):
+        problems.append(f'{uid}#{where}: {why}')
+    if note.get('unit') != uid:
+        bad('', 'unit id')
+    if list(note['sections']) != [s['anchor'] for s in unit['sections']]:
+        bad('', 'sections must keep every anchor in the original order')
+    if not note['start'] or not 2 <= len(note['terms']) <= 6 or any(len(t) != 2 for t in note['terms']):
+        bad('', 'start and 2 to 6 terms are required')
+    table = note.get('compare')
+    if table:
+        if not table['title'] or len(table['head']) not in (2, 3) or len(table['rows']) < 2:
+            bad('compare', 'needs a title, 2 or 3 columns and 2 or more rows')
+        if any(len(r) != len(table['head']) for r in table['rows']):
+            bad('compare', 'uneven rows')
+    for anchor, s in note['sections'].items():
+        if not set(s) <= {'q', 'a', 'key', 'trap', 'example'} or not s['q'].endswith('?'):
+            bad(anchor, 'fields q, a, key, trap, example. q ends with a question mark')
+        if not 1 <= len(s['key']) <= 4:
+            bad(anchor, '1 to 4 key lines')
+        if len(s['a'].split()) > 95:
+            bad(anchor, f'answer has {len(s["a"].split())} words, limit 95')
+        for k in s['key']:
+            if len(k.split()) > 22:
+                bad(anchor, 'key line over 22 words: ' + k)
+        text = ' '.join([s['q'], s['a'], *s['key'], s.get('trap', ''), s.get('example', '')])
+        if text.count('**') % 2 or '<' in text or ' — ' in text:
+            bad(anchor, 'unbalanced bold, markup or dash')
+        for sentence in re.split(r'(?<=[.?!]) ', re.sub(r'\*\*', '', s['a'])):
+            if len(sentence.split()) > 34:
+                bad(anchor, 'sentence over 34 words: ' + sentence[:70])
+    return problems
+
+
+def check_item(item, bad, most=6):
+    key, texts, answer = item['id'], [t for t, _ in item['options']], item['answer']
+    letters = 'ABCDEFGH'[:len(texts)]
+    if not 4 <= len(texts) <= most or len(set(texts)) != len(texts):
+        bad(key, f'4 to {most} different options')
+    if not answer or ''.join(sorted(set(answer))) != answer or not set(answer) < set(letters):
+        bad(key, 'answer letters')
+    if (len(answer) > 1) != item['stem'].endswith('Select all that apply.'):
+        bad(key, 'multiple answers must end with "Select all that apply."')
+    if any(not why for _, why in item['options']) or len({w for _, w in item['options']}) != len(texts):
+        bad(key, 'every option needs its own reason')
+    if re.search(r'§|\bCMR\b|\bCFR\b|M\.G\.L|all of the above|none of the above', item['stem'] + ' '.join(texts), re.I):
+        bad(key, 'no section numbers or all/none of the above')
+    if re.search(r'\b[Oo]ption [A-H]\b|\bchoice [A-H]\b', ' '.join(w for _, w in item['options'])):
+        bad(key, 'reasons cannot name letters because options are shuffled')
+    if not item['key'] or len(item['stem'].split()) < 18:
+        bad(key, 'needs a deciding fact and a real situation')
+
+
+def check_length(items, bad):
+    """The right answer must not stand out as the longest option."""
+    singles = longest = 0
+    for item in items:
+        if len(item['answer']) == 1:
+            size = [len(t) for t, _ in item['options']]
+            right = size['ABCDEFGH'.index(item['answer'])]
+            singles += 1
+            longest += right == max(size) and size.count(right) == 1
+    if singles >= 4 and longest / singles > .4:
+        bad('', f'correct answer is the longest option in {longest} of {singles}')
+
+
+def check_cases(uid, packet, unit, drills, seen):
+    problems, items = [], []
+
+    def bad(where, why):
+        problems.append(f'{uid} {where}: {why}')
+    allowed = {s['anchor'] for s in unit['sections']} - blocked(uid, drills)
+    if packet['unit'] != uid or not packet['topics']:
+        bad('', 'unit id or no topics')
+    for topic in packet['topics']:
+        if topic['anchor'] not in allowed:
+            bad(topic['anchor'], 'unknown section, or a section with open legal questions')
+        if len(topic['items']) != 2 or not topic['title'] or not topic['decide'].endswith('?'):
+            bad(topic['anchor'], 'needs title, decide question and exactly two sibling cases')
+        for item in topic['items']:
+            if not re.fullmatch('V14-' + uid.replace('.', '') + r'-\d\d', item['id']) or item['id'] in seen:
+                bad(item['id'], 'id')
+            seen.add(item['id'])
+            check_item(item, bad)
+            items.append(item)
+    check_length(items, bad)
+    return problems
+
+
+VERDICTS = {'KEEP', 'REVISE', 'LEARN_ONLY', 'REPLACE'}
+
+
+def check_review(uid, packet, unit, drills, expected):
+    """expected: the older question ids of this unit. Every one needs a verdict."""
+    problems = []
+
+    def bad(where, why):
+        problems.append(f'{uid} {where}: {why}')
+    anchors = {s['anchor'] for s in unit['sections']}
+    open_points = blocked(uid, drills)
+    verdicts, rewritten = packet['verdicts'], []
+    if packet['unit'] != uid or set(verdicts) != set(expected):
+        bad('', f'missing or extra ids: {sorted(set(verdicts) ^ set(expected))[:8]}')
+    for key, row in verdicts.items():
+        if row['verdict'] not in VERDICTS or len(row['reason'].split()) < 4:
+            bad(key, 'verdict and a reason of 4 or more words')
+        if row['anchor'] not in anchors:
+            bad(key, 'unknown section ' + row['anchor'])
+        new = row.get('rewrite')
+        if bool(new) != (row['verdict'] == 'REVISE'):
+            bad(key, 'REVISE needs a rewrite, and only REVISE has one')
+        if new:
+            if row['anchor'] in open_points:
+                bad(key, 'no new wording for a section with open legal questions; use LEARN_ONLY')
+            item = dict(new, id='V14R-' + key)
+            check_item(item, bad, 8)
+            rewritten.append(item)
+    check_length(rewritten, bad)
+    return problems
+
+
+def row_of(uid, anchor, item, sections, note, **more):
+    citation = sections[anchor]['citation']
+    return dict(unit=uid, anchor=anchor, citation=citation, keys=note['sections'][anchor]['key'], status=CASE_STATUS,
+                id=item['id'], revision=digest([item, more.get('decide', ''), citation]), stem=item['stem'],
+                options=[t for t, _ in item['options']], why=[w for _, w in item['options']],
+                answer=item['answer'], fact=item['key'], **more)
+
+
+def older_questions(applied):
+    """Round-only and applied questions written before V14, grouped by unit."""
+    found = {}
+    for topic in load('site/assets/ma-rounds.json'):
+        for q in topic['items']:
+            lesson = q.get('lesson') or topic
+            found.setdefault(topic['unit'], {})[q['id']] = dict(
+                stem=q['stem'], options=q['options'], why=q['why'], answer=q['answer'],
+                rule=lesson['focus'] + ' ' + lesson['note'], citation=topic['citation'], anchor='',
+                revision=topic['revision'], bank='round')
+    for uid, rows in applied.items():
+        for q in rows:
+            found.setdefault(uid, {})[q['id']] = dict(
+                stem=q['stem'], options=[o['text'] for o in q['options']], why=[o['rationale'] for o in q['options']],
+                answer=''.join(o['id'] for o in q['options'] if o['correct']), rule='', citation=q['citation'],
+                anchor=q['anchor'], bank='applied', revision=hashlib.sha256(
+                    json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16])
+    return found
+
+
+def build_deck(emit, chapters, drills, applied):
+    """Write the practice deck and the small index that the home page reads."""
+    everything, written = units(), notes()
+    deck, index, seen = [], [], set()
+    older = older_questions(applied)
+    for uid, unit in everything.items():
+        sections = {s['anchor']: s for s in unit['sections']}
+        packet = load(ROOT / 'cases' / f'{uid}.json')
+        review = load(ROOT / 'item-review' / f'{uid}.json') if older.get(uid) else dict(unit=uid, verdicts={})
+        problems = (check_cases(uid, packet, unit, drills, seen) +
+                    check_review(uid, review, unit, drills, older.get(uid, {})))
+        assert not problems, '\n'.join(problems)
+        rows = [row_of(uid, t['anchor'], item, sections, written[uid], title=t['title'], decide=t['decide'])
+                for t in packet['topics'] for item in t['items']]
+        rows += [row_of(uid, r['anchor'], dict(r['rewrite'], id='V14R-' + key), sections, written[uid])
+                 for key, r in review['verdicts'].items() if r['verdict'] == 'REVISE']
+        deck += rows
+        index += [[q['id'], q['revision'], uid, q['anchor'], 'new', 1] for q in rows]
+        for key, q in older.get(uid, {}).items():
+            r = review['verdicts'][key]
+            index.append([key, q['revision'], uid, r['anchor'], q['bank'], int(r['verdict'] == 'KEEP')])
+            if q['bank'] == 'applied':
+                deck.append(dict(id=key, unit=uid, anchor=r['anchor'], revision=q['revision'], citation=q['citation'],
+                                 keys=written[uid]['sections'][r['anchor']]['key'], stem=q['stem'],
+                                 options=q['options'], why=q['why'], answer=q['answer']))
+    assert len({row[0] for row in index}) == len(index)
+    titles = {u['id']: u['title'] for c in chapters for u in c['units']}
+    info = dict(chapters=[[c['id'], c['title']] for c in chapters],
+                units={uid: [titles[uid], len(u['sections'])] for uid, u in everything.items()}, items=index)
+    emit('site/assets/study-deck.json', json.dumps(deck, ensure_ascii=False, separators=(',', ':')) + '\n')
+    emit('site/assets/study-index.json', json.dumps(info, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+
+if __name__ == '__main__':
+    everything = units()
+    drills = load('site/assets/decision-drills.json')
+    import v11_applied
+    older = older_questions(v11_applied.combined())
+    chosen = sys.argv[1:] or list(everything)
+    problems, seen = [], set()
+    for uid in chosen:
+        note, case = ROOT / 'notes' / f'{uid}.json', ROOT / 'cases' / f'{uid}.json'
+        if note.exists():
+            problems += check_note(uid, load(note), everything[uid])
+        else:
+            problems.append(uid + ' notes missing')
+        if case.exists():
+            problems += check_cases(uid, load(case), everything[uid], drills, seen)
+        else:
+            problems.append(uid + ' cases missing')
+        review = ROOT / 'item-review' / f'{uid}.json'
+        if review.exists():
+            problems += check_review(uid, load(review), everything[uid], drills, older[uid])
+        elif uid in older:
+            problems.append(uid + ' item review missing')
+    print('\n'.join(problems) or f'OK {len(chosen)} units, {len(seen)} cases')
+    raise SystemExit(bool(problems))
