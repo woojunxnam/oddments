@@ -1,4 +1,6 @@
 // Self-assessment only. Keep flags separate from scored attempts and spaced recall.
+import {reviewed} from './old-items.mjs';
+
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -187,6 +189,7 @@ function mount(host, all) {
       ? [trapChoices(r, () => review.append(passage, controls)), review]
       : [entry, reveal];
     stage.replaceChildren(el('small', r.unit + ' · ' + r.kind + ' · ' + (index+1) + ' of ' + round.length),
+      el('small', 'Topic: ' + r.topic.title),
       prompt, ...inputs, action('End round', () => {
         stage.replaceChildren();
         if (select) select.disabled = false;
@@ -261,6 +264,7 @@ async function install() {
   const all = [];
   for (const [unit, topics] of Object.entries(packet)) {
     for (const [anchor, topic] of Object.entries(topics)) {
+      topic.items = topic.items.map(reviewed);
       for (const item of topic.items) all.push({...item, unit, anchor, topic, key:prefix+item.id+'@'+item.revision});
     }
   }

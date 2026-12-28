@@ -9,6 +9,12 @@ from verify_v11_rounds import site_url
 
 def verify(base):
     data = json.loads(Path('site/assets/decision-drills.json').read_text(encoding='utf8'))
+    # A later review corrected or completed some older answers. The page shows those texts.
+    fixes = json.loads(Path('site/assets/old-items.json').read_text(encoding='utf8'))
+    for item in (i for unit in data.values() for topic in unit.values() for i in topic['items'] if i['id'] in fixes):
+        verdict, text = fixes[item['id']]
+        item['a'] = (item['a'] + ' (Extra detail. Learn this last.)' if verdict == 'TRIVIAL'
+                     else ('The question leaves out a fact. ' if verdict == 'UNCLEAR' else 'Corrected answer. ') + text)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         p = browser.new_page(viewport={'width':390,'height':830},reduced_motion='reduce')

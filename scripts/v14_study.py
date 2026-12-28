@@ -263,6 +263,8 @@ def build_deck(emit, chapters, drills, applied):
     titles = {u['id']: u['title'] for c in chapters for u in c['units']}
     info = dict(chapters=[[c['id'], c['title']] for c in chapters],
                 units={uid: [titles[uid], len(u['sections']), *AREAS[uid]] for uid, u in everything.items()}, items=index)
+    emit('site/assets/old-items.json', json.dumps({k: [r['verdict'], r.get('right', '')] for k, r in load(ROOT / 'old-items.json').items()},
+                                                  ensure_ascii=False, separators=(',', ':')) + '\n')
     emit('site/assets/study-deck.json', json.dumps(deck, ensure_ascii=False, separators=(',', ':')) + '\n')
     emit('site/assets/study-index.json', json.dumps(info, ensure_ascii=False, separators=(',', ':')) + '\n')
 

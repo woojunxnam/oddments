@@ -1,6 +1,16 @@
 import {dayNY, key, rating, empty, clean, merge, queue} from '../retake/study-engine.mjs';
 
+import {fixes, reviewed} from './old-items.mjs';
+
 const $ = id => document.getElementById(id);
+for (const [id, [verdict, text]] of Object.entries(fixes)) {
+  const old = document.getElementById(id)?.querySelector('details');
+  if (!old) continue;
+  const note = document.createElement('p');
+  note.className = 'old-note';
+  note.textContent = verdict === 'TRIVIAL' ? 'Extra detail. Learn this last.' : 'Reviewed again. ' + text;
+  old.before(note);
+}
 const storage = 'oddments.mpje.retake.study.v1';
 const unit = document.querySelector('main').dataset.unitId;
 const readKey = 'oddments.mpje.learn.read.' + unit + '@' + document.querySelector('main').dataset.revision;
@@ -27,11 +37,10 @@ try {
 function openTarget() {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!target) return;
-  let closed = false;
   for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) {
-    if (!d.open) { d.open = true; closed = true; }
+    d.open = true;
   }
-  if (closed) target.scrollIntoView();
+  target.scrollIntoView();
 }
 openTarget();
 window.addEventListener('hashchange', openTarget);
@@ -108,14 +117,15 @@ async function start() {
   data.cards = deck.map(([id, revision, anchor]) => {
     const card = data.cards.find(c => c.id === id && c.revision === revision && c.status === 'study');
     if (!card) throw Error('Card revision mismatch');
-    return {...card, anchor};
+    return {...reviewed(card), anchor};
   });
   let list, current;
   function show() {
     current = list.shift();
     $('answer').hidden = true;
     $('reveal').hidden = !current;
-    $('card').textContent = current ? current.q : 'End of this selection. Choose a deck again or try the quiz.';
+    const topic = current && document.getElementById(current.anchor)?.querySelector('h2')?.textContent;
+    $('card').textContent = current ? (topic ? 'Topic: ' + topic + ' — ' : '') + current.q : 'End of this selection. Choose a deck again or try the quiz.';
   }
   function select(mode) {
     refresh();
