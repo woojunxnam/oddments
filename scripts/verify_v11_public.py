@@ -53,7 +53,8 @@ with sync_playwright() as pw:
             time.sleep(delay)
             response = page.reload()
         assert response.status == 200 and page.url == base + path, (uid, response.status, page.url)
-        expect(page.locator('.eyebrow').first).to_contain_text('STUDY PREVIEW', timeout=20000)
+        notice = page.locator('.notice', has_text='Study Preview').first
+        expect(notice).to_be_visible(timeout=20000)
         expect(page.locator('#card')).not_to_be_empty(timeout=20000)
         page.click('#reveal')
         expect(page.locator('#answer p')).not_to_be_empty()

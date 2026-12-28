@@ -7,6 +7,7 @@ import argparse,http.server,json,re,threading
 from functools import partial
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
+import open_extras  # noqa: F401
 ROOT=Path(__file__).resolve().parents[1]
 KEY='oddments.mpje.exam-study.v1'
 

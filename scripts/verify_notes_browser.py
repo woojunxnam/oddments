@@ -16,6 +16,7 @@ import re
 import threading
 from urllib.parse import quote
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 from notes_revision import load_notes
 
 ROOT = Path(__file__).resolve().parents[1]

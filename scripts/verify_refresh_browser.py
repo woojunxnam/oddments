@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import threading
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 
 ROOT=Path(__file__).resolve().parents[1]
 KEY='oddments.mpje.refresh.v1'
@@ -137,7 +138,7 @@ def main():
             for path in ['', 'notes/','notes/book.html','practice-expansion/','practice-expansion/research.html']:
                 page.goto(base+path,wait_until='networkidle');expect(page.locator('#oddments-tools')).to_have_count(1);expect(page.locator('#om-home')).to_have_attribute('href',base);expect(page.locator('#om-cards')).to_have_attribute('href',base+'notes/#refresh')
                 oldhash=page.evaluate('location.hash');page.evaluate('scrollTo(0,1200)');page.locator('#om-to-top').click();page.wait_for_function('scrollY < 5');assert page.evaluate('location.hash')==oldhash
-            page.goto(base,wait_until='networkidle');page.locator('a[href="notes/#refresh"]').first.click();expect(page.locator('.rf-card')).to_be_visible()
+            page.goto(base,wait_until='networkidle');page.locator('[data-tab="review"]').click();page.locator('#review a[href="notes/#refresh"]').click();expect(page.locator('.rf-card')).to_be_visible()
             passed('all five published pages have exactly one working dock and main-page flashcard entry')
             page.goto(base+'notes/#chapter/refills-transfer',wait_until='networkidle');page.locator('a[href="#refresh/topic/refills-transfer"]').click();expect(page.locator('#rf-topic')).to_have_value('refills-transfer')
             passed('full chapter → related cards navigation works over real HTTP')

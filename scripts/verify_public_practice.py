@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 
 ROOT=Path(__file__).resolve().parents[1]
 KEY='oddments.mpje.practice.v1'
@@ -42,8 +43,8 @@ def main():
         page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base,wait_until='load')
         entry = 'a[href="practice-expansion/"]'
-        expect(page.locator(entry)).to_have_count(2)
-        for tab in ('home', 'archive'):
+        expect(page.locator(entry)).to_have_count(1)
+        for tab in ('archive',):
             if tab == 'archive':
                 page.goto(base, wait_until='load')
                 page.locator('[data-tab="archive"]').click()

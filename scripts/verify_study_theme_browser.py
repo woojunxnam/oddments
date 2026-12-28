@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+import open_extras  # noqa: F401
 
 def rgb(value):
     parts = [float(x) for x in re.findall(r"[0-9.]+", value)]
