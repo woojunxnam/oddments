@@ -62,8 +62,14 @@ def check_note(uid, note, unit):
         if any(len(r) != len(table['head']) for r in table['rows']):
             bad('compare', 'uneven rows')
     for anchor, s in note['sections'].items():
-        if not set(s) <= {'q', 'a', 'key', 'trap', 'example'} or not s['q'].endswith('?'):
+        if not set(s) <= {'q', 'a', 'key', 'trap', 'example', 'correction', 'more'} or not s['q'].endswith('?'):
             bad(anchor, 'fields q, a, key, trap, example. q ends with a question mark')
+        fixed = s.get('correction')
+        if fixed and (set(fixed) != {'date', 'text', 'source', 'url'} or not all(fixed.values())):
+            bad(anchor, 'a correction needs date, text, source and url')
+        for row in s.get('more', []):
+            if len(row) != 3 or not all(row) or not row[2].startswith('https://') or len(row[0].split()) > 55 or row[0].count('**') % 2:
+                bad(anchor, 'each "more" row needs text (55 words or fewer), source and https link')
         if not 1 <= len(s['key']) <= 4:
             bad(anchor, '1 to 4 key lines')
         if len(s['a'].split()) > 95:
@@ -167,8 +173,8 @@ def check_review(uid, packet, unit, drills, expected):
     return problems
 
 
-def row_of(uid, anchor, item, sections, note, **more):
-    citation = sections[anchor]['citation']
+def row_of(uid, anchor, item, sections, note, source=None, **more):
+    citation = source or sections[anchor]['citation']
     return dict(unit=uid, anchor=anchor, citation=citation, keys=note['sections'][anchor]['key'], status=CASE_STATUS,
                 id=item['id'], revision=digest([item, more.get('decide', ''), citation]), stem=item['stem'],
                 options=[t for t, _ in item['options']], why=[w for _, w in item['options']],
@@ -207,7 +213,7 @@ def build_deck(emit, chapters, drills, applied):
         problems = (check_cases(uid, packet, unit, drills, seen) +
                     check_review(uid, review, unit, drills, older.get(uid, {})))
         assert not problems, '\n'.join(problems)
-        rows = [row_of(uid, t['anchor'], item, sections, written[uid], title=t['title'], decide=t['decide'])
+        rows = [row_of(uid, t['anchor'], item, sections, written[uid], t.get('source'), title=t['title'], decide=t['decide'])
                 for t in packet['topics'] for item in t['items']]
         rows += [row_of(uid, r['anchor'], dict(r['rewrite'], id='V14R-' + key), sections, written[uid])
                  for key, r in review['verdicts'].items() if r['verdict'] == 'REVISE']

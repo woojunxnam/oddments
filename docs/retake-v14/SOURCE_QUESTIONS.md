@@ -78,10 +78,20 @@ The notes either explain the disagreement or leave the point out. No new questio
 - C09.02#return-credit, #small-dispenser: it is not stated whether the FDA relief includes November 27, 2027 itself.
 - C09.03#listed-loss, C06.06#chemical-loss: "written report within 15 days" and "Form 107 online within 15 calendar days" describe the same report differently.
 
-## Rules that older questions test but the unit source does not state
-The notes do not teach these. Someone must verify them and add them to the unit source first.
-- C04.01: the 90-day total for a federal Schedule II series of prescriptions.
-- C04.02: the 60-day limit for partial fills for long-term care and terminally ill patients. The source says that it covers eligibility only.
+## Rules added on 2026-12-28 after comparison with the Side Notes
+Four readers compared 30 Side Note pages with the V14 notes. The added rules sit in each note under "Also know", with their own official link. No HOLD was resolved.
+- C04.01#earliest: the older source counted the Massachusetts 30 days from signing. Joint Policy 2007-01 says that the date of issuance is the "do not fill before" date. The note, one case and one rewritten question were wrong and are now corrected. The frozen text below the note still has the old rule, with a correction box above it.
+- C07.05#shared-work: the older source covered remote processing only, so the note said that a remote final check is never allowed. Policy 2021-02, section VI allows telepharmacy verification by a Massachusetts pharmacist, with a pharmacist on the premises of the dispensing pharmacy. The note and one case were wrong and are now corrected.
+- C08.01: the opening example used a capsule as ordinary compounding. Policy 2023-07 lists capsules as complex nonsterile work.
+- C03.04#record: the note suggested that an agent may pass on an emergency Schedule II order. 21 CFR 1306.11(d) needs the practitioner.
+
+### Read through a secondary route or not fully confirmed
+- The full USP chapters could not be opened. The days for nonsterile products come from the Board's retail inspection form. The immediate-use, opened-vial and Category 2 points come from USP's own FAQ. Category 1 hours, Category 3 dates and the schedule for staff tests are not in the V14 notes. See the Side Notes for them.
+- C06.06#dcp-clock: 105 CMR 700.008 puts the 24-hour report on "a registrant", which means a person registered by the Department. Whether that reaches a retail pharmacy with only a Board license is not settled here.
+- C06.01#ma-boundary: a Side Note says that one DPH page does not accept a PO box on applications. Not checked.
+- C04.01#authority: a Side Note says that final verification counts as the signature on an electronic Schedule II prescription (Circular 19-12-108). Not checked.
+- C07.06#kit-framework: bed-size numbers stay out of the note.
+- Two Side Notes are behind the V14 notes: HIPAA access (15 days from 2027) and iPLEDGE (changed on November 15, 2026). The general telemedicine rule in the pmp-oud Side Note also ends too early; the new text runs through August 15, 2027.
 
 ## C05.03, from the independent reading check on 2026-12-28
 - `DCP 16-12-664` is cited, but the matching link has the file name `cma-circular-17-8-102.pdf`. Someone must open it and confirm that it is the right document.

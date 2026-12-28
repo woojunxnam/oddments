@@ -155,7 +155,16 @@ def section(uid, part, drills, source, example=''):
         extra += f'<p class="illustration"><strong>Example</strong> {rich(note["example"])}</p>'
     if note.get('trap'):
         extra += f'<p class="trap"><strong>Watch out</strong> {rich(note["trap"])}</p>'
+    if note.get('more'):
+        # Rules added after V11. Each one carries its own official source.
+        extra += '<div class="more"><strong>Also know</strong><ul>' + ''.join(
+            f'<li>{rich(text)} <a href="{escape(url)}">{escape(name)}</a></li>' for text, name, url in note['more']) + '</ul></div>'
     full = ''
+    if note.get('correction'):
+        # The V11 text below is frozen evidence, so a legal correction sits above it.
+        fixed = note['correction']
+        full += (f'<div class="correction"><strong>Corrected {fixed["date"]}.</strong> {rich(fixed["text"])} '
+                 f'<a href="{escape(fixed["url"])}">{escape(fixed["source"])}</a></div>')
     if topic and not held:
         full += f'<div class="takeaway"><strong>{escape(part["memory"])}</strong></div>'
     for field in ('intro', 'detail'):
