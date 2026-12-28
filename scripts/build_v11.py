@@ -1,7 +1,7 @@
 """Generate the Learn directory and the scoped MA labeling reader."""
 import argparse
 import csv
-from learn_reading import next_unit, reading_revision, GUIDES, opening, closing, section, gaps
+from learn_reading import added_topics, next_unit, reading_revision, GUIDES, opening, closing, section, gaps
 from v14_study import FLAG_REVISIONS, build_deck
 from v11_drills import build_drills, worked_examples
 from v11_operations import build_operations
@@ -110,7 +110,7 @@ practice = """<div class="study" id="study"><p id="storage-off" hidden>This brow
 <div class="actions"><button type="button" class="go" id="start" disabled>Start</button><button type="button" id="resume-round" hidden></button>
 <button type="button" id="review-start" disabled>Review missed and unsure</button><button type="button" id="weak-start" disabled>Practice my weakest units</button></div>
 <p id="launch-status" role="status"></p>
-<details><summary>How practice works</summary><p>First, answer from the facts in the question. Then say how sure you are. A miss or an unsure answer comes back the next day. After a correct, sure answer, the question comes back after 1, 3, 7 and then 14 days.</p>
+<details><summary>How practice works</summary><p>A round from all chapters follows the NABP exam weights. Before March 1, 2027: licensure and staff 22%, pharmacist practice 33%, dispensing 24%, operations 21%. From that date: 30%, 30%, 20% and 20% for the four new domains. </p><p>First, answer from the facts in the question. Then say how sure you are. A miss or an unsure answer comes back the next day. After a correct, sure answer, the question comes back after 1, 3, 7 and then 14 days.</p>
 <p>A round mixes questions that are due with new ones. It never shows two questions on the same rule unless you ask for one. New questions are Study Previews. No independent reviewer has approved them.</p></details></div>
 <div id="stage"></div></div>
 <details class="more-tools" id="more-practice"><summary>More practice sets</summary>"""
@@ -297,7 +297,7 @@ emit('site/' + url, f"""<!doctype html>
 <h1>What belongs on the patient’s label?</h1>
 {opening('C04.04', dict(unit, limits='State institutional exceptions, special products, USP details and full dating rules are still open. Do not use this page as a final dispensing checklist.'))}
 {body}
-{closing('C04.04', len(unit['cases']))}
+{added_topics('C04.04')}{closing('C04.04', len(unit['cases']))}
 {next_unit('C04.04')}
 <details class="more-tools" id="more-tools"><summary>More drills and recall cards for this unit</summary>
 <nav><a href="#memorize">Memory table</a> · <a href="#recall">Recall cards</a> · <a href="#quiz">Quiz</a> · <a href="#sources">Sources</a></nav>

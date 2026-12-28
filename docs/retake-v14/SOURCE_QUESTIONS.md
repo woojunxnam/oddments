@@ -98,3 +98,11 @@ Four readers compared 30 Side Note pages with the V14 notes. The added rules sit
 - The source does not say outright whether the notice about possible cost also applies to flu visits.
 - The source names reaction training for technicians. It does not say whether pharmacists or interns need the same training.
 - Question `ma247-8-c-12` is correct only under Policy 2023-02. Its stem says "the current MA vaccine policy" and does not name the policy. The section stays on HOLD.
+
+## Round 3, checked on 2026-12-28
+- The answers found for the 88 HOLD items are in `hold-review.json`. No answer was found for MA10-R-000648, 000649, 000681 and 002144.
+- The official 105 CMR 700 page still showed the version dated February 2, 2024. A proposed amendment is not law and is not used.
+- C07.06#care-count: the ban on medical shorthand could not be confirmed (DCP Circular 25-04-122 did not open).
+- C07.09#central-access: eCFR marks an amendment to 21 CFR 1304.04 (91 FR 77729, December 2, 2026). Recheck when it takes effect.
+- USP chapters are paid text. The compounding numbers come from the Massachusetts Board inspection forms and USP's public pages.
+- No Massachusetts drug donation program for pharmacies was found.

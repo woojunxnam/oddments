@@ -18,24 +18,38 @@ export const inScope = (row, scope) => !scope || row.unit.startsWith(scope);
 export const isDue = (h, day) => !!h.first && h.due <= day;
 export const needsWork = h => !!h.last && !solid(h.last);
 
+// NABP exam weights in percent. The outline changes for exams on or after March 1, 2027.
+export const blueprint = day => day < Date.UTC(2027, 2, 1) / 86400000
+  ? {slot: 0, weights: {1: 22, 2: 33, 3: 24, 4: 21}} : {slot: 1, weights: {1: 30, 2: 30, 3: 20, 4: 20}};
+
 // Spread rules across units. Two cases on one rule never share a round, so the second stays fresh.
-function spread(rows, size, used, random) {
-  const pools = new Map();
+// With an exam blueprint, each exam area is drawn by its weight, and units take turns inside the area.
+function spread(rows, size, used, random, plan = null) {
+  const areas = new Map();
   for (const row of shuffle(rows, random)) {
+    const area = plan && row.areas ? row.areas[plan.slot] : 0;
+    if (!areas.has(area)) areas.set(area, new Map());
+    const pools = areas.get(area);
     if (!pools.has(row.unit)) pools.set(row.unit, []);
     pools.get(row.unit).push(row);
   }
-  for (const pool of pools.values()) pool.sort((a, b) => (b.group === 'new') - (a.group === 'new'));
+  for (const pools of areas.values()) for (const pool of pools.values()) pool.sort((a, b) => (b.group === 'new') - (a.group === 'new'));
+  const weight = area => plan?.weights[area] || 1;
   const out = [];
-  while (out.length < size && pools.size) {
-    for (const [unit, pool] of pools) {
-      const at = pool.findIndex(row => !used.has(rule(row)));
-      if (at < 0) { pools.delete(unit); continue; }
+  while (out.length < size && areas.size) {
+    let point = random() * [...areas.keys()].reduce((sum, area) => sum + weight(area), 0);
+    const area = [...areas.keys()].find(key => (point -= weight(key)) < 0) ?? [...areas.keys()].at(-1);
+    const pools = areas.get(area);
+    const [unit, pool] = pools.entries().next().value;
+    pools.delete(unit);
+    const at = pool.findIndex(row => !used.has(rule(row)));
+    if (at >= 0) {
       const [row] = pool.splice(at, 1);
       used.add(rule(row));
       out.push(row);
-      if (out.length === size) break;
+      pools.set(unit, pool);   // Back of the line, so the other units go first.
     }
+    if (!pools.size) areas.delete(area);
   }
   return out;
 }
@@ -71,7 +85,7 @@ export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, r
   const reviews = take(due, Math.ceil(size * 0.4));
   const unfinished = take(shuffle(inside.filter(row => row.use && h.get(row).opened && !h.get(row).first), random),
     size - reviews.length);
-  const added = spread(fresh, size - reviews.length - unfinished.length, used, random);
+  const added = spread(fresh, size - reviews.length - unfinished.length, used, random, scope ? null : blueprint(day));
   const rest = take(due, size - reviews.length - unfinished.length - added.length);
   return shuffle([...reviews, ...unfinished, ...added, ...rest], random);
 }

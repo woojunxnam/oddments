@@ -52,7 +52,7 @@ async function loadIndex() {
     const response = await fetch(new URL('study-index.json', import.meta.url));
     if (!response.ok) throw Error('index');
     info = await response.json();
-    rows = info.items.map(([id, revision, unit, anchor, group, use]) => ({id, revision, unit, anchor, group, use}));
+    rows = info.items.map(([id, revision, unit, anchor, group, use]) => ({id, revision, unit, anchor, group, use, areas: info.units[unit].slice(2)}));
   }
   return rows;
 }

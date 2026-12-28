@@ -1,95 +1,10 @@
-{
-  "unit": "C08.07",
-  "verdicts": {
-    "MA14-defect-stage-1": {
-      "verdict": "REPLACE",
-      "reason": "V14-C0807-01 tests the same fact, a defect found before any unit leaves the pharmacy, with a clearer batch of capsules.",
-      "anchor": "recognize"
-    },
-    "MA14-defect-stage-2": {
-      "verdict": "REPLACE",
-      "reason": "V14-C0807-02 covers recall, segregation and patient contact after dispensing, without the defect report clock that is still open.",
-      "anchor": "protect"
-    },
-    "MA14-defect-category-1": {
-      "verdict": "LEARN_ONLY",
-      "reason": "Logging an ordinary cream without a Board report is a good distinction, but the report side rests on the open section about the defect clocks.",
-      "anchor": "clock"
-    },
-    "MA14-defect-category-2": {
-      "verdict": "LEARN_ONLY",
-      "reason": "It asks which date starts the seven-day defect report, and that clock section is marked as an open legal point.",
-      "anchor": "clock"
-    },
-    "MA14-defect-log-1": {
-      "verdict": "REPLACE",
-      "reason": "The MA14-defect-log-2 rewrite includes the missing amount dispensed together with the other gaps in a recall log.",
-      "anchor": "evidence"
-    },
-    "MA14-defect-log-2": {
-      "verdict": "REVISE",
-      "reason": "An audit of a recall file is a good idea, but the stem gives no file and simply lists eight possible entries.",
-      "anchor": "evidence",
-      "rewrite": {
-        "stem": "A Massachusetts pharmacy recalled a compounded capsule because it was too strong. The defect log shows the product, the date made, the reason, and that 80 capsules were made and 30 are still on the shelf. It shows the planned strength of 5 mg. The manager plans to discard the log after five years. What must change? Select all that apply.",
-        "options": [
-          [
-            "Add the actual strength that the test found",
-            "The log needs both the planned strength and the strength that the pharmacy got."
-          ],
-          [
-            "Add the number of capsules dispensed",
-            "The log needs the amount dispensed, not only what was made and what is left."
-          ],
-          [
-            "Replace the date made with the date of the recall",
-            "The date made belongs in the log and must stay."
-          ],
-          [
-            "Keep the log for at least ten years",
-            "Five years is too short for a defect log."
-          ],
-          [
-            "Remove the reason after the capsules are destroyed",
-            "The reason for the recall stays in the log after disposal."
-          ]
-        ],
-        "answer": "ABD",
-        "key": "The log has no actual strength and no amount dispensed, and five years is too short."
-      }
-    },
-    "V11-APPLY-C0807-MONITOR-REPORT": {
-      "verdict": "REPLACE",
-      "reason": "V14-C0807-03 asks the same one-business-day question and adds a weekend, which makes the reader count.",
-      "anchor": "monitor-report"
-    },
-    "V11-APPLY-C0807-REMEDIATION-RECORD": {
-      "verdict": "REVISE",
-      "reason": "Good filing habits are enough to answer it now; a file with one hidden gap makes the reader use the rule.",
-      "anchor": "remediation-record",
-      "rewrite": {
-        "stem": "A Massachusetts sterile pharmacy had an action-level result at one of the three sampling locations in one ISO-classified area. The file shows the root cause, the correction and a review of the microbiology report. It keeps the germ history for the area and each location. For the retest, staff sampled only the location with the bad result, and it was normal. What is missing from this proof?",
-        "options": [
-          [
-            "A new root cause, because the retest was normal",
-            "The root cause is already in the file, and a normal result does not cancel it."
-          ],
-          [
-            "One average result for the three locations",
-            "The policy wants the history for each area and location."
-          ],
-          [
-            "Repeat samples from the other two locations in the area",
-            "The retest must include all locations in the affected area together."
-          ],
-          [
-            "Nothing, because the location with the problem is now normal",
-            "One normal location does not show that the whole affected area is under control."
-          ]
-        ],
-        "answer": "C",
-        "key": "The affected area has three sampling locations, but staff retested only one."
-      }
-    }
-  }
-}
+{"unit":"C08.07","verdicts":{
+"MA14-defect-stage-1":{"verdict":"REPLACE","reason":"V14-C0807-01 tests the same fact, a defect found before any unit leaves the pharmacy, with a clearer batch of capsules.","anchor":"recognize"},
+"MA14-defect-stage-2":{"verdict":"REPLACE","reason":"V14-C0807-02 covers recall, segregation and patient contact after dispensing, without the defect report clock that is still open.","anchor":"protect"},
+"MA14-defect-category-1":{"verdict":"LEARN_ONLY","reason":"Logging an ordinary cream without a Board report is a good distinction, but the report side rests on the open section about the defect clocks.","anchor":"clock"},
+"MA14-defect-category-2":{"verdict":"LEARN_ONLY","reason":"It asks which date starts the seven-day defect report, and that clock section is marked as an open legal point.","anchor":"clock"},
+"MA14-defect-log-1":{"verdict":"REPLACE","reason":"The MA14-defect-log-2 rewrite includes the missing amount dispensed together with the other gaps in a recall log.","anchor":"evidence"},
+"MA14-defect-log-2":{"verdict":"REVISE","reason":"An audit of a recall file is a good idea, but the stem gives no file and simply lists eight possible entries.","anchor":"evidence","rewrite":{"stem":"A Massachusetts pharmacy recalled a compounded capsule because it was too strong. The defect log shows the product, the date made, the reason, and that 80 capsules were made and 30 are still on the shelf. It shows the planned strength of 5 mg. The manager plans to discard the log after five years. What must change? Select all that apply.","options":[["Add the actual strength that the test found","The log needs both the planned strength and the strength that the pharmacy got."],["Add the number of capsules dispensed","The log needs the amount dispensed, not only what was made and what is left."],["Replace the date made with the date of the recall","The date made belongs in the log and must stay."],["Keep the log for at least ten years","Five years is too short for a defect log."],["Remove the reason after the capsules are destroyed","The reason for the recall stays in the log after disposal."]],"answer":"ABD","key":"The log has no actual strength and no amount dispensed, and five years is too short."}},
+"V11-APPLY-C0807-MONITOR-REPORT":{"verdict":"REPLACE","reason":"V14-C0807-03 asks the same one-business-day question and adds a weekend, which makes the reader count.","anchor":"monitor-report"},
+"V11-APPLY-C0807-REMEDIATION-RECORD":{"verdict":"REVISE","reason":"The stem says “an action-level result”, but the required response starts only when a result is above the action level.","anchor":"remediation-record","rewrite":{"stem":"A Massachusetts sterile pharmacy had a result above the action level at one of the three sampling locations in one ISO-classified area. The file shows the root cause, the correction and a review of the microbiology report. It keeps the germ history for the area and each location. For the retest, staff sampled only the location with the bad result, and it was normal. What is missing from this proof?","options":[["A new root cause, because the retest was normal","The root cause is already in the file, and a normal result does not cancel it."],["One average result for the three locations","The policy wants the history for each area and location."],["Repeat samples from the other two locations in the area","The retest must include all locations in the affected area together."],["Nothing, because the location with the problem is now normal","One normal location does not show that the whole affected area is under control."]],"answer":"C","key":"The retest must include every sampling location in the affected area, not only the one with the bad result."}}
+}}

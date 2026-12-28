@@ -1,6 +1,6 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
-from learn_reading import next_unit, reading_revision, opening, closing, section
+from learn_reading import added_topics, next_unit, reading_revision, opening, closing, section
 from v14_study import FLAG_REVISIONS
 from v11_sata import jump, render
 from v11_applied import speed_revisions
@@ -217,7 +217,7 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
 <body><main class="course reader" data-unit-id="{uid}" data-revision="{revision}">
 <nav class="unit-top"><a href="../#learn">← All units</a><span>{uid}</span><a href="../?unit={uid}#practice">Practice</a></nav>
 <h1>{escape(titles[uid])}</h1>{opening(uid, unit)}
-<div id="order">{lesson}</div>{closing(uid, count)}{next_unit(uid)}
+<div id="order">{lesson}</div>{added_topics(uid)}{closing(uid, count)}{next_unit(uid)}
 <details class="more-tools" id="more-tools"><summary>More drills and recall cards for this unit</summary>
 <p>{escape(unit['intro'])}</p><p>{links}</p>
 <nav><a href="#memorize">Memory table</a> · <a href="#recall">Recall cards</a> · <a href="#quiz">Worked questions</a></nav>

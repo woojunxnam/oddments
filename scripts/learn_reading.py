@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 import re
 
-from v14_study import notes, rich
+from v14_study import extras, notes, rich
 
 ROOT = Path('docs/retake-v11')
 NOTES = notes()
@@ -99,12 +99,15 @@ def opening(uid, unit):
     for key in sorted(words.intersection(SHORT_FORMS) - known):
         terms += f'<dt>{key}</dt><dd>{SHORT_FORMS[key]}</dd>'
     links = ''.join(f'<li><a href="#{a}">{escape(q)}</a></li>' for a, (q, _) in PLAIN[uid].items())
+    new = extras(note).values()
+    added_links = ('<details class="added"><summary>' + (f'{len(new)} added topics' if len(new) > 1 else '1 added topic') + '</summary><ol>' +
+                   ''.join(f'<li><a href="#{x["anchor"]}">{escape(x["q"])}</a></li>' for x in new) + '</ol></details>') if new else ''
     return f'''<div class="first-read"><p class="start">{rich(note["start"])}</p>
 <div class="unit-actions"><a class="go" href="../?unit={uid}#practice">Practice this unit</a>
 <button type="button" id="cover" aria-pressed="false" hidden>Hide answers and test myself</button></div>
 {comparison(note.get("compare"))}
 <details class="words"><summary>Words to know</summary><dl>{terms}</dl></details>
-<details id="contents"><summary>All {len(sections)} questions in this unit</summary><ol>{links}</ol></details></div>
+<details id="contents"><summary>All {len(sections)} questions in this unit</summary><ol>{links}</ol></details>{added_links}</div>
 <p class="notice"><strong>Study Preview.</strong> The author checked this unit against the sources. No independent reviewer has approved it. {escape(unit["limits"]) if unit.get("limits") else ""}</p>'''
 
 
@@ -159,6 +162,12 @@ def section(uid, part, drills, source, example=''):
         # Rules added after V11. Each one carries its own official source.
         extra += '<div class="more"><strong>Also know</strong><ul>' + ''.join(
             f'<li>{rich(text)} <a href="{escape(url)}">{escape(name)}</a></li>' for text, name, url in note['more']) + '</ul></div>'
+    if note.get('update'):
+        # A second look at an open point. It does not approve or remove the HOLD in the frozen register.
+        again = note['update']
+        extra += (f'<div class="update"><strong>Checked again {again["date"]}.</strong> {rich(again["text"])} '
+                  f'<a href="{escape(again["url"])}">{escape(again["source"])}</a>' +
+                  (f'<p><strong>Still open:</strong> {rich(again["open"])}</p>' if again['open'] else '') + '</div>')
     full = ''
     if note.get('correction'):
         # The V11 text below is frozen evidence, so a legal correction sits above it.
@@ -176,6 +185,21 @@ def section(uid, part, drills, source, example=''):
 <div class="key"><strong>{label}</strong><ul>{keys}</ul></div>{extra}</div>
 <details class="rule-text"><summary>Full rule and source</summary><h3>{escape(part["title"])}</h3>
 {full}{example}{source}</details></section>\n'''
+
+
+def added_topics(uid):
+    """Topics from the official outline and the Board reading list that the V11 lessons did not teach."""
+    html = ''
+    for x in extras(NOTES[uid]).values():
+        keys = ''.join(f'<li>{rich(k)}</li>' for k in x['key'])
+        more = f'<p class="illustration"><strong>Example</strong> {rich(x["example"])}</p>' if x.get('example') else ''
+        more += f'<p class="trap"><strong>Watch out</strong> {rich(x["trap"])}</p>' if x.get('trap') else ''
+        links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in x['sources'])
+        html += f'''<section id="{x["anchor"]}" class="added-topic" tabindex="-1"><h2>{escape(x["q"])}</h2>
+<div class="answer"><p class="plain">{rich(x["a"])}</p>
+{comparison(x.get("table"))}<div class="key"><strong>Memorize</strong><ul>{keys}</ul></div>{more}</div>
+<p class="cite">Added topic · {links}</p></section>\n'''
+    return html
 
 
 def exam_reading():

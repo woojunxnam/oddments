@@ -9,6 +9,19 @@ from pathlib import Path
 
 ROOT = Path('docs/retake-v14')
 CASE_STATUS = 'AUDIT_PENDING'
+# Main exam area of each unit: [NABP area before 2027-03-01, NABP domain from that date].
+# ponytail: one area per unit; map single sections if a unit ever splits evenly between areas.
+AREAS = {
+    'C01.01': (2, 3), 'C01.02': (1, 1), 'C01.03': (1, 1), 'C01.04': (1, 1), 'C01.05': (1, 1), 'C01.06': (1, 1), 'C01.07': (1, 3),
+    'C02.01': (2, 3), 'C02.02': (2, 2), 'C02.03': (3, 2), 'C02.04': (3, 2),
+    'C03.01': (2, 1), 'C03.02': (2, 2), 'C03.03': (3, 2), 'C03.04': (2, 2), 'C03.05': (3, 2),
+    'C04.01': (3, 2), 'C04.02': (3, 2), 'C04.03': (3, 2), 'C04.04': (3, 2), 'C04.05': (3, 2), 'C04.06': (4, 2), 'C04.07': (2, 2), 'C04.08': (4, 4),
+    'C05.01': (3, 2), 'C05.02': (2, 2), 'C05.03': (2, 2), 'C05.04': (2, 1), 'C05.05': (2, 1), 'C05.06': (2, 2),
+    'C06.01': (4, 3), 'C06.02': (4, 3), 'C06.03': (4, 4), 'C06.04': (4, 3), 'C06.05': (4, 4), 'C06.06': (4, 3), 'C06.07': (4, 3), 'C06.08': (3, 2),
+    'C07.01': (4, 4), 'C07.02': (4, 4), 'C07.03': (4, 3), 'C07.04': (4, 4), 'C07.05': (4, 4), 'C07.06': (4, 4), 'C07.07': (2, 3), 'C07.08': (4, 3), 'C07.09': (4, 4),
+    'C08.01': (4, 1), 'C08.02': (4, 1), 'C08.03': (4, 1), 'C08.04': (4, 1), 'C08.05': (4, 1), 'C08.06': (4, 4), 'C08.07': (4, 1), 'C08.08': (4, 4),
+    'C09.01': (3, 1), 'C09.02': (3, 1), 'C09.03': (3, 1), 'C09.04': (2, 1), 'C09.05': (3, 2),
+}
 
 
 def load(path):
@@ -33,6 +46,11 @@ def notes():
 def rich(text):
     """Escape everything, then allow **bold** only."""
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', escape(text, quote=False))
+
+
+def extras(note):
+    """Topics added after the frozen V11 lessons, by anchor. Each one carries its own official sources."""
+    return {x['anchor']: x for x in note.get('extra', [])}
 
 
 def digest(value):
@@ -61,9 +79,23 @@ def check_note(uid, note, unit):
             bad('compare', 'needs a title, 2 or 3 columns and 2 or more rows')
         if any(len(r) != len(table['head']) for r in table['rows']):
             bad('compare', 'uneven rows')
-    for anchor, s in note['sections'].items():
-        if not set(s) <= {'q', 'a', 'key', 'trap', 'example', 'correction', 'more'} or not s['q'].endswith('?'):
+    added = extras(note)
+    if len(added) != len(note.get('extra', [])) or set(added) & set(note['sections']):
+        bad('extra', 'anchors must be new and unique')
+    for anchor, s in added.items():
+        if not re.fullmatch(r'x-[a-z0-9-]+', anchor) or set(s) - {'trap', 'example', 'table'} != {'anchor', 'outline', 'title', 'q', 'a', 'key', 'sources'}:
+            bad(anchor, 'an added topic needs anchor, outline, title, q, a, key and sources')
+        elif s.get('table') and any(len(r) != len(s['table']['head']) for r in s['table']['rows']):
+            bad(anchor, 'uneven table rows')
+        elif not s['sources'] or any(len(r) != 2 or not r[0] or not r[1].startswith('https://') for r in s['sources']):
+            bad(anchor, 'sources need a name and an https link')
+    shared = {'q', 'a', 'key', 'trap', 'example', 'correction', 'more', 'update'}
+    for anchor, s in [*note['sections'].items(), *((a, {k: v for k, v in x.items() if k in shared}) for a, x in added.items())]:
+        if not set(s) <= shared or not s['q'].endswith('?'):
             bad(anchor, 'fields q, a, key, trap, example. q ends with a question mark')
+        again = s.get('update')
+        if again and (set(again) != {'date', 'text', 'open', 'source', 'url'} or not again['text'] or not again['url'].startswith('https://')):
+            bad(anchor, 'an update needs date, text, open, source and url')
         fixed = s.get('correction')
         if fixed and (set(fixed) != {'date', 'text', 'source', 'url'} or not all(fixed.values())):
             bad(anchor, 'a correction needs date, text, source and url')
@@ -118,12 +150,12 @@ def check_length(items, bad):
         bad('', f'correct answer is the longest option in {longest} of {singles}')
 
 
-def check_cases(uid, packet, unit, drills, seen):
+def check_cases(uid, packet, unit, drills, seen, note):
     problems, items = [], []
 
     def bad(where, why):
         problems.append(f'{uid} {where}: {why}')
-    allowed = {s['anchor'] for s in unit['sections']} - blocked(uid, drills)
+    allowed = {s['anchor'] for s in unit['sections']} - blocked(uid, drills) | set(extras(note))
     if packet['unit'] != uid or not packet['topics']:
         bad('', 'unit id or no topics')
     for topic in packet['topics']:
@@ -174,8 +206,9 @@ def check_review(uid, packet, unit, drills, expected):
 
 
 def row_of(uid, anchor, item, sections, note, source=None, **more):
-    citation = source or sections[anchor]['citation']
-    return dict(unit=uid, anchor=anchor, citation=citation, keys=note['sections'][anchor]['key'], status=CASE_STATUS,
+    added = extras(note).get(anchor)
+    citation = source or (' · '.join(name for name, _ in added['sources']) if added else sections[anchor]['citation'])
+    return dict(unit=uid, anchor=anchor, citation=citation, keys=(added or note['sections'][anchor])['key'], status=CASE_STATUS,
                 id=item['id'], revision=digest([item, more.get('decide', ''), citation]), stem=item['stem'],
                 options=[t for t, _ in item['options']], why=[w for _, w in item['options']],
                 answer=item['answer'], fact=item['key'], **more)
@@ -210,7 +243,7 @@ def build_deck(emit, chapters, drills, applied):
         sections = {s['anchor']: s for s in unit['sections']}
         packet = load(ROOT / 'cases' / f'{uid}.json')
         review = load(ROOT / 'item-review' / f'{uid}.json') if older.get(uid) else dict(unit=uid, verdicts={})
-        problems = (check_cases(uid, packet, unit, drills, seen) +
+        problems = (check_cases(uid, packet, unit, drills, seen, written[uid]) +
                     check_review(uid, review, unit, drills, older.get(uid, {})))
         assert not problems, '\n'.join(problems)
         rows = [row_of(uid, t['anchor'], item, sections, written[uid], t.get('source'), title=t['title'], decide=t['decide'])
@@ -229,7 +262,7 @@ def build_deck(emit, chapters, drills, applied):
     assert len({row[0] for row in index}) == len(index)
     titles = {u['id']: u['title'] for c in chapters for u in c['units']}
     info = dict(chapters=[[c['id'], c['title']] for c in chapters],
-                units={uid: [titles[uid], len(u['sections'])] for uid, u in everything.items()}, items=index)
+                units={uid: [titles[uid], len(u['sections']), *AREAS[uid]] for uid, u in everything.items()}, items=index)
     emit('site/assets/study-deck.json', json.dumps(deck, ensure_ascii=False, separators=(',', ':')) + '\n')
     emit('site/assets/study-index.json', json.dumps(info, ensure_ascii=False, separators=(',', ':')) + '\n')
 
@@ -248,7 +281,7 @@ if __name__ == '__main__':
         else:
             problems.append(uid + ' notes missing')
         if case.exists():
-            problems += check_cases(uid, load(case), everything[uid], drills, seen)
+            problems += check_cases(uid, load(case), everything[uid], drills, seen, load(note))
         else:
             problems.append(uid + ' cases missing')
         review = ROOT / 'item-review' / f'{uid}.json'

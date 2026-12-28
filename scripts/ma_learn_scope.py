@@ -159,10 +159,29 @@ def render():
     assert outcomes.keys() == held.keys()
     checked = {key for key, row in outcomes.items() if row['scopedText'] == 'INDEPENDENT_KEEP'
                and row['reviewedHash'] == digest(issues[key])}
+    second = data(ROOT.parent / 'retake-v14' / 'hold-review.json')
+    again = second['answers']
+    assert again.keys() == held.keys()
+    status = {'RESOLVED': 'Answer found', 'PARTLY': 'Partly answered', 'OPEN': 'Still open'}
+    totals = Counter(r['outcome'] for r in again.values())
     blocks.append('</details></details><details><summary>88 legal questions · What can I rely on?</summary>'
                   f'<p>Independent reviewers checked {len(checked)} limited explanations against the cited sources. '
                   'Read the first paragraph for what the source supports. <strong>HOLD</strong> marks what still needs confirmation before applying it to a case. '
-                  'Related questions appear together. The numbers at the end identify the review records.</p>')
+                  'Related questions appear together. The numbers at the end identify the review records.</p>'
+                  f'<p><strong>Checked again {second["checked"]}</strong> · An AI search of official texts found an answer for {totals["RESOLVED"]}, '
+                  f'part of an answer for {totals["PARTLY"]}, and no answer for {totals["OPEN"]}. This is not legal approval, so the HOLD line stays.</p>')
+    def second_look(group):
+        seen, result = set(), []
+        for k in group:
+            a = again[k]
+            if a['answer'] in seen:
+                continue
+            seen.add(a['answer'])
+            refs = ' · '.join(f'<a href="{escape(e["url"])}">{escape(e["locator"])}</a>' for e in a['evidence'])
+            still = f' <em>Still open:</em> {escape(a["stillOpen"])}' if a['stillOpen'] else ''
+            result.append(f'<p><strong>{status[a["outcome"]]}</strong> · {escape(a["answer"])}{still}<br><small>{refs}</small></p>')
+        return ''.join(result)
+
     chapters = ['Licenses and staff', 'Drug classes and restricted sales', 'Prescriptions', 'Dispensing',
                 'Patient care', 'Registration, distribution and records', 'Facilities', 'Compounding', 'Product safety']
     for i, name in enumerate(chapters, 1):
@@ -182,6 +201,7 @@ def render():
             label = 'Source comparison' if checked.issuperset(group) else 'Under review'
             blocks.append(f'<details class="scope-decision"><summary>{escape(row["question"])}</summary>'
                           f'<p><strong>{label}</strong> · {escape(row["finding"])}</p><p><strong>HOLD</strong> · {escape(row["limit"])}</p>'
+                          f'{second_look(group)}'
                           f'<p><a href="{issues[first]["ref"]}">Related lesson {held[first]["ownerUnit"]}</a> · {sources} · {row["ids"]}</p></details>')
         blocks.append('</details>')
     return '\n'.join(blocks) + '</details></div>'

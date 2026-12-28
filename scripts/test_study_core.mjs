@@ -1,6 +1,6 @@
 // Run: node scripts/test_study_core.mjs
 import assert from 'node:assert/strict';
-import {pick, sibling, tally, status, weakUnits, mergeBackup, readBackup} from '../site/assets/study-core.mjs';
+import {blueprint, pick, sibling, tally, status, weakUnits, mergeBackup, readBackup} from '../site/assets/study-core.mjs';
 
 const rows = [];
 for (const unit of ['C01.01', 'C01.02', 'C04.02']) {
@@ -47,6 +47,18 @@ assert.equal(status(t), 'Not enough answers yet');
 assert.equal(status({seen: 10, sure: 7}), 'On target so far');
 assert.equal(status({seen: 10, sure: 6}), 'Needs more work');
 assert.equal(weakUnits(rows, history)[0].unit, 'C01.01');
+
+// All chapters together follow the exam weights. One chapter alone does not.
+const wide = [];
+for (const area of [1, 2, 3, 4]) for (let u = 0; u < (area === 4 ? 30 : 6); u++) for (let a = 0; a < 40; a++)
+  wide.push({id: `${area}-${u}-${a}`, revision: 'r', unit: `U${area}.${u}`, anchor: 'a' + a, group: 'new', use: 1, areas: [area, 5 - area]});
+for (const day of [100, 30000]) {
+  const {slot, weights} = blueprint(day), seen = {1: 0, 2: 0, 3: 0, 4: 0};
+  for (let i = 0; i < 400; i++) for (const row of pick(wide, () => ({}), {size: 10, day})) seen[row.areas[slot]]++;
+  for (const area of [1, 2, 3, 4]) assert.ok(Math.abs(seen[area] / 40 - weights[area]) < 4, `area ${area} at ${seen[area] / 40}%`);
+}
+assert.equal(blueprint(Date.UTC(2027, 1, 28) / 86400000).slot, 0);
+assert.equal(blueprint(Date.UTC(2027, 2, 1) / 86400000).slot, 1);
 
 const k = 'oddments.mpje.v12.x@r';
 assert.deepEqual(mergeBackup({[k]: '{"attempts":3}', other: '1'}, {[k]: '{"attempts":2}', other: '2', added: '3'}), {added: '3'});
