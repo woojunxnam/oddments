@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import re
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
@@ -299,6 +300,15 @@ def exercise(base):
         p.click('#round-start')
         expect(card).to_be_visible()
         assert not errors, errors
+        browser.close()
+
+
+def exercise_pools(base):
+    """Pool, scope and transfer checks. Each uses its own page, so they run beside exercise()."""
+    cases = {q['id']:q for t in topics for q in t['items']}
+    by_item = {q['id']:t for t in topics for q in t['items']}
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
         isolated = browser.new_page()
         isolated.goto(base+'#practice')
         expect(isolated.locator('#round-counts')).to_contain_text(f'{len(cases)} unseen')
@@ -468,5 +478,6 @@ if __name__ == '__main__':
     parser.add_argument('--public',action='store_true')
     args = parser.parse_args()
     check()
-    with site_url(args.public) as url:
-        exercise(url)
+    with site_url(args.public) as url, ProcessPoolExecutor(2) as pool:
+        for job in [pool.submit(exercise, url), pool.submit(exercise_pools, url)]:
+            job.result()

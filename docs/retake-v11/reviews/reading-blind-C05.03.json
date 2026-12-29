@@ -1,10 +1,10 @@
 {
-  "auditor_instance": "blind_reader6_c0503_20261229",
+  "auditor_instance": "blind_reader8_c0503_20261229",
   "checked": "2026-12-29",
-  "method": "Read C05.03-notes.txt, C05.03-questions.txt and C05.03-links.txt completely and answered every question from the notes text only. Did not open any source link, answer key, earlier review, repository file or web page, and used no other agents. The sources listed are the ones the notes cite for the answers; their text was not checked against the notes.",
+  "method": "Read completely C05.03-notes.txt, C05.03-questions.txt and C05.03-links.txt, and answered from the notes text only. Did not open the source links, answer keys, earlier reviews, other folders, the repository or the web, and used no other agents. The official texts themselves were not checked.",
   "unit": "C05.03",
-  "siteSha256": "8da361cf61788ecf1df8014304de8a86954ea1e72595a419defbf9bba0b13b21",
-  "legal": "The notes mark pharmacy technician vaccination as HOLD: Board Policy 2023-02 describes it, 247 CMR 8.02(6)(d) and 8.04(4)(e) prohibit it, and 105 CMR 700.004(B)(6) describes a conditional route, so the conflict is unresolved. Six topics are marked partly checked: standing order contents, prior-dose lookup, VIS timing and records, childhood vaccine cost and regular care, MIIS reporting time, and the MIIS sharing objection. The notes also show the policy and the regulation differing on whether COVID-19 visits are excepted from pediatric care counseling. The whole unit is a Study Preview checked by its author, with no independent reviewer approval.",
+  "siteSha256": "5c7d16ded34dadef12834bbff610fbc494f8b844c32154d031989fb029f8a54e",
+  "legal": "The notes mark one point as HOLD: whether a pharmacy technician may vaccinate in Massachusetts, because Policy 2023-02 describes it, 247 CMR 8.02(6)(d) and 8.04(4)(e) prohibit it, and 105 CMR 700.004(B)(6) describes a conditional route. Six topics are marked partly checked with a detail still needing legal review: standing order contents, looking up prior doses, the VIS, childhood vaccine cost and regular-care counseling, the MIIS reporting deadline, and the MIIS sharing objection. The notes also state that the policy and 105 CMR 700.004 differ on whether COVID-19 visits are excepted from childhood counseling. The whole unit is a Study Preview that no independent reviewer has approved.",
   "sources": [
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section24m",
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter112/Section24G",
@@ -12,46 +12,48 @@
     "https://www.cdc.gov/vaccines/hcp/about-vis/instructions.html",
     "https://www.cdc.gov/vaccines/hcp/vis/about/required-use-instructions.pdf",
     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-45.xml?section=164.512",
+    "https://www.federalregister.gov/documents/2024/12/11/2024-29108/",
     "https://www.mass.gov/doc/105-cmr-222-massachusetts-immunization-information-system/download",
     "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
     "https://www.mass.gov/doc/2023-02-vaccine-administration-pdf/download",
     "https://www.mass.gov/doc/247-cmr-8-pharmacy-interns-and-technicians/download",
     "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-covid-19-vaccine-2026-27/download",
-    "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-influenza-vaccine-2026-27/download"
+    "https://www.mass.gov/doc/standing-order-for-pharmacies-administration-of-influenza-vaccine-2026-27/download",
+    "https://www.mass.gov/files/documents/2017/09/28/cma-circular-17-8-102.pdf"
   ],
   "items": [
     {
       "id": "V11-VACCINE-1",
       "choice": "B",
-      "reason": "The experience route needs at least 500 hours after technician licensure and trainee hours do not count, so 480 leaves 20 more licensed hours.",
+      "reason": "The experience route needs at least 500 hours after licensure and trainee hours do not count, so 480 leaves 20 more licensed hours.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VACCINE-2",
       "choice": "D",
-      "reason": "An order limited to the vaccine does not authorize emergency drugs, so separate authority such as an applicable emergency medication standing order is needed.",
+      "reason": "A vaccine-only order does not authorize emergency drugs, so a prescription or standing order covering emergency medication is needed.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-3",
       "choice": "C",
-      "reason": "The dose is still reported after an objection, and the provider sends the form to the Department within 24 hours of receipt and updates the sharing status in the MIIS web interface.",
+      "reason": "An objection limits sharing but not reporting, and the provider sends the form to the Department within 24 hours of receipt and updates sharing status.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-4",
       "choice": "A",
-      "reason": "The notes say to record two VIS dates, the edition date and the date it was given.",
+      "reason": "The notes say to record two VIS dates: the edition date and the date given.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-VISIT-5",
       "choice": "D",
-      "reason": "A pharmacy not using the free supply tells the parent about potential costs and the free primary care option, supply is free under 19 regardless of insurance, and the regulation's influenza exception is tied to ongoing-care counseling rather than cost.",
+      "reason": "A pharmacy not using the free supply must tell parents about potential costs and the free primary care option, regardless of insurance; the influenza exception concerns only continuing-care counseling.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -65,56 +67,56 @@
     {
       "id": "V11-OFFICE-PRESENCE",
       "choice": "C",
-      "reason": "The provider must be in the facility and immediately available the whole time but need not be in the same room.",
+      "reason": "The provider must stay in the facility and be immediately available throughout, but need not be in the same room.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-8-c-12",
       "choice": "ACD",
-      "reason": "For the Policy 2023-02 definition the notes count licensed pharmacists, interns and technicians and exclude technician trainees.",
+      "reason": "For the policy definition the notes count licensed pharmacists, interns and technicians and exclude technician trainees.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-8-c-13",
       "choice": "C",
-      "reason": "The policy requires approval from a licensed pharmacist on duty and direct supervision by a licensed pharmacist qualified to immunize.",
+      "reason": "Policy 2023-02 calls for approval from a licensed pharmacist on duty and direct supervision by a pharmacist qualified to immunize.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-CREDENTIALS",
       "choice": "ACEG",
-      "reason": "The file needs current CPR certification, at least 12 self-study hours with cases and assessment, eight live hours with a final exam, and an age-appropriate hands-on IM and subcutaneous check.",
+      "reason": "The file needs current CPR plus 12 self-study hours with cases and assessment, 8 live hours with a final exam, and an age-appropriate hands-on IM and subcutaneous check.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-STANDING",
       "choice": "ABCEG",
-      "reason": "The notes list dosing factors and route, eligibility and exclusion criteria, consent and VIS, emergency drug, dose and route, and post-dose observation and instructions, while the other options replace required elements.",
+      "reason": "The order should show dosing factors and route, eligibility and exclusions, consent and VIS, emergency drug, dose and route, and observation and instructions; it also needs an authorized signature, administrator roles and VAERS reporting.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-SCREEN",
       "choice": "D",
-      "reason": "The policy says to review MIIS before giving vaccines other than influenza and COVID-19 to check for an earlier dose elsewhere.",
+      "reason": "The policy says to review MIIS before vaccines other than influenza and COVID-19 to check for an earlier dose elsewhere.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-REPORT",
       "choice": "C",
-      "reason": "The usual clock is 72 hours from administration, and an unnamed newborn's birth dose is reported within 24 hours after naming in the health record.",
+      "reason": "Reporting is due within 72 hours of administration, or within 24 hours after naming in the health record for an unnamed newborn's birth dose.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0503-ORDER-FOLLOWUP",
       "choice": "ABD",
-      "reason": "Both orders call for documentation and emergency readiness, order 2026-05 directs adverse event reports to VAERS, and order 2026-06 covers all influenza events rather than only serious ones.",
+      "reason": "Both orders call for documentation and emergency readiness, order 2026-05 directs VAERS reporting, and order 2026-06 covers all adverse events rather than only serious ones.",
       "verdict": "KEEP",
       "solvable": "YES"
     }

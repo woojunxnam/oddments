@@ -1,6 +1,6 @@
 """Render unscored worked questions only where an exact note section exists."""
 import csv
-from learn_reading import added_topics, next_unit, reading_revision, opening, closing, section
+from learn_reading import pending, added_topics, next_unit, reading_revision, opening, closing, section
 from v14_study import FLAG_REVISIONS
 from v11_sata import jump, render
 from v11_applied import speed_revisions
@@ -115,7 +115,8 @@ def build_operations(chapters, cards, load, emit, examples, challenges, drills):
             anchor, title = part['anchor'], escape(part['title'])
             cite = f'<p class="cite">{escape(part["citation"])}</p>'
             lesson += section(uid, part, drills, cite, examples.get((uid, anchor), ''))
-            table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{escape(part["memory"])}</td></tr>\n'
+            hold = '<strong>HOLD: still open, do not memorize.</strong> ' if f'learn/{uid}.html#{anchor}' in pending else ''
+            table += f'<tr><th scope="row"><a href="#{anchor}">{title}</a></th><td>{hold}{escape(part["memory"])}</td></tr>\n'
             for key in part['cards']:
                 cid, revision = key.split('@')
                 assert cards[cid]['revision'] == revision and cards[cid]['status'] == 'study'
