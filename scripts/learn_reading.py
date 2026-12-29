@@ -10,6 +10,9 @@ from v14_study import extras, notes, rich
 
 ROOT = Path('docs/retake-v11')
 NOTES = notes()
+# Topics that a pharmacist almost never decides. The page tells the reader to learn them last.
+MINOR = json.loads(Path('docs/retake-v14/minor-topics.json').read_text(encoding='utf8'))
+LATER = '<p class="later"><strong>Learn this last.</strong> Pharmacists rarely face this topic. Learn the other topics first.</p>'
 PLAIN = {}
 for uid, note in NOTES.items():
     PLAIN[uid] = {anchor: (part['q'], part['a']) for anchor, part in note['sections'].items()}
@@ -151,6 +154,8 @@ def section(uid, part, drills, source, example=''):
         caution = '<p class="hold"><strong>HOLD: this legal question is still open.</strong> The sources do not fully agree. Do not memorize an answer yet.</p>'
     elif not topic:
         caution = '<p class="open-point"><strong>Partly checked.</strong> At least one detail here still needs legal review. Learn the idea and confirm details in the source.</p>'
+    if f'{uid}#{anchor}' in MINOR:
+        caution += LATER
     keys = ''.join(f'<li>{rich(k)}</li>' for k in note['key'])
     label = 'What we know so far' if held else 'Memorize'
     extra = ''
@@ -196,7 +201,7 @@ def added_topics(uid):
         more += f'<p class="trap"><strong>Watch out</strong> {rich(x["trap"])}</p>' if x.get('trap') else ''
         links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in x['sources'])
         html += f'''<section id="{x["anchor"]}" class="added-topic" tabindex="-1"><h2>{escape(x["q"])}</h2>
-<div class="answer"><p class="plain">{rich(x["a"])}</p>
+{LATER if f'{uid}#{x["anchor"]}' in MINOR else ''}<div class="answer"><p class="plain">{rich(x["a"])}</p>
 {comparison(x.get("table"))}<div class="key"><strong>Memorize</strong><ul>{keys}</ul></div>{more}</div>
 <p class="cite">Added topic · {links}</p></section>\n'''
     return html
