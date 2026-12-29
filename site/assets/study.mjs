@@ -52,7 +52,7 @@ async function loadIndex() {
     const response = await fetch(new URL('study-index.json', import.meta.url));
     if (!response.ok) throw Error('index');
     info = await response.json();
-    rows = info.items.map(([id, revision, unit, anchor, group, use]) => ({id, revision, unit, anchor, group, use, areas: info.units[unit].slice(2)}));
+    rows = info.items.map(([id, revision, unit, anchor, group, use, time]) => ({id, revision, unit, anchor, group, use, time, areas: info.units[unit].slice(2)}));
   }
   return rows;
 }
@@ -379,7 +379,7 @@ async function install() {
   }
   backup();
   const wanted = new URL(location.href).searchParams.get('unit');
-  if (wanted && info.units[wanted]) scope.value = wanted;
+  if (wanted === 'time' || info.units[wanted]) scope.value = wanted;
   for (const id of ['start', 'review-start', 'weak-start', 'scope', 'size']) $(id).disabled = false;
   refresh();
   window.addEventListener('hashchange', () => { if (!round) refresh(); });

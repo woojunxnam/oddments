@@ -46,23 +46,23 @@
  },
  "sections": {
   "shortage": {
-   "q": "The pharmacy ran out of a Schedule II drug. How long do you have to dispense the rest?",
-   "a": "You have 72 hours, counted from the first partial fill. If you cannot or do not dispense the rest in time, notify the prescriber. After 72 hours, the patient needs a new prescription.",
+   "q": "On Monday at 2 p.m. you give a patient 10 of 30 oxycodone tablets because your stock ran out. Until when can you dispense the other 20?",
+   "a": "**Until Thursday at 2 p.m.** You have 72 hours, counted from the first partial fill. Write the quantity you supplied on the prescription or in its record. If you cannot or do not dispense the rest in time, notify the prescriber. After 72 hours, the patient needs a new prescription.",
    "key": [
-    "Shortage: **72 hours** from the **first partial fill**",
+    "Shortage of a Schedule II drug: **72 hours** from the **first partial fill**",
+    "Record the **quantity supplied**",
     "Not finished in time: **notify the prescriber**",
     "After 72 hours: **new prescription**"
    ],
    "trap": "The clock does not start when the prescription was written, and a delivery on the way does not stop it. The tablets must actually be dispensed within 72 hours."
   },
   "request": {
-   "q": "Who can ask for a smaller Schedule II quantity, and how?",
-   "a": "The patient or the prescriber can ask. A parent or legal guardian can ask for a patient under 18. For an adult patient, a caregiver can ask only if a medical power of attorney names that caregiver. The patient’s side may ask in person, by phone, or in a signed written request. If the prescriber set a lower amount for each portion, do not go above it.",
+   "q": "A husband asks you to give only half of his wife’s Schedule II tablets today. Can he ask for that?",
+   "a": "**Not just because he is her husband.** For an adult patient, a caregiver can ask only if a medical power of attorney names that caregiver. The patient or the prescriber can always ask. A parent or legal guardian can ask for a patient under 18. The patient’s side may ask in person, by phone, or in a signed written request. If the prescriber set a lower amount for each portion, do not go above it.",
    "key": [
     "Adult’s caregiver: must be named in a **medical power of attorney**",
     "Written request: must be **signed by the person asking**",
-    "Each portion: stay within any **lower amount the prescriber set**",
-    "All portions together can never exceed the **prescribed total**"
+    "Rest of the tablets: **same pharmacy**, within **30 days** of issue"
    ],
    "trap": "Being the patient’s spouse or adult child is not enough. Also, a signature on the power of attorney does not count as a signature on a later written request. State law must allow the request too.",
    "more": [
@@ -70,49 +70,74 @@
      "If the Schedule II order was an **emergency oral order**, finish every requested portion within **72 hours after the order was issued**, not within 30 days.",
      "21 U.S.C. § 829(f)(2)",
      "https://www.law.cornell.edu/uscode/text/21/829"
+    ],
+    [
+     "**Amounts and out-of-state prescribers:** stay within any lower amount the prescriber set for each portion, and never go above the prescribed total. If the prescriber is out of state without a Massachusetts registration, dispense the first portion within **5 days** of issue.",
+     "21 U.S.C. § 829(f); M.G.L. c.94C §18",
+     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section18"
     ]
    ]
   },
   "state": {
-   "q": "What does Massachusetts add when the patient asks for less?",
-   "a": "The pharmacist must dispense the smaller amount when the patient asks on a lawful Schedule II prescription. The patient can get the rest only from the same pharmacy. For an ordinary written prescription, the rest must be dispensed within 30 days of issue.",
+   "q": "A patient has a Massachusetts Schedule II prescription for 60 tablets and wants only 20 today. Must you agree, and what happens to the rest?",
+   "a": "**Yes, dispense the 20.** In Massachusetts, the pharmacist must dispense the smaller amount when the patient asks on a lawful Schedule II prescription. The patient can get the other 40 only from the same pharmacy, within **30 days of issue**.",
    "key": [
-    "Rest of the prescription: **same pharmacy only**",
-    "Prescriber’s address is outside Massachusetts: the prescription must be **presented** for the first partial fill within **5 calendar days** of issue",
-    "Prescriber licensed elsewhere, no Massachusetts registration (§18(d) or (d½)): the first portion must be **dispensed** within **5 days** of issue",
-    "Several deadlines apply: use the **earliest** one"
+    "Patient asks for less: you **must** dispense the smaller amount",
+    "The rest: **same pharmacy only**, within **30 days** of issue"
    ],
-   "trap": "Picking up the first portion does not restart the 30 days."
+   "trap": "Picking up the first portion does not restart the 30 days. They still count from the day the prescription was issued.",
+   "more": [
+    [
+     "**Prescriptions from outside Massachusetts:** if the prescriber’s address is out of state, the patient presents it for the first partial fill within **5 calendar days** of issue. If that prescriber has no Massachusetts registration, dispense the first portion within **5 days**. When several deadlines apply, use the earliest.",
+     "M.G.L. c.94C §18",
+     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section18"
+    ]
+   ]
   },
   "document": {
-   "q": "What do you write down for a requested partial fill?",
-   "a": "Record who asked, the date of the request, and the amount you actually dispensed. Massachusetts also requires you to mark the partial fill and quantity in the patient record every time you dispense a portion. If the prescriber approves the partial fill later, write “Authorized by Practitioner to Partial Fill,” the prescriber’s name, the date and time you talked, and your initials.",
+   "q": "A patient calls on May 6 to ask for a partial fill of a Schedule II prescription. She picks up four tablets on May 7. Which date do you record?",
+   "a": "**Both.** May 6 is the date of the request, and May 7 is the date you dispensed. Write who asked for the partial fill, the date of the request and the amount you dispensed. Keep the name or initials of the person who dispensed. Massachusetts also requires you to mark the partial fill and the quantity in the patient record, each time you dispense a portion.",
    "key": [
-    "Patient request: **who asked, date asked, amount dispensed**",
-    "Later approval: **notation, prescriber’s name, date and time, pharmacist’s initials**",
-    "Approval on day 20 does **not** start a new 30 days"
+    "Patient’s request: **who asked, date asked, amount dispensed**",
+    "Each portion: **dispensing date** and the dispenser’s **name or initials**",
+    "Massachusetts: note **each portion** in the **patient record**"
    ],
-   "example": "The patient calls on May 6 and picks up four tablets on May 7. The request date is May 6. The dispensing date is May 7. Record both."
+   "trap": "One date is not enough when the call and the pickup are on different days.",
+   "more": [
+    [
+     "**Prescriber approves later:** write “Authorized by Practitioner to Partial Fill,” the prescriber’s name, the date and time you talked, and your initials. Approval on day 20 does not start a new 30 days. The 30 days still run from the date the prescription was written.",
+     "21 CFR 1306.13(b)(3) and (5)(i)",
+     "https://www.ecfr.gov/current/title-21/section-1306.13"
+    ]
+   ]
   },
   "transaction": {
-   "q": "Is a partial fill the same as a refill?",
-   "a": "No. The record may look like a refill, but no new tablets are authorized. For Schedules III to V, record each portion the way you record a refill. Stop at the prescribed total, and do not dispense any portion more than six months after issue. For Schedule II, record the date and the dispenser’s name or initials for each requested portion.",
+   "q": "A Schedule IV prescription is for 30 tablets with no refills. The patient takes 10 today. Can you dispense the other 20 later?",
+   "a": "**Yes, but no later than six months after the prescription was issued.** The 20 tablets are the rest of the first 30, not a refill. Record each portion the way you record a refill, and stop at the prescribed total. The same rule covers Schedules III to V. Schedule II partial fills have their own, shorter time limits.",
    "key": [
-    "Schedule III–V portions: recorded **like refills**, no later than **6 months** after issue",
-    "A partial fill never adds to the **prescribed total**"
+    "Schedule III–V portions: recorded **like refills**",
+    "Last day: **6 months** after issue",
+    "All portions together: never more than the **prescribed total**"
    ],
-   "example": "The prescription is for 30 tablets and you dispense 10. The patient has 20 left, no matter how many entries the computer shows."
+   "trap": "The computer may show two entries, but no new tablets are authorized. “No refills” does not cancel the 20 tablets that are left.",
+   "more": [
+    [
+     "**Schedule II, requested partial fill:** record the date and the name or initials of the person who dispensed each portion. For an electronic prescription, link the quantity, date and dispenser to that prescription.",
+     "21 CFR 1306.13(b)(5)",
+     "https://www.ecfr.gov/current/title-21/section-1306.13"
+    ]
+   ]
   },
   "facility": {
-   "q": "Which patients have their own federal Schedule II partial-fill rule?",
-   "a": "Two groups do: patients in a long-term care facility (LTCF) and patients with a documented terminal illness. For them, the pharmacy may dispense in small portions, even single doses. Mark the prescription “LTCF patient” or “terminally ill.” Under federal law, the prescription stays valid for up to 60 days from the issue date, unless the drug is stopped sooner.",
+   "q": "A patient at home has a documented terminal illness. The family asks for a Schedule II drug in small portions. Can you do it?",
+   "a": "**Yes.** Federal law allows it for two groups: patients with a documented terminal illness and patients in a long-term care facility (LTCF). You may dispense small portions, even single doses, up to the prescribed total. Mark the prescription “terminally ill” or “LTCF patient.” Under federal law, the prescription stays valid for up to 60 days from the issue date, unless the drug is stopped sooner.",
    "key": [
     "**LTCF patient** or **documented terminal illness** only",
     "Federal limit for these partial fills: **60 days from issue**, or sooner if the drug is stopped",
     "Not sure the patient is terminally ill: **contact the prescriber first**",
     "Write the patient’s **status** on the prescription"
    ],
-   "trap": "Massachusetts has its own 30-day limit for Schedule II prescriptions. The federal 60 days do not clearly extend it, so do not count on days 31 to 60. Weekly deliveries at home also do not qualify a patient.",
+   "trap": "Do not count on days 31 to 60. In Massachusetts, a Schedule II prescription becomes invalid after 30 days, and the federal 60 days do not clearly extend that. Also, home delivery alone does not put a patient in either group.",
    "more": [
     [
      "For **each portion**, record the date, the quantity, the amount left and the pharmacist. Without the “LTCF patient” or “terminally ill” mark, the partial fill is a violation.",
@@ -127,17 +152,18 @@
    ]
   },
   "continuity-compare": {
-   "q": "The patient has no refills left. Can a partial fill cover next month?",
-   "a": "No. A partial fill uses tablets the prescriber already authorized. When nothing is left, you need a different legal basis. Massachusetts has two texts for a short supply of Schedule VI drugs, and their limits do not match. The regulation allows up to 14 days or the smallest unit-of-use package. Policy 2023-04 describes up to 30 days or the smallest unit-of-use package.",
+   "q": "A patient has no refills left on a Schedule VI blood pressure drug, and the office does not answer. Can you give 30 days as a partial fill?",
+   "a": "**No, not as a partial fill.** A partial fill uses tablets that the prescriber already authorized, and none are left. Massachusetts has another path when you cannot get the prescriber’s approval in time and your professional judgment supports a short supply. Its two texts do not match. The regulation allows up to 14 days or the smallest unit-of-use package. Policy 2023-04 describes up to 30 days or the smallest unit-of-use package.",
    "key": [
-    "Partial fill: an authorized amount **remains**",
-    "No refills left: a partial fill **cannot** help"
+    "Partial fill: an authorized amount must **remain**",
+    "Short supply of Schedule VI: **no timely approval + professional judgment**",
+    "A supply of **14 days or less** fits both texts"
    ],
-   "trap": "The 14-day and 30-day texts have not been reconciled. A supply of **14 days or less fits both**. Do not treat 30 days as settled. The policy also excludes gabapentin and drugs reported to the PMP."
+   "trap": "The 14-day and 30-day texts have not been reconciled, so do not treat 30 days as settled. The policy excludes gabapentin and other drugs reported to the PMP, and it asks you to document the supply."
   },
   "practice-ended": {
-   "q": "The prescriber closed the practice for good. Can you still fill the remaining refills?",
-   "a": "Often yes. Board Policy 2023-04 describes a bridge while the patient looks for a new prescriber. The prescriber must have stopped practicing. When the prescription was issued, the prescriber was still practicing and had a proper relationship with the patient. The prescription must still be in date. The policy describes Schedule III to VI prescriptions that were filled before and still have refills. The pharmacist must also judge that it is appropriate to continue dispensing.",
+   "q": "The prescriber closed the practice for good. The patient has two refills left on a Schedule IV prescription that you filled before. Can you fill the next refill?",
+   "a": "**Yes, if the prescription is still in date and you judge that it is appropriate to continue.** Board Policy 2023-04 gives the patient time to find a new prescriber. It covers Schedule III to VI prescriptions that were filled before and still have refills. The prescriber must have been in practice, with a proper relationship with the patient, when the prescription was issued.",
    "key": [
     "Office closed for the **weekend** is not the same as a practice that has **ended**",
     "Schedule II has **no refills**. The policy lets you honor **multiple Schedule II prescriptions** that were properly issued earlier"
@@ -152,14 +178,25 @@
    }
   },
   "discharge-check": {
-   "q": "A patient picks up part of a Schedule II opioid and asks for naloxone. What do you do?",
-   "a": "Handle them as two separate records. Under Policy 2024-01, offer naloxone every time you dispense a Schedule II opioid. A person who acts in good faith may receive naloxone, carry it, and give it to someone who seems to be overdosing. The law protects that person from civil, criminal and professional penalties for doing so.",
+   "q": "A patient picks up only part of a Schedule II opioid prescription and says nothing about naloxone. Do you have to offer it?",
+   "a": "**Yes.** Board Policy 2024-01 says the pharmacy must offer naloxone whenever it dispenses a Schedule II opioid. A partial fill is also dispensing, so offer it. If the patient accepts, treat it as a separate transaction. You may use a patient-specific prescription or the statewide standing order.",
    "key": [
-    "Every **Schedule II opioid**: offer **naloxone**",
-    "Naloxone report: daily PMP submission is preferred. The other choice is a yearly email by **January 15**",
-    "The yearly report counts **doses**, not boxes or prescriptions"
+    "Every time you dispense a **Schedule II opioid**: **offer naloxone**",
+    "Use a **prescription** or the **statewide standing order**"
    ],
-   "trap": "Naloxone sent to the PMP does not appear in the patient’s PMP profile."
+   "trap": "Do not wait for the patient to ask. The offer is the pharmacy’s duty.",
+   "more": [
+    [
+     "**Reporting naloxone:** daily PMP submission is preferred. The other choice is a yearly email by **January 15** for the previous year. The yearly report counts **doses**, not boxes or prescriptions. Naloxone sent to the PMP does not appear in the patient’s PMP profile.",
+     "Board Policy 2024-01, II",
+     "https://www.mass.gov/doc/2024-01-naloxone-dispensing-pdf/download"
+    ],
+    [
+     "**Helping someone else:** a person acting in good faith may receive and carry naloxone and give it to someone who seems to have an opioid overdose. The law protects that person from civil, criminal and professional penalties.",
+     "M.G.L. c.94C §19B(g)",
+     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section19B"
+    ]
+   ]
   }
  }
 }

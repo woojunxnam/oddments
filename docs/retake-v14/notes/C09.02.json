@@ -64,16 +64,17 @@
  },
  "sections": {
   "purpose": {
-   "q": "Another pharmacy asks for a bottle. When is this a “specific patient need”?",
-   "a": "Only when the other pharmacy needs the drug to fill a prescription for one identified patient. Ask which prescription they are filling. If they just want more stock for patients who may come tomorrow, it does not count, even when the shortage is urgent.",
+   "q": "Another pharmacy asks for two bottles because it expects more patients tomorrow. Is this a “specific patient need”?",
+   "a": "**No.** It counts only when the other pharmacy needs the drug to fill a prescription for **one identified patient**. Ask which prescription they are filling. Extra stock for patients who may come tomorrow does not count, even when the shortage is urgent.",
    "key": [
     "**One identified patient + a real prescription + pharmacy to pharmacy**",
     "Extra stock for **possible** patients: **does not count**"
-   ]
+   ],
+   "trap": "The answer decides the papers. A sale to a pharmacy for a specific patient need is free from the federal tracing papers. A stock sale is not, so you must provide the transaction information and transaction statement."
   },
   "package": {
-   "q": "What does the code on a drug package tell you?",
-   "a": "It tells you which exact package you have. The standardized numerical identifier is the NDC plus a serial number that is different for each package. The full product identifier adds the lot number and expiration date. People and machines must both be able to read it.",
+   "q": "Two bottles on your shelf have the same NDC and the same lot number. Only one is suspect. Which part of the code tells you which bottle it is?",
+   "a": "**The serial number.** It is different for each package. The NDC plus the serial number is the standardized numerical identifier. The full product identifier adds the lot number and the expiration date. People and machines must both be able to read it. When you check a suspect bottle, compare the full identifier with the one the manufacturer or repackager assigned.",
    "key": [
     "**NDC + serial number** = this one package",
     "**+ lot + expiration date** = the full product identifier"
@@ -121,24 +122,25 @@
    ]
   },
   "return-credit": {
-   "q": "What papers do you need when you return a drug for credit?",
-   "a": "It depends on the return. For a hospital, health care entity or charity, write a credit memo with both parties’ names and addresses, the drug, the lot, the quantity and the return date. Keep a copy, send one to the manufacturer, and give written proof of proper storage. You may send nonsaleable returns back without the usual transaction information.",
+   "q": "Your pharmacy sends two boxes back to the supplier for credit. One is sealed and can be sold again. The other is expired. What information does each return need?",
+   "a": "**The sealed box must match the supplier’s tracing records. The expired box can go back without them.** A return is “saleable” if the supplier can sell it again. The supplier may take it only if it can match the box to the transaction information (**TI**) and transaction statement (**TS**), unless relief applies. An expired box is nonsaleable, so the usual TI is not required. A hospital, health care entity or charity needs more: a credit memo and written proof of proper storage.",
    "key": [
-    "Hospital or charity return: **credit memo + proof of proper storage**",
-    "**Saleable** return: the receiver must match it to its transaction information (**TI**) and transaction statement (**TS**), unless relief applies",
-    "**Nonsaleable** return: the usual **TI is not required**"
+    "**Saleable**: the receiver matches it to its **TI and TS**, unless relief applies",
+    "**Nonsaleable**: the usual **TI is not required**",
+    "Hospital or charity: **credit memo + proof of proper storage**. Keep a copy and send one to the manufacturer",
+    "Credit memo: both parties’ names and addresses, drug, lot, quantity, return date"
    ],
-   "trap": "An older exception for dispenser returns ended on November 27, 2023. The FDA’s 2026 relief from some drug tracing rules helps only qualifying small dispensers and their partners."
+   "trap": "Do not use the old exception for pharmacy returns. It let a pharmacy return saleable stock without tracing information, and it ended on November 27, 2023. The FDA’s relief until November 27, 2027 helps only qualifying small dispensers and their partners."
   },
   "trace-files": {
-   "q": "Which papers must a pharmacy keep for each drug purchase?",
-   "a": "Get the transaction information (TI) and transaction statement (TS) when you receive the drug, and keep them at least six years. Buy only from authorized trading partners. If FDA or the state asks for records in a recall or investigation, answer within two business days, or another reasonable time that HHS sets. Another company may store the records under a written agreement.",
+   "q": "A wholesaler wants to deliver prescription drugs today and send the transaction information (TI) and transaction statement (TS) next week. Do you accept the drugs?",
+   "a": "**No.** For a covered drug, you must get the TI and TS **before or when you take ownership**. Keep them at least six years. Buy only from authorized trading partners. If FDA or the state asks for records in a recall or investigation, answer within two business days, or another reasonable time that HHS sets. Another company may store the records under a written agreement.",
    "key": [
-    "Keep **TI and TS** at least **6 years** after the transaction",
+    "TI and TS: **before or at** the purchase. Keep them at least **6 years** after it",
     "Answer a recall or investigation request within **2 business days**",
     "The separate **transaction history** ended on November 27, 2023"
    ],
-   "trap": "If another company stores the records, the pharmacy is still responsible."
+   "trap": "If another company stores the records, your pharmacy is still responsible. Keep a copy of the agreement."
   },
   "suspect-decision": {
    "q": "A bottle looks fake. What do you do first?",
@@ -151,14 +153,14 @@
    "trap": "The 24 hours start when you decide it is illegitimate, not when you first become suspicious. Talk with FDA before you end the alert."
   },
   "small-dispenser": {
-   "q": "Is your pharmacy small enough for FDA’s 2026 relief from some drug tracing rules?",
-   "a": "Yes, if the whole company has no more than 25 full-time pharmacists and qualified technicians together on November 27, 2026. Count all stores with the same owner. Full-time means an average of at least 30 hours a week or 130 hours a month. The relief lasts from November 27, 2026 until November 27, 2027.",
+   "q": "One company owns three stores. Each has 10 full-time pharmacists and technicians. Does FDA’s 2026 relief from some drug tracing rules cover your store?",
+   "a": "**No.** Count the **whole company**, not one store. The total is 30, and the limit is **25** full-time pharmacists and qualified technicians together on November 27, 2026. Full-time means an average of at least 30 hours a week or 130 hours a month. For a company within the limit, the relief lasts from November 27, 2026 until November 27, 2027.",
    "key": [
     "Count the **owner**, not one store: at most **25 full-time** pharmacists and technicians",
     "Full-time: **30 hours a week** or **130 a month**",
     "You do **not** need to send FDA anything"
    ],
-   "trap": "The relief covers certain package checks and electronic systems. You must still get the transaction information (TI) and transaction statement (TS), and you must still investigate suspect drugs."
+   "trap": "Even a covered small pharmacy must still get the transaction information (TI) and transaction statement (TS) and investigate suspect drugs. The relief covers certain package checks and electronic systems."
   }
  },
  "extra": [
@@ -166,14 +168,14 @@
    "anchor": "x-sample-crime",
    "outline": "1C",
    "title": "Selling a sample or a coupon",
-   "q": "What can happen to a person who knowingly sells a drug sample?",
-   "a": "It is a federal crime. A person who knowingly sells, buys or trades a drug sample can get up to 10 years in prison, a fine of up to $250,000, or both. A sample is a prescription drug unit that is meant to promote the drug and is not meant to be sold. Drug coupons have their own ban. No one may sell, buy, trade or counterfeit them.",
+   "q": "A pharmacist at another store wants to swap drug samples with you. No money changes hands. May you do it?",
+   "a": "**No. A swap is a trade, and trading samples is banned like selling them.** A sample is a prescription drug unit that is meant to promote the drug, not to be sold. Its proper use is different. A practitioner who may prescribe the drug can give the sample to a patient. Drug coupons have their own ban. No one may sell, buy, trade or counterfeit them.",
    "key": [
+    "Samples: no **selling, buying or trading**, and no offer to do so",
     "Knowing sale, purchase or trade of a sample: up to **10 years**, up to **$250,000**, or both",
-    "**Buying** and **trading** are banned too, not only selling",
     "Knowing sale, purchase or trade of a **drug coupon**: the same penalty"
    ],
-   "trap": "Swapping samples is still a trade, even if no money changes hands.",
+   "trap": "“Nobody paid” does not make it legal. The person who receives the samples in the trade also breaks the law.",
    "sources": [
     [
      "21 U.S.C. § 333",
@@ -189,14 +191,14 @@
    "anchor": "x-hospital-resale",
    "outline": "1C",
    "title": "Hospital stock may not be resold",
-   "q": "A hospital bought a drug and no longer needs it. Can it sell the bottle to a retail pharmacy?",
-   "a": "Usually no. Federal rules ban the sale, purchase or trade of prescription drugs that a hospital or other health care entity bought. The ban also covers drugs donated or sold at a reduced price to a charity. There are listed exceptions. One is a transfer among hospitals or other **health care entities** under common control. Another is a sale for an **emergency medical reason**, which can include a **temporary shortage** at a retail pharmacy.",
+   "q": "A hospital has bottles of a drug that it no longer needs. It offers to sell them to your retail pharmacy at a low price. May you buy them?",
+   "a": "**Usually no.** Federal law bans the sale, purchase or trade of prescription drugs that a hospital or other health care entity bought. It also covers drugs that a charity got free or at a reduced price. There are exceptions. One is a transfer among hospitals or other **health care entities** under common control. Another is an **emergency medical reason**, such as a **temporary shortage** at a retail pharmacy caused by supply delays.",
    "key": [
     "Hospital purchase or charity price: **no resale**",
     "Exceptions: **common control**, **emergency medical reasons**",
     "Dispensing on a **valid prescription** is also allowed"
    ],
-   "trap": "The ban covers the buyer too. A pharmacy that buys the hospital’s cheap stock is part of the violation.",
+   "trap": "The ban covers the buyer too, so cheap hospital stock makes you part of the violation. The wholesale license rule is narrower. In an ordinary shortage, the hospital may still need a wholesale distributor license.",
    "sources": [
     [
      "21 CFR § 203.20",

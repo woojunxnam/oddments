@@ -62,14 +62,14 @@
    ]
   },
   "restricted": {
-   "q": "You work in a “restricted pharmacy,” which serves only one benefit plan. Whom can it serve?",
-   "a": "This is a pharmacy registered for a benefit plan, such as a trust, fund or pension plan. It serves only qualifying members of that plan who live in Massachusetts or another New England state. Before it mails a prescription under this rule, it verifies that the prescribing physician is licensed in Massachusetts or another New England state.",
+   "q": "You work in a “restricted pharmacy,” registered to serve one benefit plan. A plan member who lives in New York asks you to fill a prescription. Can you?",
+   "a": "**No.** New York is not a New England state. A restricted pharmacy serves only qualifying members of its plan who live in Massachusetts or another New England state. The plan can be a trust, fund or pension plan. Before the pharmacy fills a prescription by mail, it verifies that the prescribing physician is licensed in Massachusetts or another New England state.",
    "key": [
     "Patient: **plan member** + lives in **New England**",
     "Physician: **licensed in New England**",
     "The plan’s **administrator or trustee** applies for the registration"
    ],
-   "trap": "This is not the mail rule for every retail pharmacy. A local address also does not prove plan membership."
+   "trap": "Being a plan member is not enough, and living nearby is not enough. The patient needs both. This is not the mail rule for every retail pharmacy."
   },
   "collector": {
    "q": "A patient’s friend comes to collect a controlled drug. Whose ID do you check?",
@@ -91,24 +91,31 @@
    "trap": "A nurse on the floor is not automatically the patient’s agent."
   },
   "workplace": {
-   "q": "Your pharmacy serves a factory. Who can use the service, and how does delivery work?",
-   "a": "Regular employees or members of the site can use it, and so can immediate family members who live at the same address. A pharmacist, pharmacy employee or authorized pharmacy agent collects the prescriptions in person. The pharmacy then hands the medicine directly to the patient or the patient’s agent.",
+   "q": "You deliver medicines to workers at a factory. One worker is absent and has sent no agent. Can you leave the medicine in the factory office overnight?",
+   "a": "**No. Take it back to the pharmacy.** The pharmacy must hand the medicine directly to the patient or the patient’s agent. A pharmacist, pharmacy employee or authorized pharmacy agent must also collect the prescriptions in person. The service is for people who regularly work at or belong to the site, and for immediate family members who live at the same address.",
    "key": [
     "Family member: **immediate family + same address**",
     "Collect **in person**. Deliver **directly**",
     "Not delivered: **return it to the pharmacy**"
    ],
-   "trap": "Do not leave the medicine in an office or on a shelf, even for one night."
+   "trap": "A locked office does not help. The rule bans leaving or storing the medicine at the site."
   },
   "device": {
-   "q": "Can a machine in the lobby give patients their prescriptions?",
+   "q": "You want to put a pickup machine in the lobby so patients can collect filled prescriptions. Is this allowed?",
    "a": "Yes, for Schedules IV to VI, when the Board approves the machine and all conditions are met. It must be in the same building and at the same address as the pharmacy. It must be fixed in place, watched by continuous recorded video, and able to match the right product to the right patient.",
    "key": [
     "Pickup machine: **Schedules IV–VI only**",
     "**Same building, same address** as the pharmacy",
     "Not allowed: drugs that need **refrigeration or reconstitution**"
    ],
-   "trap": "Schedules II and III cannot go in this machine."
+   "trap": "Schedules II and III cannot go in this machine.",
+   "more": [
+    [
+     "**Schedule IV, V or gabapentin in the machine:** record the identity of the person who gets the medicine, meet all PMP reporting rules, and consult the DEA about any additional requirements.",
+     "Board Policy 2022-07, I.F",
+     "https://www.mass.gov/doc/2022-07-automated-pharmacy-systems-pdf/download"
+    ]
+   ]
   },
   "hours": {
    "q": "The counter closes at 8 p.m., but the machine works until midnight. Is a pharmacist needed?",
@@ -121,13 +128,13 @@
    "trap": "Do not use the counter’s closing time. Use **all the hours the machine dispenses**."
   },
   "approval": {
-   "q": "What do you send to the Board before you start using a pickup machine?",
-   "a": "Send a written request and the completed pharmacy modification application before you use it. Describe the type of machine, its hours, the schedules it will hold and the security. A licensed healthcare facility also needs approval from the body that licenses it.",
+   "q": "Your new pickup machine is installed. Can you start using it today and send the Board the papers next week?",
+   "a": "**No.** The Board must approve the machine first. Before use, send a written request and the completed pharmacy modification application. Describe the type of machine, its hours, the schedules it will hold and the security. A licensed healthcare facility also needs approval from the body that licenses it.",
    "key": [
     "**Before use**: written request + modification application",
     "**During use**: written procedures for security, stocking, returns, quality and privacy"
    ],
-   "trap": "An approved application does not replace the operating procedures. You need both."
+   "trap": "Approval does not replace the operating procedures. You need both."
   }
  }
 }

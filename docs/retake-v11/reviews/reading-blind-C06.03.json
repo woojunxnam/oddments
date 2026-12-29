@@ -1,10 +1,10 @@
 {
-  "auditor_instance": "blind_reader8_c0603_20261229",
+  "auditor_instance": "blind_reader10_c0603_20261229",
   "checked": "2026-12-29",
-  "method": "Read C06.03-notes.txt, C06.03-questions.txt and C06.03-links.txt completely and answered from the notes text only. Did not open the source links, answer keys, earlier reviews, other folders, the repository or the web, and used no other agents. Sources are listed as cited by the notes, not independently checked. The session's automatic context showed a repository file-status list and memory index, which gave no answers.",
+  "method": "Read completely only C06.03-notes.txt, C06.03-questions.txt and C06.03-links.txt, and answered from the notes text. Did not open the links, answer keys, earlier reviews, other folders, the repository or the web, and used no other agents. Source links were not independently checked.",
   "unit": "C06.03",
-  "siteSha256": "4e1eb505ed7929e3a80602d543bb277a4fbe56edede28084a4ef29c046378773",
-  "legal": "HOLD: whether a wholesaler needs a Board license for each site or registers with DCP instead; whether the printed Board application procedure (15 days, seven days, 30 days) is the current route; and how Policy 2026-01 and 247 CMR 7.04(2)(g) fit together on wholesaler theft and loss reports. Partly checked: the third-party logistics and virtual distributor roles with interstate licensure, warehouse receiving and storage, and wholesaler record retention (state two years, federal six years). The notes also say no Massachusetts text was found that clearly authorizes pharmacy sales to vessels. The whole page is a Study Preview with no independent reviewer approval.",
+  "siteSha256": "44612c79d1bea3b5cfd7bce7b1119221ae5359bfdd07e7eafe6ea74905bbc0e1",
+  "legal": "The notes mark three topics HOLD: whether one Board license covers a second wholesale site, which route (printed Board license or DCP registration) applies to a second warehouse, and how Board Policy 2026-01 fits with the 247 CMR 7.04(2)(g) Form 106 copy rule for wholesaler theft or loss. Three topics are marked partly checked: the third-party logistics versus wholesaler role, incoming damaged stock, and wholesaler record retention. The notes also say no clear Massachusetts text was found authorizing pharmacy sales to vessels. Questions on the held topics were answered only for the printed rule or policy text they name, not as the current licensing route.",
   "sources": [
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section16",
     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section26",
@@ -21,6 +21,7 @@
     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=1307",
     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=1310",
     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=1312",
+    "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=1315",
     "https://www.ecfr.gov/current/title-21/section-1307.11",
     "https://www.fda.gov/drugs/drug-supply-chain-security-act/annual-reporting-prescription-drug-wholesale-distributors-and-third-party-logistics-providers",
     "https://www.mass.gov/doc/105-cmr-700-implementation-of-mgl-c94c-0/download",
@@ -35,28 +36,28 @@
     {
       "id": "ma247-7-a-01",
       "choice": "A",
-      "reason": "The printed rules count each wholesale location separately, so a second warehouse needs its own license before work begins, and Chapter 7 is the named source.",
+      "reason": "The printed Chapter 7 rule asks for a license for each location, and the wholesaler must wait for it before distribution starts there.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-02",
       "choice": "B",
-      "reason": "Under 247 CMR 7.00 a company that has only applied may not begin.",
+      "reason": "Filing an application is not a license, and the printed provisions require licensing before wholesale operations.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-06",
       "choice": "A",
-      "reason": "The printed rules require a separate license for each wholesale location.",
+      "reason": "247 CMR 7.02(4) as printed asks for a license for each wholesale location.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-20",
       "choice": "A",
-      "reason": "Section 36B describes renewal on or before December 1 with an annual fee.",
+      "reason": "Section 36B describes renewal on or before December 1 each year.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -70,112 +71,112 @@
     {
       "id": "V11-WHOLE-1",
       "choice": "B",
-      "reason": "The agent reports to the Board and applies for a criminal complaint when the Board directs it.",
+      "reason": "The agent reports the violation to the Board and applies for a criminal complaint when the Board directs it.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-WHOLE-2",
       "choice": "C",
-      "reason": "A business may not use the words wholesale druggist or similar words until licensed, and filing is not enough.",
+      "reason": "A business may not use the words wholesale druggist until it is licensed, and filing is not enough.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-DISTRIBUTION-PROJECTION",
       "choice": "D",
-      "reason": "540 of 10,000 units is 5.4%, and a reason to expect more than 5% means obtaining distributor registration.",
+      "reason": "540 of 10,000 units is 5.4 percent, and an expected share above 5 percent calls for distributor registration.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-EMS-BASE",
       "choice": "B",
-      "reason": "A vehicle's designated location notifies the registered location within 72 hours of receiving the stock.",
+      "reason": "If the vehicle is based primarily at a designated location, that site notifies the registered location within 72 hours of receipt.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-SATA-LOGISTICS-ROLE",
       "choice": "ACEG",
-      "reason": "A 3PL has custody without ownership or sale direction, and both origin-state licensure and any receiving-state inbound license are checked.",
+      "reason": "A 3PL holds goods without owning them or directing sale, and the reader checks origin-state licensing and any receiving-state inbound license; FDA reporting is separate.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-SATA-RECEIVING-LINE",
       "choice": "BCEGH",
-      "reason": "Every incoming container is checked, quarantine is separate, improperly stored goods are excluded, rotation may deviate temporarily, and procedures cover corrections and losses.",
+      "reason": "The notes require checking every outer container, separate quarantine, excluding improperly stored goods, oldest stock first with temporary appropriate deviations, and written inventory-correction and loss procedures.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-SATA-TRACE-CLOCK",
       "choice": "ACEG",
-      "reason": "Records name the seller or transferor, origin and dates, remote records are due in two working days, and federal tracing records are kept confidential for at least six years.",
+      "reason": "Records show the seller or transferor, shipment origin and dates; remote records are due in two working days, and federal tracing records are kept confidential for at least six years.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-WH-SCREEN",
       "choice": "ABDF",
-      "reason": "The Board weighs drug-sample convictions, any felony convictions, distribution experience and false submissions.",
+      "reason": "The Board weighs drug-sample convictions, any felony conviction, distribution experience and false submissions.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-BUSINESS-HANDOFF",
       "choice": "BCEH",
-      "reason": "Notice goes to the local Special Agent in Charge at least 14 days ahead by the listed delivery methods with party details, and both sides keep the transfer inventory.",
+      "reason": "The notice goes to the local Special Agent in Charge at least 14 days ahead by the listed delivery methods with party details, and both sides keep the transfer inventory.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-CDTM-SUPPLY",
       "choice": "ACEG",
-      "reason": "Authorized Schedule VI may be ordered from a wholesaler or manufacturer, while II-V comes from the supervising physician or that patient's prescription or order.",
+      "reason": "Authorized Schedule VI may come from a wholesaler or manufacturer, while II-V comes from the supervising physician or that patient's prescription or order.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-DELIVERY-CHECK",
       "choice": "ACEH",
-      "reason": "Verify registration in good faith through DEA or the state agency, detect pattern deviations, and select carriers that guard against losses.",
+      "reason": "The notes require good-faith registration verification through DEA or the state agency, detection of major pattern deviations and carriers that guard against loss.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-IMPORT-SHIPMENT",
       "choice": "ACDG",
-      "reason": "Permits cover Schedule I-II, III-V narcotics, designated nonnarcotic III, and nonnarcotic IV-V also in Convention Schedule I or II.",
+      "reason": "Permits cover I-II, narcotics in III-V, designated nonnarcotic III, and nonnarcotic IV-V also in Convention Schedule I or II.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-CLASSIFY",
       "choice": "C",
-      "reason": "A sale between retail pharmacies to alleviate a temporary shortage fits the exception, while routine supply does not.",
+      "reason": "A sale between retail pharmacies to relieve a temporary shortage fits the exception, while routine supply does not.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-STOCK-RECIPIENT",
       "choice": "E",
-      "reason": "Stock sent to another registrant is distribution even through an agent, and Schedule II requires the federal order procedure.",
+      "reason": "Supplying another registrant's stock is distribution even through an agent, and Schedule I-II needs the federal order procedure.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-SPECIAL-RECIPIENTS",
       "choice": "B",
-      "reason": "A Schedule II-V sample needs the customer's prior written request with name, address, registration number, substance and amount.",
+      "reason": "A free II-V sample requires the customer's prior written request with name, address, registration number, substance and amount.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "V11-APPLY-C0603-VESSEL-STOCK",
       "choice": "D",
-      "reason": "The master or first officer appears personally with identification and a signed, dated requisition on official stationery.",
+      "reason": "The master or first officer appears in person with identification and a signed, dated requisition on official stationery or the vessel's order form.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -189,28 +190,28 @@
     {
       "id": "V11-APPLY-C0603-CHEMICAL-IDENTITY",
       "choice": "E",
-      "reason": "Identity is checked at order placement and any new representative's authority must be checked.",
+      "reason": "Identity is checked at order placement, and any new representative's authority must be checked.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-6-d-12",
       "choice": "C",
-      "reason": "Written Board notice by certified mail is ordinarily due at least 14 days before transfer unless the Board allows otherwise.",
+      "reason": "Written notice goes to the Board by certified mail at least 14 days before the transfer unless the Board authorizes otherwise.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-6-d-13",
       "choice": "ACD",
-      "reason": "The notice lists each pharmacy's name, address, phone, license and registration numbers, and manager name and pharmacist license number.",
+      "reason": "The notice gives each pharmacy's name, address, phone, license and registration numbers, and manager name and pharmacist license number.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-6-d-14",
       "choice": "B",
-      "reason": "The notice includes the date and security procedures.",
+      "reason": "The notes say the notice includes the date and security procedures.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -224,63 +225,63 @@
     {
       "id": "ma247-7-a-04",
       "choice": "C",
-      "reason": "The Board cannot consider a filing within its first 15 days under the printed rule.",
+      "reason": "The Board cannot consider a filing within its first 15 days.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-05",
       "choice": "D",
-      "reason": "If a hearing is required the Board gives seven days' notice by certified mail with date, time and place.",
+      "reason": "If a hearing is required, the Board gives seven days' certified-mail notice with date, time and place.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-07",
       "choice": "ACD",
-      "reason": "Initial and renewal forms give business address and phone, all trade names and each site's address, phone and contact.",
+      "reason": "Initial licensing and renewal both ask for business contact details, all trade names and each site's address, phone and contact.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-08",
       "choice": "BCD",
-      "reason": "The form identifies partners and partnership, sole proprietor and business, or corporate officers, directors, titles, incorporation state and parent.",
+      "reason": "The form identifies all partners and the partnership, the sole proprietor and business, or corporate officers, directors, titles, incorporation state and any parent.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-09",
       "choice": "B",
-      "reason": "The form describes drug types and whether controlled, legend or OTC products are distributed.",
+      "reason": "The application describes drug types and whether controlled, legend or OTC products are distributed.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-10",
       "choice": "C",
-      "reason": "Changes are reported in writing within 30 days.",
+      "reason": "Changed information is reported in writing within 30 days.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-11",
       "choice": "ACD",
-      "reason": "The Board weighs manufacturing or distribution experience, drug-sample and distribution convictions, and any felony convictions.",
+      "reason": "The Board weighs manufacturing or distribution experience, drug-sample and distribution convictions and any felony convictions.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-12",
       "choice": "BCD",
-      "reason": "The factors include false submissions, past sanctions, licensing compliance and records access compliance.",
+      "reason": "Listed factors include false submissions, past sanctions and compliance with licensing and records access.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-13",
       "choice": "D",
-      "reason": "Anti-diversion compliance is a factor and the Board can deny a license on public interest grounds.",
+      "reason": "The Board weighs anti-diversion compliance and can deny a license on public interest grounds.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -294,7 +295,7 @@
     {
       "id": "ma247-7-a-16",
       "choice": "BCD",
-      "reason": "Agents inspect and investigate, report violations to the Board and apply for criminal complaints at its direction.",
+      "reason": "Agents investigate and inspect, report violations to the Board and apply for complaints at its direction; the court imposes penalties.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -308,35 +309,35 @@
     {
       "id": "ma247-7-a-18",
       "choice": "AD",
-      "reason": "Repackaging and relabeling require direct pharmacist supervision and federal current good manufacturing practices.",
+      "reason": "Repackaging or relabeling requires both a registered pharmacist's direct supervision and federal good manufacturing practice.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-a-19",
       "choice": "D",
-      "reason": "After hearing or by agreement, violations may lead to suspension or revocation.",
+      "reason": "After hearing or by agreement, applicable violations may lead to suspension or revocation.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-01",
       "choice": "ABD",
-      "reason": "Facilities must be sized and built for operation and cleaning, pest-free, secure, environmentally controlled and have quarantine space.",
+      "reason": "Facilities must be clean, pest-free, suitably built and sized, environmentally controlled, secure and have quarantine space.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-04",
       "choice": "C",
-      "reason": "Policy 2026-01 requires the RLCS and DEA Form 106 if applicable within seven calendar days.",
+      "reason": "Policy 2026-01 calls for the RLCS and DEA Form 106 if applicable within seven calendar days.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-05",
       "choice": "ABD",
-      "reason": "Reportable events are confirmed theft or diversion in any amount or schedule, significant II-V losses and significant PMP-reportable VI losses.",
+      "reason": "The policy covers confirmed theft, pilferage or diversion of any amount or schedule, significant II-V losses and significant PMP-reportable VI losses.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
@@ -350,35 +351,35 @@
     {
       "id": "ma247-7-b-09",
       "choice": "C",
-      "reason": "Every incoming outer shipping container is checked for identity and damage suggesting contamination or impairment.",
+      "reason": "Every incoming outer shipping container is checked visually for identity and damage suggesting contamination or impairment.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-10",
       "choice": "D",
-      "reason": "Outgoing identity is confirmed, damaged or improperly stored goods are excluded, and transaction records are kept.",
+      "reason": "Staff confirm outgoing identity and exclude damaged or improperly stored goods, and distribution transactions are recorded.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-14",
       "choice": "B",
-      "reason": "The Chapter 7 exception covers OTC receipt and disposition records only.",
+      "reason": "A wholesaler also licensed as a pharmacy has an exception for OTC receipt and disposition records only.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-17",
       "choice": "A",
-      "reason": "Federal tracing records are retained at least six years from the transaction.",
+      "reason": "Federal tracing records are kept at least six years from the transaction.",
       "verdict": "KEEP",
       "solvable": "YES"
     },
     {
       "id": "ma247-7-b-18",
       "choice": "ACD",
-      "reason": "Written procedures cover crises, recalls and withdrawals, and oldest-first rotation with temporary appropriate deviations.",
+      "reason": "Written procedures cover oldest-stock-first with temporary appropriate deviations, recalls and withdrawals, and emergencies affecting security or operations.",
       "verdict": "KEEP",
       "solvable": "YES"
     }

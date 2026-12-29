@@ -18,6 +18,9 @@ assert.equal(round.length, 10);
 assert.equal(new Set(rules(round)).size, 10, 'one question per rule');
 assert.ok(pick(rows, history, {size: 5, day: 100, scope: 'C04.02'}).every(r => r.unit === 'C04.02'));
 
+rows[0].time = rows[9].time = 1;
+assert.deepEqual(new Set(pick(rows, history, {size: 5, day: 100, scope: 'time'})), new Set([rows[0], rows[9]]), 'deadline questions from any chapter');
+
 // A miss and a correct guess both come back. A sure answer does not come back early.
 answer('C01.01a1', false, 'confident', 99, 100);
 answer('C01.01b1', true, 'unsure', 99, 100);
@@ -32,17 +35,21 @@ answer('C01.01a2', true, 'confident', 99, 100);
 for (let i = 0; i < 20; i++) assert.ok(pick(rows, history, {size: 2, day: 100, mode: 'review'}).some(r => r.id === 'C01.01a1'), 'a miss comes before its solved sibling');
 delete db['C01.01a2'];
 
-// A retired question leaves new rounds, but its saved history stays due.
+// A retired question never comes back. Its history stays, and a miss returns as a new case on the same rule.
 rows.find(r => r.id === 'C04.02a1').use = 0;
 for (let i = 0; i < 30; i++) assert.ok(!pick(rows, history, {size: 20, day: 100}).some(r => r.id === 'C04.02a1'));
 rows.find(r => r.id === 'C01.01a1').use = 0;
-assert.ok(pick(rows, history, {size: 20, day: 100, mode: 'review'}).some(r => r.id === 'C01.01a1'));
+for (let i = 0; i < 20; i++) {
+  const ids = pick(rows, history, {size: 20, day: 100, mode: 'review'}).map(r => r.id);
+  assert.ok(!ids.includes('C01.01a1') && ids.includes('C01.01a2'));
+}
+assert.ok(db['C01.01a1'].first, 'saved history is untouched');
 
 assert.equal(sibling(rows, history, rows.find(r => r.id === 'C01.01a1')).id, 'C01.01a2');
 assert.equal(sibling(rows, history, rows.find(r => r.id === 'C01.01a1'), new Set(['C01.01a2'])), null);
 
 const t = tally(rows, history, 100);
-assert.deepEqual([t.seen, t.right, t.sure, t.wrongSure, t.due], [3, 2, 1, 1, 2]);
+assert.deepEqual([t.seen, t.right, t.sure, t.wrongSure, t.due], [3, 2, 1, 1, 1]);
 assert.equal(status(t), 'Not enough answers yet');
 assert.equal(status({seen: 10, sure: 7}), 'On target so far');
 assert.equal(status({seen: 10, sure: 6}), 'Needs more work');

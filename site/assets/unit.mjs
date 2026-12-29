@@ -11,6 +11,9 @@ for (const [id, [verdict, text]] of Object.entries(fixes)) {
   note.textContent = verdict === 'TRIVIAL' ? 'Extra detail. Learn this last.' : 'Reviewed again. ' + text;
   old.before(note);
 }
+const olderSets = document.querySelector('#more-tools > summary');
+if (olderSets) olderSets.after(Object.assign(document.createElement('p'), {className: 'notice',
+  textContent: 'These are older questions. Some of them name a law and ask what it says. The real exam does not ask that way. For cases in exam style, use “Practice this unit”.'}));
 const storage = 'oddments.mpje.retake.study.v1';
 const unit = document.querySelector('main').dataset.unitId;
 const readKey = 'oddments.mpje.learn.read.' + unit + '@' + document.querySelector('main').dataset.revision;

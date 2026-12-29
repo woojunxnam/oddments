@@ -118,6 +118,13 @@ def check_note(uid, note, unit):
     return problems
 
 
+# The exam gives facts and expects the candidate to know the law. A question must not announce or ask for the source.
+NAMES_SOURCE = re.compile(
+    r"\b(?:under|according to|by|in) (?:the |this |that |a )?(?:[\w’'-]+ ){0,4}(?:rule|law|regulation|statute|policy|guidance|provision)s?\b|"
+    r'\b(?:law|rule|regulation|policy|statute)s? (?:say|require|treat|allow|define|view|mean)|'
+    r'\bwhich (?:law|rule|regulation|policy|statute)', re.I)
+
+
 def check_item(item, bad, most=6):
     key, texts, answer = item['id'], [t for t, _ in item['options']], item['answer']
     letters = 'ABCDEFGH'[:len(texts)]
@@ -131,6 +138,9 @@ def check_item(item, bad, most=6):
         bad(key, 'every option needs its own reason')
     if re.search(r'§|\bCMR\b|\bCFR\b|M\.G\.L|all of the above|none of the above', item['stem'] + ' '.join(texts), re.I):
         bad(key, 'no section numbers or all/none of the above')
+    question = re.split(r'(?<=[.?!]) ', item['stem'].replace(' Select all that apply.', ''))[-1]
+    if NAMES_SOURCE.search(question):
+        bad(key, 'the question names a law or policy; ask what to do, who, how many or by when')
     if re.search(r'\b[Oo]ption [A-H]\b|\bchoice [A-H]\b', ' '.join(w for _, w in item['options'])):
         bad(key, 'reasons cannot name letters because options are shuffled')
     if not item['key'] or len(item['stem'].split()) < 18:
@@ -205,11 +215,25 @@ def check_review(uid, packet, unit, drills, expected):
     return problems
 
 
+TIME = re.compile(r'\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|fifteen|thirty|sixty|ninety)[- ]'
+                  r'(?:\w+ )?(?:minute|hour|day|week|month|year)s?\b|\b(?:January|February|March|April|May|June|July|August|'
+                  r'September|October|November|December) \d|\b(?:on time|too late|overdue|expired|immediately)\b', re.I)
+
+
+def timed(options):
+    """A deadline question: most of its options are times, dates or a decision about being late."""
+    return int(sum(bool(TIME.search(text)) for text in options) * 2 > len(options))
+
+
+# A question that only got new wording keeps the revision that its saved answers use.
+KEPT = load(ROOT / 'kept-revisions.json')
+
+
 def row_of(uid, anchor, item, sections, note, source=None, **more):
     added = extras(note).get(anchor)
     citation = source or (' · '.join(name for name, _ in added['sources']) if added else sections[anchor]['citation'])
     return dict(unit=uid, anchor=anchor, citation=citation, keys=(added or note['sections'][anchor])['key'], status=CASE_STATUS,
-                id=item['id'], revision=digest([item, more.get('decide', ''), citation]), stem=item['stem'],
+                id=item['id'], revision=KEPT.get(item['id']) or digest([item, more.get('decide', ''), citation]), stem=item['stem'],
                 options=[t for t, _ in item['options']], why=[w for _, w in item['options']],
                 answer=item['answer'], fact=item['key'], **more)
 
@@ -251,10 +275,10 @@ def build_deck(emit, chapters, drills, applied):
         rows += [row_of(uid, r['anchor'], dict(r['rewrite'], id='V14R-' + key), sections, written[uid])
                  for key, r in review['verdicts'].items() if r['verdict'] == 'REVISE']
         deck += rows
-        index += [[q['id'], q['revision'], uid, q['anchor'], 'new', 1] for q in rows]
+        index += [[q['id'], q['revision'], uid, q['anchor'], 'new', 1, timed(q['options'])] for q in rows]
         for key, q in older.get(uid, {}).items():
             r = review['verdicts'][key]
-            index.append([key, q['revision'], uid, r['anchor'], q['bank'], int(r['verdict'] == 'KEEP')])
+            index.append([key, q['revision'], uid, r['anchor'], q['bank'], int(r['verdict'] == 'KEEP'), timed(q['options'])])
             if q['bank'] == 'applied':
                 deck.append(dict(id=key, unit=uid, anchor=r['anchor'], revision=q['revision'], citation=q['citation'],
                                  keys=written[uid]['sections'][r['anchor']]['key'], stem=q['stem'],

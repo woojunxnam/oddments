@@ -14,7 +14,8 @@ export function shuffle(list, random = Math.random) {
 
 const rule = row => row.unit + '#' + (row.anchor || row.id);
 const solid = answer => !!answer && answer.exact && answer.confidence === 'confident';
-export const inScope = (row, scope) => !scope || row.unit.startsWith(scope);
+// 'time' is a topic of its own: deadlines, renewals and other dates from every chapter.
+export const inScope = (row, scope) => !scope || (scope === 'time' ? !!row.time : row.unit.startsWith(scope));
 export const isDue = (h, day) => !!h.first && h.due <= day;
 export const needsWork = h => !!h.last && !solid(h.last);
 
@@ -58,7 +59,8 @@ export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, r
   const inside = rows.filter(row => inScope(row, scope));
   const h = new Map(inside.map(row => [row, history(row)]));
   // Misses and guesses go first, so a solid answer on the same rule cannot push them out of the round.
-  const due = shuffle(inside.filter(row => isDue(h.get(row), day)), random)
+  // Retired questions (use 0) keep their saved answers but never come back. A missed one returns as a new case on its rule.
+  const due = shuffle(inside.filter(row => row.use && isDue(h.get(row), day)), random)
     .sort((a, b) => needsWork(h.get(b)) - needsWork(h.get(a)));
   const fresh = inside.filter(row => row.use && !h.get(row).opened);
   const used = new Set();
@@ -108,7 +110,7 @@ export function tally(rows, history, day) {
     if (h.first.exact) t.right++;
     if (solid(h.first)) t.sure++;
     if (!h.first.exact && h.first.confidence === 'confident') t.wrongSure++;
-    if (isDue(h, day)) t.due++;
+    if (row.use && isDue(h, day)) t.due++;
   }
   return t;
 }

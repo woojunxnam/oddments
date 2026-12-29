@@ -64,12 +64,13 @@
  },
  "sections": {
   "send": {
-   "q": "Which prescriptions does a Massachusetts pharmacy send to the PMP?",
-   "a": "Send every covered prescription you dispense to a patient: Schedules II to V, plus additional drugs that DPH names. Drugs dispensed to hospital inpatients are not included. Collect the customer’s ID number and the other information DPH asks for. The statute sets a minimum of once every 24 hours.",
+   "q": "Your pharmacy dispensed a Schedule IV prescription on Monday. Can you wait and send the whole week’s data to the PMP on Friday?",
+   "a": "**No.** The statute says at least once every 24 hours. Send every covered prescription you dispense to a patient: Schedules II to V, plus additional drugs that the Department of Public Health (DPH) names, such as gabapentin. Include the customer’s ID number and the other information DPH asks for. Drugs dispensed to hospital inpatients are not included.",
    "key": [
     "Send: **Schedules II–V + drugs DPH names**",
-    "Hospital **inpatients**: not included",
-    "Statute: at least **once every 24 hours**"
+    "Statute: at least **once every 24 hours**",
+    "DPH rule: by the **end of the next business day**, unless its guidelines say otherwise",
+    "Hospital **inpatients**: not included"
    ],
    "trap": "A computer problem does not excuse you by itself. The state may give an eligible pharmacy a waiver to send the data another way, but all the information is still required. Licensed nonresident pharmacies cannot get this waiver.",
    "more": [
@@ -109,8 +110,8 @@
    "trap": "Gabapentin from a VA pharmacy will not show in the PMP report. An empty report does not prove the patient takes none."
   },
   "pmp-clock": {
-   "q": "How fast must the data reach the PMP?",
-   "a": "The sources use different words. The statute says at least once every 24 hours. The regulation says by the end of the next business day, unless DPH says otherwise. DPH guidance describes 24 hours or the next business day after the last transmission. Plan for every 24 hours, because that is the statute’s minimum.",
+   "q": "Your pharmacy dispenses a Schedule IV drug on Saturday and is closed on Sunday. Can the PMP report wait until Monday night?",
+   "a": "**Do not plan on it. Send data at least once every 24 hours.** That is the statute’s minimum. The other sources use different words. The regulation says by the end of the next business day, unless DPH says otherwise. DPH guidance describes 24 hours or the next business day after the last transmission. The 24-hour plan satisfies all of them.",
    "key": [
     "**Statute**: at least once every **24 hours**",
     "**Regulation**: end of the **next business day**",
@@ -119,7 +120,7 @@
    "trap": "Do not assume the statute’s clock stops on a weekend.",
    "update": {
     "date": "2026-12-28",
-    "text": "Send dispensing data at least every 24 hours. That is the statute’s minimum. The regulation and state guidance also say “next business day.” A pharmacy outside Massachusetts must report too when it delivers a covered drug to a person here. A pharmacy that is not open seven days a week may ask DPH for a Days of Operation Waiver from daily reporting. Whether the waiver lets it hold real dispensing data past 24 hours is still open.",
+    "text": "A pharmacy that is not open seven days a week may ask DPH for a Days of Operation Waiver from daily reporting. Still open: whether the waiver, or the words “next business day,” lets a pharmacy hold real dispensing data past 24 hours. A pharmacy outside Massachusetts must report too when it delivers a covered drug to a person here.",
     "open": "Whether a next-business-day report that is more than 24 hours after dispensing is lawful. Whether next-business-day reporting may exceed 24 hours, and the exact terms of the days-of-operation waiver form.",
     "source": "c.94C §24A(c)",
     "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section24A"
@@ -136,11 +137,11 @@
    "trap": "Forgetting an ID is not hardship by itself."
   },
   "naloxone-data": {
-   "q": "How do you report the naloxone you dispense?",
-   "a": "Sending it to the PMP every day is preferred. The other way is one email a year, by January 15, for the past calendar year. That email gives the pharmacy’s name and ZIP code, the total doses dispensed, and the doses that insurance paid for. No patient ID is needed.",
+   "q": "It is January 5. Your pharmacy dispensed naloxone last year but sent none of it to the PMP. What do you still owe the state?",
+   "a": "**One email by January 15**, for the past calendar year. It gives the pharmacy’s name and ZIP code, the total doses dispensed, and the doses that insurance paid for. For this year, daily PMP submission is the preferred way. No patient ID is needed.",
    "key": [
-    "Preferred: **daily PMP** submission",
-    "Or yearly email by **January 15**",
+    "Yearly email: by **January 15**, for the past calendar year",
+    "Preferred way: **daily PMP** submission",
     "Count **doses**, not packages"
    ],
    "trap": "Naloxone sent to the PMP does not appear in the patient’s PMP profile. The patient’s home ZIP code is optional.",
@@ -163,14 +164,14 @@
    ]
   },
   "pmp-exceptions": {
-   "q": "When may a prescriber skip the PMP check?",
-   "a": "The exceptions include hospice care, a real waiver, and a system the prescriber reasonably cannot use, such as in a power failure. Emergency care counts when the prescriber judges that checking would probably harm the patient. DPH guidance adds a few more. DPH can also give temporary relief if the prescriber applies.",
+   "q": "The emergency room is very busy. A doctor wants to prescribe oxycodone without checking the PMP. Is a busy room enough reason?",
+   "a": "**No.** Emergency care is an exception only when the prescriber judges that checking would probably harm the patient. Other exceptions are hospice care, a waiver from the Department of Public Health (DPH), and a system the prescriber reasonably cannot use, such as in a power failure. DPH guidance may add more.",
    "key": [
     "**Hospice**, a **waiver**, or a **system failure**",
     "Emergency: only if checking would **likely harm the patient**",
     "Technology the prescriber can fix: **apply to DPH** for a waiver, and correct the problem within **6 months**"
    ],
-   "trap": "A busy emergency room is not enough. A prescriber’s waiver is also different from a pharmacy’s waiver for sending data."
+   "trap": "A prescriber’s waiver is for checking the PMP. A pharmacy’s waiver is for sending data another way. One does not replace the other."
   },
   "pmp-delegates": {
    "q": "Can your technician use your PMP password to look up patients?",
@@ -193,21 +194,23 @@
    "trap": "“Promptly” is the word for possible misuse. The one-business-day limit is for a delegate who breaks the terms or loses authority."
   },
   "pmp-integrate": {
-   "q": "Can you save PMP results in the patient’s chart?",
-   "a": "You can keep summary data in the note for that visit when a proper data-use agreement covers it. Do not store a separate copy under that agreement. The system must show who made each search. Use the data only for diagnosis, treatment or coordination of that patient’s care, unless you have other authority.",
+   "q": "You checked the PMP for a patient today. Can you save the results in the patient’s chart?",
+   "a": "**Only a summary, in the note for that visit**, and only if a data-use agreement with DPH covers it. Do not store a separate copy. The system must show who made each search. Use the data only for diagnosis, treatment or coordination of that patient’s care, unless you have other authority.",
    "key": [
-    "Allowed under the agreement: a **summary in the visit note**",
+    "Allowed under the DPH agreement: a **summary in the visit note**",
     "Not allowed: a **separate copy**",
-    "**Part 2** records (federally protected substance use disorder treatment): **patient consent under the federal rule** before reporting to the PMP"
+    "Separate rule: **Part 2** records (federally protected substance use disorder treatment) need **patient consent** before reporting to the PMP",
+    "Part 2 consent binds the program **and any other lawful holder**, even when state law requires reporting"
    ],
-   "trap": "The federal consent rule binds the Part 2 program **and any other lawful holder** of its records. A state reporting law does not remove that rule for medicines from a Part 2 program."
+   "trap": "A screenshot or a downloaded file in the chart looks harmless. It is a separate copy, and the agreement cannot allow it."
   },
   "pmp-investigation": {
-   "q": "A detective asks for a patient’s PMP record. What does the detective need?",
-   "a": "A police officer or prosecutor usually needs two things: a real, specific drug investigation and a probable cause warrant. There are exceptions. The attorney general may use the warrant or a civil investigative demand. A district attorney who looks into a suspected overdose death may get that dead person’s prescription record without a warrant.",
+   "q": "A detective without a warrant asks you to print a patient’s PMP record for a drug case. Do you print it?",
+   "a": "**No.** You may use the PMP only for the care of your patients. The detective asks the Department of Public Health (DPH), which runs the PMP. A police officer or prosecutor usually needs two things: a real, specific drug investigation and a probable cause warrant. A district attorney who looks into a suspected overdose death may get that dead person’s prescription record without a warrant.",
    "key": [
-    "Police and prosecutors: **specific investigation + warrant**",
+    "Police and prosecutors: **specific investigation + warrant**, through DPH",
     "Suspected overdose death: a district attorney needs **no warrant**, but gets only **that person’s** record",
+    "Attorney general: the warrant **or** a civil investigative demand",
     "Medicaid fraud unit investigating a provider: **no warrant and no civil investigative demand**"
    ],
    "trap": "The overdose exception does not open the record of a friend, a dealer or the prescriber.",
@@ -220,13 +223,14 @@
    ]
   },
   "pmp-public": {
-   "q": "Can a university get PMP data for research?",
-   "a": "Yes, if the data are de-identified, which means no one can tell who the patients are. DPH may give such data for statistical research or education. Contractors must keep the data confidential. After certain overdose reports, DPH also reviews PMP data and decides whether to tell an authority.",
+   "q": "A university researcher asks for PMP data with patient names. Can the Department of Public Health (DPH) give it under the research rule?",
+   "a": "**No, not with names.** For statistical research or education, DPH may give only de-identified data. That means no one can tell who the patients are. If the names are removed, a public or private body may get the data for that purpose.",
    "key": [
     "Research or education: **de-identified** data only",
-    "Overdose report: DPH **reviews**. It does not prove wrongdoing"
+    "DPH contractors: must keep PMP data **confidential**",
+    "Certain overdose reports: DPH **reviews** PMP data and decides whether to tell an authority. This does not prove wrongdoing"
    ],
-   "trap": "The law tells DPH to study adding Schedule VI drugs. A study does not mean all Schedule VI drugs are reported now."
+   "trap": "A good research purpose does not open named patient data."
   },
   "pmp-percentile": {
    "q": "A prescriber gets a letter that compares her opioid prescribing with others. Is she under investigation?",
@@ -235,7 +239,8 @@
     "Above the **mean or the median**: notice is sent",
     "The ranking is **confidential** and not evidence in court",
     "It cannot be the **only** reason for a board investigation"
-   ]
+   ],
+   "trap": "The letter does not protect her from every investigation. The board may still act if it has another reason. A prescriber who gets no letter may also ask for her own ranking."
   }
  }
 }

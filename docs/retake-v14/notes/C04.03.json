@@ -60,27 +60,33 @@
    "trap": "Good service does not make an illegal transfer legal. Check eligibility first."
   },
   "format": {
-   "q": "Can you transfer a Schedule II to V prescription that was never filled?",
-   "a": "Yes, but under Board policy only if it began as a true electronic prescription. The patient asks, both pharmacies are retail, and two licensed pharmacists talk directly. It can happen once. Authorized Schedule III to V refills move with it.",
+   "q": "A patient brought you a paper oxycodone prescription. It was never filled. You scanned it. Can you transfer it to another pharmacy?",
+   "a": "**No.** An unfilled Schedule II to V prescription can be transferred only if it began as a true electronic prescription. Scanning does not change a paper prescription into an electronic one. For a true electronic prescription, the patient must ask, both pharmacies must be retail pharmacies, and two licensed pharmacists must talk directly. The prescription can move only once, without any change. Authorized Schedule III to V refills move with it.",
    "key": [
     "Unfilled Schedule II–V: **electronic prescription for a controlled substance (EPCS) only, one time**",
     "Paper, fax or oral original, unfilled: **cannot be transferred this way**"
    ],
-   "trap": "Scanning a paper prescription does not turn it into an electronic prescription. A Schedule II transfer never creates a refill."
+   "trap": "A computer image looks electronic, but the original format decides. Also, a Schedule II transfer never creates a refill."
   },
   "integrity": {
-   "q": "What can go wrong while an electronic controlled prescription is being transferred?",
-   "a": "It must stay electronic, and none of the required prescription content may change or disappear. If anything is lost, cut off or changed, the transferred prescription is invalid. The transfer notes are separate, and both pharmacies must add them.",
+   "q": "Another pharmacy transfers an unfilled electronic Schedule II prescription to you. The original says 30 tablets, but your copy says 20. Can you fill it?",
+   "a": "**No.** The quantity changed during the transfer, so the transferred prescription is invalid. The same is true if required content is cut off or missing. The prescription must also stay electronic the whole way. No company in the middle may turn it into a fax.",
    "key": [
-    "Required content changed or missing: the transferred prescription is **invalid**",
-    "Conversion to **fax**: prohibited",
-    "Each side records the **other pharmacy’s name, address, DEA number**, both pharmacists and the date"
+    "Required content changed or missing: the prescription is **invalid**",
+    "Conversion to **fax** on the way: prohibited"
    ],
-   "trap": "A changed quantity makes it invalid, even when every field is still filled in."
+   "trap": "Every field is filled in, but that does not help. A changed quantity is still a change.",
+   "more": [
+    [
+     "**Transfer notes are separate from the prescription.** Each pharmacist records the other pharmacy’s name, address and DEA number, both pharmacists’ names and the transfer date. The receiving pharmacist adds the word “transfer.” Software may fill in these fields, but the pharmacist must check them.",
+     "21 CFR 1306.08(f)(4)–(6)",
+     "https://www.ecfr.gov/current/title-21/section-1306.08"
+    ]
+   ]
   },
   "refill": {
-   "q": "How many times can you transfer Schedule III to V refills?",
-   "a": "Usually once, even if several refills are left. Two licensed pharmacists must talk directly. If both pharmacies share a real-time online database, they may transfer up to the number of refills that the law and the prescriber allow.",
+   "q": "Another pharmacy transferred zolpidem refills to you last month. Two refills are left, and the patient now wants to move them to a third pharmacy. Can you do it?",
+   "a": "**Usually no.** Refills of a Schedule III to V prescription can be transferred only once, even if several are left. There is one exception. Pharmacies that share a real-time online database may transfer up to the number of refills that the law and the prescriber allow. Every transfer needs two licensed pharmacists who talk directly.",
    "key": [
     "Schedule III–V refills: **one transfer**",
     "Shared **real-time online database**: up to the **refills allowed**"
@@ -88,27 +94,34 @@
    "trap": "The same store name does not prove a shared real-time database. The database also does not extend the expiration date or bring back used refills."
   },
   "paper": {
-   "q": "What does each pharmacist write when transferring refills from a paper prescription?",
-   "a": "The sending pharmacist writes “VOID” on the front. On the back goes the receiving pharmacy’s name, address and DEA number, the receiving pharmacist’s name, the date and the sender’s name. The receiving pharmacist writes “transfer” on the front of the new record and copies the full refill history.",
+   "q": "You transfer Schedule IV refills from a paper prescription to another pharmacy. What do you do with your paper?",
+   "a": "**Write “VOID” on the front.** On the back, write the receiving pharmacy’s name, address and DEA number, the receiving pharmacist’s name, the date and your name. The other pharmacist writes “transfer” on the front of the new record and copies all the prescription information and the full refill history.",
    "key": [
     "Sender writes **VOID**. Receiver writes **transfer**",
     "Receiver records **issue date, first fill date, refills authorized, refills left, past refill dates and places**",
     "Identify the **sending pharmacy** and the **original pharmacy**, with prescription numbers"
-   ]
+   ],
+   "trap": "Do not leave your paper active after the transfer. If you do not mark it “VOID,” someone could fill the same refills again."
   },
   "electronic": {
-   "q": "How long do you keep transfer records?",
-   "a": "It depends on what moved. For the first electronic transfer of an unfilled controlled prescription, both pharmacies keep the records for two years from the transfer. For a refill transfer, keep the original and transferred prescriptions for two years from the last refill.",
+   "q": "You transferred an unfilled electronic Schedule II prescription on March 1, 2026. How long do you keep the transfer record?",
+   "a": "**Until March 1, 2028.** For the first electronic transfer of an unfilled controlled prescription, both pharmacies keep the transfer records for two years from the transfer date. A Schedule III to V refill transfer is different. There, keep the original and transferred prescriptions for two years from the last refill.",
    "key": [
-    "First electronic transfer: **2 years from the transfer**",
-    "Refill transfer: **2 years from the last refill**",
-    "Send the refill history: **first fill date, refills left, past dates and places**"
+    "Unfilled electronic prescription: **2 years from the transfer**, at **both** pharmacies",
+    "Refill transfer: **2 years from the last refill**"
    ],
-   "trap": "The number is the same, but the starting date is different. Other laws may require keeping records longer."
+   "trap": "The number is the same, but the starting date is different. Other laws may require keeping records longer.",
+   "more": [
+    [
+     "**Electronic refill transfer:** send the original prescription data, the first fill date, the refills left, and the dates and places of past refills. Add your name and the pharmacy’s name, address, DEA number and prescription number. The receiving pharmacist makes an electronic record with all of this.",
+     "21 CFR 1306.25(b)(4)–(5)",
+     "https://www.ecfr.gov/current/title-21/section-1306.25"
+    ]
+   ]
   },
   "six": {
-   "q": "Do the same transfer rules apply to Schedule VI in Massachusetts?",
-   "a": "Not fully. Under Board policy, an unfilled Schedule VI prescription can be transferred whether it began as electronic, paper, fax or oral. For refills, follow the Schedule III to V procedure. The number of transfers can go up to the number of refills left.",
+   "q": "A patient has a paper prescription for a Schedule VI blood pressure drug that you never filled. Can you transfer it to another pharmacy?",
+   "a": "**Yes.** Under Board policy, an unfilled Schedule VI prescription can be transferred whether it began as electronic, paper, fax or oral. Schedules II to V are stricter: only a true electronic original can move before the first fill. To transfer Schedule VI refills, follow the Schedule III to V procedure. You may transfer up to the number of refills left.",
    "key": [
     "Unfilled Schedule VI: **any original format**",
     "Schedule VI refills: transfer up to the **refills remaining**",

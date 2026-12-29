@@ -60,13 +60,22 @@
    "trap": "A warning sign is a reason to investigate. It does not prove that someone did something wrong."
   },
   "supply": {
-   "q": "Can a doctor write a prescription to stock the office with a controlled drug?",
-   "a": "No. A prescription is for the treatment of an identified patient. A practitioner cannot use one to get controlled drugs for general dispensing. The office needs a separate lawful way to acquire stock.",
+   "q": "A doctor sends you a prescription for lorazepam that says “for office use.” Can you fill it to stock the office?",
+   "a": "**No.** A prescription is for the treatment of an identified patient. A practitioner cannot use one to get controlled drugs for general dispensing. The office needs a separate lawful way to acquire stock.",
    "key": [
     "“For office use” on a prescription: **not allowed** for controlled substances",
-    "A small quantity does **not** turn office stock into patient treatment"
+    "Route 1, a **named patient’s** Schedule III to V drug for opioid dependence: only by **injection or implant**",
+    "Route 2, a **named patient’s** Schedule III to V drug whose federal safety program (REMS) requires **monitoring after the dose**",
+    "In both routes, the pharmacy delivers it to the **practitioner’s registered location**"
    ],
-   "trap": "A prescription for one named patient’s Schedule III to V opioid dependence treatment may be delivered to the practitioner under a special federal route. The practitioner still cannot use it as general stock."
+   "trap": "The two delivery routes look like office stock, but they are not. The drug is for the patient named on the prescription. The practitioner cannot use it for other patients. Opioid dependence tablets and films do not qualify for the first route.",
+   "more": [
+    [
+     "**After delivery:** the practitioner normally gives the drug to the named patient within **45 days** of receiving it, and keeps full records. State law must also allow the pharmacy and the practitioner to do this.",
+     "21 U.S.C. § 829a(a)(2)–(6)",
+     "https://uscode.house.gov/us/usc/119-120/t21/s829a/"
+    ]
+   ]
   },
   "rescue": {
    "q": "Can someone get naloxone to help another person?",
@@ -78,8 +87,8 @@
    "trap": "It does not let a person get other prescription drugs in his or her own name for someone else."
   },
   "incoming": {
-   "q": "An out-of-state Schedule III to VI prescription comes to your counter. What are the limits?",
-   "a": "It must have been issued within the preceding 30 days. The prescriber needs a license, authority to prescribe, any registration the home state requires, and federal prescribing registration. Judge whether it is authentic and valid. For Schedules III to V, verify it by phone or another method. If you cannot, do not fill it, and record your efforts.",
+   "q": "A lorazepam prescription from an Ohio doctor was issued ten days ago. You cannot reach anyone to verify it. Can you fill it?",
+   "a": "**No.** An out-of-state Schedule III to V prescription must be verified by phone or another method. If you cannot verify it, do not fill it, and record your good-faith efforts. For Schedules III to VI, the prescription must also be authentic, valid and issued within the preceding 30 days. The prescriber needs a license, authority to prescribe, any registration the home state requires, and federal prescribing registration.",
    "key": [
     "Out-of-state Schedule III–VI: **30 days** from issue",
     "Schedule III–V: **extra verification**. Fails: **do not fill**",
@@ -88,14 +97,14 @@
    "trap": "An out-of-state exception to electronic prescribing covers the form only. It does not replace authority or verification."
   },
   "geography": {
-   "q": "Which out-of-state Schedule II prescriptions can a Massachusetts pharmacy fill?",
-   "a": "It depends on whether the drug is a narcotic. For a narcotic, the prescriber must live or practice in Maine or a state that borders Massachusetts. For a non-narcotic, another state where the prescriber lives or practices can qualify. Both types must have been issued within the preceding five days, and the pharmacist must verify them before filling.",
+   "q": "A visitor in Boston has an oxycodone prescription from a Florida doctor, issued three days ago. Can your pharmacy fill it at the counter?",
+   "a": "**No.** Oxycodone is a Schedule II narcotic. The prescriber must live or practice in Maine or a state that borders Massachusetts, and Florida is neither. For a Schedule II drug that is not a narcotic, another state where the prescriber lives or practices can qualify. Both types must have been issued within the preceding five days, and the pharmacist must verify them before filling.",
    "key": [
     "Schedule II **narcotic**: **Maine or a bordering state**",
     "Schedule II **non-narcotic**: **another state** can qualify",
     "Both: issued within **5 days**, and **verified** by phone or another method"
    ],
-   "trap": "These rules let the pharmacy fill. They do not license the prescriber to practice in Massachusetts or authorize a mail-order pharmacy.",
+   "trap": "A separate mail route covers residents of distant states, but it ships only to the patient’s home state. These rules do not license the prescriber here or authorize a mail-order pharmacy.",
    "more": [
     [
      "The states that border Massachusetts are **New Hampshire, Vermont, New York, Connecticut and Rhode Island**. Maine does not touch it, so the law adds Maine by name.",
@@ -115,51 +124,56 @@
    "example": "The prescription is issued Monday and filled Wednesday. The copy clock starts Wednesday."
   },
   "outbound": {
-   "q": "Can a Massachusetts retail pharmacy ship a Schedule II narcotic to a patient in a distant state?",
-   "a": "Yes, through a special route with many conditions. The pharmacy needs its Massachusetts license, any license or registration the origin state requires, and DEA registration. The pharmacist needs origin-state credentials when required. Check the prescriber’s authority too. Verify the prescription, follow the destination state’s laws and reporting rules, and ship to a verified address in the patient’s home state.",
+   "q": "A patient who lives in Ohio sends your Massachusetts retail pharmacy an oxycodone prescription. Can you mail the drug to Ohio?",
+   "a": "**Yes, if every condition is met.** Your pharmacy needs its Massachusetts license, DEA registration, and any registration that the state the prescription comes from requires. You need that state’s license if it requires one. Check the prescriber’s authority, and verify the prescription. Follow the laws and reporting rules of the state you ship to. Ship to a verified address in the patient’s home state.",
    "key": [
-    "Check three parties: **pharmacy, pharmacist, prescriber**",
-    "Verify first. If you cannot, **do not fill**",
-    "Ship by **mail or commercial carrier** to a **verified address in the patient’s home state**"
+    "Cannot verify the prescription: **do not fill**",
+    "Prescriber: licensed in the **delivery state or a state that borders it**, and registered federally",
+    "Prescription arrives by **mail, commercial carrier** or a federally allowed **electronic** route",
+    "Drug leaves by **mail or commercial carrier** to a **verified address in the patient’s home state**"
    ],
    "trap": "This route is for patients who live beyond Maine and the bordering states. It is not for ordinary local pickup."
   },
   "facility-courier": {
-   "q": "Who can deliver a Schedule II narcotic to a nursing home in a neighboring state?",
-   "a": "A courier who works for the Massachusetts retail pharmacy or has a contract with it. The courier must deliver directly to the facility. The patient must be admitted to a long-term care facility in Maine or a state that borders Massachusetts. The pharmacy needs its Massachusetts retail license and any required origin-state and DEA registrations.",
+   "q": "A nursing home resident in New Hampshire needs oxycodone from your Massachusetts pharmacy. Her son offers to drive it there. Can he deliver it?",
+   "a": "**No.** Under this rule, a courier who works for your pharmacy or has a contract with it must deliver directly to the facility. The patient must be admitted to a long-term care facility in Maine or a state that borders Massachusetts. Your pharmacy needs its Massachusetts retail license, DEA registration, and any registration that the state the prescription comes from requires.",
    "key": [
     "Patient: **admitted** to a long-term care facility",
     "Courier: **employed or contracted by the pharmacy**",
     "Delivery: **directly to the facility**"
    ],
-   "trap": "A relative who picks up the package and drives it there is not this kind of courier."
+   "trap": "A family member who offers to help is not a courier employed or contracted by the pharmacy."
   },
   "training": {
-   "q": "Which Massachusetts prescribers need controlled substance training?",
-   "a": "All of them except veterinarians. They must complete it for the first professional license and for each renewal. The training covers pain management, non-opioid choices, misuse and addiction, patient counseling, safe storage and disposal, suitable quantities, the partial-fill option, and opioid antagonists.",
+   "q": "A physician, a dentist and a veterinarian who prescribe controlled substances renew their Massachusetts licenses this year. Who needs the pain and opioid training?",
+   "a": "**The physician and the dentist.** Every practitioner who prescribes controlled substances needs this training, except veterinarians. It is required before the first professional license and before each renewal. The training covers pain management, the risks of misuse and addiction, and patient counseling. The key lists the other topics.",
    "key": [
-    "Training: at **initial licensure and renewal**",
-    "Exception: **veterinarians**"
-   ]
+    "Training: at **initial licensure and each renewal**",
+    "Exception: **veterinarians**",
+    "Other topics: **non-opioid choices**, safe **storage and disposal**, suitable **quantities**, the **partial-fill** option and **opioid antagonists**"
+   ],
+   "trap": "One course at the first license is not enough. The training comes back at every renewal."
   },
   "controls": {
-   "q": "What must you never do with controlled drug records, labels and seals?",
-   "a": "Never remove, change or cover a required symbol or label. Never damage a seal, and never remove or dispose of sealed stock. Never refuse to make, keep or provide required records, and never block an authorized inspection. A registrant also may not distribute or dispense beyond its registration.",
+   "q": "State inspectors sealed a drawer of controlled tablets in your pharmacy. The tablets expire tomorrow. Can you open the drawer and send them for destruction?",
+   "a": "**No. Leave the seal and the tablets alone.** The law does not let you break or damage the seal, or remove or dispose of sealed stock. Call the agency that placed the seal and ask what to do. You also may never remove, change or cover a required symbol or label. Never refuse to make, keep or provide required records.",
    "key": [
-    "Allow **authorized entry and inspection**",
     "Leave **labels, seals and sealed stock** alone",
-    "Trade secrets learned in an inspection: **no personal use and no disclosure**, except to authorized officials or a relevant court case"
-   ]
+    "Allow **authorized entry and inspection**",
+    "Do not distribute or dispense **beyond your registration**",
+    "Trade secrets from an inspection: **no personal use or disclosure**, except to authorized officials or a relevant court case"
+   ],
+   "trap": "An expiration date does not give you permission to break a seal. The usual steps for expired stock wait until the agency releases it."
   },
   "online": {
-   "q": "The patient saw the doctor in person once. Does that make the prescription legitimate?",
-   "a": "Not by itself. A federal in-person evaluation means that the patient and the practitioner are physically together. It is one requirement, and the prescription still needs a legitimate purpose in usual practice. For covered internet dispensing, the pharmacy also needs a valid prescription and the right modified online registration.",
+   "q": "You doubt a controlled drug prescription. The patient says, “The doctor saw me in person once.” Is that enough to fill it?",
+   "a": "**No, not by itself.** An in-person visit is one federal requirement. It means that the patient and the practitioner were physically together. The prescription still needs a legitimate medical purpose in the usual course of practice. Resolve your doubt before you fill. If a pharmacy dispenses through the internet under the federal online rules, it also needs a valid prescription and a modified registration.",
    "key": [
     "In-person evaluation: **patient and practitioner physically together**",
     "One visit does **not** prove legitimate purpose",
     "Covered online pharmacy: needs a **modified registration**"
    ],
-   "trap": "An electronic prescription does not make your pharmacy an online pharmacy. A separate lawful telemedicine route may also apply.",
+   "trap": "An electronic prescription does not make your pharmacy an online pharmacy. Also, no in-person visit does not always mean invalid. A separate lawful telemedicine route may apply.",
    "more": [
     [
      "**General telemedicine:** a temporary federal rule lets a DEA-registered practitioner prescribe **Schedules II to V** after a live audio-video visit, without an earlier in-person visit, if every other rule is met. It now runs through **August 15, 2027**.",
@@ -169,25 +183,25 @@
    ],
    "update": {
     "date": "2026-12-28",
-    "text": "Through December 31, 2026, the current telemedicine extension applies. From January 1 to August 15, 2027, a DEA-registered prescriber may prescribe II-V by live audio-video without an in-person visit. A person who applies for special registration by August 15 may continue until DEA decides, under listed conditions. An applicant for the basic registration keeps only Schedules III to V in that time.",
+    "text": "This point is about telemedicine. Through December 31, 2026, the current extension applies. From January 1 to August 15, 2027, a DEA-registered prescriber may prescribe Schedules II to V after a live audio-video visit, with no in-person visit. A prescriber who applies for a special registration by August 15 may continue until DEA decides, under listed conditions. One who applies for the basic registration may prescribe only Schedules III to V in that time.",
     "open": "",
     "source": "91 FR 77728 (final rule, December 2, 2026), 21 CFR 1307.42 and 1307.43",
     "url": "https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations"
    }
   },
   "traveler": {
-   "q": "What can a traveler bring into the United States for personal medical use?",
-   "a": "A traveler may carry Schedule II to V drugs that he or she lawfully possesses for personal medical use, or for an animal traveling along, in the original container. The traveler must declare them to customs. A U.S. resident who obtained controlled drugs abroad can bring back no more than 50 dosage units in total.",
+   "q": "A U.S. resident got 30 tablets of one controlled drug and 25 of another abroad for personal medical use. Can he bring all of them home?",
+   "a": "**No.** He has 55 dosage units, and the limit is 50 for all controlled drugs obtained abroad, added together. Within that limit, he must still keep the drugs in the original containers and declare them to customs. The rule covers Schedule II to V drugs that a traveler lawfully has for personal medical use, or for an animal traveling along.",
    "key": [
     "Traveler: **original container** and **customs declaration**",
     "U.S. resident, bought abroad: **50 dosage units, all drugs added together**",
     "Drugs obtained lawfully in the U.S. on a DEA registrant’s prescription: **not counted**"
    ],
-   "trap": "The limit is not 50 for each drug. Thirty units of one and 25 of another are 55, which is too many."
+   "trap": "The limit is not 50 for each drug."
   },
   "identity-proof": {
-   "q": "How does an individual prescriber get a credential for electronic signing?",
-   "a": "The prescriber proves his or her identity to a federally approved credential provider or certification authority. The provider then delivers the credential through two channels, such as mail and telephone.",
+   "q": "A prescriber needs a credential for electronic signing. The provider plans to send both activation codes in one email. Is that allowed?",
+   "a": "**No.** The provider must use two channels, such as email and a telephone call. Before that, the prescriber proves his or her identity to a federally approved credential provider or certification authority.",
    "key": [
     "Step one: **identity proof** to an approved provider",
     "Step two: delivery through **two different channels**"
@@ -195,26 +209,26 @@
    "trap": "Two delivery channels are not the same as two signing factors. They are separate tests."
   },
   "credential-office": {
-   "q": "A hospital handles credentials itself. Who checks identity, and who issues the credential?",
-   "a": "Two different groups. The privileges office checks a government photo ID against the person. It also checks state practice and prescribing authority, and DEA status or permission to prescribe under the hospital’s number. A separate entity then issues the credential.",
+   "q": "A hospital’s privileges office checked a doctor’s identity. Can that same office issue her signing credential?",
+   "a": "**No.** A separate entity must issue it. That can be another part of the hospital or an approved outside provider. The privileges office checks a government photo ID against the person. It also checks state practice and prescribing authority, and DEA status or permission to prescribe under the hospital’s number.",
    "key": [
     "**Privileges office**: verifies the person and the authority",
     "**Separate entity**: issues the credential",
     "Department of Veterans Affairs staff: also confirm the **appointment**"
-   ]
+   ],
+   "trap": "Checking a person and issuing the credential are two separate jobs. The hospital may do both, but not through the same office."
   },
   "permissions": {
-   "q": "Who can turn on a prescriber’s signing permission in the software?",
-   "a": "Never one person alone. In a hospital, the office that checks identity prepares the list, and two people approve it. Then one authorized person enters the permission data, and a second one executes it. Outside an institution, a practitioner who is authorized to sign approves the entries.",
+   "q": "One hospital software manager wants to turn on a new doctor’s signing permission alone. Is that allowed?",
+   "a": "**No.** It is never one person alone. In a hospital, the office that checks identity prepares the list, and two people approve it. Then one authorized person enters the permission data, and a second one executes it, which makes it active. Outside an institution, a practitioner who is authorized to sign approves the entries.",
    "key": [
     "Signing permission: always **two people**",
-    "Hospital: **list approval** and **software entry** are separate steps",
-    "Each signer is linked to a **DEA number**, or to the **hospital’s number + code**"
+    "Hospital: **list approval** first, **software entry** second"
    ]
   },
   "revoke-access": {
-   "q": "When must signing access be removed?",
-   "a": "Immediately when the practitioner reports a lost, stolen or compromised credential. Remove it on the day of discovery when a DEA registration has expired without renewal, or was terminated, revoked or suspended. Do the same when the person is no longer authorized to use the software, for example after leaving the job.",
+   "q": "A doctor left the hospital on Friday. On Monday, the hospital discovers that her signing access still works. When must it be removed?",
+   "a": "**On Monday, the day of discovery.** The same deadline applies when a DEA registration has expired without renewal, or was terminated, revoked or suspended. A lost, stolen or compromised credential is more urgent. Remove access immediately when the practitioner reports it.",
    "key": [
     "Lost credential reported: revoke **immediately**",
     "DEA registration ended, or person left: revoke on the **day of discovery**",
@@ -223,24 +237,24 @@
    "trap": "The practitioner has one business day to report a lost credential. That time belongs to the practitioner, not to the hospital."
   },
   "ready-screen": {
-   "q": "What must the prescriber see before signing an electronic controlled prescription?",
-   "a": "The screen shows the issue date, the patient’s name, the drug details, quantity, directions, refills for Schedules III to V, the prescriber’s details and the legal notice. The prescriber marks each prescription ready. Then the same prescriber signs with two factors while the information is still on the screen.",
+   "q": "Dr. Kim marks her electronic oxycodone prescription ready to sign, then leaves. Can Dr. Cruz sign it with his own two factors?",
+   "a": "**No.** Only the prescriber who is named on the prescription and marked it ready may sign it. Dr. Kim signs with two factors while the information is still on the screen. The screen shows the issue date, the patient’s name, the drug details, quantity, directions, refills for Schedules III to V, the prescriber’s details and the legal notice.",
    "key": [
     "Mark **each prescription** ready before signing",
-    "The person who **marked it ready** is the only one who may sign",
     "DEA-required information changed: **review and mark ready again**",
     "System clock: within **5 minutes** of official time"
-   ]
+   ],
+   "trap": "Two correct factors do not fix the wrong signer. The factors must belong to the prescriber on the prescription."
   },
   "dependence": {
-   "q": "Can a community pharmacy fill a prescription that treats opioid dependence, also called opioid use disorder (OUD)?",
-   "a": "Yes, for a Schedule III to V drug that an authorized practitioner prescribes within the federal limits. For a Schedule II narcotic, the federal route is different. A separately registered opioid treatment program administers it or dispenses it directly. That route does not create a take-home prescription for a pharmacy to fill.",
+   "q": "A patient with opioid use disorder (OUD) brings two prescriptions to treat it. One is for buprenorphine and one is for methadone. Which can you fill?",
+   "a": "**Only the buprenorphine.** It is in Schedule III, and an authorized practitioner may prescribe a Schedule III to V drug for OUD. Methadone is a Schedule II narcotic. For OUD, it cannot come from a retail prescription. A separately registered opioid treatment program gives it or dispenses it directly. Methadone for **pain** is different, and you may fill that as an ordinary Schedule II prescription.",
    "key": [
-    "OUD treatment, **Schedule III–V**: a prescription is possible",
-    "OUD treatment, **Schedule II narcotic**: usually a **registered opioid treatment program** gives it directly",
-    "**Hospital** patient treated for another condition: hospital staff may also give it"
+    "OUD, **Schedule III to V**: you may fill a valid prescription",
+    "OUD, **Schedule II narcotic**: a **registered opioid treatment program**, not your pharmacy",
+    "Methadone for **pain**: an ordinary Schedule II prescription"
    ],
-   "trap": "Massachusetts has a separate rule about continuing dependence in clinical research. It prohibits that prescribing unless federal law allows it. Do not apply it to every OUD prescription.",
+   "trap": "Do not refuse every OUD prescription. Massachusetts has a rule against prescribing to continue dependence, unless federal law allows it. That rule is about clinical research. It does not stop ordinary OUD treatment.",
    "more": [
     [
      "**Methadone for pain** can be an ordinary Schedule II prescription. **Methadone for OUD** comes from a registered treatment program, not from a retail prescription.",
@@ -327,8 +341,8 @@
    "anchor": "x-special-registration",
    "outline": "2A2",
    "title": "Telemedicine special registration",
-   "q": "A prescriber uses the new DEA special registration for telemedicine. What must the pharmacy do differently?",
-   "a": "The rule takes effect January 1, 2027, but two pharmacy duties start on January 1, 2028. First, the prescription must show the special registration number with a two-letter state code. Do not fill one that you know, or have reason to believe, is in the wrong form. Second, within seven days of the start of each month, report to DEA the totals for special registration prescriptions filled in the month before.",
+   "q": "In February 2028, you get a prescription under the new DEA special registration for telemedicine. It has the registration number but no state code. Can you fill it?",
+   "a": "**No.** From January 1, 2028, the number must end with the two-letter code of the state where the patient was during the visit. Do not fill a prescription that you know, or have reason to believe, is in the wrong form. A second duty starts on the same date. Within seven days of the start of each month, report to DEA the totals for special registration prescriptions filled in the month before.",
    "key": [
     "Rule effective: **January 1, 2027**",
     "Number format and pharmacy reports: **January 1, 2028**",

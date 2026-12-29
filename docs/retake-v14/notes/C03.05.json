@@ -45,11 +45,11 @@
  },
  "sections": {
   "pmp": {
-   "q": "Which prescriptions make a Massachusetts prescriber check the PMP first?",
-   "a": "The prescriber checks before issuing each prescription for a Schedule II or III narcotic, and before each prescription for a benzodiazepine. The state may add certain Schedule IV or V drugs that people often misuse.",
+   "q": "A Massachusetts doctor checked the PMP last month. Today she writes the same patient a new alprazolam prescription. Must she check again?",
+   "a": "**Yes.** Alprazolam is a benzodiazepine, and the prescriber checks before issuing each benzodiazepine prescription. The same rule covers each prescription for a Schedule II or III narcotic. The state may add certain Schedule IV or V drugs that people often misuse.",
    "key": [
-    "Check before **each** prescription, not only the first one",
     "Triggers: **Schedule II or III narcotic**, or any **benzodiazepine**",
+    "Exceptions include **hospice care**, an **emergency** where checking would likely cause harm, and a **system failure**",
     "Hospital **inpatient** dispensing is not covered by this PMP check rule"
    ],
    "trap": "A hospital-owned pharmacy that serves outpatients does not get the inpatient exclusion.",
@@ -62,8 +62,8 @@
    }
   },
   "limits": {
-   "q": "When does the seven-day limit on opiates apply in Massachusetts?",
-   "a": "For an adult, it applies the first time a prescriber issues an opiate prescription for outpatient use. For a minor, it applies every time, not only the first. The prescriber also discusses the risks and the need with the minor’s parent or guardian. A documented clinical exception can allow more for either group.",
+   "q": "A 16-year-old had an oxycodone prescription last month. Now the prescriber wants to write a 14-day supply for ordinary short-term pain. Is that allowed?",
+   "a": "**Not without a documented clinical exception.** For a minor, the seven-day limit applies every time, not only the first. The prescriber also discusses the risks and the need with the minor’s parent or guardian. For an adult, the limit applies the first time a prescriber issues an opiate prescription for outpatient use. A documented clinical exception can allow more for either group.",
    "key": [
     "Adult: **7 days** on the **first outpatient** opiate prescription",
     "Minor: **7 days at any time**",
@@ -72,12 +72,13 @@
    "trap": "If it is not an adult’s first prescription, other limits still apply. It does not mean that any quantity is allowed."
   },
   "exception": {
-   "q": "When may the prescriber go beyond seven days of an opiate?",
-   "a": "When medical judgment supports it for one of four reasons: an acute medical condition, chronic pain, cancer pain or palliative care. The prescriber writes the condition in the medical record and notes that a non-opiate alternative was not appropriate. The rule covers adults and minors.",
+   "q": "An adult with cancer pain gets a first outpatient opiate prescription. Can the prescriber write more than seven days?",
+   "a": "**Yes, if medical judgment supports it and the record shows why.** The law accepts four reasons: an acute medical condition, chronic pain, cancer pain or palliative care. The prescriber writes the condition in the medical record and notes that a non-opiate alternative was not appropriate. The rule covers adults and minors.",
    "key": [
     "Four reasons: **acute condition, chronic pain, cancer pain, palliative care**",
     "Record two things: **the condition** and **why a non-opiate was not appropriate**"
-   ]
+   ],
+   "trap": "Not every opiate prescription needs this exception. An adult’s limit covers the first outpatient prescription. A minor’s limit applies every time. Drugs that treat substance abuse or opioid dependence are outside the limit."
   },
   "access": {
    "q": "An assistant pulled the PMP report. Has the prescriber met the duty?",
@@ -97,8 +98,8 @@
    ]
   },
   "outage": {
-   "q": "When can the prescriber skip the Massachusetts PMP check?",
-   "a": "The regulation lists **hospice care**, **emergency care** when checking would likely harm the patient, and a real **inability to use the system**, such as a temporary power or system failure. A **waiver** that DPH has granted also counts. DPH guidance can add other exceptions.",
+   "q": "The Massachusetts PMP is working, but the prescriber is very busy. Can she skip the check before prescribing an opioid?",
+   "a": "**No.** A busy day is not an exception. The regulation lists **hospice care**, **emergency care** when checking would likely harm the patient, and a real **inability to use the system**, such as a temporary power or system failure. A **waiver** that DPH has granted also counts. DPH guidance can add other exceptions.",
    "key": [
     "Emergency care: checking must be **likely to harm the patient**",
     "System or power failure: a **real inability** to use the PMP",
@@ -107,8 +108,8 @@
    "trap": "A Massachusetts exception does not remove a separate federal duty to check."
   },
   "opioid-talk": {
-   "q": "What must the prescriber discuss before prescribing an opioid?",
-   "a": "Before any Schedule II opioid prescription, discuss the quantity, the patient’s right to fill less, and the risks. Before the first outpatient prescription for an extended-release, long-acting opioid that is not abuse-deterrent, also assess the patient and document why it is appropriate. For long-term pain treatment with an extended-release, long-acting opioid, make a written agreement with the patient.",
+   "q": "A doctor is about to prescribe short-acting oxycodone, a Schedule II opioid. Must she first talk with the patient about filling less?",
+   "a": "**Yes.** Before any Schedule II opioid prescription, she discusses the quantity, the patient’s right to fill less, and the risks. Extended-release, long-acting opioids add two duties. Before the first outpatient prescription for one that is not abuse-deterrent, she also assesses the patient and documents why it is appropriate. For long-term pain treatment, she makes a written agreement with the patient.",
    "key": [
     "Schedule II opioid: discuss **quantity, right to fill less, risks**",
     "First outpatient extended-release, long-acting opioid, **not abuse-deterrent**: **assess and document**",
@@ -117,8 +118,8 @@
    "trap": "One patient can trigger all three. Doing one does not finish the others."
   },
   "directive": {
-   "q": "What is a voluntary non-opiate directive?",
-   "a": "It is a form that a person files with a registered practitioner or another authorized recipient to refuse opiates. The person can cancel it at any time, for any reason, by speaking or in writing.",
+   "q": "A patient filed a Massachusetts form to refuse opiates. Her husband has no legal appointment. Can he cancel the form for her?",
+   "a": "**No.** This form is a voluntary non-opiate directive. The person files it with a registered practitioner or another authorized recipient to refuse opiates. The person can cancel it at any time, for any reason, by speaking or in writing. Someone else can override it only as an appointed guardian or health care proxy with authority.",
    "key": [
     "Filed by the person. Canceled **orally or in writing, for any reason**",
     "Override: an **appointed guardian or health care proxy** with authority"
@@ -127,26 +128,34 @@
   },
   "knowledge": {
    "q": "You filled an opiate for a patient who has a non-opiate directive. Are you in trouble?",
-   "a": "Not just because of the filling. An outpatient pharmacist may presume that a written or electronic prescription sent to the pharmacy is valid under this law. The protection changes if evidence shows that the pharmacist knew about the directive and acted against it anyway.",
+   "a": "**Not just because of the filling.** An outpatient pharmacist may presume that a written or electronic prescription sent to the pharmacy is valid under this law. You lose that protection if evidence shows that you knew about the directive and acted against it anyway. If you do know about one, stop and contact the prescriber before you dispense.",
    "key": [
     "Outpatient pharmacy: the prescription is **presumed valid** under the directive law",
-    "**Knowingly** acting against the directive: protection changes"
+    "**Knowingly** acting against the directive: **no protection**"
    ],
    "trap": "This presumption covers the directive only. It does not fix a forged or incomplete prescription."
   },
   "oud-check": {
-   "q": "A prescriber treats opioid use disorder (OUD) by phone or video. What must happen with the PMP?",
-   "a": "Before prescribing, the prescriber checks the PMP of the state where the patient is during the visit. The review covers the past year, or all available history if shorter. If the PMP cannot be reached, the prescriber records the attempt, with the date, time and reason, and may prescribe a seven-day supply. The prescriber checks again before another seven-day supply.",
+   "q": "A doctor treats opioid use disorder (OUD) by phone, but the PMP cannot be reached. Can she still prescribe buprenorphine?",
+   "a": "**Yes, a seven-day supply.** She records the attempt, with the date, time and reason, and checks again before another seven-day supply. Normally, she checks the PMP of the state where the patient is during the visit before prescribing. The review covers the past year, or all available history if shorter. Before you fill the prescription, verify the patient’s identity.",
    "key": [
     "Check the PMP where the **patient is**, not where the prescriber is",
     "PMP not available: **7-day supply**, attempt documented, then try again",
-    "This telemedicine route: approved **Schedule III–V OUD drugs only**, up to **6 calendar months**"
+    "This telemedicine route: approved **Schedule III–V OUD drugs only**, up to **6 calendar months**",
+    "Pharmacist: **verify the patient’s identity** before filling"
    ],
-   "trap": "The six months start with the first prescription. Seven-day supplies count inside that time. After it ends, an in-person evaluation or another lawful route is needed."
+   "trap": "The six months start with the first prescription. Seven-day supplies count inside that time. After it ends, an in-person evaluation or another lawful route is needed.",
+   "more": [
+    [
+     "**Pharmacist’s identity check:** use a state or federal photo ID or another form of identification. You may accept it from a qualifying “ultimate user,” a term in federal law, before you fill the prescription.",
+     "21 CFR 1306.51(b)(4)",
+     "https://www.ecfr.gov/on/2026-12-10/title-21/section-1306.51"
+    ]
+   ]
   },
   "va-check": {
-   "q": "A Department of Veterans Affairs (VA) clinician prescribes by telemedicine. Which databases count?",
-   "a": "Two: the VA’s own record and the PMP of the state where the patient is. The review covers the past 12 months. If a required system is down, the supply is limited to seven days until the review is done. If the state has no PMP at all, the clinician reviews the VA database, documents that fact, and may go beyond seven days.",
+   "q": "A Department of Veterans Affairs (VA) clinician prescribes by telemedicine. The patient’s state PMP is down. Can the clinician write 30 days?",
+   "a": "**No, seven days at most.** The clinician must review two sources: the VA’s own record and the PMP of the state where the patient is. The review covers the past 12 months. If a required system is down, the seven-day limit stays until the review is done. If the state has no PMP at all, the clinician reviews the VA database, documents that fact, and may go beyond seven days.",
    "key": [
     "System exists but is **down**: **7 days** at most",
     "State has **no program**: VA database + documentation, **may exceed 7 days**",

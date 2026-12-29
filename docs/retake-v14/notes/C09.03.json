@@ -55,25 +55,25 @@
  },
  "sections": {
   "distribution": {
-   "q": "A company takes back a product. Is it always a recall?",
-   "a": "No. Ask two things. Did the product leave the company’s control? Is the violation serious enough for FDA to take legal action? If both are yes, it is a recall. If the problem is minor or there is no violation, it is a market withdrawal. If nothing left the company’s control, it is a stock recovery.",
+   "q": "A company tells you to put a new warning label on bottles already on your shelf, because the old label breaks FDA rules. Nothing goes back. Can this be a recall?",
+   "a": "**Yes.** Fixing a product where it is can also be a recall. Ask two questions. Did the product leave the company’s control? Is the violation serious enough for FDA to take legal action? If both are yes, it is a recall. If the problem is minor, or there is no violation, it is a market withdrawal. If nothing left the company’s control and nothing was released for sale, it is a stock recovery.",
    "key": [
     "**Recall**: on the market + a violation that FDA would act on",
     "**Market withdrawal**: on the market + a minor violation or none",
-    "**Stock recovery**: still under the company’s control"
+    "**Stock recovery**: still under the company’s control, nothing released for sale"
    ],
-   "trap": "A recall does not always bring the product back. Fixing the label where the product is can also be a recall.",
+   "trap": "Do not decide by asking whether the product goes back. A recall does not always bring it back, and a market withdrawal can bring it back without being a recall.",
    "update": {
     "date": "2026-12-28",
-    "text": "Never give expired or defective stock to someone who is not licensed or legally allowed to receive it. For controlled drugs, use an allowed DEA route, such as a reverse distributor. An unused radiopharmaceutical goes back to the nuclear pharmacy. 247 CMR 13.05 exempts “a nuclear pharmacy” from this Board rule. It does not name the individual pharmacist.",
+    "text": "This point is about getting rid of bad stock, not about recall names. Never give expired or defective stock to someone who is not licensed or legally allowed to receive it. For controlled drugs, use an allowed DEA route, such as a reverse distributor. An unused radioactive drug goes back to the nuclear pharmacy. A nuclear pharmacy is exempt from this Board rule, but the text does not name the individual pharmacist. Whether the exemption covers the pharmacist too is **still open**.",
     "open": "Whether the nuclear pharmacy exemption covers the individual pharmacist as well as the pharmacy.",
     "source": "247 CMR 9.01(12)",
     "url": "https://www.mass.gov/doc/247-cmr-9-professional-practice-standards/download"
    }
   },
   "hazard": {
-   "q": "What do Class I, II and III recalls mean?",
-   "a": "They show how dangerous the product is. Class I means a reasonable probability of serious harm or death. Class II means temporary or reversible harm is possible, or serious harm is only a remote chance. Class III means the product is not likely to harm anyone.",
+   "q": "A recalled drug may cause a rash that goes away. Serious harm is only a remote chance. Which recall class fits?",
+   "a": "**Class II.** This class covers temporary or reversible harm, or serious harm that is only a remote chance. Class I is worse. It means a reasonable probability of serious harm or death. Class III means the product is not likely to harm anyone. Whatever the class, follow the recall instructions right away.",
    "key": [
     "**I**: serious harm or death is **reasonably probable**",
     "**II**: **reversible** harm, or serious harm that is **remote**",
@@ -82,40 +82,56 @@
    "trap": "The class does not tell you how far the recall goes. The recall plan says whether it reaches wholesalers, stores or patients."
   },
   "vaers": {
-   "q": "A patient has a bad reaction after a vaccine. When must you report it to the Vaccine Adverse Event Reporting System (VAERS)?",
-   "a": "Under Massachusetts policy, either of two reasons is enough. One is that the manufacturer lists the reaction as a reason not to give more doses. The other is that the federal table lists the reaction for that vaccine, and it started within the listed time. For other important reactions, a report is **encouraged**, not required.",
+   "q": "A patient had anaphylaxis (a severe allergic reaction) two days after your pharmacy gave a tetanus vaccine. Must you report it to the Vaccine Adverse Event Reporting System (VAERS)?",
+   "a": "**Yes.** The federal table lists anaphylaxis within **7 days** for tetanus vaccines. Under Massachusetts policy, either of two reasons is enough. One is that the table lists the reaction for that vaccine, and it started within the listed time. The other is that the manufacturer lists the reaction as a reason not to give more doses. For other important reactions, a report is **encouraged**, not required.",
    "key": [
     "Match the **vaccine, the event and the time it started**",
-    "Reaction that **stops further doses**, per the manufacturer: report it",
-    "Tetanus vaccine example: **anaphylaxis within 7 days**"
+    "Reaction that **stops further doses**, per the manufacturer: report it"
    ],
    "trap": "The seven days measure when the reaction started. They do not give you seven days to send the report."
   },
   "recall-start": {
-   "q": "A drug in your pharmacy may be defective. What do you do?",
-   "a": "Carry out the recall. Massachusetts requires the pharmacy to do this for medication that is or may be defective. Do not give patients drugs that are counterfeit, expired, contaminated or below standard. A company that removes its own product for a suspected violation should tell the FDA district office immediately.",
+   "q": "A manufacturer writes that one lot on your shelf **may** be defective. FDA has not given the recall a class yet. Do you wait?",
+   "a": "**No. Carry out the recall now.** Massachusetts requires this for medication that is **or may be** defective. Find the lot, stop dispensing it and follow the company’s instructions. Do not give patients drugs that are counterfeit, expired, contaminated or below standard.",
    "key": [
     "**May be defective** is enough for the pharmacy to act",
-    "FDA guidance: the company **should** tell the **FDA district office immediately**, before the plan is reviewed",
-    "FDA can **ask** for a recall if the company has not started one and **public health needs protection**"
+    "Do not wait for the FDA **class**"
    ],
    "more": [
     [
      "Do not wait for FDA to give the recall a class. Follow the company’s recall instructions **right away**.",
      "21 CFR 7.49(d)",
      "https://www.ecfr.gov/current/title-21/section-7.49"
+    ],
+    [
+     "A **company** that removes its own product for a suspected violation should tell the **FDA district office immediately**, before the plan is reviewed. FDA can **ask** for a recall if the product is risky, the company has not started one and public health needs protection.",
+     "21 CFR 7.45(a), 7.46(a)",
+     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=7"
     ]
-   ]
+   ],
+   "trap": "A recall class shows how serious the danger is. It is not permission to start."
   },
   "recall-end": {
-   "q": "You sent the recall notice. Is your job done?",
-   "a": "No. Sending a notice does not prove that anyone acted. The company checks whether the businesses got the notice and followed it. It also sends FDA progress reports, usually every two to four weeks. A pharmacy that gets a notice should follow it promptly. FDA ends the recall in writing.",
+   "q": "You took a recalled lot off your shelf. The company’s letter also tells you to notify your customers and send back a reply form. Is your job done?",
+   "a": "**No.** Carry out **all** the instructions immediately. Notify the customers where the letter tells you to, and send the reply. The company uses replies to check that businesses got the notice and acted. It also sends FDA progress reports, usually every two to four weeks. FDA ends the recall in writing.",
    "key": [
     "**Notice sent** is not the same as **action confirmed**",
-    "Check level, share of businesses contacted: **A 100%**, **B between 10% and 100%**, **C 10%**, **D 2%**, **E none**",
+    "Pharmacy: follow the instructions and **pass the recall on** where told",
     "The recall ends when **FDA says so in writing**"
    ],
-   "trap": "Companies should keep distribution records longer than the product’s shelf life and expected use, and at least as long as the rules require."
+   "trap": "An empty shelf does not end the recall. Patients or other customers may still have the drug.",
+   "more": [
+    [
+     "The recall plan sets how many businesses the company contacts to check: **A 100%**, **B more than 10% but less than 100%**, **C 10%**, **D 2%**, **E none**.",
+     "21 CFR 7.42(b)(3)",
+     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=7"
+    ],
+    [
+     "Companies should keep distribution records longer than the product’s shelf life and expected use, and at least as long as the rules require.",
+     "21 CFR 7.59(c)",
+     "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-21.xml?part=7"
+    ]
+   ]
   },
   "rems-gate": {
    "q": "The prescription is valid, but the drug has a REMS (Risk Evaluation and Mitigation Strategy). Can you dispense it?",
@@ -150,13 +166,14 @@
    ]
   },
   "listed-loss": {
-   "q": "Boxes of pseudoephedrine are missing. Whom do you tell?",
-   "a": "Tell the DEA Special Agent in Charge for your area if the loss is unusual or excessive. Call as soon as you can after you learn about it. Then send a written report within 15 days of learning about it. If the product was lost during delivery, the supplier reports.",
+   "q": "Several cases of pseudoephedrine cold tablets are missing from your store. Whom do you tell, and by when?",
+   "a": "**Call the DEA Special Agent in Charge for your area as soon as you can.** Report a loss that is unusual or excessive. Then file a written report within 15 days of learning about it. If the product was lost during delivery, the supplier reports. For other listed chemicals, the second step is DEA **Form 107**, filed online within 15 calendar days. The rule for retail cold products does not name a form. To be safe, ask DEA during the call whether to use Form 107.",
    "key": [
     "**Call first**, then a **written report within 15 days** of awareness",
+    "Other listed chemicals: call, then **Form 107 online** within **15 calendar days**",
     "Lost in transit: the **supplier** reports"
    ],
-   "trap": "The phone call does not replace the written report. Listed chemicals such as pseudoephedrine have their own online Form 107 process. Theft of a controlled substance follows different rules."
+   "trap": "The phone call does not replace the written report. Do not use the controlled substance rules here. Pseudoephedrine is a listed chemical, and theft of a controlled substance follows different rules."
   }
  },
  "extra": [

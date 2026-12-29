@@ -170,9 +170,9 @@ def section(uid, part, drills, source, example=''):
     if note.get('update'):
         # A second look at an open point. It does not approve or remove the HOLD in the frozen register.
         again = note['update']
-        extra += (f'<div class="update"><strong>Checked again {again["date"]}.</strong> {rich(again["text"])} '
+        extra += (f'<details class="update"{" open" if held else ""}><summary>Side point, checked again {again["date"]}{": still open" if again["open"] else ""}</summary>{rich(again["text"])} '
                   f'<a href="{escape(again["url"])}">{escape(again["source"])}</a>' +
-                  (f'<p><strong>Still open:</strong> {rich(again["open"])}</p>' if again['open'] else '') + '</div>')
+                  (f'<p><strong>Still open:</strong> {rich(again["open"])}</p>' if again['open'] else '') + '</details>')
     full = ''
     if note.get('correction'):
         # The V11 text below is frozen evidence, so a legal correction sits above it.
