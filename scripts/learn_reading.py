@@ -142,6 +142,14 @@ def paragraphs(text, focus):
         yield f'<p{style}>{escape(value)}</p>'
 
 
+def fold(uid, anchor, question, html):
+    """Close the topics that a pharmacist rarely meets. The page opens one when a link points to it."""
+    # C06.03 stays as its blind reader saw it. Fold it when that page next gets a new reader.
+    if f'{uid}#{anchor}' not in MINOR or uid == 'C06.03':
+        return html
+    return f'<details class="later"><summary><strong>Learn this last</strong> {escape(question)}</summary>\n{html}</details>\n'
+
+
 def section(uid, part, drills, source, example=''):
     """One topic: question, answer, what to memorize, then the complete rule once."""
     anchor = part['anchor']
@@ -185,11 +193,11 @@ def section(uid, part, drills, source, example=''):
         full += ''.join(paragraphs(part[field], focus))
     if not (topic and not held):
         full += f'<div class="rest">{escape(part["memory"])}</div>'
-    return f'''<section id="{anchor}" tabindex="-1"><h2>{escape(note["q"])}</h2>
+    return fold(uid, anchor, note['q'], f'''<section id="{anchor}" tabindex="-1"><h2>{escape(note["q"])}</h2>
 {caution}<div class="answer"><p class="plain">{rich(note["a"])}</p>
 <div class="key"><strong>{label}</strong><ul>{keys}</ul></div>{extra}</div>
 <details class="rule-text"><summary>Full rule and source</summary><h3>{escape(part["title"])}</h3>
-{full}{example}{source}</details></section>\n'''
+{full}{example}{source}</details></section>\n''')
 
 
 def added_topics(uid):
@@ -200,10 +208,10 @@ def added_topics(uid):
         more = f'<p class="illustration"><strong>Example</strong> {rich(x["example"])}</p>' if x.get('example') else ''
         more += f'<p class="trap"><strong>Watch out</strong> {rich(x["trap"])}</p>' if x.get('trap') else ''
         links = ' · '.join(f'<a href="{escape(url)}">{escape(name)}</a>' for name, url in x['sources'])
-        html += f'''<section id="{x["anchor"]}" class="added-topic" tabindex="-1"><h2>{escape(x["q"])}</h2>
+        html += fold(uid, x['anchor'], x['q'], f'''<section id="{x["anchor"]}" class="added-topic" tabindex="-1"><h2>{escape(x["q"])}</h2>
 {LATER if f'{uid}#{x["anchor"]}' in MINOR else ''}<div class="answer"><p class="plain">{rich(x["a"])}</p>
 {comparison(x.get("table"))}<div class="key"><strong>Memorize</strong><ul>{keys}</ul></div>{more}</div>
-<p class="cite">Added topic · {links}</p></section>\n'''
+<p class="cite">Added topic · {links}</p></section>\n''')
     return html
 
 

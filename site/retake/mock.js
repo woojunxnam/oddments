@@ -1,5 +1,5 @@
 import {validate,start,clean,remaining,settle,submit,finish,merge,results} from './mock-engine.mjs';
-const $=id=>document.getElementById(id),FORM=['a','b','c'].includes(document.documentElement.dataset.mockForm)?document.documentElement.dataset.mockForm:'a',KEY='oddments.mpje.retake.mock-'+FORM+'.v1';
+const $=id=>document.getElementById(id),FORM=['a','b','c','d'].includes(document.documentElement.dataset.mockForm)?document.documentElement.dataset.mockForm:'a',KEY='oddments.mpje.retake.mock-'+FORM+'.v1';
 const E=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 let p,s=null,storage=true,interval=null;
 function warn(msg){$('mock-warning').hidden=false;$('mock-warning').textContent=msg}

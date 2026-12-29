@@ -31,3 +31,13 @@ test('Mock B/C full packets, all source links, SATA, separate first attempts',()
 });
 
 test('B/C timeout, wrong or incomplete SATA and balanced SBA positions',()=>{for(const form of forms){const counts=['A','B','C','D'].map(k=>form.questions.filter(q=>q.type==='SBA'&&q.answer[0]===k).length);assert.ok(Math.max(...counts)-Math.min(...counts)<=1);const idx=form.questions.findIndex(q=>q.type==='SATA');let s=start(form,t);for(const [i,q] of form.questions.entries())s=submit(form,s,i===idx?q.answer.slice(0,-1):q.answer,'sure',t+i+1);assert.equal(results(form,s).right,119);const timed=settle(form,submit(form,start(form,t),form.questions[0].answer,'sure',t+1),t+9000001);assert.equal(timed.reason,'timeout');assert.equal(results(form,timed).areas.reduce((n,a)=>n+a.unanswered,0),119)}});
+
+test('Mock D: case questions, live lesson links, separate record',()=>{
+ const d=JSON.parse(fs.readFileSync(new URL('../site/retake/mock-d-data.json',import.meta.url)));
+ assert.equal(validate(d),true);assert.equal(d.questions.filter(q=>q.type==='SATA').length,17);
+ const seen=new Set([p,...forms].flatMap(f=>f.questions.map(q=>q.stem)));
+ for(const q of d.questions){assert.ok(!seen.has(q.stem),q.id);assert.doesNotMatch(q.stem,/\u00a7|\bCMR\b|\bCFR\b|M\.G\.L/,q.id)}
+ for(const r of d.rules){const [f,id]=r.guide.split('#');assert.ok(fs.readFileSync(new URL('../site/retake/'+f,import.meta.url),'utf8').includes('id="'+id+'"'),r.id)}
+ let s=start(d,t);for(const [i,q] of d.questions.entries())s=submit(d,s,q.answer,'sure',t+i+1);
+ assert.equal(results(d,s).right,120);assert.throws(()=>clean(p,s));
+});

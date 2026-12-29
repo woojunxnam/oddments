@@ -268,7 +268,7 @@ for chapter in chapters:
     toc += '</details>'
 toc += reference + """<h3>Comprehensive assessment</h3><div class="launch"><a href="#practice">Main A–H and mixed exams</a>
 <a href="retake/diagnostic.html">Baseline 60</a><a href="retake/mock.html">Retake A</a>
-<a href="retake/mock-b.html">Retake B</a><a href="retake/mock-c.html">Retake C</a></div>
+<a href="retake/mock-b.html">Retake B</a><a href="retake/mock-c.html">Retake C</a><a href="retake/mock-d.html">Retake D · New cases</a></div>
 <h3>Review &amp; memorization</h3><div class="launch"><a href="learn/C04.04.html#recall">Label recall</a>
 <a href="retake/recall.html">All recall</a><a href="retake/master-tables.html">Master tables</a>
 <a href="retake/drug-schedule-lab.html">Drug lab</a><a href="retake/speed-run/">Speed Run</a></div>

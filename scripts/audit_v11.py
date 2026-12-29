@@ -191,7 +191,8 @@ def reviewed_candidate(obj):
     return [manual[key]['candidateUnit']]
 
 
-for path in sorted(retake.glob('*.json')):
+# Mock D reuses V14 cases. v14_study.py and test_retake_mock.mjs check them, so they are not V11 inventory.
+for path in sorted(p for p in retake.glob('*.json') if p.name != 'mock-d-data.json'):
     packet = load(path)
     by_id = {x['id']: x for x in packet.get('rules', [])}
     for field, kind in [('rules', 'legacyRule'), ('questions', 'retake'), ('cards', 'recall')]:
@@ -357,7 +358,7 @@ literal = read(path).split('const manuallyAuthored = [', 1)[1].split('\n  ];', 1
 for i, block in enumerate(literal.split('question: ')[1:], 1):
     exercise(path, 'nonsterile-compounding', 'supplemental', i, block, block.splitlines()[0])
 pages[main.parent / 'cumulative-practice/index.html'] = []
-for path in sorted(retake.glob('*.html')):
+for path in sorted(p for p in retake.glob('*.html') if p.name != 'mock-d.html'):
     pages[path] = guides[path.name]
 for path, base in pages.items():
     soup = BeautifulSoup(read(path), 'html.parser')

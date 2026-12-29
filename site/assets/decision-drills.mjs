@@ -284,7 +284,7 @@ async function install() {
       toggle.setAttribute('aria-pressed',String(!hidden));
     });
     toggle.setAttribute('aria-pressed','true');
-    const rules = [...reader.querySelectorAll('details.rule-text')];
+    const rules = [...reader.querySelectorAll('details.later, details.rule-text')];
     const expand = action('Open all full rules', () => {
       const open = !rules.every(rule => rule.open);
       for (const rule of rules) rule.open = open;
