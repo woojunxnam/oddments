@@ -106,3 +106,12 @@ Four readers compared 30 Side Note pages with the V14 notes. The added rules sit
 - C07.09#central-access: eCFR marks an amendment to 21 CFR 1304.04 (91 FR 77729, December 2, 2026). Recheck when it takes effect.
 - USP chapters are paid text. The compounding numbers come from the Massachusetts Board inspection forms and USP's public pages.
 - No Massachusetts drug donation program for pharmacies was found.
+
+## Found on 2026-12-30 (round 11)
+- C05.06#x-vaccine-other-place: Board Policy 2023-02 I.C leaves retail pharmacies out of the travel-vaccine path under a CDTM agreement. M.G.L. c.112 §24B½(c)(5) and 247 CMR 16.03(5)(b) let a retail agreement include vaccines for referred adults. The earlier version of case V14-C0506-30 gave a firm "no" for retail. It was replaced with a hospital clinic case, and the note now says that retail is unsettled.
+- C06.08#send: M.G.L. c.94C §24A, as amended by St. 2025 c.16, leaves reproductive and gender-affirming medicines out of the PMP unless DPH decides that reporting is needed. DPH's September and November 2025 guidance repeats this and gives no list. No DPH statement on testosterone was found.
+- Animal shelters: 105 CMR 700.004 and the DPH facility application list name no category for an animal shelter. No official statement was found.
+- C04.07#x-outside-pharmacy: 247 CMR 9.01(5) is the rule. How it applies to drugs from an insurer's pharmacy comes from the Health Policy Commission report of July 2019, not from the Board. That report cites the older paragraph number, 9.01(4).
+- C08.02, C08.03, C08.04 (round 11 topics): the numbers come from USP items printed on the Board's inspection forms. The forms are undated and were built around the turn of 2023 to 2024. The USP chapters themselves were not opened.
+- C08.02: the forms print 15 business days for a correction plan. C07.08#correction-plans gives 21 days unless the Board sets another time.
+- C09.04: 45 CFR 164.509 and 164.502(a)(5)(iii) on reproductive health care still print in the saved eCFR text. Their current legal status was not checked, so no note uses them.
