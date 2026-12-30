@@ -70,6 +70,29 @@ with site_url(False) as base, sync_playwright() as pw:
         expect(page.locator('#home [data-due]')).to_have_text('Nothing due today')
         fits(page)
 
+        # Focus areas: check two, see them in Learn and Practice, start a round, then clear them.
+        expect(page.locator('#area-rows tr')).to_have_count(4)
+        for area in '34':
+            page.locator(f'[data-area="{area}"] input').check()
+        fits(page)
+        assert page.evaluate("localStorage.getItem('oddments.mpje.v14.focus')") == '34'
+        page.reload()
+        expect(page.locator('[data-area="3"] input')).to_be_checked()
+        expect(page.locator('[data-area="1"] input')).not_to_be_checked()
+        expect(page.locator('[data-unit="C04.04"].is-focus')).to_have_count(1)
+        expect(page.locator('[data-unit="C01.02"].is-focus')).to_have_count(0)
+        page.goto(base + '#practice')
+        expect(page.locator('#focus-note')).to_contain_text('dispensing requirements and pharmacy operations')
+        fits(page)
+        page.locator('#focus-start').click()
+        assert DECK[page.locator('#question').get_attribute('data-question')]['unit'][:3] not in ('C01',)
+        page.evaluate("localStorage.removeItem('oddments.mpje.v14.round')")
+        page.goto(base + '#home')
+        page.reload()
+        for area in '34':
+            page.locator(f'[data-area="{area}"] input').uncheck()
+        assert page.evaluate("localStorage.getItem('oddments.mpje.v14.focus')") is None
+
         # Reading: wide tables, self-test, then practice for this unit.
         page.goto(base + 'learn/C04.02.html')
         fits(page)

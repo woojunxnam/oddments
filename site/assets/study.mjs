@@ -6,6 +6,9 @@ const PREFIX = 'oddments.mpje.v12.';
 const FLAG = 'oddments.mpje.learn.flag.';
 const RECALL = 'oddments.mpje.v14.recall.';
 const ROUND = 'oddments.mpje.v14.round';
+const FOCUS = 'oddments.mpje.v14.focus';   // Exam areas the learner wants to strengthen. It never leaves this browser.
+const AREA_NAMES = {1: ['Licensure and personnel', 22], 2: ['Pharmacist practice', 33], 3: ['Dispensing requirements', 24], 4: ['Pharmacy operations', 21]};
+const focus = () => (read(FOCUS) || '').replace(/[^1-4]/g, '');
 const today = () => {
   const now = new Date();
   return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
@@ -244,12 +247,12 @@ function summary() {
 }
 
 // ---------- Launcher, home and progress ----------
-async function launch(mode) {
+async function launch(mode, scope = $('scope').value) {
   const note = $('launch-status');
   note.textContent = 'Loading questions…';
   try {
     await loadQuestions();
-    const list = pick(rows, history, {scope: $('scope').value, mode, size: Number($('size').value), day: today()});
+    const list = pick(rows, history, {scope, mode, size: Number($('size').value), day: today(), focus: focus()});
     if (!list.length) {
       note.textContent = mode === 'review' ? 'Nothing to review right now in this topic. Missed and unsure questions come back the next day.'
         : mode === 'weak' ? 'No weak topics found yet. Answer some questions first.'
@@ -305,6 +308,24 @@ function refresh() {
       el('td', {'data-label': 'Due', ...empty}, String(t.due)),
       el('td', {'data-label': 'Status', 'data-state': t.seen ? label : ''}, label));
   }));
+  const mine = focus();
+  $('area-rows').replaceChildren(...Object.entries(AREA_NAMES).map(([area, [name, weight]]) => {
+    const t = tally(rows.filter(r => inScope(r, 'area:' + area)), history, day), empty = t.seen ? {} : {'data-empty': ''}, label = status(t);
+    const box = el('input', {type: 'checkbox', checked: mine.includes(area), onchange: () => {
+      write(FOCUS, Object.keys(AREA_NAMES).filter(a => a === area ? box.checked : focus().includes(a)).join('') || null);
+      refresh();
+      document.querySelector('[data-area="' + area + '"] input').focus();
+    }});
+    return el('tr', {'data-area': area},
+      el('th', {scope: 'row'}, name),
+      el('td', {'data-label': 'Exam weight'}, weight + '%'),
+      el('td', {'data-label': 'Correct and sure, first try', ...empty}, t.seen ? t.sure + ' of ' + t.seen : '–'),
+      el('td', {'data-label': 'New questions'}, String(t.open)),
+      el('td', {'data-label': 'Status', 'data-state': t.seen ? label : ''}, label),
+      el('td', {'data-label': 'Focus'}, el('label', {className: 'focus-box'}, box, ' Focus')));
+  }));
+  $('focus-start').hidden = $('focus-note').hidden = !mine;
+  $('focus-note').textContent = 'Your focus: ' + [...mine].map(a => AREA_NAMES[a][0].toLowerCase()).join(' and ') + '. In a round from all chapters, at least half of the new questions come from here.';
   const weak = weakUnits(rows, history).slice(0, 5);
   $('weak-list').replaceChildren(...weak.map(u => el('li', {},
     el('a', {href: 'learn/' + u.unit + '.html'}, unitName(u.unit)), ' · ' + u.gaps + ' of ' + u.seen + ' need work')));
@@ -315,6 +336,7 @@ function refresh() {
     el('a', {href: 'learn/' + key.replace('#', '.html#')}, unitName(key.split('#')[0]) + ' · ' + key.split('#')[1].replaceAll('-', ' ')))));
   for (const node of document.querySelectorAll('[data-unit]')) {
     node.classList.toggle('is-read', done.has(node.dataset.unit));
+    node.classList.toggle('is-focus', mine.includes(info.units[node.dataset.unit][2]));
   }
 }
 function openChapter(cid) {
@@ -357,10 +379,14 @@ async function install() {
     for (const uid of Object.keys(info.units).filter(u => u.startsWith(cid))) group.append(el('option', {value: uid}, unitName(uid)));
     scope.append(group);
   }
+  const byArea = el('optgroup', {label: 'Exam areas'});
+  for (const [area, [name]] of Object.entries(AREA_NAMES)) byArea.append(el('option', {value: 'area:' + area}, name));
+  scope.children[1].after(byArea);
   scope.onchange = refresh;
   $('start').onclick = () => launch('mix');
   $('review-start').onclick = () => launch('review');
   $('weak-start').onclick = () => launch('weak');
+  $('focus-start').onclick = () => launch('mix', 'area:' + focus());
   $('resume-round').onclick = async () => {
     const saved = savedRound();
     if (!saved) return;
@@ -380,7 +406,7 @@ async function install() {
   backup();
   const wanted = new URL(location.href).searchParams.get('unit');
   if (wanted === 'time' || info.units[wanted]) scope.value = wanted;
-  for (const id of ['start', 'review-start', 'weak-start', 'scope', 'size']) $(id).disabled = false;
+  for (const id of ['start', 'focus-start', 'review-start', 'weak-start', 'scope', 'size']) $(id).disabled = false;
   refresh();
   window.addEventListener('hashchange', () => { if (!round) refresh(); });
   window.addEventListener('pageshow', refresh);

@@ -64,6 +64,18 @@ for (const day of [100, 30000]) {
   for (let i = 0; i < 400; i++) for (const row of pick(wide, () => ({}), {size: 10, day})) seen[row.areas[slot]]++;
   for (const area of [1, 2, 3, 4]) assert.ok(Math.abs(seen[area] / 40 - weights[area]) < 4, `area ${area} at ${seen[area] / 40}%`);
 }
+// Focus areas get at least half of the new questions, and the other areas still appear.
+for (const day of [100, 30000]) {
+  let mine = 0, other = 0;
+  for (let i = 0; i < 300; i++) {
+    const list = pick(wide, () => ({}), {size: 10, day, focus: '34'});
+    assert.equal(new Set(list.map(r => r.id)).size, 10);
+    for (const row of list) if (row.areas[0] > 2) mine++; else other++;
+  }
+  assert.ok(mine / 3000 > .6 && other / 3000 > .15, `focus ${mine}, other ${other}`);
+}
+assert.ok(pick(wide, () => ({}), {size: 20, day: 100, scope: 'area:34'}).every(r => r.areas[0] > 2));
+assert.ok(pick(wide, () => ({}), {size: 20, day: 100, scope: 'area:1', focus: '34'}).every(r => r.areas[0] === 1), 'a chosen topic wins over the focus');
 assert.equal(blueprint(Date.UTC(2027, 1, 28) / 86400000).slot, 0);
 assert.equal(blueprint(Date.UTC(2027, 2, 1) / 86400000).slot, 1);
 

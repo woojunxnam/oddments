@@ -107,8 +107,9 @@ practice = """<div class="study" id="study"><p id="storage-off" hidden>This brow
 <div id="launcher"><div class="pick"><label for="scope">Topic</label><select id="scope" disabled><option value="">All chapters</option><option value="time">Deadlines and renewals · all chapters</option></select>
 <label for="size">Questions</label><select id="size" disabled><option>5</option><option selected>10</option><option>20</option></select></div>
 <p id="scope-count" role="status"></p>
-<div class="actions"><button type="button" class="go" id="start" disabled>Start</button><button type="button" id="resume-round" hidden></button>
+<div class="actions"><button type="button" class="go" id="start" disabled>Start</button><button type="button" id="focus-start" disabled hidden>Practice my focus areas</button><button type="button" id="resume-round" hidden></button>
 <button type="button" id="review-start" disabled>Review missed and unsure</button><button type="button" id="weak-start" disabled>Practice my weakest units</button></div>
+<p id="focus-note" hidden></p>
 <p id="launch-status" role="status"></p>
 <details><summary>How practice works</summary><p>A round from all chapters follows the NABP exam weights. Before March 1, 2027: licensure and staff 22%, pharmacist practice 33%, dispensing 24%, operations 21%. From that date: 30%, 30%, 20% and 20% for the four new domains. </p><p>First, answer from the facts in the question. Then say how sure you are. A miss or an unsure answer comes back the next day. After a correct, sure answer, the question comes back after 1, 3, 7 and then 14 days.</p>
 <p>A round mixes questions that are due with new ones. It never shows two questions on the same rule unless you ask for one. New questions are Study Previews. No independent reviewer has approved them.</p></details></div>

@@ -15,7 +15,9 @@ export function shuffle(list, random = Math.random) {
 const rule = row => row.unit + '#' + (row.anchor || row.id);
 const solid = answer => !!answer && answer.exact && answer.confidence === 'confident';
 // 'time' is a topic of its own: deadlines, renewals and other dates from every chapter.
-export const inScope = (row, scope) => !scope || (scope === 'time' ? !!row.time : row.unit.startsWith(scope));
+// 'area:34' means the third and fourth exam areas of the outline used before March 1, 2027.
+export const inScope = (row, scope) => !scope || (scope === 'time' ? !!row.time
+  : scope.startsWith('area:') ? !!row.areas && scope.slice(5).includes(row.areas[0]) : row.unit.startsWith(scope));
 export const isDue = (h, day) => !!h.first && h.due <= day;
 export const needsWork = h => !!h.last && !solid(h.last);
 
@@ -55,7 +57,7 @@ function spread(rows, size, used, random, plan = null) {
   return out;
 }
 
-export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, random = Math.random}) {
+export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, focus = '', random = Math.random}) {
   const inside = rows.filter(row => inScope(row, scope));
   const h = new Map(inside.map(row => [row, history(row)]));
   // Misses and guesses go first, so a solid answer on the same rule cannot push them out of the round.
@@ -87,7 +89,10 @@ export function pick(rows, history, {scope = '', mode = 'mix', size = 10, day, r
   const reviews = take(due, Math.ceil(size * 0.4));
   const unfinished = take(shuffle(inside.filter(row => row.use && h.get(row).opened && !h.get(row).first), random),
     size - reviews.length);
-  const added = spread(fresh, size - reviews.length - unfinished.length, used, random, scope ? null : blueprint(day));
+  const room = size - reviews.length - unfinished.length, plan = scope ? null : blueprint(day);
+  // Half of the new questions come from the learner's own focus areas. The rest still follow the whole exam.
+  const chosen = focus && !scope ? spread(fresh.filter(row => inScope(row, 'area:' + focus)), Math.ceil(room / 2), used, random, plan) : [];
+  const added = [...chosen, ...spread(fresh, room - chosen.length, used, random, plan)];
   const rest = take(due, size - reviews.length - unfinished.length - added.length);
   return shuffle([...reviews, ...unfinished, ...added, ...rest], random);
 }

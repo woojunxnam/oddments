@@ -76,6 +76,10 @@
 
 .more-tools { border-top: 1px solid var(--line, var(--om-border)); margin: 1.4rem 0; }
 .more-tools > summary { cursor: pointer; font-weight: 700; padding: 1rem 0; min-height: 46px; }
+.course [data-unit].is-focus > .unit-question::before { content: "Focus area"; display: inline-block; margin-right: .5em; padding: 0 .45em; border-radius: .4em; background: #ffedab; color: #754300; font-size: .82rem; font-weight: 700; }
+.focus-box { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }
+.focus-box input { width: 1.3rem; height: 1.3rem; }
+.progress td[data-label=Focus]::before { content: none; }
 .course [data-unit].is-read > a::after { content: " ✓ Read"; color: var(--muted); font-size: .85rem; }
 
 .course [data-unit] details summary { font-weight: 500; font-size: .9rem; color: var(--muted); }
